@@ -226,6 +226,20 @@ body { background: #edf2f4; color: var(--forgeboard-ink); }
 .workspace-brand { padding: 0 10px 0 6px; color: #176b66; font-size: 10px; font-weight: 850; letter-spacing: .14em; }
 .toolbar-action { height: 30px; padding: 0 10px; color: #3f5962; border-radius: 8px; font-size: 11px; font-weight: 700; }
 .toolbar-action:hover { color: #125952; background: #e8f4f1; }
+.toolbar-action.active,.inspector-toggle[aria-expanded="true"] { color:#125952; background:#e3f1ee; }
+.inspector-anchor { position:relative; }
+.selection-count { min-width:16px; height:16px; display:inline-grid; place-items:center; margin-left:2px; color:#fff; background:var(--forgeboard-accent); border-radius:99px; font-size:9px; }
+.inspector-popover { position:absolute; z-index:20; top:calc(100% + 10px); right:0; width:260px; padding:14px; color:var(--forgeboard-ink); background:#fff; border:1px solid var(--forgeboard-line); border-radius:14px; box-shadow:var(--forgeboard-shadow); }
+.inspector-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.inspector-heading strong,.inspector-heading small { display:block; }
+.inspector-heading strong { font-size:13px; }
+.inspector-heading small { margin-top:3px; color:var(--forgeboard-muted); font-size:10px; }
+.inspector-heading button { width:26px; height:26px; color:#61717a; background:#f3f6f8; border:0; border-radius:7px; font-size:18px; cursor:pointer; }
+.inspector-color,.inspector-field { min-height:38px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid #edf1f2; color:#53636b; font-size:11px; }
+.inspector-color input { width:40px; height:24px; padding:1px; background:#fff; border:1px solid var(--forgeboard-line); border-radius:6px; cursor:pointer; }
+.inspector-field select { min-width:80px; padding:5px 7px; color:var(--forgeboard-ink); background:#fff; border:1px solid var(--forgeboard-line); border-radius:6px; font-size:10px; }
+.inspector-field input[type="range"] { width:110px; accent-color:var(--forgeboard-accent); }
+.inspector-empty { margin:8px 0 2px; padding:11px; color:var(--forgeboard-muted); background:#f5f8f8; border-radius:8px; font-size:11px; line-height:1.45; }
 .export-dropdown-menu { border-color: #dce3e8; border-radius: 12px; box-shadow: var(--forgeboard-shadow); }
 .engineering-panel-backdrop { background: rgba(17, 31, 40, .36); backdrop-filter: blur(5px); }
 .engineering-panel { width: min(720px, 100vw); background: var(--forgeboard-panel); color: var(--forgeboard-ink); box-shadow: var(--forgeboard-shadow); }

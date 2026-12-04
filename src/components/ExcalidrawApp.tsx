@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import {
-  Excalidraw, MainMenu, serializeAsJSON,
+  Excalidraw, MainMenu, newElementWith, serializeAsJSON,
   exportToBlob, exportToSvg, exportToClipboard, restore,
 } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
@@ -19,7 +19,7 @@ import {
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers,
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -100,15 +100,27 @@ const Divider = () => (
 
 // ── Top-right toolbar ─────────────────────────────────────────────────────────
 function TopBar({
-  apiRef, theme, onToggleTheme, onOpenTools,
+  apiRef, theme, onToggleTheme, onOpenTools, selectedIds,
 }: {
   apiRef: React.RefObject<ExcalidrawImperativeAPI | null>;
   theme: "light" | "dark";
   onToggleTheme: () => void;
   onOpenTools: () => void;
+  selectedIds: string[];
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
+  const selectedElements = apiRef.current?.getSceneElements().filter((element) => selectedIds.includes(element.id)) ?? [];
+  const firstSelected = selectedElements[0];
+  const fillColor = firstSelected?.backgroundColor && /^#[0-9a-f]{6}$/i.test(firstSelected.backgroundColor) ? firstSelected.backgroundColor : "#ffffff";
+  const strokeColor = firstSelected?.strokeColor && /^#[0-9a-f]{6}$/i.test(firstSelected.strokeColor) ? firstSelected.strokeColor : "#202a36";
+  const setSelectedProperty = (property: "backgroundColor" | "strokeColor" | "strokeWidth" | "opacity", value: string | number) => {
+    const api = apiRef.current;
+    if (!api || !selectedIds.length) return;
+    const selected = new Set(selectedIds);
+    api.updateScene({ elements: api.getSceneElements().map((element) => selected.has(element.id) ? newElementWith(element, { [property]: value }) : element), captureUpdate: "IMMEDIATELY" });
+  };
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
@@ -266,6 +278,18 @@ function TopBar({
       <span className="workspace-brand" title="Self-hosted engineering diagram workspace">FORGEBOARD</span>
       <Divider />
       <button className="toolbar-action" onClick={onOpenTools} title="Workspace tools and component library (⌘K / Ctrl+K)"><Layers size={14} />Workspace</button>
+      <div className="inspector-anchor">
+        <button className={inspectorOpen ? "toolbar-action inspector-toggle active" : "toolbar-action inspector-toggle"} onClick={() => setInspectorOpen((open) => !open)} aria-expanded={inspectorOpen} title="Selection inspector"><SlidersHorizontal size={14} />Inspector{selectedIds.length > 0 && <span className="selection-count">{selectedIds.length}</span>}</button>
+        {inspectorOpen && <section className="inspector-popover" aria-label="Selection properties">
+          <div className="inspector-heading"><div><strong>Properties</strong><small>{selectedIds.length ? `${selectedIds.length} selected` : "Select elements to edit"}</small></div><button onClick={() => setInspectorOpen(false)} aria-label="Close inspector">×</button></div>
+          {selectedIds.length > 0 ? <>
+            <label className="inspector-color"><span>Fill</span><input type="color" value={fillColor} onChange={(event) => setSelectedProperty("backgroundColor", event.target.value)} /></label>
+            <label className="inspector-color"><span>Stroke</span><input type="color" value={strokeColor} onChange={(event) => setSelectedProperty("strokeColor", event.target.value)} /></label>
+            <label className="inspector-field"><span>Line width</span><select value={firstSelected?.strokeWidth ?? 1} onChange={(event) => setSelectedProperty("strokeWidth", Number(event.target.value))}>{[1, 2, 4, 6].map((width) => <option key={width} value={width}>{width}px</option>)}</select></label>
+            <label className="inspector-field"><span>Opacity</span><input type="range" min="20" max="100" step="10" value={firstSelected?.opacity ?? 100} onChange={(event) => setSelectedProperty("opacity", Number(event.target.value))} /></label>
+          </> : <p className="inspector-empty">Select one or more shapes on the canvas to change their appearance.</p>}
+        </section>}
+      </div>
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}
@@ -326,6 +350,8 @@ export default function ExcalidrawApp() {
   const [saveStatus, setSaveStatus] = useState("Loading local workspace…");
   const [toolsOpen, setToolsOpen] = useState(false);
   const [apiInstance, setApiInstance] = useState<ExcalidrawImperativeAPI | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const selectedIdsRef = useRef("");
 
   const [initialData] = useState(() => ({
     ...loadSavedScene(),
@@ -404,7 +430,13 @@ export default function ExcalidrawApp() {
     }
   }, [updateBoards]);
 
-  const handleChange = useCallback(() => {
+  const handleChange = useCallback((_elements: readonly unknown[], appState: { selectedElementIds: Record<string, boolean> }) => {
+    const nextSelectedIds = Object.entries(appState.selectedElementIds).filter(([, selected]) => selected).map(([id]) => id);
+    const nextSelectionKey = nextSelectedIds.join("|");
+    if (nextSelectionKey !== selectedIdsRef.current) {
+      selectedIdsRef.current = nextSelectionKey;
+      setSelectedIds(nextSelectedIds);
+    }
     if (!workspaceReady.current) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     setSaveStatus("Saving locally…");
@@ -557,6 +589,7 @@ export default function ExcalidrawApp() {
             theme={theme}
             onToggleTheme={toggleTheme}
             onOpenTools={() => setToolsOpen(true)}
+            selectedIds={selectedIds}
           />
         )}
         UIOptions={{
