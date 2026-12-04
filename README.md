@@ -18,7 +18,7 @@ Open Engineering Tools with **⌘K** on macOS or **Ctrl+K** elsewhere. The dialo
 ## Working with diagrams
 
 - Boards autosave to IndexedDB in this browser, with a localStorage fallback and periodic recovery snapshots. Export a workspace JSON backup to move boards and recovery points; importing adds boards as new local copies and merges AWS favorites/recent items.
-- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Embedded diagrams.net images are retained. Infrastructure imports report recognized resource counts and note simplified or omitted constructs; unsupported properties are not represented.
+- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Embedded diagrams.net images are retained. Common AWS infrastructure resources use matching bundled service icons; imports report recognized resource counts and note simplified or omitted constructs. Unsupported properties are not represented.
 - Export editable `.excalidraw`, diagrams.net XML, Mermaid flowcharts, PlantUML component diagrams, PNG/SVG, or a self-contained read-only HTML handoff.
 - Use the editor's menu for library management, canvas color, and other built-in tools.
 

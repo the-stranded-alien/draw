@@ -10,6 +10,7 @@ import { nanoid } from "nanoid";
 import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
+import { getAwsServiceIconsForLabel } from "@/lib/awsServiceIcons";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { ImportShape } from "@/lib/diagramFormats";
@@ -56,39 +57,6 @@ const AWS_BOUNDARY_PRESETS: AwsBoundaryPreset[] = [
   { name: "Security boundary", width: 650, height: 400, color: "#fa5252" },
 ];
 
-const AWS_TEMPLATE_ICON_RULES: [RegExp, string][] = [
-  [/route\s*53/i, "Amazon Route 53"],
-  [/cloudfront/i, "Amazon CloudFront"],
-  [/\bwaf\b/i, "AWS WAF"],
-  [/api gateway/i, "Amazon API Gateway"],
-  [/\blambda\b/i, "AWS Lambda"],
-  [/dynamodb/i, "Amazon DynamoDB"],
-  [/\bsqs\b/i, "Amazon Simple Queue Service"],
-  [/\bsns\b/i, "Amazon Simple Notification Service"],
-  [/eventbridge/i, "Amazon EventBridge"],
-  [/cloudwatch/i, "Amazon CloudWatch"],
-  [/\beks\b/i, "Amazon Elastic Kubernetes Service"],
-  [/\becr\b/i, "Amazon Elastic Container Registry"],
-  [/\becs\b|fargate/i, "Amazon Elastic Container Service"],
-  [/\balb\b|load balancer/i, "Elastic Load Balancing"],
-  [/\brds\b|aurora/i, "Amazon RDS"],
-  [/s3/i, "Amazon Simple Storage Service"],
-  [/bedrock/i, "Amazon Bedrock"],
-  [/opensearch/i, "Amazon OpenSearch Service"],
-  [/data firehose|firehose/i, "Amazon Data Firehose"],
-  [/kinesis/i, "Amazon Kinesis"],
-  [/glue/i, "AWS Glue"],
-  [/athena/i, "Amazon Athena"],
-  [/lake formation/i, "AWS Lake Formation"],
-  [/organizations/i, "AWS Organizations"],
-  [/control tower/i, "AWS Control Tower"],
-  [/cloudtrail/i, "AWS CloudTrail"],
-  [/\bconfig\b/i, "AWS Config"],
-  [/guardduty/i, "Amazon GuardDuty"],
-  [/direct connect/i, "AWS Direct Connect"],
-  [/transit gateway/i, "AWS Transit Gateway"],
-  [/network firewall/i, "AWS Network Firewall"],
-];
 const awsSvgCache = new Map<string, Promise<string>>();
 
 function makeSvgFile(id: string, dataURL: string) {
@@ -118,9 +86,7 @@ async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) 
   const dy = target.y - (minY + maxY) / 2;
   const serviceIcons = await Promise.all(shapes.map(async (shape) => {
     if (!shape.text || /region|availability zone|subnet|data lake|vpc|organization|boundary|^aws cloud/i.test(shape.text)) return [];
-    const matched = AWS_TEMPLATE_ICON_RULES.filter(([pattern]) => pattern.test(shape.text!))
-      .map(([, name]) => awsIconCatalog.find((icon) => icon.name === name))
-      .filter((icon): icon is AwsIcon => Boolean(icon)).slice(0, 2);
+    const matched = getAwsServiceIconsForLabel(shape.text);
     return Promise.all(matched.map(async (icon) => {
       let pending = awsSvgCache.get(icon.src);
       if (!pending) {
@@ -136,8 +102,11 @@ async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) 
       return { icon, dataURL: await pending };
     }));
   }));
-  const files = serviceIcons.flat().map(({ dataURL }) => makeSvgFile(nanoid(), dataURL));
-  let fileOffset = 0;
+  const templateFilesBySource = new Map<string, { fileId: string; dataURL: string }>();
+  serviceIcons.flat().forEach(({ icon, dataURL }) => {
+    if (!templateFilesBySource.has(icon.src)) templateFilesBySource.set(icon.src, { fileId: nanoid(), dataURL });
+  });
+  const files = [...templateFilesBySource.values()].map(({ fileId, dataURL }) => makeSvgFile(fileId, dataURL));
   const skeleton = shapes.map((shape, index) => {
     const icons = serviceIcons[index];
     if (shape.type === "arrow" || shape.type === "line") {
@@ -165,11 +134,11 @@ async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) 
     const size = icons.length > 1 ? 26 : 32;
     const gap = 3;
     const totalWidth = icons.length * size + (icons.length - 1) * gap;
-    return icons.map((_entry, iconIndex) => {
-      const file = files[fileOffset++];
+    return icons.map(({ icon }, iconIndex) => {
+      const fileId = templateFilesBySource.get(icon.src)!.fileId;
       return {
         type: "image", x: shape.x + dx + ((shape.width ?? 150) - totalWidth) / 2 + iconIndex * (size + gap),
-        y: shape.y + dy - 3, width: size, height: size, fileId: file.id,
+        y: shape.y + dy - 3, width: size, height: size, fileId,
       };
     });
   }) as ExcalidrawElementSkeleton[];

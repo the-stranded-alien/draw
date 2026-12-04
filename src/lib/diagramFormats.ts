@@ -30,6 +30,7 @@ export type ImportShape = {
   endArrowhead?: "arrow" | "triangle" | "bar" | null;
   imageData?: string;
   imageMimeType?: string;
+  imageSource?: string;
 };
 
 export function shapesToSkeleton(shapes: ImportShape[]): ExcalidrawElementSkeleton[] {
@@ -61,10 +62,47 @@ export function shapesToSkeleton(shapes: ImportShape[]): ExcalidrawElementSkelet
   }) as ExcalidrawElementSkeleton[];
 }
 
-export function shapesToSceneData(shapes: ImportShape[]): { skeleton: ExcalidrawElementSkeleton[]; files: BinaryFiles } {
+const importedSvgCache = new Map<string, Promise<string>>();
+
+async function loadSvgDataURL(source: string): Promise<string> {
+  let pending = importedSvgCache.get(source);
+  if (!pending) {
+    pending = fetch(source).then(async (response) => {
+      if (!response.ok) throw new Error("A bundled AWS service icon could not be loaded.");
+      const bytes = new TextEncoder().encode(await response.text());
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      return `data:image/svg+xml;base64,${btoa(binary)}`;
+    });
+    importedSvgCache.set(source, pending);
+  }
+  return pending;
+}
+
+export async function shapesToSceneData(shapes: ImportShape[]): Promise<{ skeleton: ExcalidrawElementSkeleton[]; files: BinaryFiles }> {
   const skeleton: ExcalidrawElementSkeleton[] = [];
   const files: BinaryFiles = {};
+  const sourceFileIds = new Map<string, FileId>();
+  await Promise.all([...new Set(shapes.flatMap((shape) => shape.imageSource ? [shape.imageSource] : []))].map(loadSvgDataURL));
   for (const shape of shapes) {
+    if (shape.imageSource && shape.type !== "arrow" && shape.type !== "line" && shape.type !== "text") {
+      const width = shape.width ?? 140;
+      const height = shape.height ?? 70;
+      let fileId = sourceFileIds.get(shape.imageSource);
+      if (!fileId) {
+        fileId = nanoid() as FileId;
+        sourceFileIds.set(shape.imageSource, fileId);
+        files[fileId] = { id: fileId, mimeType: "image/svg+xml", dataURL: await loadSvgDataURL(shape.imageSource) as never, created: Date.now() };
+      }
+      skeleton.push({
+        type: shape.type, x: shape.x, y: shape.y - 7, width, height: height + 14,
+        backgroundColor: shape.fill ?? "#ffffff", strokeColor: shape.stroke ?? "#495057",
+        fillStyle: "solid", roughness: 0,
+        ...(shape.text ? { label: { text: shape.text, fontSize: 12, verticalAlign: "bottom" as const } } : {}),
+      } as ExcalidrawElementSkeleton);
+      skeleton.push({ type: "image", x: shape.x + width / 2 - 16, y: shape.y - 3, width: 32, height: 32, fileId });
+      continue;
+    }
     if (!shape.imageData || !shape.imageMimeType) {
       skeleton.push(...shapesToSkeleton([shape]));
       continue;
@@ -356,6 +394,23 @@ function resourceLabel(kind: string, name: string): string {
     aws_ecs_cluster: "ECS", "AWS::EC2::Instance": "EC2", "AWS::S3::Bucket": "S3 Bucket",
     "AWS::Lambda::Function": "Lambda", "AWS::DynamoDB::Table": "DynamoDB",
     "AWS::RDS::DBInstance": "RDS", "AWS::EC2::VPC": "VPC", "AWS::EC2::Subnet": "Subnet",
+    aws_ebs_volume: "EBS Volume", aws_efs_file_system: "EFS", aws_lb: "Elastic Load Balancer",
+    aws_alb: "Application Load Balancer", aws_elb: "Elastic Load Balancer", aws_ecs_service: "ECS Service",
+    aws_ecs_task_definition: "ECS Task Definition", aws_eks_node_group: "EKS Node Group",
+    aws_ecr_repository: "ECR", aws_api_gateway_rest_api: "API Gateway", aws_api_gateway_v2_api: "API Gateway",
+    aws_sqs_queue: "SQS", aws_sns_topic: "SNS", aws_cloudfront_distribution: "CloudFront",
+    aws_route53_zone: "Route 53", aws_cloudwatch_log_group: "CloudWatch", aws_kms_key: "KMS",
+    aws_iam_role: "IAM Role", aws_secretsmanager_secret: "Secrets Manager", aws_kinesis_stream: "Kinesis",
+    aws_kinesis_firehose_delivery_stream: "Data Firehose", aws_glue_catalog_database: "Glue Catalog",
+    aws_athena_workgroup: "Athena", aws_opensearch_domain: "OpenSearch", aws_nat_gateway: "NAT Gateway",
+    aws_internet_gateway: "Internet Gateway", aws_vpc_endpoint: "VPC Endpoint",
+    "AWS::ElasticLoadBalancingV2::LoadBalancer": "Application Load Balancer",
+    "AWS::ECS::Service": "ECS Service", "AWS::EKS::Cluster": "EKS Cluster",
+    "AWS::ApiGateway::RestApi": "API Gateway", "AWS::ApiGatewayV2::Api": "API Gateway",
+    "AWS::SQS::Queue": "SQS", "AWS::SNS::Topic": "SNS", "AWS::CloudFront::Distribution": "CloudFront",
+    "AWS::Route53::HostedZone": "Route 53", "AWS::KMS::Key": "KMS", "AWS::IAM::Role": "IAM Role",
+    "AWS::SecretsManager::Secret": "Secrets Manager", "AWS::Kinesis::Stream": "Kinesis",
+    "AWS::EC2::NatGateway": "NAT Gateway", "AWS::EC2::InternetGateway": "Internet Gateway",
     Deployment: "Kubernetes Deployment", StatefulSet: "Kubernetes StatefulSet",
     Service: "Kubernetes Service", Ingress: "Kubernetes Ingress", Pod: "Pod",
   };

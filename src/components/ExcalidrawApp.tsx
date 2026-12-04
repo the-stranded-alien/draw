@@ -12,6 +12,7 @@ import {
   addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml, importDrawio, importInfrastructureWithSummary, importPlantUml, shapesToSceneData, shapesToSkeleton,
 } from "@/lib/diagramFormats";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
+import { getAwsServiceIconsForLabel } from "@/lib/awsServiceIcons";
 import EngineeringPanel from "@/components/EngineeringPanel";
 import {
   createBoardId, exportLocalWorkspaceBackup, importLocalWorkspaceBackup, loadLocalWorkspace, removeLocalBoard, saveLocalBoard, setActiveLocalBoard,
@@ -37,6 +38,16 @@ function loadSavedLibrary() {
 function loadSavedTheme(): "light" | "dark" {
   try { return localStorage.getItem("forgeboard-theme") === "dark" ? "dark" : "light"; }
   catch { return "light"; }
+}
+
+async function addInfrastructureShapes(api: ExcalidrawImperativeAPI, shapes: ReturnType<typeof importInfrastructureWithSummary>["shapes"]) {
+  const iconizedShapes = shapes.map((shape) => {
+    if (shape.type !== "rectangle" || !shape.text) return shape;
+    const [icon] = getAwsServiceIconsForLabel(shape.text);
+    return icon ? { ...shape, imageSource: icon.src } : shape;
+  });
+  const imported = await shapesToSceneData(iconizedShapes);
+  addSkeletonToScene(api, imported.skeleton, imported.files);
 }
 
 // ── Shared icon button ────────────────────────────────────────────────────────
@@ -213,14 +224,14 @@ function TopBar({
       const extension = file.name.toLowerCase().split(".").pop();
       let importMessage = "Diagram imported";
       if (extension === "drawio" || extension === "xml" || text.trimStart().startsWith("<mxfile")) {
-        const imported = shapesToSceneData(await importDrawio(text));
+        const imported = await shapesToSceneData(await importDrawio(text));
         addSkeletonToScene(api, imported.skeleton, imported.files);
         importMessage = "Imported common diagrams.net shapes and connectors. Group hierarchy and advanced styling may be simplified.";
         if (/image=(?:https?:|\/\/)/i.test(text)) importMessage += " External image URLs are not fetched.";
       } else if (["tf", "yaml", "yml", "template"].includes(extension ?? "")) {
         const result = importInfrastructureWithSummary(text, extension ?? "");
         if (!result.resourceCount) throw new Error(`${result.sourceType} import found no supported resources.`);
-        addSkeletonToScene(api, shapesToSkeleton(result.shapes));
+        await addInfrastructureShapes(api, result.shapes);
         importMessage = `Imported ${result.resourceCount} ${result.sourceType} resources. ${result.notes.join("; ")}.`;
       } else if (["puml", "plantuml"].includes(extension ?? "") || /^@startuml/i.test(text.trim())) {
         addSkeletonToScene(api, shapesToSkeleton(importPlantUml(text)));
@@ -234,7 +245,7 @@ function TopBar({
         if (payload && typeof payload === "object" && "Resources" in payload) {
           const result = importInfrastructureWithSummary(text, "json");
           if (!result.resourceCount) throw new Error("CloudFormation import found no supported resources.");
-          addSkeletonToScene(api, shapesToSkeleton(result.shapes));
+          await addInfrastructureShapes(api, result.shapes);
           importMessage = `Imported ${result.resourceCount} CloudFormation resources. ${result.notes.join("; ")}.`;
         } else {
           const restored = restore(payload, api.getAppState(), api.getSceneElements());
