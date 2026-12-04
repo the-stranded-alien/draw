@@ -4,13 +4,13 @@ Forgeboard is a browser-only engineering diagram studio built on the Excalidraw 
 
 ## Included libraries
 
-- 305 official AWS service symbols plus AWS service category and boundary icons, searchable by service/category and available offline
+- 305 official AWS service symbols plus AWS service category and boundary icons, searchable by service name, category, and common abbreviations such as S3, EKS, and SQS; available offline
 - AWS reference architecture starters for highly available apps, serverless APIs, event pipelines, data lakes, organizations, private VPCs, EKS, CI/CD, and disaster recovery
 - Azure and Google Cloud service cards
 - Kubernetes, infrastructure, networking, security, observability, and CI/CD components
 - System design, data structure, interview, and reusable starter architecture diagrams
 
-Open **Tools** to search and favorite AWS symbols, insert starter architectures, manage local boards, run basic architecture checks, or try the browser's on-device AI when supported. The Excalidraw library panel also contains editable service cards and reusable engineering shapes. AWS symbols are official marks; other cloud cards use editable neutral shapes.
+Open **Tools** to search AWS symbols, switch between all/favorite/recent icons, insert starter architectures, manage local boards, run basic architecture checks, or try the browser's on-device AI when supported. The Excalidraw library panel also contains editable service cards and reusable engineering shapes. AWS symbols are official marks; other cloud cards use editable neutral shapes. The source release and download are recorded in `src/lib/awsIconPack.ts`.
 
 ## Working with diagrams
 
@@ -27,6 +27,8 @@ Local boards are browser-specific. Download an editable scene file to back up or
 npm install
 npm run dev
 ```
+
+Run `npm run check:aws-icons` to verify that every bundled AWS SVG has one catalog entry and that all catalog paths resolve.
 
 Open [http://localhost:3000](http://localhost:3000).
 

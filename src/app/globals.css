@@ -125,12 +125,18 @@ html, body {
 .icon-search { min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #89909c; background: #fff; border: 1px solid #e1e4eb; border-radius: 8px; }
 .icon-search input { width: 100%; height: 36px; color: #303642; background: transparent; border: 0; outline: none; font-size: 12px; }
 .icon-filters select { max-width: 205px; padding: 0 9px; color: #404652; background: #fff; border: 1px solid #e1e4eb; border-radius: 8px; font-size: 11px; }
+.aws-icon-quickfilters { display: flex; align-items: center; gap: 6px; margin: -3px 0 12px; }
+.aws-icon-quickfilters button { min-height: 27px; padding: 0 9px; color: #606978; background: #fff; border: 1px solid #e3e6ed; border-radius: 7px; font: 600 10px system-ui, sans-serif; cursor: pointer; }
+.aws-icon-quickfilters button:hover { border-color: #b4aaff; }
+.aws-icon-quickfilters button.active { color: #5142bb; background: #eeecff; border-color: #d7d1ff; }
+.aws-icon-result-count { margin-left: auto; color: #838b98; font-size: 10px; }
 .aws-icon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .aws-icon-card { position: relative; min-width: 0; border: 1px solid #e6e8ef; border-radius: 9px; background: #fff; transition: border-color .12s, box-shadow .12s; }
 .aws-icon-card:hover { border-color: #b4aaff; box-shadow: 0 4px 12px rgba(74, 59, 170, .09); }
 .aws-icon-insert { width: 100%; min-height: 102px; padding: 9px 7px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #343a46; background: transparent; border: 0; cursor: pointer; }
 .aws-icon-insert img { width: 54px; height: 54px; object-fit: contain; }
 .aws-icon-insert span { max-width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; font-size: 10px; line-height: 1.25; }
+.aws-icon-insert small { max-width: 100%; overflow: hidden; color: #8c94a1; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; line-height: 1.2; }
 .aws-icon-favorite { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; display: grid; place-items: center; color: #8d95a2; background: #fff; border: 0; border-radius: 6px; cursor: pointer; }
 .aws-icon-favorite.active { color: #e2a900; }
 .panel-license-note, .starter-note, .review-note { margin: 14px 0 0; color: #77808e; font-size: 10px; line-height: 1.6; }

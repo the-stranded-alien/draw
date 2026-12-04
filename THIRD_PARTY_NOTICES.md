@@ -30,7 +30,7 @@ SOFTWARE.
 
 ## AWS Architecture Icons
 
-The AWS service, category, and boundary SVGs in `public/aws-icons/` are copied unmodified from the official AWS Architecture Icons package, release dated July 31, 2026. AWS states that customers and partners may use its toolkits and assets to create architecture diagrams and related materials. Use the AWS marks only in that context and follow the current [AWS Architecture Icons guidance](https://aws.amazon.com/architecture/icons/). This permission is separate from the MIT license above; it does not make these assets MIT licensed or permit other uses. The bundled catalog is in `src/lib/awsIconCatalog.json`.
+The AWS service, category, and boundary SVGs in `public/aws-icons/` are copied unmodified from the official [AWS Architecture Icons package](https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip), release dated July 31, 2026. AWS states that customers and partners may use its toolkits and assets to create architecture diagrams and related materials. Use the AWS marks only in that context and follow the current [AWS Architecture Icons guidance](https://aws.amazon.com/architecture/icons/). This permission is separate from the MIT license above; it does not make these assets MIT licensed or permit other uses. The bundled catalog is in `src/lib/awsIconCatalog.json`; release details are in `src/lib/awsIconPack.ts`.
 
 ## Mermaid and YAML import dependencies
 

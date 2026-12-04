@@ -9,6 +9,7 @@ import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/tran
 import { nanoid } from "nanoid";
 import { AlignStartHorizontal, ArrowRight, BookOpen, Cloud, FolderPlus, Search, ShieldCheck, Sparkles, Star, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
+import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { ImportShape } from "@/lib/diagramFormats";
@@ -17,6 +18,7 @@ import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 
 type AwsIcon = (typeof awsIconCatalog)[number];
 type Tab = "aws" | "starters" | "boards" | "review" | "arrange" | "ai";
+type AwsIconView = "all" | "favorites" | "recent";
 
 type Props = {
   api: ExcalidrawImperativeAPI;
@@ -132,6 +134,7 @@ export default function EngineeringPanel({
   const [tab, setTab] = useState<Tab>("aws");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
+  const [iconView, setIconView] = useState<AwsIconView>("all");
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
     catch { return []; }
@@ -154,7 +157,12 @@ export default function EngineeringPanel({
     const needle = query.trim().toLowerCase();
     return [...awsIconCatalog]
       .filter((icon) => category === "All categories" || icon.category === category)
-      .filter((icon) => !needle || `${icon.name} ${icon.category}`.toLowerCase().includes(needle))
+      .filter((icon) => iconView === "all" || (iconView === "favorites" ? favorites.includes(icon.id) : recent.includes(icon.id)))
+      .filter((icon) => {
+        if (!needle) return true;
+        const text = `${icon.name} ${icon.category} ${icon.id} ${(AWS_ICON_ALIASES[icon.name] ?? []).join(" ")}`.toLowerCase();
+        return text.includes(needle);
+      })
       .sort((left, right) => {
         const leftFav = favorites.includes(left.id) ? 1 : 0;
         const rightFav = favorites.includes(right.id) ? 1 : 0;
@@ -164,7 +172,7 @@ export default function EngineeringPanel({
         if (leftRecent >= 0 || rightRecent >= 0) return (leftRecent < 0 ? 999 : leftRecent) - (rightRecent < 0 ? 999 : rightRecent);
         return left.name.localeCompare(right.name);
       });
-  }, [category, favorites, query, recent]);
+  }, [category, favorites, iconView, query, recent]);
 
   const insertAwsIcon = async (icon: AwsIcon) => {
     try {
@@ -264,20 +272,26 @@ export default function EngineeringPanel({
         {tab === "aws" && <div className="engineering-panel-content">
           <div className="panel-section-heading"><div><h3>Official AWS architecture icons</h3><p>{awsIconCatalog.length} service, category, and boundary symbols bundled for offline use.</p></div></div>
           <div className="icon-filters">
-            <label className="icon-search"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search services (S3, Lambda…)" autoFocus /></label>
+            <label className="icon-search"><Search size={16} /><input aria-label="Search AWS icons by service, category, or abbreviation" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search services (S3, Lambda…)" autoFocus /></label>
             <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter AWS icon category">{categories.map((item) => <option key={item}>{item}</option>)}</select>
+          </div>
+          <div className="aws-icon-quickfilters" role="group" aria-label="AWS icon collection">
+            {(["all", "favorites", "recent"] as const).map((view) => <button key={view} type="button" className={iconView === view ? "active" : ""} aria-pressed={iconView === view} onClick={() => setIconView(view)}>
+              {view === "all" ? `All (${awsIconCatalog.length})` : view === "favorites" ? `Favorites (${favorites.length})` : `Recent (${recent.length})`}
+            </button>)}
+            <span className="aws-icon-result-count" aria-live="polite">Showing {visibleIcons.length}</span>
           </div>
           <div className="aws-icon-grid" aria-live="polite">
             {visibleIcons.map((icon) => <div className="aws-icon-card" key={icon.id}>
-              <button className="aws-icon-insert" onClick={() => void insertAwsIcon(icon)} title={`Add ${icon.name} to canvas`}>
+              <button className="aws-icon-insert" onClick={() => void insertAwsIcon(icon)} title={`Add ${icon.name} to canvas`} aria-label={`Add ${icon.name}, ${icon.category}, to canvas`}>
                 <Image src={icon.src} alt="" width={54} height={54} loading="lazy" unoptimized />
-                <span>{icon.name}</span>
+                <span>{icon.name}</span><small>{icon.category}</small>
               </button>
-              <button className={favorites.includes(icon.id) ? "aws-icon-favorite active" : "aws-icon-favorite"} onClick={() => toggleFavorite(icon.id)} aria-label={favorites.includes(icon.id) ? `Remove ${icon.name} from favorites` : `Favorite ${icon.name}`}><Star size={13} fill={favorites.includes(icon.id) ? "currentColor" : "none"} /></button>
+              <button type="button" className={favorites.includes(icon.id) ? "aws-icon-favorite active" : "aws-icon-favorite"} onClick={() => toggleFavorite(icon.id)} aria-pressed={favorites.includes(icon.id)} aria-label={favorites.includes(icon.id) ? `Remove ${icon.name} from favorites` : `Favorite ${icon.name}`}><Star size={13} fill={favorites.includes(icon.id) ? "currentColor" : "none"} /></button>
             </div>)}
-            {!visibleIcons.length && <div className="panel-empty">No AWS icons match that search.</div>}
+            {!visibleIcons.length && <div className="panel-empty">{iconView === "favorites" && !favorites.length ? "Favorite AWS icons to keep them here." : iconView === "recent" && !recent.length ? "Icons you add will appear here." : "No AWS icons match these filters."}</div>}
           </div>
-          <p className="panel-license-note">AWS architecture symbols • package release 2026-07-31 • use and attribution terms: <a href="https://aws.amazon.com/architecture/icons/" target="_blank" rel="noreferrer">AWS Architecture Icons</a></p>
+          <p className="panel-license-note">{AWS_ICON_PACK.name} • release {AWS_ICON_PACK.releaseDate} • <a href={AWS_ICON_PACK.source} target="_blank" rel="noreferrer">AWS usage guidance</a> · <a href={AWS_ICON_PACK.packageSource} target="_blank" rel="noreferrer">source package</a></p>
         </div>}
 
         {tab === "starters" && <div className="engineering-panel-content">

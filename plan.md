@@ -4,17 +4,19 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-## 1. Keep AWS service coverage current and complete
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
-Audit the bundled AWS architecture symbols against the latest official AWS icon release. Identify missing, renamed, duplicated, or retired service symbols; add new AWS services and boundaries promptly; and keep a repeatable inventory of service names, categories, source release, and local asset paths. Preserve the official artwork and usage terms.
+## 1. Keep AWS service coverage current and complete — batch 1 complete
 
-**Outcome:** The app's most important icon collection stays current and broad as AWS evolves.
+The bundled icon pack was checked against AWS's official release page. AWS currently lists the July 31, 2026 package as its latest release and says it does not publish a Q4 package. The app now records the official package URL and release metadata in `src/lib/awsIconPack.ts`. `npm run check:aws-icons` verifies that catalog IDs and paths are unique, every entry has a matching local SVG, and every bundled SVG is in the catalog. Recheck the official AWS page for each future release and update the assets, catalog, metadata, and notice together.
 
-## 2. Polish AWS icon discovery and insertion
+**Outcome:** Current inventory and repeatable local checks are in place; keep them current as AWS publishes releases.
 
-Improve AWS-specific search with aliases and common abbreviations, make category navigation work well with the full catalog, and add useful detail such as service name and category. Support keyboard navigation, visible selected/favorite states, and fast insertion of icons at the viewport center. Keep favorites and recently used items in local browser storage.
+## 2. Polish AWS icon discovery and insertion — batch 1 complete
 
-**Outcome:** Engineers can find and place the right AWS symbol quickly, even in a very large library.
+AWS search recognizes common abbreviations such as S3, EC2, EKS, SQS, IAM, and Bedrock. The picker offers all, favorites, and recent views, category labels, result counts, and keyboard-operable native controls. Insertion places the icon at the canvas viewport center. Favorites and recent items stay in browser storage. Further improvements can follow user feedback on search aliases and large-catalog navigation.
+
+**Outcome:** Engineers can quickly search and place AWS symbols with locally persisted shortcuts.
 
 ## 3. Expand AWS architecture starters
 
