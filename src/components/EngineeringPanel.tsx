@@ -306,6 +306,7 @@ export default function EngineeringPanel({
   const [iconView, setIconView] = useState<AwsIconView>("all");
   const [starterQuery, setStarterQuery] = useState("");
   const [starterCategory, setStarterCategory] = useState("All patterns");
+  const [dismissedFindings, setDismissedFindings] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
     catch { return []; }
@@ -466,6 +467,7 @@ export default function EngineeringPanel({
 
   const elements = api.getSceneElements();
   const reviews = buildArchitectureReview(elements);
+  const visibleReviews = reviews.filter((finding) => !dismissedFindings.includes(finding.message));
 
   return (
     <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -528,8 +530,8 @@ export default function EngineeringPanel({
         </div>}
 
         {tab === "review" && <div className="engineering-panel-content">
-          <div className="panel-section-heading"><div><h3>Local architecture review</h3><p>Label-based checks run in this browser. Select a finding to jump to its related shapes.</p></div></div>
-          <ul className="review-list">{reviews.map((finding, index) => <li key={`${finding.message}-${index}`}><button className="review-finding" onClick={() => focusFinding(api, finding)}><span className="review-number">{String(index + 1).padStart(2, "0")}</span><span>{finding.message}</span><ArrowRight size={14} /></button></li>)}</ul>
+          <div className="panel-section-heading"><div><h3>Local architecture review</h3><p>Label-based checks run in this browser. Select a finding to jump to its related shapes.</p></div>{dismissedFindings.length > 0 && <button className="review-reset" onClick={() => setDismissedFindings([])}>Show all ({reviews.length})</button>}</div>
+          {visibleReviews.length ? <ul className="review-list">{visibleReviews.map((finding, index) => <li key={`${finding.message}-${index}`}><button className="review-finding" onClick={() => focusFinding(api, finding)}><span className="review-number">{String(index + 1).padStart(2, "0")}</span><span>{finding.message}</span><ArrowRight size={14} /></button><button className="review-dismiss" onClick={() => setDismissedFindings((current) => [...current, finding.message])} aria-label={`Dismiss finding: ${finding.message}`}>Dismiss</button></li>)}</ul> : <div className="panel-empty">All current findings are dismissed for this session.</div>}
           <div className="review-note">The checks do not parse live cloud configuration and cannot verify that a diagram matches a deployed system.</div>
         </div>}
 
