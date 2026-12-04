@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. Batch 6 adds full horizontal/vertical alignment and distribution, a ⌘K/Ctrl+K tools shortcut, and a focus-managed keyboard-operable dialog. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. Batch 6 adds full horizontal/vertical alignment and distribution, a ⌘K/Ctrl+K tools shortcut, and a focus-managed keyboard-operable dialog. Batch 7 adds official AWS service artwork to matching starter components. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -18,11 +18,11 @@ AWS search recognizes common abbreviations such as S3, EC2, EKS, SQS, IAM, and B
 
 **Outcome:** Engineers can quickly search and place AWS symbols with locally persisted shortcuts.
 
-## 3. Expand AWS architecture starters — batch 2 delivered
+## 3. Expand AWS architecture starters — batches 2 and 7 delivered
 
-The starter library now includes secure serverless APIs, a Bedrock knowledge assistant pattern, and hybrid networking through a transit gateway alongside the existing app, event, data, multi-account, private VPC, EKS, CI/CD, and recovery examples. Starters can be searched and filtered by category. Continue refining AWS patterns for accuracy and add coverage based on common workload designs.
+The starter library now includes secure serverless APIs, a Bedrock knowledge assistant pattern, and hybrid networking through a transit gateway alongside the existing app, event, data, multi-account, private VPC, EKS, CI/CD, and recovery examples. Matching service components show the bundled official AWS SVG artwork. Starters can be searched and filtered by category. Continue refining AWS patterns for accuracy and add coverage based on common workload designs.
 
-**Outcome:** The library now has 12 editable AWS patterns for common architecture reviews; continue expanding and validating them.
+**Outcome:** The library now has 12 editable AWS patterns with matching official service icons for common architecture reviews; continue expanding and validating them.
 
 ## 4. Add AWS-specific diagram conventions and reusable patterns — batch 2 delivered
 

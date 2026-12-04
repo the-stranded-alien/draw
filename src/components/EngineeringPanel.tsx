@@ -56,6 +56,41 @@ const AWS_BOUNDARY_PRESETS: AwsBoundaryPreset[] = [
   { name: "Security boundary", width: 650, height: 400, color: "#fa5252" },
 ];
 
+const AWS_TEMPLATE_ICON_RULES: [RegExp, string][] = [
+  [/route\s*53/i, "Amazon Route 53"],
+  [/cloudfront/i, "Amazon CloudFront"],
+  [/\bwaf\b/i, "AWS WAF"],
+  [/api gateway/i, "Amazon API Gateway"],
+  [/\blambda\b/i, "AWS Lambda"],
+  [/dynamodb/i, "Amazon DynamoDB"],
+  [/\bsqs\b/i, "Amazon Simple Queue Service"],
+  [/\bsns\b/i, "Amazon Simple Notification Service"],
+  [/eventbridge/i, "Amazon EventBridge"],
+  [/cloudwatch/i, "Amazon CloudWatch"],
+  [/\beks\b/i, "Amazon Elastic Kubernetes Service"],
+  [/\becr\b/i, "Amazon Elastic Container Registry"],
+  [/\becs\b|fargate/i, "Amazon Elastic Container Service"],
+  [/\balb\b|load balancer/i, "Elastic Load Balancing"],
+  [/\brds\b|aurora/i, "Amazon RDS"],
+  [/s3/i, "Amazon Simple Storage Service"],
+  [/bedrock/i, "Amazon Bedrock"],
+  [/opensearch/i, "Amazon OpenSearch Service"],
+  [/data firehose|firehose/i, "Amazon Data Firehose"],
+  [/kinesis/i, "Amazon Kinesis"],
+  [/glue/i, "AWS Glue"],
+  [/athena/i, "Amazon Athena"],
+  [/lake formation/i, "AWS Lake Formation"],
+  [/organizations/i, "AWS Organizations"],
+  [/control tower/i, "AWS Control Tower"],
+  [/cloudtrail/i, "AWS CloudTrail"],
+  [/\bconfig\b/i, "AWS Config"],
+  [/guardduty/i, "Amazon GuardDuty"],
+  [/direct connect/i, "AWS Direct Connect"],
+  [/transit gateway/i, "AWS Transit Gateway"],
+  [/network firewall/i, "AWS Network Firewall"],
+];
+const awsSvgCache = new Map<string, Promise<string>>();
+
 function makeSvgFile(id: string, dataURL: string) {
   return { id: id as never, mimeType: MIME_TYPES.svg, dataURL: dataURL as never, created: Date.now() };
 }
@@ -68,7 +103,7 @@ function getSceneCenter(api: ExcalidrawImperativeAPI) {
   }, appState);
 }
 
-function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
+async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
   const center = getSceneCenter(api);
   const minX = Math.min(...shapes.map((shape) => shape.x));
   const maxX = Math.max(...shapes.map((shape) => shape.x + (shape.width ?? 0)));
@@ -76,7 +111,30 @@ function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
   const maxY = Math.max(...shapes.map((shape) => shape.y + (shape.height ?? 0)));
   const dx = center.x - (minX + maxX) / 2;
   const dy = center.y - (minY + maxY) / 2;
-  const skeleton = shapes.map((shape) => {
+  const serviceIcons = await Promise.all(shapes.map(async (shape) => {
+    if (!shape.text || /region|availability zone|subnet|data lake|vpc|organization|boundary|^aws cloud/i.test(shape.text)) return [];
+    const matched = AWS_TEMPLATE_ICON_RULES.filter(([pattern]) => pattern.test(shape.text!))
+      .map(([, name]) => awsIconCatalog.find((icon) => icon.name === name))
+      .filter((icon): icon is AwsIcon => Boolean(icon)).slice(0, 2);
+    return Promise.all(matched.map(async (icon) => {
+      let pending = awsSvgCache.get(icon.src);
+      if (!pending) {
+        pending = fetch(icon.src).then(async (response) => {
+          if (!response.ok) throw new Error(`Could not load the ${icon.name} icon.`);
+          const bytes = new TextEncoder().encode(await response.text());
+          let binary = "";
+          bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+          return `data:image/svg+xml;base64,${btoa(binary)}`;
+        });
+        awsSvgCache.set(icon.src, pending);
+      }
+      return { icon, dataURL: await pending };
+    }));
+  }));
+  const files = serviceIcons.flat().map(({ dataURL }) => makeSvgFile(nanoid(), dataURL));
+  let fileOffset = 0;
+  const skeleton = shapes.map((shape, index) => {
+    const icons = serviceIcons[index];
     if (shape.type === "arrow" || shape.type === "line") {
       return {
         type: shape.type, x: shape.x + dx, y: shape.y + dy,
@@ -89,13 +147,29 @@ function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
       return { type: "text", x: shape.x + dx, y: shape.y + dy, text: shape.text ?? "", fontSize: 16 };
     }
     return {
-      type: shape.type, x: shape.x + dx, y: shape.y + dy,
-      width: shape.width ?? 150, height: shape.height ?? 70,
+      type: shape.type, x: shape.x + dx, y: shape.y + dy - (icons.length ? 7 : 0),
+      width: shape.width ?? 150, height: (shape.height ?? 70) + (icons.length ? 14 : 0),
       backgroundColor: shape.fill ?? "#ffffff", strokeColor: shape.stroke ?? "#495057",
       fillStyle: "solid", roughness: 0,
-      ...(shape.text ? { label: { text: shape.text, fontSize: 14 } } : {}),
+      ...(shape.text ? { label: { text: shape.text, fontSize: icons.length ? 12 : 14, verticalAlign: icons.length ? "bottom" : "middle" } } : {}),
     };
   }) as ExcalidrawElementSkeleton[];
+  const imageSkeleton = shapes.flatMap((shape, index) => {
+    const icons = serviceIcons[index];
+    if (!icons.length) return [];
+    const size = icons.length > 1 ? 26 : 32;
+    const gap = 3;
+    const totalWidth = icons.length * size + (icons.length - 1) * gap;
+    return icons.map((_entry, iconIndex) => {
+      const file = files[fileOffset++];
+      return {
+        type: "image", x: shape.x + dx + ((shape.width ?? 150) - totalWidth) / 2 + iconIndex * (size + gap),
+        y: shape.y + dy - 3, width: size, height: size, fileId: file.id,
+      };
+    });
+  }) as ExcalidrawElementSkeleton[];
+  skeleton.push(...imageSkeleton);
+  if (files.length) api.addFiles(files);
   const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
   api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
   api.scrollToContent(elements, { fitToContent: true });
@@ -348,9 +422,11 @@ export default function EngineeringPanel({
     localStorage.setItem("forgeboard-favorite-aws-icons", JSON.stringify(next));
   };
 
-  const insertTemplate = (templateId: string) => {
+  const insertTemplate = async (templateId: string) => {
     const template = STARTER_TEMPLATES.find((item) => item.id === templateId);
-    if (template) applyShapes(api, template.shapes);
+    if (!template) return;
+    try { await applyShapes(api, template.shapes); }
+    catch (error) { api.setToast({ message: error instanceof Error ? error.message : "Could not insert this AWS starter", duration: 2500 }); }
   };
 
   const createAIDraft = async () => {
@@ -435,7 +511,7 @@ export default function EngineeringPanel({
           <div className="starter-list">{visibleStarters.map((template) => <article className="starter-card" key={template.id}>
             <div className="starter-card-icon"><Cloud size={18} /></div>
             <div className="starter-card-copy"><h4>{template.name}</h4><p>{template.description}</p><span>{template.category ?? "Architecture"} · {template.shapes.length} editable components</span></div>
-            <button className="starter-add" onClick={() => insertTemplate(template.id)} aria-label={`Add ${template.name}`}><ArrowRight size={17} /></button>
+            <button className="starter-add" onClick={() => void insertTemplate(template.id)} aria-label={`Add ${template.name}`}><ArrowRight size={17} /></button>
           </article>)}</div>
           {!visibleStarters.length && <div className="panel-empty">No AWS patterns match those filters.</div>}
           <div className="starter-note">Examples are illustrative starting points. Validate service configuration, security, resilience, and costs for your workload.</div>
