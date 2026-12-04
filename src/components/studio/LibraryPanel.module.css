@@ -199,3 +199,17 @@
 .folderTitle::before { content: ""; width: 10px; height: 8px; border-radius: 1px 3px 2px 2px; background: var(--fb-border-strong); }
 .folderTitle span { font-weight: 500; color: var(--fb-text-3); }
 .inlineLink { padding: 0; color: var(--fb-accent-text); background: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.galleryButton { width: 100%; justify-content: center; margin-bottom: var(--fb-space-3); }
+.mark { color: inherit; background: var(--fb-accent-soft); border-radius: 2px; box-shadow: 0 1px 0 var(--fb-accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 var(--fb-space-3); }
+.jump button {
+  height: 24px; padding: 0 8px; color: var(--fb-text-2); background: var(--fb-surface-2);
+  border: 1px solid var(--fb-border); border-radius: 999px; font: inherit; font-size: var(--fb-fs-xs); font-weight: 600; cursor: pointer;
+}
+.jump button:hover { color: var(--fb-accent-text); border-color: var(--fb-accent-ring); background: var(--fb-accent-soft); }
+.section { scroll-margin-top: 8px; }
+.recent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 12px 8px; color: var(--fb-text-3); font-size: var(--fb-fs-xs); }
+.recent button { height: 22px; padding: 0 8px; color: var(--fb-text-2); background: var(--fb-surface-2); border: 1px solid var(--fb-border); border-radius: 999px; font: inherit; cursor: pointer; }
+.recent button:hover { color: var(--fb-text); border-color: var(--fb-accent-ring); }
+.suggest { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: var(--fb-space-4) var(--fb-space-3); color: var(--fb-text-3); font-size: var(--fb-fs-md); text-align: center; }
+.iconButton:hover { transform: translateY(-1px); }

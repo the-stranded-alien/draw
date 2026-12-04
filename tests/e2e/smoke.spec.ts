@@ -60,6 +60,33 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByRole("heading", { name: /^Classic ·/ })).toHaveCount(0);
   });
 
+  test("uses templates from the gallery on this board and a new one", async ({ page }) => {
+    await openApp(page);
+    await page.keyboard.press("Meta+k");
+    await page.keyboard.type("browse templates");
+    await page.keyboard.press("Enter");
+    const gallery = page.getByRole("dialog", { name: "Templates" });
+    await gallery.getByLabel("Search templates").fill("c4");
+    await gallery.getByRole("button", { name: "Use C4 model on this board" }).click();
+    await expect(gallery).toBeHidden();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(30);
+    await page.keyboard.press("Meta+k");
+    await page.getByRole("combobox", { name: "Search commands" }).fill("browse templates");
+    await page.keyboard.press("Enter");
+    await gallery.getByRole("button", { name: /^Diagrams/ }).click();
+    await gallery.getByRole("button", { name: "Use Sequence diagram in a new board" }).click();
+    await expect(page.getByRole("button", { name: /Sequence diagram/ }).first()).toBeVisible();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(10);
+  });
+
+  test("suggests another library tab when a search finds nothing here", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("swimlane");
+    await page.getByRole("button", { name: "Show 2 in Templates" }).click();
+    await expect(page.getByRole("tab", { name: /^Templates/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("Swimlane process").first()).toBeVisible();
+  });
+
   test("applies a style preset to the selection", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
@@ -211,7 +238,9 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("button", { name: /My first board/ }).click();
     await page.getByRole("menuitem", { name: "All boards…" }).click();
     await page.getByRole("button", { name: "New from template" }).click();
-    await page.getByRole("menuitem", { name: "Azure: Hub-and-spoke network" }).click();
+    const gallery = page.getByRole("dialog", { name: "Templates" });
+    await gallery.getByLabel("Search templates").fill("hub");
+    await gallery.getByRole("button", { name: "Use Hub-and-spoke network in a new board" }).click();
     await expect(page.getByRole("button", { name: /Azure: Hub-and-spoke network/ })).toBeVisible();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(5);
   });

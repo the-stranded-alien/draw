@@ -388,6 +388,11 @@ export function insertLayout(api: ExcalidrawImperativeAPI, layout: Layout, style
   placeSkeleton(api, layout.build(), { at, style, behind: true, reveal: !at });
 }
 
+/** A diagram starter: ungrouped, editable shapes with bound connectors (and frames where it has stages). */
+export function insertDiagram(api: ExcalidrawImperativeAPI, skeleton: Skeleton[], style: InsertStyle, at?: ScenePoint) {
+  placeSkeleton(api, skeleton, { at, style, reveal: !at });
+}
+
 // ── Drag and drop ────────────────────────────────────────────────────────────
 
 /** MIME type for items dragged from the library panel onto the canvas. */
@@ -397,4 +402,5 @@ export type DragPayload =
   | { kind: "boundary"; id: string }
   | { kind: "layout"; id: string }
   | { kind: "shape"; id: string }
-  | { kind: "template"; id: string };
+  | { kind: "template"; id: string }
+  | { kind: "diagram"; id: string };

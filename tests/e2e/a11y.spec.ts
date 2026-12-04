@@ -44,6 +44,14 @@ test("dialogs and the command palette are accessible", async ({ page }) => {
   await expectAccessible(page, '[role="dialog"]');
   await page.keyboard.press("Escape");
 
+  await page.keyboard.press("Meta+k");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("browse templates");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Templates" })).toBeVisible();
+  await page.waitForTimeout(400);
+  await expectAccessible(page, '[role="dialog"]');
+  await page.keyboard.press("Escape");
+
   await page.getByRole("button", { name: "Export" }).click();
   await page.getByRole("menuitem", { name: "Frames as PDF or ZIP…" }).click();
   await expect(page.getByRole("dialog", { name: "Export frames" })).toBeVisible();

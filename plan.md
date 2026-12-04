@@ -79,6 +79,12 @@ Each pack must permit use in diagrams. Terms are recorded in Settings → About,
 1. **Kubernetes:** the official community icon set (pods, deployments, services, ingress, and so on), Apache-2.0.
 2. **Generic concept icons:** user, team, laptop, phone, document, folder, lock, key, mail, chart, gear, globe, and alert. Drawn from a permissively licensed outline set, recolorable with the accent or stroke color.
 3. **Technology and SaaS logos:** databases, languages, CI/CD, observability, messaging, and identity. Logos stay unmodified, are labeled as trademarks of their owners, and are kept out of templates by default.
+   - **AI labs, their products, and their APIs (requested 2026-12-05):**
+     - Labs: Anthropic, OpenAI, Google DeepMind, Meta AI, Mistral AI, Cohere, xAI, AI21 Labs, DeepSeek, Alibaba Qwen, Moonshot AI, Zhipu AI, 01.AI, Stability AI, Black Forest Labs, Midjourney, Runway, ElevenLabs, Perplexity, Reka, NVIDIA, Microsoft AI, Amazon AGI, Apple Intelligence, IBM watsonx, and Hugging Face.
+     - Products and model families: Claude, Claude Code, ChatGPT, GPT, Sora, Codex, Gemini, Gemma, NotebookLM, Llama, Le Chat, Command, Grok, Copilot, Phi, Nova, Granite, Stable Diffusion, FLUX, and DeepSeek-R1/V3.
+     - APIs and inference platforms: the Claude API, the OpenAI API, Gemini API and Google AI Studio, Vertex AI, Amazon Bedrock, Azure AI Foundry and Azure OpenAI, Hugging Face Inference, Groq, Together AI, Fireworks AI, Replicate, OpenRouter, Cerebras, SambaNova, Modal, Baseten, NVIDIA NIM, and Cloudflare Workers AI.
+     - AI developer tools: Cursor, Windsurf, GitHub Copilot, LangSmith, Langfuse, Arize, and Weights & Biases.
+     - Each logo is used only where its owner's brand guidelines allow it in architecture diagrams. Labs that publish a press kit are imported from it unmodified. The rest are listed as excluded, with the reason, and get a neutral labeled placeholder. Product logos sit under their lab, and API platforms are tagged "AI API" so search for "llm api" or "inference" finds them.
 4. **Network and on-premises equipment** from an openly licensed topology set, if one with suitable terms is found. Otherwise the drawn network shapes from Part B cover this.
 5. **Possible further clouds:** Oracle Cloud, IBM Cloud, and Alibaba Cloud, each only if its published terms allow redistribution in a diagramming tool. Licensing review happens before any import work.
 6. **Icon quality of life:**
@@ -86,6 +92,25 @@ Each pack must permit use in diagrams. Terms are recorded in Settings → About,
    - Larger hover previews with the full name and pack.
    - "Similar icons" in the Replace dialog.
    - Pinned packs in the library.
+7. **Software and AI technology catalog (requested 2026-12-05).** A broad, searchable logo catalog covering the tools used across the software industry, both open source and commercial. It extends C3 from a curated set to wide coverage:
+   - **Databases, all types:** relational (Postgres, MySQL, MariaDB, SQL Server, Oracle DB, SQLite, CockroachDB, YugabyteDB), document (MongoDB, Couchbase, CouchDB), key-value and cache (Redis, Valkey, Memcached, DynamoDB, etcd), wide-column (Cassandra, ScyllaDB, HBase, Bigtable), graph (Neo4j, ArangoDB, JanusGraph, Neptune), time-series (InfluxDB, TimescaleDB, Prometheus TSDB, QuestDB), search (Elasticsearch, OpenSearch, Solr, Meilisearch, Typesense, Algolia), vector (Pinecone, Weaviate, Milvus, Qdrant, Chroma, pgvector), OLAP and warehouse (ClickHouse, Druid, Pinot, Snowflake, BigQuery, Redshift, Databricks, DuckDB).
+   - **The Apache Software Foundation projects:** Kafka, Spark, Flink, Airflow, Hadoop, Hive, Cassandra, Pulsar, NiFi, Beam, Iceberg, Hudi, Arrow, Parquet, Superset, Druid, Pinot, Camel, ActiveMQ, ZooKeeper, Tomcat, HTTP Server, Lucene, Solr, Ignite, Doris, Kylin, Ozone, Ranger, Atlas, and the rest of the active project list that publishes a logo.
+   - **Observability:** Prometheus, Grafana, Loki, Tempo, Mimir, Jaeger, Zipkin, OpenTelemetry, Fluentd, Fluent Bit, Vector, Elastic/Kibana, Datadog, New Relic, Dynatrace, Splunk, Honeycomb, Sentry, PagerDuty, Opsgenie, Lightstep, Chronosphere.
+   - **AI and ML:** model providers (Anthropic, OpenAI, Google Gemini, Mistral, Meta Llama, Cohere), frameworks (PyTorch, TensorFlow, JAX, scikit-learn, Hugging Face, LangChain, LlamaIndex, vLLM, Ollama, Ray), MLOps (MLflow, Kubeflow, Weights & Biases, SageMaker, Vertex AI, Azure ML), and LLM tooling (vector stores above, guardrails, evaluation, and gateways).
+   - **Messaging and streaming:** Kafka, RabbitMQ, NATS, Pulsar, Redpanda, ActiveMQ, ZeroMQ, Confluent, Amazon MQ.
+   - **Platform and DevOps:** Docker, Kubernetes, Helm, Argo CD, Flux, Terraform, OpenTofu, Pulumi, Ansible, Chef, Puppet, Vault, Consul, Nomad, Istio, Linkerd, Envoy, NGINX, HAProxy, Traefik, Kong, Cilium, and the CNCF graduated and incubating projects.
+   - **CI/CD and source control:** GitHub, GitLab, Bitbucket, Jenkins, CircleCI, GitHub Actions, Buildkite, Tekton, Spinnaker, SonarQube, Artifactory, Nexus.
+   - **Languages, runtimes, and frameworks:** Python, Go, Rust, Java, Kotlin, TypeScript, Node.js, Deno, Bun, .NET, Ruby, PHP, Elixir, Scala, Swift; React, Next.js, Vue, Angular, Svelte, Django, FastAPI, Flask, Spring, Rails, Laravel, Express, NestJS.
+   - **Identity, security, and networking:** Okta, Auth0, Keycloak, Entra ID, Cloudflare, Akamai, Fastly, Snyk, Wiz, CrowdStrike, Palo Alto Networks, Zscaler.
+   - **SaaS and business systems:** Stripe, Twilio, SendGrid, Slack, Teams, Jira, Confluence, Notion, Salesforce, SAP, Shopify, Segment, Snowplow, dbt, Fivetran, Airbyte, Looker, Tableau, Power BI, Metabase.
+   - **Further hosting platforms:** Vercel, Netlify, Heroku, Fly.io, Render, DigitalOcean, Linode, Hetzner, OCI, IBM Cloud, Alibaba Cloud (where C5's terms allow).
+
+   How it is built:
+   - Sources, in order: permissively licensed logo collections (for example Simple Icons, CC0, and devicon, MIT), each project's official press or brand kit, and the Apache and CNCF artwork repositories. Every logo records its source, license, and a trademark notice. Logos whose brand terms forbid this use are left out and listed as excluded.
+   - Logos are imported unmodified, like the cloud icons. The importer, `npm run import:tech-icons`, writes a generated catalog with domain categories, aliases ("postgres", "pg", "psql"), and keywords. `check:icons` verifies counts, files, and licenses.
+   - A **Tech** library tab (or a fourth provider in Cloud) with domain chips: Databases, Data & streaming, Observability, AI & ML, DevOps, CI/CD, Languages & frameworks, Security & identity, SaaS. Search covers aliases.
+   - Loaded on first use, in chunks per domain, so the first-load budget doesn't change. Label matching (icons for labels) and imports from Mermaid, PlantUML, and Terraform can use tech logos only when a setting allows it, since templates stay logo-free by default.
+   - Settings → About lists every source and license, and states that the logos are trademarks of their owners and that their use implies no endorsement.
 
 ## Part D: Templates
 
@@ -167,17 +192,18 @@ Each batch is a minor release with a CHANGELOG entry and a tag, released only wh
 
 1. **Done in v0.10.0. Design foundations:** E1 visual design pass, E2 canvas presentation, E7 feedback and status, E8 dialogs and menus, F2 visual regression tests. Look and feel first, so later batches build on it.
 2. **Done in v0.11.0. Core shapes:** B1–B4 core shape set, metadata, label-aware parts, and the Classic section. F3 shape checks, and F4 split of the library panel.
-3. **v0.12.0, library and templates UX:** E3 library redesign, D5 template gallery, and D1 diagram starters.
-4. **v0.13.0, icon packs:** F1 pack registry, C1 Kubernetes, C2 generic icons, C3 technology logos, and C6 icon quality of life. C4 and C5 follow if their terms allow.
-5. **v0.14.0, layout and connect:** A1 auto-layout, A4 quick connect, E5 contextual toolbars, and A5 numbered steps.
-6. **v0.15.0, generators:** A2 text to diagram and A3 diagram generators (sequence, ERD, table, mind map, timeline).
-7. **v0.16.0, more templates:** D2 planning boards, D3 cloud starters, and D4 Kubernetes and platform.
-8. **v0.17.0, navigation and onboarding:** E4 header and frame navigator, E6 onboarding and empty states, A6 sticky notes and callouts, A7 search and replace.
-9. **v0.18.0, reach and polish:** E9 small screens and touch, E10 personalization, A8 diagram lint, and A9 export upgrades.
+3. **Done in v0.12.0. Library and templates UX:** E3 library redesign, D5 template gallery, and D1 diagram starters. Section jumps are a chip row rather than a left rail. The cross-tab favorites strip moves to batch 4, where the pack registry makes non-icon favorites possible.
+4. **v0.13.0, icon packs:** F1 pack registry, C1 Kubernetes, C2 generic icons, C3 technology logos (including AI labs, their products, and their APIs), and C6 icon quality of life. C4 and C5 follow if their terms allow.
+5. **v0.14.0, software and AI technology catalog:** C7, the broad logo catalog for databases, Apache projects, observability, AI and ML, messaging, DevOps, CI/CD, languages and frameworks, security, SaaS, and hosting, built on the F1 pack registry from batch 4.
+6. **v0.15.0, layout and connect:** A1 auto-layout, A4 quick connect, E5 contextual toolbars, and A5 numbered steps.
+7. **v0.16.0, generators:** A2 text to diagram and A3 diagram generators (sequence, ERD, table, mind map, timeline).
+8. **v0.17.0, more templates:** D2 planning boards, D3 cloud starters, and D4 Kubernetes and platform.
+9. **v0.18.0, navigation and onboarding:** E4 header and frame navigator, E6 onboarding and empty states, A6 sticky notes and callouts, A7 search and replace.
+10. **v0.19.0, reach and polish:** E9 small screens and touch, E10 personalization, A8 diagram lint, and A9 export upgrades.
 
 ## Decisions (2026-12-05)
 
 - **Auto-layout:** ELK, loaded on first use.
-- **Technology logos:** a curated set with trademark notes, kept out of templates by default.
+- **Technology logos:** a curated set with trademark notes, kept out of templates by default (batch 4), then the broad software and AI catalog (C7, batch 5), with the same trademark notes and source/license records.
 - **Classic shapes:** hidden by default behind a setting; existing boards are unaffected.
 - **Phones:** view, present, and text edits.

@@ -3,7 +3,7 @@
 // The docked library: cloud icons (AWS, Google Cloud, Azure), shapes, templates, and
 // style presets. Each tab lives in ./library; shared tiles and sections are in ./library/parts.
 
-import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Search, X } from "lucide-react";
 import { insertStyleFrom } from "@/lib/canvas";
@@ -12,13 +12,13 @@ import type { ShapeItem } from "@/lib/libraryCatalog";
 import type { StylePreset } from "@/lib/stylePresets";
 import type { Provider, Settings, ThemeBase } from "@/lib/preferences";
 import { CloudTab, useCloudMatches } from "./library/CloudTab";
-import { moveBetweenTiles, tiles } from "./library/parts";
+import { NeedleContext, moveBetweenTiles, tiles } from "./library/parts";
 import type { PreviewProps } from "./library/parts";
 import { ShapesTab, useShapeMatches } from "./library/ShapesTab";
 import { StylesTab, useStyleMatches } from "./library/StylesTab";
 import { TemplatesTab, useTemplateMatches } from "./library/TemplatesTab";
 import type { TemplateFilter } from "./library/TemplatesTab";
-import { IconButton } from "./ui";
+import { Button, IconButton } from "./ui";
 import styles from "./LibraryPanel.module.css";
 
 export type LibraryTab = "cloud" | "shapes" | "templates" | "styles";
@@ -38,12 +38,18 @@ type Props = {
   onSaveSelection: () => void;
   onRemoveSaved: (id: string) => void;
   onManageLibrary: () => void;
+  onOpenTemplates: () => void;
   onClose: () => void;
 };
 
 
 const TAB_LABELS: Record<LibraryTab, string> = { cloud: "Cloud", shapes: "Shapes", templates: "Templates", styles: "Styles" };
 const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Google Cloud, Azure", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
+
+const RECENT_KEY = "forgeboard-recent-searches";
+const readRecent = (): string[] => {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]").filter((entry: unknown) => typeof entry === "string").slice(0, 6); } catch { return []; }
+};
 
 const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel(props, ref) {
   const { settings, savedShapes, favorites, recents, onToggleFavorite, onInsert } = props;
@@ -70,6 +76,27 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
   const templates = useTemplateMatches(needle, templateFilter);
   const styleMatches = useStyleMatches(needle);
   const counts: Record<LibraryTab, number> = { cloud: cloud.count, shapes: shapeMatches.length, templates: templates.count, styles: styleMatches.length };
+  // When this tab has nothing, point at the tab with the most matches.
+  const elsewhere = needle && !counts[tab]
+    ? (Object.keys(counts) as LibraryTab[]).filter((key) => key !== tab && counts[key] > 0).sort((a, b) => counts[b] - counts[a])[0]
+    : undefined;
+
+  // Remember searches that found something, after a pause in typing.
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [searchFocused, setSearchFocused] = useState(false);
+  useEffect(() => setRecentSearches(readRecent()), []);
+  const total = counts.cloud + counts.shapes + counts.templates + counts.styles;
+  useEffect(() => {
+    if (needle.length < 2 || !total) return;
+    const timer = window.setTimeout(() => {
+      setRecentSearches((previous) => {
+        const next = [needle, ...previous.filter((entry) => entry !== needle && !needle.startsWith(entry))].slice(0, 6);
+        try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch { /* storage full or blocked */ }
+        return next;
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [needle, total]);
 
   return (
     <aside className={styles.panel} aria-label="Library" onKeyDown={moveBetweenTiles}>
@@ -80,6 +107,8 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             ref={searchRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => window.setTimeout(() => setSearchFocused(false), 150)}
             onKeyDown={(event) => {
               if (event.key === "Escape") { if (query) setQuery(""); else (event.target as HTMLInputElement).blur(); }
               // Down arrow jumps from the search box to the first result.
@@ -96,7 +125,16 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
         </label>
         <IconButton label="Close library" className={styles.close} onClick={props.onClose}><X size={16} /></IconButton>
       </div>
+      {searchFocused && !query && recentSearches.length > 0 && (
+        <div className={styles.recent} role="group" aria-label="Recent searches">
+          Recent:
+          {recentSearches.map((entry) => (
+            <button key={entry} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setQuery(entry); searchRef.current?.focus(); }}>{entry}</button>
+          ))}
+        </div>
+      )}
 
+      <NeedleContext.Provider value={needle}>
       <Tabs.Root value={tab} onValueChange={(value) => setTab(value as LibraryTab)} className={styles.tabsRoot}>
         <Tabs.List className={styles.tabs} aria-label="Library sections">
           {(Object.keys(TAB_LABELS) as LibraryTab[]).map((value) => (
@@ -106,6 +144,12 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             </Tabs.Trigger>
           ))}
         </Tabs.List>
+        {elsewhere && (
+          <div className={styles.suggest} role="status">
+            Nothing in {TAB_LABELS[tab]} for “{query}”.
+            <Button size="sm" onClick={() => setTab(elsewhere)}>Show {counts[elsewhere]} in {TAB_LABELS[elsewhere]}</Button>
+          </div>
+        )}
 
         <Tabs.Content value="cloud" className={styles.content}>
           <CloudTab needle={needle} query={query} provider={provider} setProvider={setProvider} category={category} setCategory={setCategory}
@@ -117,12 +161,13 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             onShowClassic={(showClassicShapes) => props.onSettings({ showClassicShapes })} />
         </Tabs.Content>
         <Tabs.Content value="templates" className={styles.content}>
-          <TemplatesTab needle={needle} query={query} templateFilter={templateFilter} setTemplateFilter={setTemplateFilter} matches={templates} preview={preview} onInsert={onInsert} />
+          <TemplatesTab needle={needle} query={query} templateFilter={templateFilter} setTemplateFilter={setTemplateFilter} matches={templates} preview={preview} onInsert={onInsert} onOpenGallery={props.onOpenTemplates} />
         </Tabs.Content>
         <Tabs.Content value="styles" className={styles.content}>
           <StylesTab query={query} hasSelection={props.hasSelection} styleMatches={styleMatches} onApplyStyle={props.onApplyStyle} />
         </Tabs.Content>
       </Tabs.Root>
+      </NeedleContext.Provider>
     </aside>
   );
 });

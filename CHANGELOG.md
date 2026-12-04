@@ -2,6 +2,21 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.12.0 — 2026-12-05
+
+### Added
+- **Template gallery** (⌘K → Browse templates, the empty board card, the Templates tab, or Boards → New from template). It shows large previews with filters by type (diagrams, cloud architecture, layouts, whiteboard) and cloud, plus search. Each template can go on the current board or into a new board named after it. Diagrams with stages list their frames.
+- **10 diagram starters** built from the core shapes: flowchart, swimlane process, sequence diagram, entity relationship, class diagram, state machine, C4 model (context, containers, and components as three frames), mind map, org chart, and network topology. Connectors are bound, so they follow when you move shapes.
+- **Library search:**
+  - Matches are highlighted in tile names.
+  - Recent searches appear when you focus the empty search box.
+  - When the current tab has no results, a button jumps to the tab with the most matches.
+- The Shapes tab has a row of section jumps, and dragging a tile drags its preview.
+
+### Changed
+- The Templates tab lists everything in the same groups as the gallery, and links to it.
+- plan.md adds a broad software and AI technology catalog (a new batch 5), and AI labs, their products, and their APIs to batch 4's logos. Later batches move down by one.
+
 ## 0.11.0 — 2026-12-05
 
 ### Added

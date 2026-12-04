@@ -4,12 +4,10 @@
 
 import { useMemo, useState } from "react";
 import { Copy, FilePlus2, LayoutGrid, LayoutTemplate, MoreHorizontal, PenLine, Search, Tag, Trash2 } from "lucide-react";
-import { PROVIDERS } from "@/lib/cloudIcons";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import type { ThemeBase } from "@/lib/preferences";
-import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { SceneThumb } from "./SceneThumb";
-import { Button, Dialog, IconButton, Menu, MenuItem, MenuLabel, MenuSeparator, Segmented } from "./ui";
+import { Button, Dialog, IconButton, Menu, MenuItem, MenuSeparator, Segmented } from "./ui";
 import styles from "./BoardGallery.module.css";
 
 type Sort = "recent" | "name";
@@ -22,7 +20,7 @@ type Props = {
   base: ThemeBase;
   onOpen: (id: string) => void;
   onCreate: () => void;
-  onCreateFromTemplate: (templateId: string) => void;
+  onBrowseTemplates: () => void;
   onRename: (id: string, name: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => void;
@@ -66,20 +64,7 @@ export function BoardGallery(props: Props) {
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search boards and tags" aria-label="Search boards" />
         </label>
         <Segmented<Sort> label="Sort boards" value={sort} onChange={setSort} options={[{ value: "recent", label: "Recent" }, { value: "name", label: "Name" }]} />
-        <Menu align="end" width={300} trigger={<Button variant="ghost"><LayoutTemplate size={14} />New from template</Button>}>
-          {PROVIDERS.map((provider) => {
-            const templates = STARTER_TEMPLATES.filter((template) => (template.provider ?? "aws") === provider.id);
-            if (!templates.length) return null;
-            return (
-              <div key={provider.id}>
-                <MenuLabel>{provider.label}</MenuLabel>
-                {templates.map((template) => (
-                  <MenuItem key={template.id} onSelect={() => { close(); props.onCreateFromTemplate(template.id); }}>{template.name.replace(" • ", ": ")}</MenuItem>
-                ))}
-              </div>
-            );
-          })}
-        </Menu>
+        <Button variant="ghost" onClick={props.onBrowseTemplates}><LayoutTemplate size={14} />New from template</Button>
         <Button onClick={() => { close(); props.onCreate(); }}><FilePlus2 size={14} />New board</Button>
       </div>
       {tags.length > 0 && (

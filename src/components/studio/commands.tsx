@@ -64,6 +64,7 @@ type Options = {
   onRestyleBoard: () => void;
   onOpenHistory: () => void;
   onOpenGallery: () => void;
+  onOpenTemplates: () => void;
   onPresent: () => void;
   onInsertLegend: () => void;
   onExportFrames: () => void;
@@ -97,6 +98,7 @@ export function useCommands(options: Options): Command[] {
     onRestyleBoard: () => latest.current.onRestyleBoard(),
     onOpenHistory: () => latest.current.onOpenHistory(),
     onOpenGallery: () => latest.current.onOpenGallery(),
+    onOpenTemplates: () => latest.current.onOpenTemplates(),
     onPresent: () => latest.current.onPresent(),
     onInsertLegend: () => latest.current.onInsertLegend(),
     onExportFrames: () => latest.current.onExportFrames(),
@@ -111,7 +113,7 @@ export function useCommands(options: Options): Command[] {
       { id: "history", group: "Actions", label: "Version history", keywords: "versions snapshots restore undo checkpoint save version", icon: <History size={16} />, run: o.onOpenHistory },
       { id: "import", group: "Actions", label: "Import a file…", keywords: "open drawio mermaid terraform plantuml cloudformation", shortcut: `${mod}O`, icon: <FileInput size={16} />, run: o.onImport, suggested: true },
       { id: "browse-icons", group: "Actions", label: "Browse cloud icons", keywords: "library aws azure gcp", shortcut: "/", icon: <Library size={16} />, run: () => o.onOpenLibrary("cloud"), suggested: true },
-      { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout", icon: <LayoutTemplate size={16} />, run: () => o.onOpenLibrary("templates") },
+      { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout diagram gallery flowchart sequence erd c4", icon: <LayoutTemplate size={16} />, run: o.onOpenTemplates },
       { id: "browse-styles", group: "Actions", label: "Browse style presets", keywords: "colors palette preset connector", icon: <PenTool size={16} />, run: () => o.onOpenLibrary("styles") },
       { id: "toggle-library", group: "Actions", label: "Show or hide the library", shortcut: `${mod}\\`, icon: <PanelLeft size={16} />, run: o.onToggleLibrary },
       { id: "export-png", group: "Actions", label: "Export as PNG", keywords: "download image", icon: <FileImage size={16} />, run: () => o.onExport("png") },

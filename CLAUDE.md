@@ -35,6 +35,7 @@ src/
     LibraryPanel.tsx    search and tabs; each tab is in library/ (CloudTab, ShapesTab, TemplatesTab, StylesTab, shared parts.tsx)
     CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
     SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
+    TemplateGallery.tsx full template browser; library/templateEntries.ts merges every template source
     ToolPanels.tsx      floating Architecture review and on-device AI panels
     EmptyState.tsx      non-blocking empty-board card
     ui.tsx              Button, IconButton, Menu, Dialog, Segmented (Radix-based)
@@ -43,6 +44,7 @@ src/
     canvas.ts           all scene insertion (placeSkeleton/placeElements), canvas styles, AWS icons, templates, layouts
     fileIO.ts           import/export; loadSceneInto resets transient UI state
     preferences.ts      Settings type and defaults, themes, accents, localStorage keys (forgeboard-*)
+    diagramStarters.ts  diagram templates built with the shape kit (bound connectors, frames)
     shapes/             core shapes: kit.ts builders (rect, polygon, cylinder, labelBox…) and one module per section; each shape has id, keywords, size, ports, build()
     cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms
     cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching

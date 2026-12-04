@@ -10,6 +10,8 @@ import { Empty, Section, ShapeTile, matches } from "./parts";
 import type { PreviewProps } from "./parts";
 import styles from "../LibraryPanel.module.css";
 
+const sectionId = (section: string) => `shapes-${section.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
 /** Saved items, core shapes, and (when enabled) the classic shapes that match the search. */
 export function useShapeMatches(needle: string, savedShapes: ShapeItem[], showClassic: boolean) {
   return useMemo(() => {
@@ -62,10 +64,18 @@ export function ShapesTab({ needle, query, savedShapes, shapeMatches, showClassi
         })}
       </Section>
 
+      {!needle && (
+        <nav className={styles.jump} aria-label="Jump to a shape section">
+          {SHAPE_SECTIONS.map((section) => (
+            <button key={section} type="button" onClick={() => document.getElementById(sectionId(section))?.scrollIntoView({ behavior: "smooth", block: "start" })}>{section}</button>
+          ))}
+        </nav>
+      )}
+
       {SHAPE_SECTIONS.map((section) => {
         const items = shapeMatches.filter((item) => !item.custom && !item.classic && item.section === section);
         if (!items.length) return null;
-        return <Section key={section} title={section} count={items.length}><div className={styles.shapeGrid}>{items.map(tile)}</div></Section>;
+        return <Section key={section} id={sectionId(section)} title={section} count={items.length}><div className={styles.shapeGrid}>{items.map(tile)}</div></Section>;
       })}
 
       {showClassic && CLASSIC_SECTIONS.map((section) => {

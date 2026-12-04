@@ -17,7 +17,6 @@ import type { ExportFormat } from "@/lib/fileIO";
 import { applyStylePreset } from "@/lib/stylePresets";
 import type { StylePreset } from "@/lib/stylePresets";
 import { describeSwap, swapProvider } from "@/lib/providerSwap";
-import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { restyleBoard } from "@/lib/restyle";
 import { insertLegend } from "@/lib/legend";
 import { registerOfflineCache } from "@/lib/offline";
@@ -27,6 +26,9 @@ import { useCommands } from "./commands";
 import { IconActions } from "./IconActions";
 import { ManageLibraryDialog } from "./ManageLibraryDialog";
 import { BoardGallery } from "./BoardGallery";
+import { TemplateGallery } from "./TemplateGallery";
+import { templateBoardName } from "./library/templateEntries";
+import type { TemplateEntry } from "./library/templateEntries";
 import { ExportFramesDialog } from "./ExportFramesDialog";
 import { Presentation } from "./Presentation";
 import { Toasts, undoLastChange, useToasts } from "./Toasts";
@@ -84,6 +86,7 @@ export default function Studio() {
   const [manageLibraryOpen, setManageLibraryOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [presenting, setPresenting] = useState(false);
   const [exportFramesOpen, setExportFramesOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
@@ -243,10 +246,10 @@ export default function Studio() {
     changeView({ grid: settings.gridOnNewBoards, snap: settings.snapOnNewBoards, background: settings.canvasBackground });
   }, [boards, changeView, settings.canvasBackground, settings.gridOnNewBoards, settings.snapOnNewBoards]);
 
-  const createFromTemplate = useCallback(async (templateId: string) => {
-    const template = STARTER_TEMPLATES.find((entry) => entry.id === templateId);
-    await createBoard(template?.name.replace(" • ", ": "));
-    if (template) await insert({ kind: "template", id: templateId });
+  const applyTemplate = useCallback(async (entry: TemplateEntry, newBoard: boolean) => {
+    setTemplatesOpen(false);
+    if (newBoard) await createBoard(templateBoardName(entry));
+    await insert(entry.payload);
   }, [createBoard, insert]);
 
   const { clearBoard } = canvasView;
@@ -282,6 +285,7 @@ export default function Studio() {
     onRestyleBoard: restyle,
     onOpenHistory: () => setHistoryOpen(true),
     onOpenGallery: () => setGalleryOpen(true),
+    onOpenTemplates: () => setTemplatesOpen(true),
     onPresent: present,
     onInsertLegend: () => void addLegend(),
     onExportFrames: () => setExportFramesOpen(true),
@@ -351,6 +355,7 @@ export default function Studio() {
             onSaveSelection={library.saveSelection}
             onRemoveSaved={library.removeSaved}
             onManageLibrary={() => setManageLibraryOpen(true)}
+            onOpenTemplates={() => setTemplatesOpen(true)}
             onClose={() => setLibraryOpen(false)}
           />
         )}
@@ -370,7 +375,7 @@ export default function Studio() {
           {isEmpty && settings.showEmptyGuide && boards.saveState.kind !== "loading" && (
             <EmptyState
               onBrowseIcons={() => openLibrary("cloud")}
-              onTemplates={() => openLibrary("templates")}
+              onTemplates={() => setTemplatesOpen(true)}
               onImport={openImport}
               onPalette={() => setPaletteOpen(true)}
             />
@@ -401,12 +406,14 @@ export default function Studio() {
         base={base}
         onOpen={(id) => void boards.open(id)}
         onCreate={() => void createBoard()}
-        onCreateFromTemplate={(id) => void createFromTemplate(id)}
+        onBrowseTemplates={() => { setGalleryOpen(false); setTemplatesOpen(true); }}
         onRename={(id, name) => void boards.rename(id, name)}
         onDuplicate={(id) => void boards.duplicate(id)}
         onDelete={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
         onSetTags={(id, tags) => void boards.setTags(id, tags)}
       />
+      <TemplateGallery open={templatesOpen} onOpenChange={setTemplatesOpen} base={base} insertStyle={insertStyle}
+        onUse={(entry) => void applyTemplate(entry, false)} onUseInNewBoard={(entry) => void applyTemplate(entry, true)} />
       <ManageLibraryDialog open={manageLibraryOpen} onOpenChange={setManageLibraryOpen} library={library} insertStyle={insertStyle} base={base} />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} commands={commands} />
 

@@ -2,7 +2,7 @@
 
 // Shared pieces of the library panel: sections, chips, tiles, previews, and keyboard movement.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Star, X } from "lucide-react";
 import { BOUNDARIES, DRAG_MIME } from "@/lib/canvas";
 import type { DragPayload, InsertStyle } from "@/lib/canvas";
@@ -22,11 +22,27 @@ export const matches = (needle: string, ...fields: (string | undefined)[]) => !n
 export function startDrag(event: React.DragEvent, payload: DragPayload) {
   event.dataTransfer.setData(DRAG_MIME, JSON.stringify(payload));
   event.dataTransfer.effectAllowed = "copy";
+  // Drag the item's own preview rather than the whole tile.
+  const ghost = event.currentTarget.querySelector<HTMLElement>("img, [aria-hidden] > svg");
+  if (ghost) {
+    const box = ghost.getBoundingClientRect();
+    event.dataTransfer.setDragImage(ghost, box.width / 2, box.height / 2);
+  }
 }
 
-export function Section({ title, count, action, children, accent }: { title: React.ReactNode; count?: number; action?: React.ReactNode; children: React.ReactNode; accent?: string }) {
+/** The current search, lowercased, so tiles can highlight what matched. */
+export const NeedleContext = createContext("");
+
+export function Highlight({ text }: { text: string }) {
+  const needle = useContext(NeedleContext);
+  const index = needle ? text.toLowerCase().indexOf(needle) : -1;
+  if (index < 0) return <>{text}</>;
+  return <>{text.slice(0, index)}<mark className={styles.mark}>{text.slice(index, index + needle.length)}</mark>{text.slice(index + needle.length)}</>;
+}
+
+export function Section({ title, count, action, children, accent, id }: { title: React.ReactNode; count?: number; action?: React.ReactNode; children: React.ReactNode; accent?: string; id?: string }) {
   return (
-    <section className={styles.section}>
+    <section className={styles.section} id={id}>
       <header className={styles.sectionHeader}>
         <h3>{accent && <i className={styles.sectionDot} style={{ background: accent }} />}{title}{count !== undefined && <span>{count}</span>}</h3>
         {action}
@@ -127,7 +143,7 @@ export function IconTile({ icon, favorite, showProvider, onInsert, onToggleFavor
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={icon.src} alt="" width={36} height={36} loading="lazy" draggable={false} />
-        <span>{icon.name.replace(/^(Amazon|AWS|Azure) /, "")}</span>
+        <span><Highlight text={icon.name.replace(/^(Amazon|AWS|Azure) /, "")} /></span>
         {showProvider && <i className={styles.providerBadge} style={{ background: provider.color }} title={provider.label} />}
       </button>
       <button
@@ -206,7 +222,7 @@ export function ShapeTile({ item, base, insertStyle, onInsert, onRemoveSaved }: 
       title={`${item.name}: click or drag to add`}
     >
       <ItemPreview id={`shape-${item.id}-${item.elements.length}`} build={build} style={insertStyle} theme={base} />
-      <span>{item.name}</span>
+      <span><Highlight text={item.name} /></span>
     </button>
   );
   if (!item.custom) return tile;
@@ -218,8 +234,8 @@ export function ShapeTile({ item, base, insertStyle, onInsert, onRemoveSaved }: 
   );
 }
 
-export function TemplateCard({ id, name, description, provider, build, payload, base, insertStyle, onInsert }: {
-  id: string; name: string; description?: string; provider?: Provider; build: () => readonly unknown[]; payload: DragPayload; onInsert: (payload: DragPayload) => void;
+export function TemplateCard({ id, name, description, provider, kind, build, payload, base, insertStyle, onInsert }: {
+  id: string; name: string; description?: string; provider?: Provider; kind?: string; build: () => readonly unknown[]; payload: DragPayload; onInsert: (payload: DragPayload) => void;
 } & PreviewProps) {
   const info = provider ? providerInfo(provider) : null;
   return (
@@ -234,7 +250,7 @@ export function TemplateCard({ id, name, description, provider, build, payload, 
       <span className={styles.templateText}>
         <strong>{name}</strong>
         {description && <small>{description}</small>}
-        <em style={info ? { color: info.color } : undefined}>{info?.label ?? "Generic"}</em>
+        <em style={info ? { color: info.color } : undefined}>{info?.label ?? kind ?? "Generic"}</em>
       </span>
     </button>
   );
