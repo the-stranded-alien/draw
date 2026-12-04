@@ -157,7 +157,12 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("radio", { name: "Sketch" }).click();
     await page.getByRole("button", { name: "View" }).click();
     await page.getByRole("menuitem", { name: "Apply Sketch style to this board" }).click();
-    await expect(page.getByRole("status").getByText("Applied Sketch style to 1 element. Undo with ⌘Z.")).toBeVisible();
+    await expect(page.getByRole("status").getByText("Applied Sketch style to 1 element.")).toBeVisible();
+    await page.getByRole("region", { name: "Notifications" }).getByRole("button", { name: "Undo" }).click();
+    // Undo reverted the change, so applying again restyles the same element.
+    await page.getByRole("button", { name: "View" }).click();
+    await page.getByRole("menuitem", { name: "Apply Sketch style to this board" }).click();
+    await expect(page.getByRole("region", { name: "Notifications" }).getByText("Applied Sketch style to 1 element.")).toBeVisible();
   });
 
   test("saves a named version and restores it", async ({ page }) => {

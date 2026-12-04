@@ -45,7 +45,7 @@ export function VersionHistoryDialog({ open, onOpenChange, board, base, onSave, 
   };
 
   return (
-    <Dialog
+    <Dialog icon={<History size={16} />}
       open={open}
       onOpenChange={(next) => { onOpenChange(next); if (!next) setSelected(CURRENT); }}
       title="Version history"

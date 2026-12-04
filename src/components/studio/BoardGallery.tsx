@@ -3,7 +3,7 @@
 // All boards at a glance: thumbnails, search, sort, tags, and new boards from templates.
 
 import { useMemo, useState } from "react";
-import { Copy, FilePlus2, LayoutTemplate, MoreHorizontal, PenLine, Search, Tag, Trash2 } from "lucide-react";
+import { Copy, FilePlus2, LayoutGrid, LayoutTemplate, MoreHorizontal, PenLine, Search, Tag, Trash2 } from "lucide-react";
 import { PROVIDERS } from "@/lib/cloudIcons";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import type { ThemeBase } from "@/lib/preferences";
@@ -59,7 +59,7 @@ export function BoardGallery(props: Props) {
   const close = () => onOpenChange(false);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title="Boards" description={`${boards.length} board${boards.length === 1 ? "" : "s"} saved in this browser.`} width={1040}>
+    <Dialog open={open} onOpenChange={onOpenChange} icon={<LayoutGrid size={16} />} title="Boards" description={`${boards.length} board${boards.length === 1 ? "" : "s"} saved in this browser.`} width={1040}>
       <div className={styles.toolbar}>
         <label className={styles.search}>
           <Search size={14} aria-hidden />

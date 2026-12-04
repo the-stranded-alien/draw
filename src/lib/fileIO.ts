@@ -33,9 +33,15 @@ export function downloadBlob(name: string, blob: Blob) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Backdrop patterns make the canvas transparent while editing; exports use a solid page instead. */
+export const exportBackgroundColor = (api: ExcalidrawImperativeAPI) => {
+  const color = api.getAppState().viewBackgroundColor;
+  return color === "transparent" ? "#ffffff" : color;
+};
+
 const imageInput = (api: ExcalidrawImperativeAPI) => ({
   elements: api.getSceneElements(),
-  appState: { ...api.getAppState(), exportBackground: true },
+  appState: { ...api.getAppState(), exportBackground: true, viewBackgroundColor: exportBackgroundColor(api) },
   files: api.getFiles(),
 });
 

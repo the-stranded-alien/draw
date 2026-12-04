@@ -6,7 +6,7 @@
 import { forwardRef } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import * as RadixDialog from "@radix-ui/react-dialog";
-import { Check, X } from "lucide-react";
+import { AlertTriangle, Check, X } from "lucide-react";
 import styles from "./ui.module.css";
 
 const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
@@ -98,8 +98,12 @@ export const MenuGroup = DropdownMenu.Group;
 
 // ── Dialog ───────────────────────────────────────────────────────────────────
 
-export function Dialog({ open, onOpenChange, title, description, children, width = 560, footer }: {
+export function Dialog({ open, onOpenChange, title, description, children, width = 560, footer, icon, tone }: {
   open: boolean;
+  /** A small icon beside the title. */
+  icon?: React.ReactNode;
+  /** "danger" tints the icon for destructive confirmations. */
+  tone?: "default" | "danger";
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
@@ -113,7 +117,8 @@ export function Dialog({ open, onOpenChange, title, description, children, width
         <RadixDialog.Overlay className={styles.overlay} />
         <RadixDialog.Content className={styles.dialog} style={{ width: `min(${width}px, calc(100vw - 32px))` }} {...(description ? {} : { "aria-describedby": undefined })}>
           <header className={styles.dialogHeader}>
-            <div>
+            {icon && <span className={styles.dialogIcon} data-tone={tone} aria-hidden>{icon}</span>}
+            <div className={styles.dialogHeading}>
               <RadixDialog.Title className={styles.dialogTitle}>{title}</RadixDialog.Title>
               {description && <RadixDialog.Description className={styles.dialogDescription}>{description}</RadixDialog.Description>}
             </div>
@@ -142,6 +147,8 @@ export function ConfirmDialog({ open, title, message, confirmLabel, onConfirm, o
       onOpenChange={(next) => { if (!next) onCancel(); }}
       title={title}
       width={420}
+      icon={<AlertTriangle size={16} />}
+      tone="danger"
       footer={<><Button onClick={onCancel}>Cancel</Button><Button variant="danger" onClick={onConfirm}>{confirmLabel}</Button></>}
     >
       <p className={styles.confirmText}>{message}</p>

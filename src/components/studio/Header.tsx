@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle, Check, ChevronDown, ClipboardCopy, Copy, Download, FileCode2, FileImage, FileInput, FilePlus2,
-  FileStack, Grid3x3, History, LayoutGrid, ListChecks, Paintbrush, Presentation, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
+  FileStack, Grid3x3, History, Map as MapIcon, LayoutGrid, ListChecks, Paintbrush, Presentation, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
   ScanSearch, Search, Settings, ShieldCheck, Sparkles, Trash2, ZoomIn,
 } from "lucide-react";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -68,6 +68,14 @@ export function BrandMark({ size = 22 }: { size?: number }) {
 
 const mod = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
 
+/** "just now", "5 min ago", "2 h ago". */
+function savedAgo(at: number) {
+  const minutes = Math.floor((Date.now() - at) / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  return `${Math.floor(minutes / 60)} h ago`;
+}
+
 function SaveIndicator({ state }: { state: SaveState }) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -77,7 +85,11 @@ function SaveIndicator({ state }: { state: SaveState }) {
   if (state.kind === "error") return <span className={styles.save} data-kind="error" title="Changes couldn't be saved in this browser. Export a backup."><AlertCircle size={13} />Not saved</span>;
   if (state.kind === "saving") return <span className={styles.save}>Saving…</span>;
   if (state.kind === "loading") return <span className={styles.save}>Loading…</span>;
-  return <span className={styles.save} title={state.at ? `Saved on this device at ${new Date(state.at).toLocaleTimeString()}` : "Saved on this device"}><Check size={13} />Saved</span>;
+  return (
+    <span className={styles.save} title={state.at ? `Saved on this device at ${new Date(state.at).toLocaleTimeString()}` : "Saved on this device"}>
+      <Check size={13} />Saved{state.at ? <span className={styles.saveAgo}>{savedAgo(state.at)}</span> : null}
+    </span>
+  );
 }
 
 function BoardTitleInput({ initial, onDone }: { initial: string; onDone: (name: string | null) => void }) {
@@ -189,13 +201,19 @@ export default function Header(props: Props) {
           {CANVAS_BACKGROUNDS.map((swatch) => (
             <MenuItem
               key={swatch.color}
-              icon={<span className={styles.swatch} style={{ background: swatch.color }} data-selected={view.background.toLowerCase() === swatch.color || undefined} />}
+              icon={<span className={styles.swatch} style={{ background: swatch.color }} data-selected={(settings.canvasPattern === "plain" && view.background.toLowerCase() === swatch.color) || undefined} />}
               onSelect={() => props.onViewChange({ background: swatch.color })}
             >
               {swatch.name}
             </MenuItem>
           ))}
+          <MenuLabel>Backdrop</MenuLabel>
+          <MenuItem icon={<span className={styles.swatch} data-pattern="dots" data-selected={settings.canvasPattern === "dots" || undefined} />} onSelect={() => props.onSettings({ canvasPattern: "dots" })}>Dot grid</MenuItem>
+          <MenuItem icon={<span className={styles.swatch} data-pattern="blueprint" data-selected={settings.canvasPattern === "blueprint" || undefined} />} onSelect={() => props.onSettings({ canvasPattern: "blueprint" })}>Blueprint grid</MenuItem>
           <MenuSeparator />
+          <MenuCheckItem checked={settings.showMinimap} onCheckedChange={(showMinimap) => props.onSettings({ showMinimap })}>
+            <span className={styles.withIcon}><MapIcon size={14} />Minimap</span>
+          </MenuCheckItem>
           <MenuItem icon={<Maximize size={14} />} onSelect={() => props.onZoom("fit")} shortcut="Shift+1">Zoom to fit</MenuItem>
           <MenuItem icon={<ScanSearch size={14} />} disabled={!view.hasSelection} onSelect={() => props.onZoom("selection")} shortcut="Shift+2">Zoom to selection</MenuItem>
           <MenuItem icon={<ZoomIn size={14} />} onSelect={() => props.onZoom("reset")} shortcut={`${mod}0`}>Reset zoom</MenuItem>

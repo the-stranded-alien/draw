@@ -41,7 +41,7 @@ const NAV: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
 
 const SECTION_KEYS: Partial<Record<SettingsTab, (keyof Settings)[]>> = {
   appearance: ["theme", "accent", "customAccent", "corners", "density", "motion"],
-  canvas: ["canvasStyle", "font", "arrowType", "strokeWidth", "canvasBackground", "gridOnNewBoards", "snapOnNewBoards"],
+  canvas: ["canvasStyle", "font", "arrowType", "strokeWidth", "canvasBackground", "canvasPattern", "showMinimap", "gridOnNewBoards", "snapOnNewBoards"],
   library: ["provider", "iconSize", "labelIcons", "showRecents"],
   behavior: ["openLibraryOnStart", "showEmptyGuide", "confirmClear"],
 };

@@ -12,6 +12,8 @@ npx tsc --noEmit  # Type check
 npm test          # Unit tests (Vitest, tests/unit)
 npm run test:e2e  # Smoke, axe accessibility, offline, and load-budget tests (Playwright) against out/; run npm run build first
 npm run check     # lint + types + icon catalogs + unit tests
+npm run test:visual:update        # refresh macOS screenshot baselines (tests/e2e/visual.spec.ts)
+npm run test:visual:update-linux  # refresh Linux baselines for CI, in Docker
 ```
 
 **Releases:** each delivered batch bumps `package.json` (minor), adds a `CHANGELOG.md` entry, and is tagged `vX.Y.Z` on `main`. The deploy workflow publishes only after every check passes.
@@ -58,6 +60,8 @@ src/
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
 - **Accessibility is tested.** `tests/e2e/a11y.spec.ts` runs axe on every theme and the main dialogs; new UI must pass it. Text tokens and accents are checked for AA contrast in `tests/unit/contrast.test.ts`.
 - **Offline:** `public/sw.js` caches same-origin GETs only (shell network-first, `/_next/static` cache-first, everything else stale-while-revalidate). Bump its cache names if the caching scheme changes.
+- **Notifications** go through `notify(message, { tone, action, id })` from `Toasts.tsx`; pass `undoAction` for changes the engine's history can revert, and reuse an `id` to turn a busy toast into its result.
+- **Visual changes** need refreshed screenshot baselines on both platforms; review the diffs before committing them.
 - **Static and local only:** no accounts, servers, telemetry, or network calls beyond bundled assets.
 
 ### Key decisions

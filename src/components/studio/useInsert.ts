@@ -8,6 +8,7 @@ import { CLOUD_ICONS_BY_ID } from "@/lib/cloudIcons";
 import { BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
 import type { ShapeItem } from "@/lib/libraryCatalog";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
+import type { Notify } from "./Toasts";
 
 type Options = {
   apiRef: React.RefObject<ExcalidrawImperativeAPI | null>;
@@ -15,7 +16,7 @@ type Options = {
   savedShapes: ShapeItem[];
   onIconUsed: (id: string) => void;
   onInserted: () => void;
-  notify: (message: string) => void;
+  notify: Notify;
   /** Tells screen reader users what was added; no visible toast. */
   announce: (message: string) => void;
 };
@@ -49,7 +50,7 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
       if (name) announce(`Added ${name} to the board.`);
       onInserted();
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't add this item.");
+      notify(error instanceof Error ? error.message : "Couldn't add this item.", { tone: "error" });
     }
   }, [announce, apiRef, insertStyle, notify, onIconUsed, onInserted, savedShapes]);
 }

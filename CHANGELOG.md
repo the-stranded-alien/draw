@@ -2,6 +2,25 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.10.0 — 2026-12-05
+
+Plan 4, batch 1: design foundations.
+
+- A refreshed visual system:
+  - Type, spacing, and elevation tokens, plus success, warning, and info colors in every theme.
+  - Softer layered shadows and smoother motion.
+  - Menus with uppercase section labels and keycap shortcuts.
+  - Dialogs with header icons and a tinted footer.
+- The drawing toolbar, properties panel, and zoom controls are restyled to match Forgeboard's panels.
+- Canvas backdrops (View → Backdrop): a dot grid or a blueprint grid that pans and zooms with the board. Exports still use a solid page.
+- A canvas control in the corner with zoom to fit and a minimap. Click or drag the minimap to move around the board.
+- New notifications: stacked toasts with an icon, a tone (info, success, error, busy), and an action button.
+  - Restyle, swap provider, legend, and imports offer Undo.
+  - Imports and exports show progress while they run.
+- The save status shows how long ago the board was saved.
+- Confirmations name the board they affect ("Clear “Roadmap”?").
+- Visual regression tests: screenshots of the shell, a board, Settings, the Export menu, and the command palette, in light and dark themes, checked against macOS and Linux baselines.
+
 ## 0.9.0 — 2026-12-05
 
 Batch 7: personalization, accessibility, offline, and performance.

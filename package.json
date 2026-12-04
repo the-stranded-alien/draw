@@ -1,6 +1,6 @@
 {
   "name": "forgeboard",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "scripts": {
     "predev": "cp THIRD_PARTY_NOTICES.md public/third-party-notices.txt",
@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npx tsc --noEmit && npm run check:icons && npm test"
+    "check": "npm run lint && npx tsc --noEmit && npm run check:icons && npm test",
+    "test:visual:update": "playwright test visual --update-snapshots",
+    "test:visual:update-linux": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.2-noble sh -c \"npx playwright test visual --update-snapshots\""
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",

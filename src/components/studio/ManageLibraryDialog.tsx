@@ -3,7 +3,7 @@
 // Rename, file into folders, reorder, export, and import saved library items.
 
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Download, GripVertical, Trash2, Upload } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, GripVertical, Library, Trash2, Upload } from "lucide-react";
 import type { ShapeItem } from "@/lib/libraryCatalog";
 import { LIBRARY_EXTENSION } from "@/lib/libraryFile";
 import type { InsertStyle } from "@/lib/canvas";
@@ -37,7 +37,7 @@ export function ManageLibraryDialog({ open, onOpenChange, library, insertStyle, 
   };
 
   return (
-    <Dialog
+    <Dialog icon={<Library size={16} />}
       open={open}
       onOpenChange={onOpenChange}
       title="Manage library"

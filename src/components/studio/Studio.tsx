@@ -29,6 +29,8 @@ import { ManageLibraryDialog } from "./ManageLibraryDialog";
 import { BoardGallery } from "./BoardGallery";
 import { ExportFramesDialog } from "./ExportFramesDialog";
 import { Presentation } from "./Presentation";
+import { Toasts, undoLastChange, useToasts } from "./Toasts";
+import { CanvasHud, useBackdrop } from "./CanvasChrome";
 import { VersionHistoryDialog } from "./VersionHistoryDialog";
 import EmptyState from "./EmptyState";
 import Header from "./Header";
@@ -41,6 +43,7 @@ import { AIDraftPanel, ReviewPanel } from "./ToolPanels";
 import { ConfirmDialog } from "./ui";
 import { useBoards } from "./useBoards";
 import { useCanvasView } from "./useCanvasView";
+import type { ViewChange } from "./useCanvasView";
 import { useIconPrefs } from "./useIconPrefs";
 import { useInsert } from "./useInsert";
 import { loadSavedLibrary, useSavedLibrary } from "./useSavedLibrary";
@@ -95,15 +98,27 @@ export default function Studio() {
     else if (patch.theme) announce(`Theme: ${patch.theme}.`);
     else if (patch.accent) announce(`Accent: ${patch.accent}.`);
   }, [announce, applySettings]);
-  const notify = useCallback((message: string) => {
-    apiRef.current?.setToast({ message, duration: 3000, closable: true });
-    announce(message);
-  }, [announce]);
+  const { toasts, notify, dismiss: dismissToast } = useToasts(announce);
+  const undoAction = useMemo(() => ({ label: "Undo", run: undoLastChange }), []);
   const boards = useBoards(api, notify);
   const iconPrefs = useIconPrefs();
   const library = useSavedLibrary(apiRef, notify);
   const canvasView = useCanvasView(apiRef, notify);
-  const { view, changeView } = canvasView;
+  const { view, changeView: applyViewChange } = canvasView;
+  // Picking a solid background turns a backdrop pattern off.
+  const changeView = useCallback((change: ViewChange) => {
+    if (change.background && settings.canvasPattern !== "plain") applySettings({ canvasPattern: "plain" });
+    applyViewChange(change);
+  }, [applySettings, applyViewChange, settings.canvasPattern]);
+  const canvasRef = useRef<HTMLElement>(null);
+  useBackdrop(api, canvasRef, settings.canvasPattern);
+  // A backdrop pattern shows through a transparent canvas; plain boards get their solid color back.
+  useEffect(() => {
+    if (!api) return;
+    const background = api.getAppState().viewBackgroundColor;
+    if (settings.canvasPattern !== "plain" && background !== "transparent") api.updateScene({ appState: { viewBackgroundColor: "transparent" } });
+    else if (settings.canvasPattern === "plain" && background === "transparent") api.updateScene({ appState: { viewBackgroundColor: settings.canvasBackground } });
+  }, [api, settings.canvasPattern, settings.canvasBackground, boards.activeBoard?.id]);
   const insertStyle = useMemo(() => insertStyleFrom(settings), [settings]);
 
   // ── Preferences ────────────────────────────────────────────────────────────
@@ -149,9 +164,9 @@ export default function Studio() {
   const swapIcons = useCallback(async (provider: Provider) => {
     const editor = apiRef.current;
     if (!editor) return;
-    try { notify(describeSwap(await swapProvider(editor, provider), provider)); }
-    catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons."); }
-  }, [notify]);
+    try { notify(describeSwap(await swapProvider(editor, provider), provider), { tone: "success", action: undoAction }); }
+    catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons.", { tone: "error" }); }
+  }, [notify, undoAction]);
 
   const present = useCallback(() => {
     if (!apiRef.current?.getSceneElements().some((element) => !element.isDeleted)) {
@@ -167,19 +182,20 @@ export default function Studio() {
     if (!editor) return;
     try {
       const rows = await insertLegend(editor, insertStyle);
-      notify(`Inserted a legend with ${rows} entr${rows === 1 ? "y" : "ies"}.`);
+      notify(`Inserted a legend with ${rows} entr${rows === 1 ? "y" : "ies"}.`, { tone: "success", action: undoAction });
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't build a legend.");
+      notify(error instanceof Error ? error.message : "Couldn't build a legend.", { tone: "error" });
     }
-  }, [insertStyle, notify]);
+  }, [insertStyle, notify, undoAction]);
 
   const restyle = useCallback(() => {
     const editor = apiRef.current;
     if (!editor) return;
     const changed = restyleBoard(editor, settings);
     const name = settings.canvasStyle === "sketch" ? "Sketch" : "Precise";
-    notify(changed ? `Applied ${name} style to ${changed} element${changed === 1 ? "" : "s"}. Undo with ⌘Z.` : `This board already uses the ${name} style.`);
-  }, [notify, settings]);
+    if (changed) notify(`Applied ${name} style to ${changed} element${changed === 1 ? "" : "s"}.`, { tone: "success", action: undoAction });
+    else notify(`This board already uses the ${name} style.`);
+  }, [notify, settings, undoAction]);
 
   const applyStyle = useCallback((preset: StylePreset) => {
     if (apiRef.current) notify(applyStylePreset(apiRef.current, preset));
@@ -207,16 +223,20 @@ export default function Studio() {
   const runExport = useCallback(async (format: ExportFormat) => {
     const editor = apiRef.current;
     if (!editor) return;
-    try { notify(await exportBoard(editor, format, activeBoardName)); }
-    catch (error) { notify(error instanceof Error ? error.message : "Export failed."); }
+    const id = notify("Exporting…", { tone: "busy" });
+    try { notify(await exportBoard(editor, format, activeBoardName), { id, tone: "success" }); }
+    catch (error) { notify(error instanceof Error ? error.message : "Export failed.", { id, tone: "error" }); }
   }, [activeBoardName, notify]);
 
   const runImport = useCallback(async (file?: File) => {
     const editor = apiRef.current;
     if (!editor || !file) return;
-    try { notify(await importIntoBoard(editor, file)); }
-    catch (error) { notify(error instanceof Error ? error.message : "Couldn't import this file."); }
-  }, [notify]);
+    const id = notify(`Importing ${file.name}…`, { tone: "busy" });
+    // Opening a saved board replaces it outright; diagram imports add to it and can be undone.
+    const opensBoard = /\.(forgeboard|excalidraw)$/i.test(file.name);
+    try { notify(await importIntoBoard(editor, file), { id, tone: "success", action: opensBoard ? undefined : undoAction }); }
+    catch (error) { notify(error instanceof Error ? error.message : "Couldn't import this file.", { id, tone: "error" }); }
+  }, [notify, undoAction]);
 
   const createBoard = useCallback(async (name?: string) => {
     await boards.create(name);
@@ -282,6 +302,7 @@ export default function Studio() {
   return (
     <div className={styles.app} data-presenting={presenting || undefined}>
       <div className="visually-hidden" role="status" aria-live="polite">{announcement}</div>
+      <Toasts toasts={toasts} dismiss={dismissToast} />
       <Header
         settings={settings}
         base={base}
@@ -334,7 +355,7 @@ export default function Studio() {
           />
         )}
 
-        <main className={styles.canvas} data-drag-over={dragOver || undefined} onDragOverCapture={onDragOverCapture} onDragLeave={() => setDragOver(false)} onDropCapture={onDropCapture}>
+        <main ref={canvasRef} className={styles.canvas} data-pattern={settings.canvasPattern === "plain" ? undefined : settings.canvasPattern} data-drag-over={dragOver || undefined} onDragOverCapture={onDragOverCapture} onDragLeave={() => setDragOver(false)} onDropCapture={onDropCapture}>
           <Excalidraw
             excalidrawAPI={(instance) => { apiRef.current = instance; setApi(instance); }}
             initialData={initialData}
@@ -354,6 +375,7 @@ export default function Studio() {
               onPalette={() => setPaletteOpen(true)}
             />
           )}
+          {api && <CanvasHud api={api} minimap={settings.showMinimap} onToggleMinimap={() => updateSettings({ showMinimap: !settings.showMinimap })} onFit={() => canvasView.zoom("fit")} />}
           {api && <IconActions api={api} fontFamily={insertStyle.fontFamily} notify={notify} />}
           {api && panel === "review" && <ReviewPanel api={api} sceneVersion={sceneVersion} onClose={() => setPanel(null)} />}
           {api && panel === "ai" && <AIDraftPanel api={api} onClose={() => setPanel(null)} />}
@@ -402,7 +424,7 @@ export default function Studio() {
 
       <ConfirmDialog
         open={confirm !== null}
-        title={confirm?.kind === "delete-board" ? "Delete board?" : "Clear this board?"}
+        title={confirm?.kind === "delete-board" ? `Delete “${confirm.name}”?` : `Clear “${activeBoardName}”?`}
         message={confirm?.kind === "delete-board"
           ? `“${confirm.name}” and its saved versions will be removed from this browser. This can't be undone.`
           : "Everything on this board will be removed. You can undo this until you switch boards or reload."}

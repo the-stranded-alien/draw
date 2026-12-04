@@ -8,6 +8,7 @@ import type { ShapeItem } from "@/lib/libraryCatalog";
 import { LIBRARY_EXTENSION, exportLibraryFile, folderNames, mergeLibraryItems, moveItem, parseLibraryFile } from "@/lib/libraryFile";
 import type { LibraryMeta } from "@/lib/libraryFile";
 import { PREF_KEYS, readJsonPref, writePref } from "@/lib/preferences";
+import type { Notify } from "./Toasts";
 
 export function loadSavedLibrary(): LibraryItems {
   const parsed = readJsonPref<unknown[]>(PREF_KEYS.libraryItems, [], Array.isArray);
@@ -19,7 +20,7 @@ const isMeta = (value: unknown): value is LibraryMeta => Boolean(value) && typeo
 const loadMeta = () => readJsonPref<LibraryMeta>(PREF_KEYS.libraryMeta, {}, isMeta);
 
 /** The user's saved shapes. The engine's library holds them; this mirrors it for the panel. */
-export function useSavedLibrary(apiRef: React.RefObject<ExcalidrawImperativeAPI | null>, notify: (message: string) => void) {
+export function useSavedLibrary(apiRef: React.RefObject<ExcalidrawImperativeAPI | null>, notify: Notify) {
   const [savedLibrary, setSavedLibrary] = useState<LibraryItems>(loadSavedLibrary);
   const [meta, setMetaState] = useState<LibraryMeta>(loadMeta);
 
@@ -109,7 +110,7 @@ export function useSavedLibrary(apiRef: React.RefObject<ExcalidrawImperativeAPI 
       setMeta((current) => ({ ...current, ...parsed.meta }));
       notify(`Imported ${added} new item${added === 1 ? "" : "s"}${updated ? ` and updated ${updated}` : ""}.`);
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't import this library.");
+      notify(error instanceof Error ? error.message : "Couldn't import this library.", { tone: "error" });
     }
   }, [notify, replaceUserItems, savedLibrary, setMeta]);
 

@@ -24,6 +24,9 @@ export type Settings = {
   arrowType: "elbow" | "round" | "sharp";
   strokeWidth: 1 | 2 | 4;
   canvasBackground: string;
+  /** A backdrop drawn behind the canvas: plain color, a dot grid, or blueprint. Display only. */
+  canvasPattern: "plain" | "dots" | "blueprint";
+  showMinimap: boolean;
   gridOnNewBoards: boolean;
   snapOnNewBoards: boolean;
   // Library
@@ -50,6 +53,8 @@ export const DEFAULT_SETTINGS: Settings = {
   arrowType: "elbow",
   strokeWidth: 2,
   canvasBackground: "#ffffff",
+  canvasPattern: "plain",
+  showMinimap: false,
   gridOnNewBoards: false,
   snapOnNewBoards: true,
   provider: "aws",

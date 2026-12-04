@@ -13,13 +13,14 @@ import {
 import type { LocalBoard } from "@/lib/localWorkspace";
 import { downloadTextFile } from "@/lib/diagramFormats";
 import { loadSceneInto, serializeScene } from "@/lib/fileIO";
+import type { Notify } from "./Toasts";
 
 export type SaveState = { kind: "loading" | "saving" | "saved" | "error"; at?: number };
 
 const AUTOSAVE_MS = 300;
 const fallbackKey = (id: string) => `forgeboard-backup-${id}`;
 
-export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message: string) => void) {
+export function useBoards(api: ExcalidrawImperativeAPI | null, notify: Notify) {
   const [boards, setBoardsState] = useState<LocalBoard[]>([]);
   const [activeId, setActiveIdState] = useState<string>("");
   const [saveState, setSaveState] = useState<SaveState>({ kind: "loading" });
@@ -224,7 +225,7 @@ export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message:
       loadSceneInto(api, board?.scene ?? "");
       notify(`Restored ${imported.addedCount} board${imported.addedCount === 1 ? "" : "s"} from backup`);
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't read this backup.");
+      notify(error instanceof Error ? error.message : "Couldn't read this backup.", { tone: "error" });
     }
   }, [api, flush, notify, setActive, setBoards]);
 

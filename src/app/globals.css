@@ -23,9 +23,31 @@
   --fb-provider-gcp: #4285f4;
   --fb-provider-azure: #0078d4;
   --fb-on-accent: #ffffff;
-  --fb-shadow-sm: 0 1px 2px rgba(16, 24, 40, .07);
-  --fb-shadow-md: 0 4px 14px rgba(16, 24, 40, .09), 0 1px 3px rgba(16, 24, 40, .06);
-  --fb-shadow-lg: 0 18px 44px rgba(16, 24, 40, .16), 0 2px 6px rgba(16, 24, 40, .06);
+  /* Elevation: 1 = resting controls, 2 = floating panels and toolbars, 3 = menus and dialogs. */
+  --fb-shadow-sm: 0 1px 2px rgba(16, 24, 40, .06);
+  --fb-shadow-md: 0 8px 24px -8px rgba(16, 24, 40, .16), 0 2px 6px -2px rgba(16, 24, 40, .08);
+  --fb-shadow-lg: 0 28px 64px -16px rgba(16, 24, 40, .30), 0 6px 16px -6px rgba(16, 24, 40, .12);
+  --fb-success: #15803d;
+  --fb-info: #1d4ed8;
+
+  /* Type scale */
+  --fb-fs-xs: 11px;
+  --fb-fs-sm: 12px;
+  --fb-fs-md: 13px;
+  --fb-fs-lg: 15px;
+  --fb-fs-xl: 18px;
+  /* Spacing (4 px rhythm) */
+  --fb-space-1: 4px;
+  --fb-space-2: 8px;
+  --fb-space-3: 12px;
+  --fb-space-4: 16px;
+  --fb-space-5: 20px;
+  --fb-space-6: 24px;
+
+  /* Canvas backdrop patterns (shown when a pattern is chosen in View) */
+  --fb-canvas: #ffffff;
+  --fb-canvas-ink: #c9ced6;
+  --fb-canvas-ink-strong: #aeb5c0;
 
   /* Accent (teal) */
   --fb-accent: #0f766e;
@@ -42,8 +64,10 @@
   --fb-library-w: 328px;
 
   --fb-ease: cubic-bezier(.2, .8, .2, 1);
+  --fb-ease-out: cubic-bezier(.16, 1, .3, 1);
   --fb-fast: 120ms;
   --fb-medium: 180ms;
+  --fb-slow: 260ms;
 
   /* Derived */
   --fb-accent-gradient: linear-gradient(135deg, var(--fb-accent) 0%, var(--fb-accent-2) 100%);
@@ -52,6 +76,9 @@
   --fb-accent-text: color-mix(in srgb, var(--fb-accent) 88%, #000);
   --fb-accent-ring: color-mix(in srgb, var(--fb-accent) 45%, transparent);
   --fb-danger-soft: color-mix(in srgb, var(--fb-danger) 10%, var(--fb-surface));
+  --fb-success-soft: color-mix(in srgb, var(--fb-success) 12%, var(--fb-surface));
+  --fb-warn-soft: color-mix(in srgb, var(--fb-warn) 12%, var(--fb-surface));
+  --fb-info-soft: color-mix(in srgb, var(--fb-info) 10%, var(--fb-surface));
   --fb-focus: 0 0 0 2px var(--fb-surface), 0 0 0 4px var(--fb-accent-ring);
 
   color-scheme: light;
@@ -99,8 +126,13 @@
   --fb-warn: #fbbf24;
   --fb-on-accent: #071014;
   --fb-shadow-sm: 0 1px 2px rgba(0, 0, 0, .45);
-  --fb-shadow-md: 0 4px 16px rgba(0, 0, 0, .45);
-  --fb-shadow-lg: 0 20px 52px rgba(0, 0, 0, .6);
+  --fb-shadow-md: 0 10px 28px -8px rgba(0, 0, 0, .6), 0 2px 6px -2px rgba(0, 0, 0, .4);
+  --fb-shadow-lg: 0 30px 70px -14px rgba(0, 0, 0, .75), 0 6px 16px -6px rgba(0, 0, 0, .45);
+  --fb-success: #4ade80;
+  --fb-info: #60a5fa;
+  --fb-canvas: #121417;
+  --fb-canvas-ink: #2c3038;
+  --fb-canvas-ink-strong: #3a404a;
   --fb-accent-soft: color-mix(in srgb, var(--fb-accent) 16%, var(--fb-surface));
   --fb-accent-hover: color-mix(in srgb, var(--fb-accent) 85%, #fff);
   --fb-accent-text: var(--fb-accent);
@@ -246,3 +278,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [data-presenting] .excalidraw.excalidraw .layer-ui__wrapper__footer,
 [data-presenting] .excalidraw.excalidraw .disable-zen-mode,
 [data-presenting] .excalidraw.excalidraw .Toast { display: none !important; }
+
+/* ── Engine panels restyled to match Forgeboard's floating panels ─────────── */
+
+.excalidraw.excalidraw .Island {
+  border: 1px solid var(--fb-border);
+  border-radius: var(--fb-radius-lg);
+  box-shadow: var(--fb-shadow-md);
+}
+.excalidraw.excalidraw .App-toolbar { padding: 4px; }
+.excalidraw.excalidraw .App-toolbar .ToolIcon__icon { border-radius: var(--fb-radius-md); }
+.excalidraw.excalidraw .ToolIcon_type_radio:checked + .ToolIcon__icon,
+.excalidraw.excalidraw .ToolIcon__icon[aria-checked="true"] {
+  background: var(--fb-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--fb-accent-ring);
+}
+.excalidraw.excalidraw .ToolIcon_type_radio:checked + .ToolIcon__icon svg { color: var(--fb-accent-text); }
+/* Properties panel: quiet section labels and comfortable spacing. */
+.excalidraw.excalidraw .App-menu__left { padding: 12px; }
+.excalidraw.excalidraw .App-menu__left fieldset legend,
+.excalidraw.excalidraw .App-menu__left h3 {
+  margin-bottom: 6px;
+  color: var(--fb-text-3);
+  font-size: var(--fb-fs-xs);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.excalidraw.excalidraw .App-menu__left .buttonList label,
+.excalidraw.excalidraw .App-menu__left .buttonList button { border-radius: var(--fb-radius-sm); }
+/* Footer zoom and undo groups. */
+.excalidraw.excalidraw .layer-ui__wrapper__footer-left .ToolIcon__icon,
+.excalidraw.excalidraw .zoom-actions,
+.excalidraw.excalidraw .undo-redo-buttons { border-radius: var(--fb-radius-md); }
+.excalidraw.excalidraw .zoom-actions, .excalidraw.excalidraw .undo-redo-buttons { box-shadow: var(--fb-shadow-sm); }
+
+/* With a backdrop pattern the engine's own layers must not paint a background. */
+[data-pattern] .excalidraw.excalidraw,
+[data-pattern] .excalidraw.excalidraw .excalidraw-container { background: transparent; }

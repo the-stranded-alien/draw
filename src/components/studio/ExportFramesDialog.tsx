@@ -3,13 +3,14 @@
 // Options for exporting frames as a PDF or a ZIP of PNGs.
 
 import { useState } from "react";
-import { FileDown } from "lucide-react";
+import { FileDown, FileStack } from "lucide-react";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { exportFrames, exportPages } from "@/lib/frameExport";
 import type { FrameExportOptions } from "@/lib/frameExport";
 import { readPref, writePref } from "@/lib/preferences";
 import { Button, Dialog, Segmented, Switch } from "./ui";
 import styles from "./ExportFramesDialog.module.css";
+import type { Notify } from "./Toasts";
 
 const AUTHOR_KEY = "forgeboard-export-author";
 
@@ -19,7 +20,7 @@ type Props = {
   api: ExcalidrawImperativeAPI | null;
   boardName: string;
   dark: boolean;
-  notify: (message: string) => void;
+  notify: Notify;
 };
 
 /** Mounted only while open, so each opening starts from the board's current frames. */
@@ -46,14 +47,14 @@ function ExportFramesContent({ open, onOpenChange, api, boardName, dark, notify 
       notify(await exportFrames(api, { format, boardName, titleBlock, author, legend, dark: darkPages }));
       onOpenChange(false);
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Export failed.");
+      notify(error instanceof Error ? error.message : "Export failed.", { tone: "error" });
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <Dialog
+    <Dialog icon={<FileStack size={16} />}
       open={open}
       onOpenChange={onOpenChange}
       title="Export frames"

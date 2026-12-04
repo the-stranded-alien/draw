@@ -15,10 +15,11 @@ import type { Provider } from "@/lib/preferences";
 import { equivalentIcon } from "@/lib/providerSwap";
 import { Dialog, Menu, MenuItem, MenuLabel, Segmented } from "./ui";
 import styles from "./IconActions.module.css";
+import type { Notify } from "./Toasts";
 
 type Anchor = { selection: IconSelection; x: number; top: number; bottom: number };
 
-export function IconActions({ api, fontFamily, notify }: { api: ExcalidrawImperativeAPI; fontFamily: number; notify: (message: string) => void }) {
+export function IconActions({ api, fontFamily, notify }: { api: ExcalidrawImperativeAPI; fontFamily: number; notify: Notify }) {
   const [anchor, setAnchor] = useState<Anchor | null>(null);
   const [replacing, setReplacing] = useState<IconSelection | null>(null);
   const key = useRef("");
@@ -58,7 +59,7 @@ export function IconActions({ api, fontFamily, notify }: { api: ExcalidrawImpera
       await replaceIcon(api, target, icon);
       notify(`Replaced with ${icon.name}.`);
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't replace this icon.");
+      notify(error instanceof Error ? error.message : "Couldn't replace this icon.", { tone: "error" });
     }
   }
 
@@ -114,7 +115,7 @@ function ReplaceDialog({ selection, onClose, onPick }: { selection: IconSelectio
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchIcons(CLOUD_ICONS[provider], query).slice(0, 60), [provider, query]);
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()} title="Replace icon" description={`Pick the icon to show instead of ${selection.icon.name}.`} width={520}>
+    <Dialog open onOpenChange={(open) => !open && onClose()} icon={<Replace size={16} />} title="Replace icon" description={`Pick the icon to show instead of ${selection.icon.name}.`} width={520}>
       <div className={styles.replaceControls}>
         <input
           className={styles.search}

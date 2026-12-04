@@ -35,40 +35,48 @@
 .menu {
   z-index: 70; /* above dialogs (61), so menus inside dialogs work */ min-width: 220px; padding: 4px; max-height: min(var(--radix-dropdown-menu-content-available-height, 80vh), 520px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--fb-surface); color: var(--fb-text);
-  border: 1px solid var(--fb-border); border-radius: var(--fb-radius-md);
+  border: 1px solid var(--fb-border); border-radius: var(--fb-radius-lg);
   box-shadow: var(--fb-shadow-lg);
-  font-family: var(--fb-font); font-size: 13px;
-  animation: pop 120ms ease-out;
+  font-family: var(--fb-font); font-size: var(--fb-fs-md);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  animation: pop var(--fb-medium) var(--fb-ease-out);
 }
 .menuItem {
-  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px;
-  border-radius: var(--fb-radius-sm); outline: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px 0 8px;
+  border-radius: var(--fb-radius-md); outline: none; cursor: pointer; user-select: none;
+  transition: background-color 80ms;
 }
 .menuItem[data-highlighted] { background: var(--fb-accent-soft); color: var(--fb-text); }
 .menuItem[data-highlighted] .menuIcon { color: var(--fb-accent-text); }
 .menuItem[data-disabled] { opacity: .45; pointer-events: none; }
 .menuIcon { width: 16px; display: grid; place-items: center; color: var(--fb-text-3); }
 .menuLabel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.menuShortcut { color: var(--fb-text-3); font: 11px var(--fb-mono); }
+.menuShortcut { padding: 1px 5px; color: var(--fb-text-3); background: var(--fb-surface-2); border: 1px solid var(--fb-border); border-radius: 4px; font: 10.5px var(--fb-mono); }
 .menuDanger { color: var(--fb-danger); }
 .menuDanger .menuIcon { color: var(--fb-danger); }
-.menuSectionLabel { padding: 8px 8px 4px; color: var(--fb-text-3); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.menuSectionLabel { padding: 8px 10px 4px; color: var(--fb-text-3); font-size: var(--fb-fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .menuSeparator { height: 1px; margin: 4px -4px; background: var(--fb-border); }
 
 /* Dialogs */
-.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(8, 10, 16, .45); backdrop-filter: blur(3px); animation: fade 150ms ease-out; }
+.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(8, 10, 16, .42); backdrop-filter: blur(4px) saturate(.9); animation: fade var(--fb-medium) ease-out; }
 .dialog {
   position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%);
   max-height: min(720px, calc(100vh - 48px)); display: flex; flex-direction: column;
   background: var(--fb-surface); color: var(--fb-text);
-  border: 1px solid var(--fb-border); border-radius: var(--fb-radius-lg); box-shadow: var(--fb-shadow-lg);
-  font-family: var(--fb-font); animation: dialog-in 160ms ease-out;
+  border: 1px solid var(--fb-border); border-radius: calc(var(--fb-radius-lg) + 2px); box-shadow: var(--fb-shadow-lg);
+  font-family: var(--fb-font); animation: dialog-in var(--fb-slow) var(--fb-ease-out);
 }
-.dialogHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 18px 12px 20px; }
-.dialogTitle { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.dialogHeader { display: flex; align-items: flex-start; gap: 12px; padding: 18px 16px 14px 20px; }
+.dialogHeading { flex: 1; min-width: 0; }
+.dialogIcon {
+  flex: none; width: 32px; height: 32px; display: grid; place-items: center; margin-top: -2px;
+  color: var(--fb-accent-text); background: var(--fb-accent-soft); border-radius: var(--fb-radius-md);
+}
+.dialogIcon[data-tone="danger"] { color: var(--fb-danger); background: var(--fb-danger-soft); }
+.dialogTitle { margin: 0; font-size: var(--fb-fs-xl); font-weight: 700; letter-spacing: -.02em; }
 .dialogDescription { margin: 4px 0 0; color: var(--fb-text-3); font-size: 13px; line-height: 1.5; }
 .dialogBody { min-height: 0; overflow: auto; padding: 4px 20px 20px; }
-.dialogFooter { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--fb-border); }
+.dialogFooter { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 14px; background: var(--fb-surface-2); border-top: 1px solid var(--fb-border); border-radius: 0 0 calc(var(--fb-radius-lg) + 2px) calc(var(--fb-radius-lg) + 2px); }
 .confirmText { margin: 0; color: var(--fb-text-2); line-height: 1.55; }
 
 /* Segmented control */
@@ -96,6 +104,6 @@
 .switch[aria-checked="true"] { background: var(--fb-accent-gradient); }
 .switch[aria-checked="true"] span { transform: translateX(16px); }
 
-@keyframes pop { from { opacity: 0; transform: translateY(-2px) scale(.98); } }
-@keyframes dialog-in { from { opacity: 0; transform: translate(-50%, -48%) scale(.98); } }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@keyframes dialog-in { from { opacity: 0; transform: translate(-50%, -47%) scale(.97); } }
 @keyframes fade { from { opacity: 0; } }
