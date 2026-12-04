@@ -9,7 +9,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
-  addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml, importDrawio, importInfrastructure, importPlantUml, shapesToSkeleton,
+  addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml, importDrawio, importInfrastructureWithSummary, importPlantUml, shapesToSceneData, shapesToSkeleton,
 } from "@/lib/diagramFormats";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 import EngineeringPanel from "@/components/EngineeringPanel";
@@ -211,19 +211,31 @@ function TopBar({
     try {
       const text = await file.text();
       const extension = file.name.toLowerCase().split(".").pop();
+      let importMessage = "Diagram imported";
       if (extension === "drawio" || extension === "xml" || text.trimStart().startsWith("<mxfile")) {
-        addSkeletonToScene(api, shapesToSkeleton(await importDrawio(text)));
+        const imported = shapesToSceneData(await importDrawio(text));
+        addSkeletonToScene(api, imported.skeleton, imported.files);
+        importMessage = "Imported common diagrams.net shapes and connectors. Group hierarchy and advanced styling may be simplified.";
+        if (/image=(?:https?:|\/\/)/i.test(text)) importMessage += " External image URLs are not fetched.";
       } else if (["tf", "yaml", "yml", "template"].includes(extension ?? "")) {
-        addSkeletonToScene(api, shapesToSkeleton(importInfrastructure(text, extension ?? "")));
+        const result = importInfrastructureWithSummary(text, extension ?? "");
+        if (!result.resourceCount) throw new Error(`${result.sourceType} import found no supported resources.`);
+        addSkeletonToScene(api, shapesToSkeleton(result.shapes));
+        importMessage = `Imported ${result.resourceCount} ${result.sourceType} resources. ${result.notes.join("; ")}.`;
       } else if (["puml", "plantuml"].includes(extension ?? "") || /^@startuml/i.test(text.trim())) {
         addSkeletonToScene(api, shapesToSkeleton(importPlantUml(text)));
+        importMessage = "Imported common PlantUML components and relationships. Layout directives and advanced syntax may be simplified.";
       } else if (["mmd", "mermaid"].includes(extension ?? "") || /^(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram)/m.test(text.trim())) {
         const parsed = await parseMermaidToExcalidraw(text);
         addSkeletonToScene(api, parsed.elements as never[], parsed.files);
+        importMessage = "Imported an editable Mermaid diagram. Some styles and advanced Mermaid features may be simplified.";
       } else {
         const payload = JSON.parse(text);
         if (payload && typeof payload === "object" && "Resources" in payload) {
-          addSkeletonToScene(api, shapesToSkeleton(importInfrastructure(text, "json")));
+          const result = importInfrastructureWithSummary(text, "json");
+          if (!result.resourceCount) throw new Error("CloudFormation import found no supported resources.");
+          addSkeletonToScene(api, shapesToSkeleton(result.shapes));
+          importMessage = `Imported ${result.resourceCount} CloudFormation resources. ${result.notes.join("; ")}.`;
         } else {
           const restored = restore(payload, api.getAppState(), api.getSceneElements());
           api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
@@ -231,7 +243,7 @@ function TopBar({
           api.scrollToContent(restored.elements, { fitToContent: true });
         }
       }
-      api.setToast({ message: "Diagram imported", duration: 2000 });
+      api.setToast({ message: importMessage, duration: importMessage === "Diagram imported" ? 2000 : 6000 });
     } catch (error) {
       api.setToast({ message: error instanceof Error ? error.message : "Could not import this diagram file", duration: 3000 });
     }

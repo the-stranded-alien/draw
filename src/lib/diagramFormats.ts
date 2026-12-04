@@ -1,9 +1,10 @@
-import type { ExcalidrawElement, ExcalidrawImageElement } from "@excalidraw/excalidraw/element/types";
+import type { ExcalidrawElement, ExcalidrawImageElement, FileId } from "@excalidraw/excalidraw/element/types";
 import type { BinaryFiles } from "@excalidraw/excalidraw/types";
 import { convertToExcalidrawElements, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { load as loadYaml } from "js-yaml";
+import { nanoid } from "nanoid";
 
 type ElementWithText = ExcalidrawElement & {
   text?: string;
@@ -27,6 +28,8 @@ export type ImportShape = {
   stroke?: string;
   points?: [number, number][];
   endArrowhead?: "arrow" | "triangle" | "bar" | null;
+  imageData?: string;
+  imageMimeType?: string;
 };
 
 export function shapesToSkeleton(shapes: ImportShape[]): ExcalidrawElementSkeleton[] {
@@ -58,6 +61,27 @@ export function shapesToSkeleton(shapes: ImportShape[]): ExcalidrawElementSkelet
   }) as ExcalidrawElementSkeleton[];
 }
 
+export function shapesToSceneData(shapes: ImportShape[]): { skeleton: ExcalidrawElementSkeleton[]; files: BinaryFiles } {
+  const skeleton: ExcalidrawElementSkeleton[] = [];
+  const files: BinaryFiles = {};
+  for (const shape of shapes) {
+    if (!shape.imageData || !shape.imageMimeType) {
+      skeleton.push(...shapesToSkeleton([shape]));
+      continue;
+    }
+    const fileId = nanoid() as FileId;
+    files[fileId] = {
+      id: fileId,
+      mimeType: shape.imageMimeType as never,
+      dataURL: shape.imageData as never,
+      created: Date.now(),
+    };
+    skeleton.push({ type: "image", x: shape.x, y: shape.y, width: shape.width ?? 140, height: shape.height ?? 70, fileId });
+    if (shape.text) skeleton.push({ type: "text", x: shape.x, y: shape.y + (shape.height ?? 70) + 4, text: shape.text, fontSize: 14 });
+  }
+  return { skeleton, files };
+}
+
 const safeColor = (value: string | null, fallback: string) =>
   value && /^#[\da-f]{3,8}$/i.test(value) ? value : fallback;
 
@@ -70,6 +94,20 @@ function escapeXml(value: string): string {
   return value.replace(/[<>&"']/g, (character) => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;",
   })[character]!);
+}
+
+function decodeEmbeddedImage(style: string): { dataURL: string; mimeType: string } | null {
+  const value = style.match(/(?:^|;)image=(data:[\s\S]+?)(?=;[a-z][\w-]*=|$)/i)?.[1];
+  if (!value) return null;
+  const comma = value.indexOf(",");
+  if (comma < 0) return null;
+  const header = value.slice(0, comma);
+  const payload = value.slice(comma + 1);
+  const mimeType = header.slice(5).split(";")[0];
+  if (!mimeType.startsWith("image/")) return null;
+  if (/;base64/i.test(header)) return { dataURL: value, mimeType };
+  const binary = payload.replace(/%([\da-f]{2})/gi, (_match, hex: string) => String.fromCharCode(parseInt(hex, 16)));
+  return { dataURL: `data:${mimeType};base64,${btoa(binary)}`, mimeType };
 }
 
 function cellText(cell: Element): string {
@@ -120,12 +158,14 @@ export async function importDrawio(text: string): Promise<ImportShape[]> {
     vertices.set(id, { x, y, w: width, h: height });
     const style = cell.getAttribute("style") ?? "";
     const shapeStyle = style.match(/(?:^|;)shape=([^;]+)/)?.[1] ?? "rectangle";
+    const embeddedImage = shapeStyle === "image" ? decodeEmbeddedImage(style) : null;
     const type = /ellipse|circle/.test(shapeStyle) ? "ellipse" : /rhombus|hexagon/.test(shapeStyle) ? "diamond" : "rectangle";
     const value = cellText(cell);
     shapes.push({
       type, x, y, width, height, text: value,
       fill: safeColor(style.match(/(?:^|;)fillColor=([^;]+)/)?.[1] ?? null, "#ffffff"),
       stroke: safeColor(style.match(/(?:^|;)strokeColor=([^;]+)/)?.[1] ?? null, "#495057"),
+      ...(embeddedImage ? { imageData: embeddedImage.dataURL, imageMimeType: embeddedImage.mimeType } : {}),
     });
   }
 
@@ -463,6 +503,44 @@ export function importInfrastructure(source: string, extension: string): ImportS
     }
   }
   return graphShapes(nodes, edges);
+}
+
+export type InfrastructureImportSummary = {
+  shapes: ImportShape[];
+  resourceCount: number;
+  sourceType: "Terraform" | "CloudFormation" | "Kubernetes" | "Infrastructure file";
+  notes: string[];
+};
+
+export function importInfrastructureWithSummary(source: string, extension: string): InfrastructureImportSummary {
+  const shapes = importInfrastructure(source, extension);
+  const ext = extension.toLowerCase();
+  const isTerraform = ext === "tf" || /resource\s+"aws_[\w]+"/i.test(source);
+  const isJsonCloudFormation = (() => {
+    try { return Boolean(JSON.parse(source)?.Resources); } catch { return false; }
+  })();
+  const isCloudFormation = isJsonCloudFormation || /(?:^|\n)Resources:\s*\n/.test(source);
+  const isKubernetes = !isCloudFormation && /(?:^|\n)kind:\s*[\w-]+/.test(source);
+  const sourceType = isTerraform ? "Terraform" : isCloudFormation ? "CloudFormation" : isKubernetes ? "Kubernetes" : "Infrastructure file";
+  const resourceCount = shapes.filter((shape) => shape.type !== "arrow" && shape.type !== "line").length;
+  const notes: string[] = [];
+
+  if (!resourceCount) notes.push("No supported resource declarations were found.");
+  if (isTerraform) {
+    const omittedBlocks = [...source.matchAll(/^\s*(?:data|module|variable|output)\s+"[^"]+"(?:\s+"[^"]+")?/gm)].length;
+    if (omittedBlocks) notes.push(`${omittedBlocks} data, module, variable, or output block${omittedBlocks === 1 ? "" : "s"} omitted`);
+    if (/\b(?:count|for_each|dynamic)\s*=/.test(source)) notes.push("Terraform expressions and dynamic instances are not evaluated");
+    notes.push("Resource properties are not expanded; dependency references become connectors");
+  } else if (isCloudFormation) {
+    if (/Fn::(?:Sub|Join|If|ImportValue|Select|Transform)|!Sub\b|!Join\b/.test(source)) notes.push("CloudFormation intrinsic expressions are not evaluated");
+    notes.push("Resource properties are summarized as labels; Ref, GetAtt, and DependsOn links become connectors");
+  } else if (isKubernetes) {
+    notes.push("Workload specs and policies are omitted; common Service selectors and named references become connectors");
+  } else {
+    notes.push("Only recognized resource names, types, and relationships are represented");
+  }
+
+  return { shapes, resourceCount, sourceType, notes };
 }
 
 export function downloadTextFile(name: string, contents: string, mimeType: string): void {

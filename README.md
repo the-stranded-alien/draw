@@ -16,7 +16,7 @@ Open **Tools** to search AWS symbols, switch between all/favorite/recent icons, 
 ## Working with diagrams
 
 - Boards autosave to IndexedDB in this browser, with a localStorage fallback and periodic recovery snapshots. Export a workspace JSON backup to move boards and recovery points; importing adds boards as new local copies and merges AWS favorites/recent items.
-- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Conversion preserves common shapes and relationships; unsupported constructs are not represented.
+- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Embedded diagrams.net images are retained. Infrastructure imports report recognized resource counts and note simplified or omitted constructs; unsupported properties are not represented.
 - Export editable `.excalidraw`, diagrams.net XML, Mermaid flowcharts, PlantUML component diagrams, PNG/SVG, or a self-contained read-only HTML handoff.
 - Use the editor's menu for library management, canvas color, and other built-in tools.
 

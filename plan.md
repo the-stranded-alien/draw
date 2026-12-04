@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 adds portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -30,11 +30,11 @@ Reusable account, region, VPC, availability-zone, public/private subnet, and sec
 
 **Outcome:** Core AWS boundaries are reusable and can wrap selected content; connector conventions and more snippets remain future work.
 
-## 5. Improve format round-tripping and explain conversion limits
+## 5. Improve format round-tripping and explain conversion limits — batch 4 delivered
 
-Strengthen diagrams.net, Excalidraw, Mermaid, and PlantUML import/export so common text, connectors, groups, labels, and layout survive round trips more reliably. Add clear import previews or summaries for unsupported elements, and preserve original source text locally when useful. Keep all conversion in the browser.
+diagrams.net import now restores embedded image assets and the importer reports when group hierarchy or styling may be simplified. Mermaid and PlantUML imports also explain that unsupported syntax or layout directives can be simplified. Continue improving connector geometry, groups, labels, and layout preservation, and consider keeping the original source file alongside a board.
 
-**Outcome:** Engineers can exchange editable diagrams with fewer surprises and understand what may change.
+**Outcome:** Common embedded images survive diagrams.net round trips and import limitations are visible; broader fidelity work remains.
 
 ## 6. Make local projects and backups more dependable — batch 3 delivered
 
@@ -42,11 +42,11 @@ Boards and recovery snapshots can now be exported into a portable workspace JSON
 
 **Outcome:** Users can back up, move, and restore local boards without accounts or remote storage.
 
-## 7. Strengthen local infrastructure-file views
+## 7. Strengthen local infrastructure-file views — batch 4 delivered
 
-Expand browser-side previews for Terraform, CloudFormation, and Kubernetes manifests. Show which constructs were recognized, map common resources to the bundled AWS symbols, and report unsupported or ambiguous constructs before creating a diagram. Never upload source files.
+Terraform, CloudFormation, and Kubernetes imports now report the recognized resource count and describe key omissions such as unevaluated Terraform expressions, CloudFormation intrinsic functions, or Kubernetes workload specs and policies. Common AWS resource types receive readable service labels. Continue expanding AWS resource mappings and add a reviewable preview before insertion. Files remain local.
 
-**Outcome:** Infrastructure files become useful diagram starting points while their interpretation remains transparent and local.
+**Outcome:** Infrastructure imports explain their recognized scope and limits; richer AWS symbol mapping and previews remain.
 
 ## 8. Make architecture review more useful and explainable
 
@@ -68,4 +68,4 @@ Once AWS completeness and workflows are strong, add license-reviewed Azure and G
 
 ## Delivery order
 
-Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **6** now includes portable backups. Next improve format interoperability in **5** and infrastructure-file views in **7**, then continue review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
+Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **6** adds portable backups; **5** and **7** now provide initial conversion feedback and image round trips. Next improve diagram fidelity and infrastructure previews, then continue review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
