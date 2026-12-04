@@ -326,6 +326,26 @@ function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
   api.scrollToContent(elements, { fitToContent: true });
 }
 
+function frameSelectedShapes(api: ExcalidrawImperativeAPI, name: string) {
+  const selectedIds = api.getAppState().selectedElementIds;
+  const scene = api.getSceneElements();
+  const selected = scene.filter((element) => selectedIds[element.id]);
+  if (!selected.length) {
+    api.setToast({ message: "Select shapes to place them in a named frame", duration: 2200 });
+    return;
+  }
+  const minX = Math.min(...selected.map((element) => element.x));
+  const minY = Math.min(...selected.map((element) => element.y));
+  const maxX = Math.max(...selected.map((element) => element.x + element.width));
+  const maxY = Math.max(...selected.map((element) => element.y + element.height));
+  const [frame] = convertToExcalidrawElements([{
+    type: "frame", x: minX - 28, y: minY - 56, width: maxX - minX + 56, height: maxY - minY + 84,
+    children: selected.map((element) => element.id), name: name.trim() || "System boundary",
+  }] as ExcalidrawElementSkeleton[], { regenerateIds: true });
+  api.updateScene({ elements: [...scene, frame], captureUpdate: "IMMEDIATELY" });
+  api.scrollToContent([frame, ...selected], { fitToContent: true });
+}
+
 export default function EngineeringPanel({
   api, boards, activeBoardId, saveStatus, theme, libraryItems, initialTab, onClose, onToggleTheme, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
@@ -354,6 +374,7 @@ export default function EngineeringPanel({
   const [aiState, setAiState] = useState("Checking for an on-device model…");
   const [aiPrompt, setAiPrompt] = useState("");
   const [connectorLabel, setConnectorLabel] = useState("");
+  const [frameName, setFrameName] = useState("System boundary");
   const [mermaidDraft, setMermaidDraft] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
 
@@ -621,6 +642,7 @@ export default function EngineeringPanel({
         {tab === "arrange" && <div className="engineering-panel-content">
           <div className="panel-section-heading"><div><h3>Arrange selection</h3><p>Align or evenly space selected canvas elements. Select two or more shapes first.</p></div></div>
           <section className="connector-builder"><div><strong>Connect two shapes</strong><span>Creates an orthogonal arrow between the two selected shapes.</span></div><label><span className="visually-hidden">Connector label</span><input value={connectorLabel} onChange={(event) => setConnectorLabel(event.target.value)} placeholder="Relationship label (optional)" /></label><button className="primary-action" onClick={() => connectSelectedShapes(api, connectorLabel)}><ArrowRight size={14} />Connect selection</button></section>
+          <section className="connector-builder frame-builder"><div><strong>Frame selected shapes</strong><span>Create a named, resizable boundary around a selection.</span></div><label><span className="visually-hidden">Frame name</span><input value={frameName} onChange={(event) => setFrameName(event.target.value)} placeholder="Frame name" /></label><button className="primary-action" onClick={() => frameSelectedShapes(api, frameName)}><Shapes size={14} />Create frame</button></section>
           <div className="arrange-tools">
             <button onClick={() => arrangeSelection(api, "left")}><AlignStartHorizontal size={16} /><span><strong>Align left</strong><small>Match the left edges</small></span></button>
             <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align horizontal centers</strong><small>Match horizontal centers</small></span></button>
