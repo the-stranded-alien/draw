@@ -2,6 +2,18 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.15.0 — 2026-12-05
+
+### Added
+- **Auto-layout** (⌘K → "Auto-layout", or Tidy on a multiple selection): left to right, top to bottom, tree, or grid. It works on the selection, or the whole board outside frames. Groups, labels, and boundaries with their contents move as one, and connected arrows follow. One undoable step. The layout engine (ELK) loads on first use.
+- **Quick connect:** select a rectangle, ellipse, or diamond and click one of the four + handles to add a connected copy on that side.
+- **Contextual toolbar** for selections that aren't cloud icons:
+  - One shape: convert between rectangle, ellipse, and diamond, add a note beside it, or number the flow.
+  - Several items: tidy, wrap in a provider boundary, or save to the library.
+  - A frame: present from here, export frames, or rename.
+- **Numbered steps:** ⌘K → "Add numbered step" drops the next badge, and badges renumber when one is deleted. "Number flow" badges every shape reachable along arrows from the selected one.
+- Present can start from a chosen frame.
+
 ## 0.14.0 — 2026-12-05
 
 ### Added

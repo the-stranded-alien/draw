@@ -1,0 +1,175 @@
+"use client";
+
+// The contextual toolbar for everything but cloud icons (those have IconActions):
+//   one shape:  quick connect handles, convert, add a note, number the flow
+//   several:    tidy (auto-layout), wrap in a boundary, save to the library
+//   one frame:  present from here, export frames, rename
+
+import { useEffect, useRef, useState } from "react";
+import { BookmarkPlus, Circle, Diamond, FileStack, ListOrdered, Play, Plus, Square, SquareDashed, StickyNote, Type, Workflow } from "lucide-react";
+import { newElementWith, sceneCoordsToViewportCoords } from "@excalidraw/excalidraw";
+import type { AppState, ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type { ExcalidrawElement, ExcalidrawFrameElement } from "@excalidraw/excalidraw/element/types";
+import { autoLayout, LAYOUT_MODES, layoutUnits } from "@/lib/autoLayout";
+import type { LayoutMode } from "@/lib/autoLayout";
+import { BOUNDARIES, insertBoundary } from "@/lib/canvas";
+import type { InsertStyle } from "@/lib/canvas";
+import { PROVIDERS } from "@/lib/cloudIcons";
+import { selectedIcon } from "@/lib/iconActions";
+import { addNote, CONNECTABLE, connectCopy, convertShape, SIDES } from "@/lib/quickConnect";
+import type { Side } from "@/lib/quickConnect";
+import { numberFlow } from "@/lib/steps";
+import { Menu, MenuItem, MenuLabel } from "./ui";
+import styles from "./IconActions.module.css";
+import own from "./SelectionActions.module.css";
+import type { Notify, ToastAction } from "./Toasts";
+
+type Kind =
+  | { kind: "shape"; element: ExcalidrawElement }
+  | { kind: "multiple"; count: number }
+  | { kind: "frame"; frame: ExcalidrawFrameElement };
+type Anchor = Kind & { left: number; top: number; bottom: number; right: number; x: number };
+
+function classify(elements: readonly ExcalidrawElement[], appState: AppState): Kind | null {
+  const selected = elements.filter((element) => appState.selectedElementIds[element.id] && !element.isDeleted);
+  if (!selected.length || selectedIcon(elements, appState)) return null;
+  const core = selected.filter((element) => !(element.type === "text" && element.containerId));
+  if (core.length === 1 && core[0].type === "frame") return { kind: "frame", frame: core[0] as ExcalidrawFrameElement };
+  if (core.length === 1 && CONNECTABLE.has(core[0].type) && !core[0].groupIds.length) return { kind: "shape", element: core[0] };
+  const units = layoutUnits(selected).units.length;
+  return units >= 2 ? { kind: "multiple", count: units } : null;
+}
+
+export function SelectionActions({ api, insertStyle, notify, undoAction, onPresent, onExportFrames, onSaveSelection }: {
+  api: ExcalidrawImperativeAPI;
+  insertStyle: InsertStyle;
+  notify: Notify;
+  undoAction: ToastAction;
+  onPresent: (frameId?: string) => void;
+  onExportFrames: () => void;
+  onSaveSelection: () => void;
+}) {
+  const [anchor, setAnchor] = useState<Anchor | null>(null);
+  const [renaming, setRenaming] = useState(false);
+  const key = useRef("");
+
+  useEffect(() => api.onChange((elements, appState) => {
+    const busy = appState.selectedElementsAreBeingDragged || appState.isResizing || appState.isRotating
+      || appState.editingTextElement || appState.newElement || appState.activeTool.type !== "selection" || appState.viewModeEnabled;
+    const kind = busy ? null : classify(elements, appState);
+    if (!kind) {
+      if (key.current) { key.current = ""; setAnchor(null); setRenaming(false); }
+      return;
+    }
+    const parts = elements.filter((element) => appState.selectedElementIds[element.id] && !element.isDeleted);
+    const minX = Math.min(...parts.map((part) => part.x));
+    const maxX = Math.max(...parts.map((part) => part.x + part.width));
+    const minY = Math.min(...parts.map((part) => part.y));
+    const maxY = Math.max(...parts.map((part) => part.y + part.height));
+    const topLeft = sceneCoordsToViewportCoords({ sceneX: minX, sceneY: minY }, appState);
+    const bottomRight = sceneCoordsToViewportCoords({ sceneX: maxX, sceneY: maxY }, appState);
+    const next = `${kind.kind}:${parts.map((part) => `${part.id}.${part.version}`).join(",")}:${Math.round(topLeft.x)}:${Math.round(topLeft.y)}:${Math.round(bottomRight.x)}:${Math.round(bottomRight.y)}`;
+    if (next === key.current) return;
+    if (!key.current.startsWith(`${kind.kind}:`)) setRenaming(false);
+    key.current = next;
+    setAnchor({ ...kind, left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y, x: (topLeft.x + bottomRight.x) / 2 });
+  }), [api]);
+
+  if (!anchor) return null;
+  const above = anchor.top - 70 > 64;
+  // Keep the bar inside the window; it is centered on `left`.
+  const half = anchor.kind === "frame" ? 190 : anchor.kind === "multiple" ? 120 : 180;
+  const clampedX = Math.min(Math.max(anchor.x, half + 8), (typeof window === "undefined" ? 1e6 : window.innerWidth) - half - 8);
+  const barStyle = { left: clampedX, top: above ? anchor.top - (anchor.kind === "shape" ? 40 : 14) : anchor.bottom + (anchor.kind === "shape" ? 40 : 14) };
+
+  const tidy = async (mode: LayoutMode) => {
+    try {
+      const count = await autoLayout(api, mode, "selection");
+      notify(count ? `Tidied ${count} items (${LAYOUT_MODES.find((entry) => entry.value === mode)?.label.toLowerCase()}).` : "Select at least two items to tidy.", count ? { tone: "success", action: undoAction } : {});
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Couldn't tidy the selection.", { tone: "error" });
+    }
+  };
+
+  const handle = (side: Side) => {
+    const offset = 22;
+    const midX = (anchor.left + anchor.right) / 2;
+    const midY = (anchor.top + anchor.bottom) / 2;
+    const position = side === "up" ? { left: midX, top: anchor.top - offset } : side === "down" ? { left: midX, top: anchor.bottom + offset }
+      : side === "left" ? { left: anchor.left - offset, top: midY } : { left: anchor.right + offset, top: midY };
+    return (
+      <button key={side} type="button" className={own.handle} style={position} aria-label={`Add a connected shape ${side === "up" ? "above" : side === "down" ? "below" : `to the ${side}`}`}
+        title="Add a connected shape" onPointerDown={(event) => event.stopPropagation()}
+        onClick={() => anchor.kind === "shape" && connectCopy(api, anchor.element, side, insertStyle)}>
+        <Plus size={12} strokeWidth={2.5} />
+      </button>
+    );
+  };
+
+  return (
+    <>
+      {anchor.kind === "shape" && SIDES.map(handle)}
+      <div className={styles.bar} role="toolbar" aria-label="Selection actions" style={barStyle} data-placement={above ? "above" : "below"} onPointerDown={(event) => event.stopPropagation()}>
+        {anchor.kind === "shape" && (
+          <>
+            {([["rectangle", Square, "Rectangle"], ["ellipse", Circle, "Ellipse"], ["diamond", Diamond, "Diamond"]] as const).map(([type, Icon, label]) => (
+              <button key={type} type="button" className={styles.action} aria-pressed={anchor.element.type === type} title={`Convert to ${label.toLowerCase()}`} aria-label={`Convert to ${label.toLowerCase()}`}
+                onClick={() => convertShape(api, anchor.element, type)}><Icon size={14} /></button>
+            ))}
+            <span className={styles.divider} aria-hidden />
+            <button type="button" className={styles.action} onClick={() => addNote(api, anchor.element, insertStyle)} title="Add a note beside this shape"><StickyNote size={14} /><span>Note</span></button>
+            <button type="button" className={styles.action} title="Number every shape reachable from here along arrows"
+              onClick={() => { const count = numberFlow(api, anchor.element, insertStyle); notify(`Numbered ${count} step${count === 1 ? "" : "s"} from here.`, { action: undoAction }); }}>
+              <ListOrdered size={14} /><span>Number flow</span>
+            </button>
+          </>
+        )}
+        {anchor.kind === "multiple" && (
+          <>
+            <Menu align="start" width={200} trigger={<button type="button" className={styles.action} title="Auto-layout the selection"><Workflow size={14} /><span>Tidy</span></button>}>
+              <MenuLabel>Auto-layout {anchor.count} items</MenuLabel>
+              {LAYOUT_MODES.map((mode) => <MenuItem key={mode.value} onSelect={() => void tidy(mode.value)}>{mode.label}</MenuItem>)}
+            </Menu>
+            <Menu align="start" width={240} trigger={<button type="button" className={styles.action} title="Draw a boundary around the selection"><SquareDashed size={14} /><span>Wrap</span></button>}>
+              {PROVIDERS.map((provider) => (
+                <div key={provider.id}>
+                  <MenuLabel>{provider.label}</MenuLabel>
+                  {BOUNDARIES.filter((preset) => preset.provider === provider.id).map((preset) => (
+                    <MenuItem key={preset.id} onSelect={() => insertBoundary(api, preset, insertStyle)}>{preset.name}</MenuItem>
+                  ))}
+                </div>
+              ))}
+            </Menu>
+            <span className={styles.divider} aria-hidden />
+            <button type="button" className={styles.action} onClick={onSaveSelection} title="Save the selection to your library"><BookmarkPlus size={14} /><span>Save</span></button>
+          </>
+        )}
+        {anchor.kind === "frame" && (renaming ? (
+          <input
+            className={own.rename}
+            autoFocus
+            defaultValue={anchor.frame.name ?? ""}
+            aria-label="Frame name"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setRenaming(false);
+              if (event.key === "Enter") event.currentTarget.blur();
+            }}
+            onBlur={(event) => {
+              const name = event.target.value.trim();
+              if (name && name !== anchor.frame.name) {
+                api.updateScene({ elements: api.getSceneElements().map((element) => (element.id === anchor.frame.id ? newElementWith(anchor.frame, { name }) : element)), captureUpdate: "IMMEDIATELY" });
+              }
+              setRenaming(false);
+            }}
+          />
+        ) : (
+          <>
+            <button type="button" className={styles.action} onClick={() => onPresent(anchor.frame.id)} title="Present, starting at this frame"><Play size={14} /><span>Present from here</span></button>
+            <button type="button" className={styles.action} onClick={onExportFrames} title="Export frames as PDF or ZIP"><FileStack size={14} /><span>Export</span></button>
+            <button type="button" className={styles.action} onClick={() => setRenaming(true)} title="Rename this frame"><Type size={14} /><span>Rename</span></button>
+          </>
+        ))}
+      </div>
+    </>
+  );
+}

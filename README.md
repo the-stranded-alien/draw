@@ -16,6 +16,9 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Boards:** the board gallery (board menu → All boards) shows thumbnails with search, sort, tags, and "New from template". Boards autosave to IndexedDB with a localStorage fallback.
 - **Version history:** automatic versions every few minutes plus named versions you save; preview and restore any of them (restoring keeps the current board as a version).
 - **Saved library:** save any selection, then rename, file into folders, reorder, and export or import it as a `.forgeboard-library` file (Shapes → Manage).
+- **Auto-layout** (⌘K → "Auto-layout", or Tidy on a selection): left to right, top to bottom, tree, or grid, keeping groups and boundaries together. One undoable step.
+- **Quick connect and the selection toolbar:** select a shape for + handles that add a connected shape, plus convert, note, and number-the-flow actions. Several items get Tidy, Wrap, and Save; a frame gets Present from here, Export, and Rename.
+- **Numbered steps** (⌘K → "Add numbered step"): badges renumber when one is removed.
 - **Icon toolbar:** select a cloud icon to replace it, show or hide its label, resize it (S/M/L), or switch to its equivalent on another cloud.
 - **Restyle a board** (View → Apply … style to this board): brings existing shapes, text, and arrows in line with the current Precise or Sketch style, in one undoable step.
 - **Present** (More → Present, or ⌘K): steps through frames full screen in reading order. Arrow keys, Space, Home/End navigate, L toggles the laser pointer, and Esc exits.

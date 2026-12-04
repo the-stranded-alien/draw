@@ -52,6 +52,10 @@ The browser-side format converters include these MIT-licensed packages and their
 
 These packages are distributed under the MIT License reproduced above. Their upstream license files are included with the corresponding npm packages.
 
+## ELK (auto-layout)
+
+Auto-layout uses `elkjs` (Eclipse Layout Kernel compiled to JavaScript), Copyright (c) Kiel University and others, distributed under the Eclipse Public License 2.0 (https://www.eclipse.org/legal/epl-2.0/). It is used unmodified, and its source is available at https://github.com/kieler/elkjs.
+
 ## Kubernetes icons
 
 The SVGs in `public/icon-packs/kubernetes/` are copied unmodified from the Kubernetes community icon set ([github.com/kubernetes/community/tree/master/icons](https://github.com/kubernetes/community/tree/master/icons)). They are licensed under a choice of Apache-2.0 or CC-BY-4.0; Forgeboard uses them under CC-BY-4.0, with attribution to the Kubernetes authors. The Kubernetes logo is a registered trademark of The Linux Foundation, and its use as a trademark is subject to the Linux Foundation's trademark usage guidelines.

@@ -37,6 +37,7 @@ src/
     SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
     TemplateGallery.tsx full template browser; library/templateEntries.ts merges every template source
     ToolPanels.tsx      floating Architecture review and on-device AI panels
+    IconActions.tsx     toolbar for a selected cloud icon; SelectionActions.tsx for shapes, multiple items, and frames
     EmptyState.tsx      non-blocking empty-board card
     ui.tsx              Button, IconButton, Menu, Dialog, Segmented (Radix-based)
     *.module.css        component styles; use the --fb-* tokens only
@@ -51,6 +52,8 @@ src/
     cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching
     stylePresets.ts     shape, provider, and connector style presets
     libraryCatalog.ts   sections and names for bundled shapes
+    autoLayout.ts       ELK layouts (lazy import); layoutUnits.ts groups elements into units; connectors.ts arrow geometry
+    quickConnect.ts, steps.ts  quick connect, convert, notes; numbered step badges
     review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts
 ```
 

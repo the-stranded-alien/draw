@@ -312,3 +312,18 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByRole("status").getByText("Inserted a legend with 2 entries.")).toBeVisible();
   });
 });
+
+test("quick connect adds a connected shape and tidy lays out the selection", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.getByRole("tab", { name: "Shapes" }).click();
+  await page.locator('button[title^="Process:"]').click();
+  await page.getByRole("button", { name: "Add a connected shape to the right" }).click();
+  await page.getByRole("button", { name: "Convert to diamond" }).click();
+  await page.getByRole("button", { name: "Add a connected shape below" }).click();
+  await page.mouse.click(1000, 700);
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.getByRole("toolbar", { name: "Selection actions" }).getByRole("button", { name: "Tidy" }).click();
+  await page.getByRole("menuitem", { name: "Top to bottom" }).click();
+  await expect(page.getByText(/Tidied 3 items/).first()).toBeVisible();
+});

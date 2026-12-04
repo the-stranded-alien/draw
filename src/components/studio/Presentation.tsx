@@ -11,12 +11,12 @@ import styles from "./Presentation.module.css";
 
 type Slide = { target: ExcalidrawElement | null; title: string };
 
-export function Presentation({ api, boardName, onExit }: { api: ExcalidrawImperativeAPI; boardName: string; onExit: () => void }) {
+export function Presentation({ api, boardName, onExit, startFrameId }: { api: ExcalidrawImperativeAPI; boardName: string; onExit: () => void; startFrameId?: string }) {
   const [slides] = useState<Slide[]>(() => {
     const frames = orderedFrames(api.getSceneElements());
     return frames.length ? frames.map((frame, index) => ({ target: frame, title: frameTitle(frame, index) })) : [{ target: null, title: boardName }];
   });
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.max(0, slides.findIndex((slide) => slide.target?.id === startFrameId)));
   const [laser, setLaser] = useState(false);
   const [idle, setIdle] = useState(false);
   const saved = useRef<Pick<AppState, "scrollX" | "scrollY" | "zoom" | "viewModeEnabled" | "zenModeEnabled" | "frameRendering"> | null>(null);

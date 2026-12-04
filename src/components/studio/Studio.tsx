@@ -26,6 +26,10 @@ import { useCommands } from "./commands";
 import { IconActions } from "./IconActions";
 import { ManageLibraryDialog } from "./ManageLibraryDialog";
 import { BoardGallery } from "./BoardGallery";
+import { SelectionActions } from "./SelectionActions";
+import { autoLayout, LAYOUT_MODES } from "@/lib/autoLayout";
+import type { LayoutMode } from "@/lib/autoLayout";
+import { addStepBadge, badges, renumberSteps } from "@/lib/steps";
 import { TemplateGallery } from "./TemplateGallery";
 import { templateBoardName } from "./library/templateEntries";
 import type { TemplateEntry } from "./library/templateEntries";
@@ -171,14 +175,41 @@ export default function Studio() {
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons.", { tone: "error" }); }
   }, [notify, undoAction]);
 
-  const present = useCallback(() => {
+  const [presentFrom, setPresentFrom] = useState<string | undefined>();
+  const present = useCallback((frameId?: string) => {
     if (!apiRef.current?.getSceneElements().some((element) => !element.isDeleted)) {
       notify("This board is empty. Add something before presenting.");
       return;
     }
     setPanel(null);
+    setPresentFrom(frameId);
     setPresenting(true);
   }, [notify]);
+
+  const tidyBoard = useCallback(async (mode: LayoutMode) => {
+    const editor = apiRef.current;
+    if (!editor) return;
+    const busy = notify("Tidying the board…", { tone: "busy" });
+    try {
+      const selection = Object.values(editor.getAppState().selectedElementIds).filter(Boolean).length > 1;
+      const count = await autoLayout(editor, mode, selection ? "selection" : "board");
+      notify(count ? `Tidied ${count} items (${LAYOUT_MODES.find((entry) => entry.value === mode)?.label.toLowerCase()}).` : "Nothing to tidy: add at least two items outside frames.",
+        { id: busy, tone: count ? "success" : "info", ...(count ? { action: undoAction } : {}) });
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Couldn't tidy the board.", { id: busy, tone: "error" });
+    }
+  }, [notify, undoAction]);
+
+  // Step badges renumber themselves when one is deleted.
+  useEffect(() => {
+    if (!api) return;
+    let count = badges(api.getSceneElements()).length;
+    return api.onChange((elements) => {
+      const next = badges(elements).length;
+      if (next < count) window.setTimeout(() => renumberSteps(api, insertStyle.fontFamily, "EVENTUALLY"), 0);
+      count = next;
+    });
+  }, [api, insertStyle.fontFamily]);
 
   const addLegend = useCallback(async () => {
     const editor = apiRef.current;
@@ -286,8 +317,11 @@ export default function Studio() {
     onOpenHistory: () => setHistoryOpen(true),
     onOpenGallery: () => setGalleryOpen(true),
     onOpenTemplates: () => setTemplatesOpen(true),
-    onPresent: present,
+    onPresent: () => present(),
     onInsertLegend: () => void addLegend(),
+    onTidy: (mode) => void tidyBoard(mode),
+    onAddStep: () => { if (apiRef.current) addStepBadge(apiRef.current, insertStyle); },
+    onRenumberSteps: () => { if (apiRef.current && !renumberSteps(apiRef.current, insertStyle.fontFamily)) notify("Steps are already numbered in order."); },
     onExportFrames: () => setExportFramesOpen(true),
   });
 
@@ -323,7 +357,7 @@ export default function Studio() {
         onDuplicateBoard={(id) => void boards.duplicate(id)}
         onOpenHistory={() => setHistoryOpen(true)}
         onOpenGallery={() => setGalleryOpen(true)}
-        onPresent={present}
+        onPresent={() => present()}
         onInsertLegend={() => void addLegend()}
         onExportFrames={() => setExportFramesOpen(true)}
         onDeleteBoard={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
@@ -382,12 +416,16 @@ export default function Studio() {
           )}
           {api && <CanvasHud api={api} minimap={settings.showMinimap} onToggleMinimap={() => updateSettings({ showMinimap: !settings.showMinimap })} onFit={() => canvasView.zoom("fit")} />}
           {api && <IconActions api={api} fontFamily={insertStyle.fontFamily} notify={notify} />}
+          {api && !presenting && (
+            <SelectionActions api={api} insertStyle={insertStyle} notify={notify} undoAction={undoAction}
+              onPresent={present} onExportFrames={() => setExportFramesOpen(true)} onSaveSelection={library.saveSelection} />
+          )}
           {api && panel === "review" && <ReviewPanel api={api} sceneVersion={sceneVersion} onClose={() => setPanel(null)} />}
           {api && panel === "ai" && <AIDraftPanel api={api} onClose={() => setPanel(null)} />}
         </main>
       </div>
 
-      {api && presenting && <Presentation api={api} boardName={activeBoardName} onExit={() => setPresenting(false)} />}
+      {api && presenting && <Presentation api={api} boardName={activeBoardName} startFrameId={presentFrom} onExit={() => setPresenting(false)} />}
       <ExportFramesDialog open={exportFramesOpen} onOpenChange={setExportFramesOpen} api={api} boardName={activeBoardName} dark={base === "dark"} notify={notify} />
       <VersionHistoryDialog
         open={historyOpen}

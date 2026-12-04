@@ -7,8 +7,10 @@ import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowLeftRight, Boxes, FileStack, History, LayoutGrid, ListChecks, Paintbrush, Presentation, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
-  Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
+  ListOrdered, Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
 } from "lucide-react";
+import { LAYOUT_MODES } from "@/lib/autoLayout";
+import type { LayoutMode } from "@/lib/autoLayout";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
 import type { DragPayload } from "@/lib/canvas";
 import { ALL_CLOUD_ICONS, PROVIDERS, providerInfo } from "@/lib/cloudIcons";
@@ -68,6 +70,9 @@ type Options = {
   onPresent: () => void;
   onInsertLegend: () => void;
   onExportFrames: () => void;
+  onTidy: (mode: LayoutMode) => void;
+  onAddStep: () => void;
+  onRenumberSteps: () => void;
 };
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -101,6 +106,9 @@ export function useCommands(options: Options): Command[] {
     onOpenTemplates: () => latest.current.onOpenTemplates(),
     onPresent: () => latest.current.onPresent(),
     onInsertLegend: () => latest.current.onInsertLegend(),
+    onTidy: (mode) => latest.current.onTidy(mode),
+    onAddStep: () => latest.current.onAddStep(),
+    onRenumberSteps: () => latest.current.onRenumberSteps(),
     onExportFrames: () => latest.current.onExportFrames(),
   }), []);
 
@@ -119,6 +127,9 @@ export function useCommands(options: Options): Command[] {
       { id: "export-png", group: "Actions", label: "Export as PNG", keywords: "download image", icon: <FileImage size={16} />, run: () => o.onExport("png") },
       { id: "export-frames", group: "Actions", label: "Export frames as PDF or ZIP", keywords: "pdf zip slides pages frames title block legend", icon: <FileStack size={16} />, run: o.onExportFrames },
       { id: "present", group: "Actions", label: "Present", keywords: "slides presentation fullscreen frames laser slideshow", icon: <Presentation size={16} />, run: o.onPresent, suggested: true },
+      ...LAYOUT_MODES.map((mode) => ({ id: `tidy-${mode.value}`, group: "Actions" as const, label: `Auto-layout: ${mode.label.toLowerCase()}`, keywords: "tidy arrange layout organize elk graph clean up", icon: <Workflow size={16} />, run: () => o.onTidy(mode.value) })),
+      { id: "step-badge", group: "Actions", label: "Add numbered step", keywords: "badge number step order sequence", icon: <ListOrdered size={16} />, run: o.onAddStep },
+      { id: "renumber-steps", group: "Actions", label: "Renumber steps", keywords: "badge number step order fix", icon: <ListOrdered size={16} />, run: o.onRenumberSteps },
       { id: "legend", group: "Actions", label: "Insert legend", keywords: "key legend icons connectors explain", icon: <ListChecks size={16} />, run: o.onInsertLegend },
       { id: "export-svg", group: "Actions", label: "Export as SVG", keywords: "download vector", icon: <FileImage size={16} />, run: () => o.onExport("svg") },
       { id: "export-copy", group: "Actions", label: "Copy as PNG", keywords: "clipboard", shortcut: "⇧⌥C", icon: <ClipboardCopy size={16} />, run: () => o.onExport("clipboard") },
