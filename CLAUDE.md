@@ -8,36 +8,61 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev       # Start dev server at localhost:3000
 npm run build     # Static export to out/
 npm run lint      # ESLint
+npx tsc --noEmit  # Type check
 ```
 
 ## Architecture
 
-This is a Next.js 15 (App Router) static site that embeds the **real Excalidraw library** (`@excalidraw/excalidraw@0.18.x`).
+Forgeboard is a Next.js (App Router) static site. The canvas engine is `@excalidraw/excalidraw@0.18.x`. Forgeboard owns all chrome around it; the engine supplies only the drawing toolbar, the properties panel, and the canvas.
 
 ```
 src/
   app/
-    page.tsx          — "use client"; dynamically imports ExcalidrawApp (ssr:false)
-    layout.tsx        — Minimal layout, no custom providers
-    globals.css       — Minimal reset; Excalidraw ships its own CSS
-  components/
-    ExcalidrawApp.tsx — "use client"; wraps <Excalidraw />, handles autosave
+    page.tsx            "use client"; dynamically imports Studio (ssr: false)
+    layout.tsx          Inter via next/font, metadata
+    globals.css         design tokens (--fb-*), reset, engine theme mapping and hidden engine chrome
+  components/studio/
+    Studio.tsx          app shell: header + library + canvas + panels; insert, drag and drop, shortcuts
+    useSettings.ts      one versioned settings object; applies data-theme/base/accent/corners/density/motion to <html>
+    useBoards.ts        local boards: load, 300 ms autosave, switch, snapshots, backups
+    Header.tsx          board menu, palette trigger, canvas style, View, More, theme/accent menu, Export
+    LibraryPanel.tsx    Cloud (AWS/Azure/GCP) / Shapes / Templates / Styles; ItemPreview renders lazy SVG previews
+    CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
+    SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
+    ToolPanels.tsx      floating Architecture review and on-device AI panels
+    EmptyState.tsx      non-blocking empty-board card
+    ui.tsx              Button, IconButton, Menu, Dialog, Segmented (Radix-based)
+    *.module.css        component styles; use the --fb-* tokens only
+  lib/
+    canvas.ts           all scene insertion (placeSkeleton/placeElements), canvas styles, AWS icons, templates, layouts
+    fileIO.ts           import/export; loadSceneInto resets transient UI state
+    preferences.ts      Settings type and defaults, themes, accents, localStorage keys (forgeboard-*)
+    cloudIcons.ts       unified AWS/Azure/GCP catalog, search, categories, provider terms
+    stylePresets.ts     shape, provider, and connector style presets
+    libraryCatalog.ts   sections and names for bundled shapes
+    review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts
 ```
+
+### Rules
+
+- **No engine branding in the UI.** Don't render the engine's main menu, library sidebar, help links, or anything that names it. Hidden selectors live in `globals.css`. The MIT notice stays in `THIRD_PARTY_NOTICES.md`, which is copied to `public/` by `predev`/`prebuild`.
+- **Don't duplicate engine controls.** Shape tools, styling, alignment, layers, and arrows come from the engine's toolbar and properties panel. Add Forgeboard UI only for things the engine lacks.
+- **Theme the engine through CSS variables** in `globals.css`, using the doubled `.excalidraw.excalidraw` selector so overrides beat the engine stylesheet, which loads later.
+- **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
+- **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
+- **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
+- **Static and local only:** no accounts, servers, telemetry, or network calls beyond bundled assets.
 
 ### Key decisions
 
-**Static export** (`next.config.ts`: `output: "export"`, `trailingSlash: true`) — deploys as pure HTML/JS/CSS to GitHub Pages at `draw.guptasahil.in` via `.github/workflows/deploy.yml`.
+**Static export** (`next.config.ts`: `output: "export"`, `trailingSlash: true`) deploys to GitHub Pages at `draw.guptasahil.in` via `.github/workflows/deploy.yml`.
 
-**Font assets** — Excalidraw loads fonts relative to `window.EXCALIDRAW_ASSET_PATH`. The fonts from `node_modules/@excalidraw/excalidraw/dist/prod/fonts/` are copied to `public/fonts/` and the path is set to `"/"` in `ExcalidrawApp.tsx`.
-
-**`transpilePackages`** in `next.config.ts` — required because `@excalidraw/*` packages ship as ESM.
-
-**Autosave** — `ExcalidrawApp.tsx` debounces `onChange` (300 ms) and serialises the scene to `localStorage` under the key `draw-excalidraw-scene`. Page refreshes reload this scene via `initialData`.
-
-**Dynamic import** — `page.tsx` must be `"use client"` to use `dynamic(..., { ssr: false })` in the App Router.
-
-### Updating fonts after a package upgrade
+**Font assets:** the engine loads its canvas fonts from `public/fonts/`. After a package upgrade:
 
 ```bash
 cp -r node_modules/@excalidraw/excalidraw/dist/prod/fonts public/
 ```
+
+**Boards** are stored in IndexedDB (`forgeboard-workspace`), with a per-board localStorage copy as a fallback. `draw-excalidraw-scene` is read once, to migrate the old single-board save.
+
+**`transpilePackages`** in `next.config.ts` is required because the engine packages ship as ESM.

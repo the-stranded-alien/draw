@@ -1,104 +1,109 @@
-# Forgeboard: UI overhaul delivery and remaining priorities
+# Forgeboard: next enhancements
 
-## Product constraints
+Status: proposed 2026-12-05. Nothing in this plan has started.
 
-Forgeboard stays a static, browser-only application. Diagrams, libraries, preferences, settings, and optional AI stay on the user's device. Do not introduce accounts, hosted storage, telemetry, server APIs, or tools that require a backend.
+## Where things stand
 
-## Delivery progress
+Delivered so far:
 
-- **Batch 1 complete:** Added the Forgeboard visual shell and unified the tools and reusable component library under one Workspace control. The standalone Excalidraw Library button is hidden, and the bundled components remain searchable and insertable from the new Library tab. Production static export builds successfully.
-- **Batch 2 complete:** Kept the complete offline AWS pack first, and added an on-demand service detail card with category, common search terms, bundled artwork path, pack release, and a direct insert action. Existing category filtering, aliases, favorites, recents, and source links remain available.
-- **Batch 3 complete:** Added a contextual inspector to the canvas action strip. It tracks selection changes and applies fill, stroke, line width, and opacity to one or more selected elements.
-- **Batch 4 complete:** Added a compact View menu with grid toggle, four canvas backgrounds, zoom presets, and fit-to-diagram. These controls update the local editor state.
-- **Batch 5 complete:** Refreshed AWS starter cards with diagram previews and added Settings/About with package version, theme control, local save and storage details, workspace backup actions, AWS pack source/release, and keyboard shortcuts.
-- **Batch 6 complete:** Added a searchable command list for workspace tools and actions, with keyboard execution and narrow-screen layout support.
-- **Batch 7 complete:** Added an orthogonal connector action for two selected shapes, with an optional editable relationship label and clear validation feedback.
-- **Batch 8 complete:** Merged previously saved Excalidraw library items into the unified searchable component library and kept updates synchronized locally.
-- **Batch 9 complete:** Added a first-run guide with direct entry points to AWS services and architecture starters, plus a blank-canvas option. Dismissal is stored only in local browser storage.
-- **Batch 10 complete:** Added smart object snapping to the View menu alongside grid, backgrounds, zoom, and fit controls.
-- **Batch 11 complete:** Added a grouped Draw menu for select, rectangle, ellipse, diamond, arrow, text, frame, and pan tools.
-- **Batch 12 complete:** Bound orthogonal connectors to the selected shapes so they stay attached when moved; relationship labels now belong to the connector.
-- **Batch 13 complete:** Added a named frame action around selected shapes, with sizing based on selection bounds.
-- **Batch 14 complete:** Added Escape dismissal and contained Tab/Shift+Tab navigation to the first-run guide.
-- **Batch 15 complete:** Added a coordinated dark palette for the toolbar, panels, menus, cards, inspector, settings, and onboarding.
-- **Batch 16 complete:** Added reusable Multi-AZ VPC boundary and presentation/application/data swimlane layouts.
-- **Batch 17 complete:** Added start/end arrowhead controls for selected connectors in the contextual inspector.
-- **Batch 18 complete:** Added browser offscreen-rendering hints to the AWS, starter, and component card grids; AWS icon images remain lazy-loaded.
-- **Next:** Profile responsiveness on very large diagrams and finish final accessibility polish.
+- **Shell rebuild (plan 1):** Forgeboard-owned header, docked library, board menu, Precise and Sketch canvas styles, and no engine branding.
+- **Multi-cloud and polish (plan 2):**
+  - 1,236 official icons: 344 AWS, 643 Azure, 249 Google Cloud.
+  - Per-provider boundaries, and 20 starters across three clouds.
+  - 7 themes and 7 accents, corners, density, and motion settings.
+  - A seven-section Settings dialog, a Styles tab, and the ⌘K command palette.
 
-The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
+Known gaps from plan 2:
 
-## 1. **Delivered in batches 1 and 15.** Redesign the visual system and app shell
+- Changing the canvas style doesn't restyle existing shapes.
+- Imported files only get AWS icons.
+- No automated tests; verification so far is lint, types, `check:icons`, the build, and manual browser checks.
+- The static export is 32 MB, and every icon catalog loads up front.
+- `Studio.tsx` (~430 lines) and `commands.tsx` hold a lot of logic and two `exhaustive-deps` suppressions.
 
-Replace the current plain-looking app chrome with a cohesive visual system: stronger hierarchy, purposeful color, refined typography, consistent spacing, clear grouping, useful iconography, and polished hover, focus, selected, loading, empty, and error states. Rework the toolbar, panels, cards, menus, and dialogs as one system. Make the workspace feel like a professional engineering studio while keeping the canvas easy to read. Provide distinct light and dark palettes and a restrained default canvas treatment.
+Product constraints don't change: static export, browser-only, no accounts, servers, or telemetry.
 
-**Outcome:** The application has a memorable, finished visual identity instead of feeling like an unstyled editor wrapper.
+## Priorities
 
-## 2. Combine Tools and Library into one workspace panel
+### P0: Make it safe to keep changing
 
-Replace the separate Tools and Excalidraw Library entry points with one clearly named workspace control and one searchable panel. Organize the panel into useful sections such as AWS icons, other components, starters, boards, review, arrange, and local AI. Add panel navigation, a single search or command field, and consistent ways to insert items. Remove the standalone Excalidraw Library button from the editor UI; bring its reusable items into the combined component library so they remain available in one place.
+1. **Tests**
+   - Vitest unit tests for the pure modules:
+     - `cloudIcons` search ranking and categories
+     - `stylePresets` application, using a fake API
+     - `preferences` settings migration and validation
+     - backup merge in `localWorkspace`
+     - `review` rules
+     - import parsers in `diagramFormats`
+   - Playwright smoke tests against `next build` output:
+     - load the app
+     - insert an icon from each provider
+     - apply a style preset
+     - run a palette command
+     - switch theme
+     - export SVG
+     - reload, and check the board persisted
+2. **CI gate.** The deploy workflow runs lint, `tsc`, `check:icons`, unit tests, smoke tests, and the build, and doesn't publish if any fail.
+3. **Refactor the shell**
+   - Split `Studio.tsx` into hooks: `useInsert`, `useShortcuts`, `useLibraryState`, `useCanvasView`.
+   - Move `commands.tsx` to stable callbacks, so the lint suppressions go away.
+   - Move `awsIconCatalog.json` and `awsServiceIcons.ts` into `lib/cloudIcons/` so all three providers share one layout.
 
-**Outcome:** Users find every reusable asset and engineering tool in one predictable place without duplicate library controls.
+### P1: Finish multi-cloud
 
-## 3. **Delivered in batch 2.** Make the AWS library the centerpiece
+4. **Multi-cloud imports**
+   - Terraform: map `azurerm_*` and `google_*` resources to icons, alongside `aws_*`.
+   - Import Bicep/ARM JSON and Google Deployment Manager YAML.
+   - Label matching for Azure and Google Cloud, so plain "Cosmos DB" or "BigQuery" boxes get icons in imports and AI drafts.
+5. **Swap provider.** Select icons and choose "Swap to Azure" or "Swap to Google Cloud". An equivalence table maps between providers (EC2 ↔ Virtual Machine ↔ Compute Engine, S3 ↔ Storage Account ↔ Cloud Storage, and so on). Icons with no match are left in place and reported.
+6. **Multi-cloud architecture review.** Add Azure and Google Cloud rules (for example: public IP without NSG, single-zone database, no Key Vault/Secret Manager) next to the AWS rules. Group findings by provider.
 
-Keep the official AWS service pack first in the unified panel and make its 344 bundled service, category, and boundary icons easy to browse. Add polished category navigation, clear icon cards, previews, service aliases, favorite/recent filters, and a useful detail state with source and release information. Make icon insertion obvious and fast, and keep the AWS pack current as AWS publishes releases. Preserve the original AWS artwork and use terms.
+### P2: Editing and workflow
 
-**Outcome:** AWS diagrams remain the strongest and most visible part of Forgeboard while the broader component library grows around them.
+7. **Restyle board.** "Apply canvas style to this board" in the View menu and the palette. It rewrites roughness, fonts, and arrow type, re-measures bound text, and can be undone in one step.
+8. **Icon context actions.** A right-click or toolbar chip on a selected cloud icon offers:
+   - Replace icon
+   - Toggle label
+   - Resize S/M/L
+   - Find equivalent in another cloud
+9. **Library management**
+   - Name and rename saved items inline.
+   - Organize saved items into folders.
+   - Export and import a library file (`.forgeboard-library`).
+   - Drag reorder.
+10. **Version history.** Replace the single "Restore previous version" action with a timeline dialog that shows thumbnails of each snapshot, with preview and restore. Add named checkpoints ("Save version…").
+11. **Board gallery.** Add a home view with board thumbnails, search, sort (recent, name), tags, and a "New from template" entry point.
 
-## 4. **Delivered in batches 3 and 11.** Build a more useful drawing toolbar
+### P3: Presentation and output
 
-Redesign the canvas toolbar around common engineering work: select, hand/pan, shapes, text, connectors, frames, and diagram-specific tools. Add grouped tool menus with clear labels and keyboard shortcuts. Keep the main toolbar compact, make secondary options easy to discover, and expose the active tool and its options visibly. Include common flowchart, system design, cloud, network, and container shapes without crowding the canvas.
+12. **Presentation mode.** Step through frames full screen with keyboard navigation and a laser pointer.
+13. **Multi-frame export.** Export all frames as a PDF, or as numbered PNGs in a ZIP. Optional legend and title block (board name, date, author field).
+14. **Diagram legend generator.** Insert a legend listing the icons and connector styles used on the board.
 
-**Outcome:** Users can build and edit engineering diagrams directly from a clear, efficient tool strip.
+### P4: Personalization and reach
 
-## 5. **Delivered in batches 3 and 17.** Add a contextual properties inspector
+15. **Custom accent and theme editor.** Pick any accent color; Forgeboard computes the light and dark variants and enforces 4.5:1 contrast. Optionally import and export themes as JSON.
+16. **Accessibility audit.** Run axe in the smoke tests, give library tiles and dialogs full keyboard paths, and announce inserts and style changes to screen readers. Audit text contrast for every accent on Paper and Arctic (a known gap from plan 2).
+17. **Installable offline app.** Add a web app manifest and a service worker that caches the app shell. Icons are cached on first use, so the icon packs don't bloat the initial download.
+18. **Load performance.**
+    - Code-split the provider catalogs: load Azure and Google Cloud JSON when first selected or searched.
+    - Virtualize long icon grids.
+    - Measure first load before and after, and set a budget.
 
-When one or more elements are selected, offer a focused inspector for fill and stroke color, line width and style, opacity, text, font size, alignment, arrowheads, dimensions, position, grouping, locking, and ordering. Show only relevant controls for the selected element type. Include useful presets for AWS boundaries and engineering diagrams, and keep all settings editable on the canvas.
+## Delivery batches
 
-**Outcome:** Common styling and layout changes are easy to make without hunting through menus.
+1. **Tests, CI gate, and shell refactor** (P0, items 1–3).
+2. **Multi-cloud imports and label matching** (item 4).
+3. **Swap provider and multi-cloud review** (items 5–6).
+4. **Restyle board and icon context actions** (items 7–8).
+5. **Library management, version history, and board gallery** (items 9–11).
+6. **Presentation, multi-frame export, and legend** (items 12–14).
+7. **Theme editor, accessibility audit, offline app, and load performance** (items 15–18).
 
-## 6. **Started in batch 7.** Improve connectors and structured diagram editing
+Each batch ships with tests for what it adds, a passing CI gate, updated docs, and browser checks at desktop and phone widths in a light and a dark theme.
 
-Add reliable connection points, orthogonal connector routing, clearer arrow labels, and easy endpoint changes. Improve frames, swimlanes, AWS region/account/VPC boundaries, subnet groupings, and diagram legends. Make it easier to arrange related nodes and connectors together. Draw interaction inspiration from diagrams.net's diagramming controls while keeping Forgeboard's canvas responsive and uncluttered.
+## Open questions
 
-**Outcome:** Complex architecture diagrams communicate flow, grouping, and ownership more clearly.
-
-## 7. **Delivered in batches 4 and 10.** Give users more canvas and view options
-
-Offer background and theme choices, optional grid and snap-to-grid, alignment guides, zoom presets, fit-to-content, zoom-to-selection, and clear controls for panning and resetting the view. Keep these options in a compact view menu and ensure exports follow the selected background and theme when appropriate.
-
-**Outcome:** Users can tune the drawing surface for precise work, presentations, and different visual preferences.
-
-## 8. **Delivered in batch 5.** Make starters and reusable patterns easier to apply
-
-Refresh the starter gallery with visual previews, categories, search, and concise descriptions. Let users open a starter as a new board or place it beside existing work. Add insertable AWS patterns for common secure, resilient architectures, with labels and official icons. Make generic and cloud-specific reusable components easy to distinguish.
-
-**Outcome:** Users can move from a blank page to a useful architecture quickly without risking current work.
-
-## 9. **Delivered in batch 5.** Add a Settings and About area with version details
-
-Add a local Settings/About view for theme and canvas preferences, keyboard shortcuts, autosave and local storage status, backup/restore, and library credits. Show the application name and version sourced from `package.json`, plus a build or release identifier when available at static build time. Include AWS icon source and release details, third-party notices, browser-local data information, and a clear control for managing local data. Keep this information available offline.
-
-**Outcome:** Users can understand which version they are using, where assets came from, and how the browser stores their work.
-
-## 10. **Partly delivered in batches 6, 9, and 14.** Finish responsive, accessible, and discoverable workflows
-
-Add a command palette or command search for tools and actions, document shortcuts in context, improve keyboard navigation and focus states, and make panels work well on smaller screens. Add a concise first-run guide, empty states that explain what to do next, and polished confirmation and recovery messages. Check performance with the complete AWS pack and large diagrams, then verify the production static export and core workflows.
-
-**Outcome:** The redesigned workspace is discoverable, accessible, responsive, and dependable for everyday engineering work.
-
-## Suggested delivery batches
-
-1. **Delivered in batches 1, 8, and 15.** Build the new visual system and app shell, add the coordinated dark palette, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
-2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
-3. **Delivered in batches 3, 11, and 17.** Add contextual style and arrowhead controls, plus grouped drawing tools; continue with advanced tool options as needed.
-4. **Partly delivered in batches 7, 10, 12, 13, and 16.** Add labeled, bound orthogonal connectors, smart object snapping, named frames, Multi-AZ VPC boundaries, and swimlanes; continue with endpoint adjustment and diagram structure. Canvas view options were delivered in batch 4.
-5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
-6. **Partly delivered in batches 6, 9, and 14.** Add the searchable command list, responsive layout, first-run guide, and modal focus handling; continue with large-diagram profiling and final accessibility polish.
-
-## Remaining work
-
-The core overhaul is implemented and pushed in focused batches. Profile rendering with very large diagrams and complete final accessibility polish before considering this roadmap complete.
-
-Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.
+- **Swap provider:** should it keep the original icon as an undoable alternative, or replace it outright?
+- **Board gallery:** should it become the start screen, or stay one click away from the canvas?
+- **Offline app:** is it worth the service-worker complexity, given GitHub Pages hosting? The alternative is a downloadable single-file HTML build.

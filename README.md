@@ -1,40 +1,38 @@
 # Forgeboard
 
-Forgeboard is a browser-only engineering diagram studio built on the Excalidraw editor. It is configured as a static export and needs no application backend, user accounts, or server-side storage. Boards and preferences stay on the device unless you export a file.
+Forgeboard is a browser-only studio for cloud and system architecture diagrams. It's a static site: no backend, accounts, or server-side storage. Boards and preferences stay on the device unless you export a file.
 
-## Included libraries
+## What's inside
 
-- 305 official AWS service symbols plus AWS service category and boundary icons, searchable by service name, category, and common abbreviations such as S3, EKS, and SQS; available offline
-- 12 editable AWS architecture starters for highly available apps, secure APIs, Bedrock knowledge assistants, hybrid transit networks, event pipelines, data lakes, multi-account foundations, EKS, CI/CD, and disaster recovery
-- Reusable AWS account, region, VPC, availability zone, subnet, and security boundary shapes, including wrap-selected-shapes behavior
-- Azure and Google Cloud service cards
-- Kubernetes, infrastructure, networking, security, observability, and CI/CD components
-- System design, data structure, interview, and reusable starter architecture diagrams
+- **Command palette** (⌘K): run any action, switch boards, change theme or accent, and insert any icon or template.
+- **Library panel** (/ to search, ⌘\ to toggle). Drag any item onto the canvas, or click to place it at the center of the view.
+  - **Cloud:** 1,236 official icons: 344 from AWS, 643 from Azure, and 249 from Google Cloud. Switch provider and filter by category, and search all three at once by name or abbreviation (S3, AKS, GKE…). Each provider has its own boundaries (for example, VPC, resource group, or project), and a boundary wraps the current selection. Favorites and recently used icons work across providers.
+  - **Shapes:** generic, system design, Azure and Google Cloud, Kubernetes and platform, data structure, and interview shapes, plus your own saved selections.
+  - **Templates:** 20 architecture starters (12 for AWS, 4 for Azure, and 4 for Google Cloud), plus network layouts and interview whiteboards, filtered by provider. Starters are placed beside existing work.
+  - **Styles:** one-click shape styles, provider color palettes, and connector presets (request, async, dependency, data stream…). They restyle the selection, or set the defaults for new shapes.
+- **Appearance:** seven themes (System, Light, Paper, Arctic, Dark, Midnight, Carbon), seven accent colors, sharp or rounded corners, compact or comfortable density, and reduced motion.
+- **Settings** (⌘,): canvas defaults (font, arrow type, stroke width, background, grid, snap), library defaults (provider, icon size, labels), and behavior options. Each section has a reset button.
+- **Canvas styles:** Precise (clean lines, sans-serif text, elbow arrows) or Sketch (hand-drawn). Applies to new shapes and inserted items.
+- **Boards:** create, rename, duplicate, delete, and restore earlier versions from the board menu. Boards autosave to IndexedDB with a localStorage fallback.
+- **More menu:** label-based architecture review, and drafting with the browser's on-device AI model where available.
 
-Open **Tools** to search AWS symbols, switch between all/favorite/recent icons, insert starter architectures with matching AWS service icons, manage local boards, run basic architecture checks, or try the browser's on-device AI when supported. Starters are placed beside existing diagrams so current work stays visible. Review findings can select related shapes and be dismissed for the current session. The Excalidraw library panel also contains editable service cards and reusable engineering shapes. AWS symbols are official marks; other cloud cards use editable neutral shapes. The source release and download are recorded in `src/lib/awsIconPack.ts`.
+## Import and export
 
-Open Engineering Tools with **⌘K** on macOS or **Ctrl+K** elsewhere. The dialog keeps keyboard focus inside while open and returns focus to the previous control when closed. Selection arrangement includes horizontal and vertical alignment and distribution.
-
-## Working with diagrams
-
-- Boards autosave to IndexedDB in this browser, with a localStorage fallback and periodic recovery snapshots. Export a workspace JSON backup to move boards and recovery points; importing adds boards as new local copies and merges AWS favorites/recent items.
-- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Embedded diagrams.net images are retained. Common AWS infrastructure resources use matching bundled service icons; imports report recognized resource counts and note simplified or omitted constructs. Unsupported properties are not represented.
-- Export editable `.excalidraw`, diagrams.net XML, Mermaid flowcharts, PlantUML component diagrams, PNG/SVG, or a self-contained read-only HTML handoff.
-- Use the editor's menu for library management, canvas color, and other built-in tools.
-
-Local boards are browser-specific. Download an editable scene file to back up or move a board to another browser. There is no live sync or remote storage.
+- Import (board menu or ⌘O): Forgeboard files, diagrams.net `.drawio`/XML, Mermaid `.mmd`, PlantUML `.puml`, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Common AWS resources get matching service icons. Imports report what was recognized and what was simplified.
+- Export: PNG (download or clipboard), SVG, a read-only HTML page, a `.forgeboard` file (⌘S), diagrams.net, Mermaid, and PlantUML.
+- Settings → Data & backup: download or restore a backup of every board and preference. Importing a backup adds copies; it never overwrites.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # static export to out/
+npm run lint
+npm run check:icons        # every bundled cloud SVG has exactly one catalog entry
+npm run import:cloud-icons -- --azure <dir> --gcp-core <dir> --gcp-category <dir> --gcp-legacy <dir>   # refresh Azure/GCP packs
 ```
-
-Run `npm run check:aws-icons` to verify that every bundled AWS SVG has one catalog entry and that all catalog paths resolve.
-
-Open [http://localhost:3000](http://localhost:3000).
 
 ## Licensing
 
-Excalidraw is included under its MIT license; AWS icons have separate usage terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the AWS guidance linked there. Review any third-party assets you add to the library under their own licenses.
+Third-party licenses and the AWS, Azure, and Google Cloud icon usage terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The file is also served as `/third-party-notices.txt` and linked from Settings → About.
