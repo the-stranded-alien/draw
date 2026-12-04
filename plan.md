@@ -10,6 +10,7 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 2 complete:** Kept the complete offline AWS pack first, and added an on-demand service detail card with category, common search terms, bundled artwork path, pack release, and a direct insert action. Existing category filtering, aliases, favorites, recents, and source links remain available.
 - **Batch 3 complete:** Added a contextual inspector to the canvas action strip. It tracks selection changes and applies fill, stroke, line width, and opacity to one or more selected elements.
 - **Batch 4 complete:** Added a compact View menu with grid toggle, four canvas backgrounds, zoom presets, and fit-to-diagram. These controls update the local editor state.
+- **Batch 5 complete:** Refreshed AWS starter cards with diagram previews and added Settings/About with package version, theme control, local save and storage details, workspace backup actions, AWS pack source/release, and keyboard shortcuts.
 - **Next:** Improve connectors and AWS boundary workflows, then expand the drawing controls with discoverable shape and connector groups.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
@@ -56,13 +57,13 @@ Offer background and theme choices, optional grid and snap-to-grid, alignment gu
 
 **Outcome:** Users can tune the drawing surface for precise work, presentations, and different visual preferences.
 
-## 8. Make starters and reusable patterns easier to apply
+## 8. **Delivered in batch 5.** Make starters and reusable patterns easier to apply
 
 Refresh the starter gallery with visual previews, categories, search, and concise descriptions. Let users open a starter as a new board or place it beside existing work. Add insertable AWS patterns for common secure, resilient architectures, with labels and official icons. Make generic and cloud-specific reusable components easy to distinguish.
 
 **Outcome:** Users can move from a blank page to a useful architecture quickly without risking current work.
 
-## 9. Add a Settings and About area with version details
+## 9. **Delivered in batch 5.** Add a Settings and About area with version details
 
 Add a local Settings/About view for theme and canvas preferences, keyboard shortcuts, autosave and local storage status, backup/restore, and library credits. Show the application name and version sourced from `package.json`, plus a build or release identifier when available at static build time. Include AWS icon source and release details, third-party notices, browser-local data information, and a clear control for managing local data. Keep this information available offline.
 
@@ -80,7 +81,7 @@ Add a command palette or command search for tools and actions, document shortcut
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
 4. Improve connector routing, AWS boundaries, and diagram structure; canvas view options were delivered in batch 4.
-5. Refresh the starter gallery and add Settings/About with application version and local-data details.
+5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. Finish the command palette, accessibility, responsive behavior, onboarding, and large-diagram polish.
 
 Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.

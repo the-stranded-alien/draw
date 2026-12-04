@@ -630,6 +630,8 @@ export default function ExcalidrawApp() {
         boards={boards}
         activeBoardId={activeBoardId}
         saveStatus={saveStatus}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onClose={() => setToolsOpen(false)}
         onCreateBoard={() => void createBoard()}
         onSwitchBoard={(id) => void switchBoard(id)}

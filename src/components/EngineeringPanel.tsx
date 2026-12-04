@@ -7,7 +7,8 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Info, Search, Shapes, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
+import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Info, Search, Settings, Shapes, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
+import packageJson from "../../package.json";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
@@ -19,7 +20,7 @@ import { generateMermaidLocally, localAIAvailability } from "@/lib/localAI";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 
 type AwsIcon = (typeof awsIconCatalog)[number];
-type Tab = "aws" | "components" | "starters" | "boards" | "review" | "arrange" | "ai";
+type Tab = "aws" | "components" | "starters" | "boards" | "review" | "arrange" | "ai" | "settings";
 type AwsIconView = "all" | "favorites" | "recent";
 type AwsBoundaryPreset = { name: string; width: number; height: number; color: string };
 
@@ -28,7 +29,9 @@ type Props = {
   boards: LocalBoard[];
   activeBoardId: string;
   saveStatus: string;
+  theme: "light" | "dark";
   onClose: () => void;
+  onToggleTheme: () => void;
   onCreateBoard: () => void;
   onSwitchBoard: (id: string) => void;
   onRenameBoard: (id: string, name: string) => void;
@@ -47,6 +50,7 @@ const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
   { id: "review", label: "Review", icon: ShieldCheck },
   { id: "arrange", label: "Arrange", icon: AlignStartHorizontal },
   { id: "ai", label: "Local AI", icon: Sparkles },
+  { id: "settings", label: "Settings", icon: Settings },
 ];
 
 const AWS_BOUNDARY_PRESETS: AwsBoundaryPreset[] = [
@@ -271,7 +275,7 @@ function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" 
 }
 
 export default function EngineeringPanel({
-  api, boards, activeBoardId, saveStatus, onClose, onCreateBoard,
+  api, boards, activeBoardId, saveStatus, theme, onClose, onToggleTheme, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
   onRestoreSnapshot, onExportWorkspace, onImportWorkspace,
 }: Props) {
@@ -513,7 +517,7 @@ export default function EngineeringPanel({
           <div className="boundary-presets"><div><strong>AWS boundaries</strong><span>Wrap selected shapes, or add an empty boundary at the viewport center.</span></div><div className="boundary-preset-buttons">{AWS_BOUNDARY_PRESETS.map((preset) => <button key={preset.name} onClick={() => insertAwsBoundary(api, preset)}><span style={{ borderColor: preset.color }} />{preset.name}</button>)}</div></div>
           <div className="starter-result-count">{visibleStarters.length} of {STARTER_TEMPLATES.length} patterns</div>
           <div className="starter-list">{visibleStarters.map((template) => <article className="starter-card" key={template.id}>
-            <div className="starter-card-icon"><Cloud size={18} /></div>
+            <div className="starter-card-preview" aria-hidden="true">{template.shapes.slice(0, 6).map((shape, index) => <span key={`${template.id}-${index}`} className={`starter-preview-shape starter-preview-${shape.type}`} style={{ gridColumn: `${index % 3 + 1}`, gridRow: `${Math.floor(index / 3) + 1}` }}>{shape.type === "text" ? "T" : ""}</span>)}</div>
             <div className="starter-card-copy"><h4>{template.name}</h4><p>{template.description}</p><span>{template.category ?? "Architecture"} · {template.shapes.length} editable components</span></div>
             <button className="starter-add" onClick={() => void insertTemplate(template.id)} aria-label={`Add ${template.name}`}><ArrowRight size={17} /></button>
           </article>)}</div>
@@ -566,6 +570,15 @@ export default function EngineeringPanel({
           <button className="primary-action ai-generate" disabled={aiBusy || !aiPrompt.trim()} onClick={() => void createAIDraft()}>{aiBusy ? "Generating on device…" : "Generate draft"}</button>
           {mermaidDraft && <div className="ai-draft-preview"><div className="ai-draft-title">Review Mermaid draft</div><pre>{mermaidDraft}</pre><button className="primary-action" onClick={() => void insertAIDraft()}>Insert editable draft</button></div>}
           <p className="review-note">On-device AI support depends on the browser and hardware. You can also import a Mermaid file without AI.</p>
+        </div>}
+
+        {tab === "settings" && <div className="engineering-panel-content settings-content">
+          <div className="panel-section-heading"><div><h3>Settings &amp; About</h3><p>Application details and preferences stored in this browser.</p></div></div>
+          <section className="settings-card"><div className="settings-app-mark"><Shapes size={20} /></div><div className="settings-app-copy"><strong>Forgeboard</strong><span>Engineering diagram workspace · Version {packageJson.version}</span></div><span className="settings-version-badge">v{packageJson.version}</span></section>
+          <section className="settings-card settings-row"><div><strong>Appearance</strong><span>Choose the editor theme for this device.</span></div><button className="secondary-action" onClick={onToggleTheme}>Use {theme === "light" ? "dark" : "light"} theme</button></section>
+          <section className="settings-card settings-stack"><div><strong>Local workspace</strong><span>{saveStatus}</span></div><p>Diagrams, boards, theme preferences, and AWS favorites are saved in this browser. Forgeboard does not require a hosted account or server.</p><div className="workspace-backup-actions"><button className="primary-action" onClick={onExportWorkspace}><Download size={14} />Export backup</button><button onClick={onImportWorkspace}><Upload size={14} />Import backup</button></div></section>
+          <section className="settings-card settings-stack"><div><strong>AWS Architecture Icons</strong><span>Release {AWS_ICON_PACK.releaseDate} · {awsIconCatalog.length} bundled symbols</span></div><p>Official AWS icon artwork and usage guidance.</p><div className="settings-links"><a href={AWS_ICON_PACK.source} target="_blank" rel="noreferrer">AWS icon guidance</a><a href={AWS_ICON_PACK.packageSource} target="_blank" rel="noreferrer">Source package</a></div></section>
+          <section className="settings-card settings-stack"><div><strong>Keyboard shortcuts</strong><span>Common editor actions</span></div><dl className="shortcut-list"><div><dt>Open Workspace</dt><dd>⌘K / Ctrl+K</dd></div><div><dt>Undo / Redo</dt><dd>⌘Z / Ctrl+Z · Shift+⌘Z / Shift+Ctrl+Z</dd></div><div><dt>Delete selection</dt><dd>Backspace / Delete</dd></div><div><dt>Fit diagram</dt><dd>Shift+1</dd></div></dl></section>
         </div>}
       </section>
     </div>
