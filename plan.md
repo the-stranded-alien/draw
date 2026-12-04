@@ -23,6 +23,7 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 15 complete:** Added a coordinated dark palette for the toolbar, panels, menus, cards, inspector, settings, and onboarding.
 - **Batch 16 complete:** Added reusable Multi-AZ VPC boundary and presentation/application/data swimlane layouts.
 - **Batch 17 complete:** Added start/end arrowhead controls for selected connectors in the contextual inspector.
+- **Batch 18 complete:** Added browser offscreen-rendering hints to the AWS, starter, and component card grids; AWS icon images remain lazy-loaded.
 - **Next:** Profile responsiveness on very large diagrams and finish final accessibility polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
