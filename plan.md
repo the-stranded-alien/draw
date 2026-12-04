@@ -11,7 +11,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 3 complete:** Added a contextual inspector to the canvas action strip. It tracks selection changes and applies fill, stroke, line width, and opacity to one or more selected elements.
 - **Batch 4 complete:** Added a compact View menu with grid toggle, four canvas backgrounds, zoom presets, and fit-to-diagram. These controls update the local editor state.
 - **Batch 5 complete:** Refreshed AWS starter cards with diagram previews and added Settings/About with package version, theme control, local save and storage details, workspace backup actions, AWS pack source/release, and keyboard shortcuts.
-- **Next:** Improve connectors and AWS boundary workflows, then expand the drawing controls with discoverable shape and connector groups.
+- **Batch 6 complete:** Added a searchable command list for workspace tools and actions, with keyboard execution and narrow-screen layout support.
+- **Next:** Improve connectors and AWS boundary workflows, expand drawing tool groups, and add first-run guidance before final accessibility and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -69,7 +70,7 @@ Add a local Settings/About view for theme and canvas preferences, keyboard short
 
 **Outcome:** Users can understand which version they are using, where assets came from, and how the browser stores their work.
 
-## 10. Finish responsive, accessible, and discoverable workflows
+## 10. **Started in batch 6.** Finish responsive, accessible, and discoverable workflows
 
 Add a command palette or command search for tools and actions, document shortcuts in context, improve keyboard navigation and focus states, and make panels work well on smaller screens. Add a concise first-run guide, empty states that explain what to do next, and polished confirmation and recovery messages. Check performance with the complete AWS pack and large diagrams, then verify the production static export and core workflows.
 
@@ -82,6 +83,6 @@ Add a command palette or command search for tools and actions, document shortcut
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
 4. Improve connector routing, AWS boundaries, and diagram structure; canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
-6. Finish the command palette, accessibility, responsive behavior, onboarding, and large-diagram polish.
+6. **Partly delivered in batch 6.** Add the searchable command list and responsive layout; continue with first-run guidance and large-diagram/accessibility polish.
 
 Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.

@@ -53,6 +53,20 @@ const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
+const WORKSPACE_COMMANDS: { id: string; label: string; hint: string; tab?: Tab }[] = [
+  { id: "aws", label: "AWS icons", hint: "Browse bundled AWS services", tab: "aws" },
+  { id: "components", label: "Component library", hint: "Search and insert reusable shapes", tab: "components" },
+  { id: "starters", label: "AWS starters", hint: "Browse architecture patterns", tab: "starters" },
+  { id: "boards", label: "Boards", hint: "Manage local diagrams", tab: "boards" },
+  { id: "review", label: "Architecture review", hint: "Show local diagram checks", tab: "review" },
+  { id: "arrange", label: "Arrange selection", hint: "Align or distribute shapes", tab: "arrange" },
+  { id: "ai", label: "Local AI draft", hint: "Create an on-device Mermaid draft", tab: "ai" },
+  { id: "settings", label: "Settings and About", hint: "Version, theme, shortcuts, and credits", tab: "settings" },
+  { id: "new-board", label: "Create new board", hint: "Start a separate local diagram" },
+  { id: "export-backup", label: "Export workspace backup", hint: "Download boards and local preferences" },
+  { id: "import-backup", label: "Import workspace backup", hint: "Restore boards from a backup file" },
+];
+
 const AWS_BOUNDARY_PRESETS: AwsBoundaryPreset[] = [
   { name: "AWS account", width: 760, height: 500, color: "#868e96" },
   { name: "AWS Region", width: 760, height: 500, color: "#9775fa" },
@@ -289,6 +303,7 @@ export default function EngineeringPanel({
   const [starterQuery, setStarterQuery] = useState("");
   const [starterCategory, setStarterCategory] = useState("All patterns");
   const [componentQuery, setComponentQuery] = useState("");
+  const [commandQuery, setCommandQuery] = useState("");
   const [dismissedFindings, setDismissedFindings] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
@@ -314,7 +329,7 @@ export default function EngineeringPanel({
     const panel = panelRef.current;
     const focusable = () => [...(panel?.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex]:not([tabindex='-1'])") ?? [])]
       .filter((element) => !element.hasAttribute("hidden"));
-    const initial = window.setTimeout(() => (panel?.querySelector<HTMLElement>('input[aria-label^="Search AWS icons"]') ?? focusable()[0] ?? panel)?.focus(), 0);
+    const initial = window.setTimeout(() => (panel?.querySelector<HTMLElement>('input[aria-label="Search workspace tools and actions"]') ?? focusable()[0] ?? panel)?.focus(), 0);
     const trapFocus = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -374,6 +389,19 @@ export default function EngineeringPanel({
       && (!needle || `${item.name} ${item.description} ${itemCategory}`.toLowerCase().includes(needle));
   }), [starterCategory, starterQuery]);
   const visibleLibraryItems = useMemo(() => LIBRARY_ITEMS.filter((item) => item.id.replace(/[-_]/g, " ").toLowerCase().includes(componentQuery.trim().toLowerCase())), [componentQuery]);
+  const commandMatches = useMemo(() => {
+    const needle = commandQuery.trim().toLowerCase();
+    return needle ? WORKSPACE_COMMANDS.filter((command) => `${command.label} ${command.hint}`.toLowerCase().includes(needle)) : [];
+  }, [commandQuery]);
+
+  const runWorkspaceCommand = (id: string) => {
+    const command = WORKSPACE_COMMANDS.find((item) => item.id === id);
+    if (command?.tab) setTab(command.tab);
+    else if (id === "new-board") onCreateBoard();
+    else if (id === "export-backup") onExportWorkspace();
+    else if (id === "import-backup") onImportWorkspace();
+    setCommandQuery("");
+  };
 
   const insertAwsIcon = async (icon: AwsIcon) => {
     try {
@@ -473,9 +501,10 @@ export default function EngineeringPanel({
     <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
         <section ref={panelRef} className="engineering-panel" role="dialog" aria-modal="true" aria-label="Engineering workspace" tabIndex={-1}>
         <header className="engineering-panel-header">
-          <div><div className="engineering-panel-eyebrow">WORKSPACE · ⌘K / CTRL+K</div><h2>Tools &amp; Library</h2></div>
+          <div className="engineering-panel-title"><div><div className="engineering-panel-eyebrow">WORKSPACE · ⌘K / CTRL+K</div><h2>Tools &amp; Library</h2></div><label className="workspace-command"><Search size={15} /><input value={commandQuery} onChange={(event) => setCommandQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && commandMatches[0]) runWorkspaceCommand(commandMatches[0].id); }} placeholder="Search tools and actions…" aria-label="Search workspace tools and actions" /></label></div>
           <button className="panel-close" onClick={onClose} aria-label="Close tools"><X size={18} /></button>
         </header>
+        {commandQuery.trim() && <div className="workspace-command-results" role="listbox" aria-label="Workspace commands">{commandMatches.map((command) => <button key={command.id} role="option" aria-selected="false" onClick={() => runWorkspaceCommand(command.id)}><span><strong>{command.label}</strong><small>{command.hint}</small></span><ArrowRight size={14} /></button>)}{!commandMatches.length && <p>No tools or actions match that search.</p>}</div>}
         <nav className="engineering-tabs" aria-label="Engineering tools">
           {TABS.map(({ id, label, icon: Icon }) => <button key={id} className={tab === id ? "engineering-tab active" : "engineering-tab"} onClick={() => setTab(id)}><Icon size={15} />{label}</button>)}
         </nav>

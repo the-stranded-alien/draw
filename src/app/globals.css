@@ -286,6 +286,17 @@ body { background: #edf2f4; color: var(--forgeboard-ink); }
 .engineering-panel-header { padding: 22px 26px 18px; background: linear-gradient(125deg,#fff 0%,#f4faf9 100%); border-bottom-color: var(--forgeboard-line); }
 .engineering-panel-eyebrow { color: var(--forgeboard-accent); letter-spacing: .13em; }
 .engineering-panel-header h2 { color: var(--forgeboard-ink); font-size: 22px; letter-spacing: -.025em; }
+.engineering-panel-title { min-width:0; flex:1; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.workspace-command { width:min(280px,42%); height:38px; display:flex; align-items:center; gap:9px; padding:0 10px; color:#77868e; background:#fff; border:1px solid var(--forgeboard-line); border-radius:9px; }
+.workspace-command:focus-within { border-color:#8bbfb5; box-shadow:0 0 0 3px rgba(23,107,102,.1); }
+.workspace-command input { width:100%; min-width:0; color:var(--forgeboard-ink); background:transparent; border:0; outline:0; font:11px system-ui,sans-serif; }
+.workspace-command-results { display:grid; gap:3px; padding:9px 22px; background:#f9fbfb; border-bottom:1px solid var(--forgeboard-line); }
+.workspace-command-results button { min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 10px; color:var(--forgeboard-accent); text-align:left; background:#fff; border:1px solid #e6edec; border-radius:8px; cursor:pointer; }
+.workspace-command-results button:hover,.workspace-command-results button:focus-visible { background:var(--forgeboard-accent-soft); border-color:#c2e1d9; }
+.workspace-command-results strong,.workspace-command-results small { display:block; }
+.workspace-command-results strong { color:var(--forgeboard-ink); font-size:10px; }
+.workspace-command-results small { margin-top:3px; color:var(--forgeboard-muted); font-size:9px; }
+.workspace-command-results p { margin:6px 8px; color:var(--forgeboard-muted); font-size:11px; }
 .engineering-tabs { gap: 7px; padding: 10px 20px; background: #fff; border-bottom-color: var(--forgeboard-line); }
 .engineering-tab { padding: 9px 12px; color: #65727d; border-radius: 9px; font-size: 11px; }
 .engineering-tab.active { color: #125952; background: var(--forgeboard-accent-soft); box-shadow: inset 0 0 0 1px #c5e5dd; }
@@ -319,6 +330,7 @@ body { background: #edf2f4; color: var(--forgeboard-ink); }
 .aws-icon-detail dd { overflow-wrap:anywhere; margin:5px 0 0; color:#41535b; font-size:10px; line-height:1.45; }
 .excalidraw button[aria-label*="library" i],.excalidraw button[title*="library" i] { display:none !important; }
 @media (max-width:620px) { .component-library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .engineering-panel-content { padding:16px; } .engineering-panel-header { padding:17px 18px 14px; } }
+@media (max-width:620px) { .engineering-panel-title { align-items:flex-start; flex-direction:column; gap:12px; } .workspace-command { width:100%; } .engineering-panel-header { align-items:flex-start; } .workspace-command-results { padding:8px 16px; } }
 @media (max-width:620px) { .aws-icon-detail dl { grid-template-columns:1fr; gap:8px; } }
 
 @media (max-width: 620px) {
