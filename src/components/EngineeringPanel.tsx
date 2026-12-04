@@ -31,6 +31,7 @@ type Props = {
   saveStatus: string;
   theme: "light" | "dark";
   libraryItems: LibraryItems;
+  initialTab?: Tab;
   onClose: () => void;
   onToggleTheme: () => void;
   onCreateBoard: () => void;
@@ -324,13 +325,13 @@ function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
 }
 
 export default function EngineeringPanel({
-  api, boards, activeBoardId, saveStatus, theme, libraryItems, onClose, onToggleTheme, onCreateBoard,
+  api, boards, activeBoardId, saveStatus, theme, libraryItems, initialTab, onClose, onToggleTheme, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
   onRestoreSnapshot, onExportWorkspace, onImportWorkspace,
 }: Props) {
   const panelRef = useRef<HTMLElement>(null);
   const onCloseRef = useRef(onClose);
-  const [tab, setTab] = useState<Tab>("aws");
+  const [tab, setTab] = useState<Tab>(initialTab ?? "aws");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
   const [iconView, setIconView] = useState<AwsIconView>("all");

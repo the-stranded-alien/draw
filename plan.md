@@ -14,7 +14,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 6 complete:** Added a searchable command list for workspace tools and actions, with keyboard execution and narrow-screen layout support.
 - **Batch 7 complete:** Added an orthogonal connector action for two selected shapes, with an optional editable relationship label and clear validation feedback.
 - **Batch 8 complete:** Merged previously saved Excalidraw library items into the unified searchable component library and kept updates synchronized locally.
-- **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and add first-run guidance before final accessibility and large-diagram polish.
+- **Batch 9 complete:** Added a first-run guide with direct entry points to AWS services and architecture starters, plus a blank-canvas option. Dismissal is stored only in local browser storage.
+- **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and finish keyboard/focus and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -85,6 +86,6 @@ Add a command palette or command search for tools and actions, document shortcut
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
 4. **Partly delivered in batch 7.** Add a labeled orthogonal connector action; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
-6. **Partly delivered in batch 6.** Add the searchable command list and responsive layout; continue with first-run guidance and large-diagram/accessibility polish.
+6. **Partly delivered in batches 6 and 9.** Add the searchable command list, responsive layout, and first-run guide; continue with focus and large-diagram polish.
 
 Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.

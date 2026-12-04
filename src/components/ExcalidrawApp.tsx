@@ -363,6 +363,11 @@ export default function ExcalidrawApp() {
   const [toolsOpen, setToolsOpen] = useState(false);
   const [apiInstance, setApiInstance] = useState<ExcalidrawImperativeAPI | null>(null);
   const [libraryItems, setLibraryItems] = useState<LibraryItems>(() => loadSavedLibrary() as LibraryItems);
+  const [welcomeOpen, setWelcomeOpen] = useState(() => {
+    try { return localStorage.getItem("forgeboard-onboarding-complete") !== "yes"; }
+    catch { return false; }
+  });
+  const [initialPanelTab, setInitialPanelTab] = useState<"aws" | "starters" | "settings">("aws");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const selectedIdsRef = useRef("");
 
@@ -507,6 +512,15 @@ export default function ExcalidrawApp() {
     });
   }, []);
 
+  const finishWelcome = useCallback((openTab?: "aws" | "starters" | "settings") => {
+    try { localStorage.setItem("forgeboard-onboarding-complete", "yes"); } catch { /* The guide can still be dismissed for this session. */ }
+    setWelcomeOpen(false);
+    if (openTab) {
+      setInitialPanelTab(openTab);
+      setToolsOpen(true);
+    }
+  }, []);
+
   const switchBoard = useCallback(async (boardId: string) => {
     if (boardId === activeBoardIdRef.current) return;
     await flushCurrentBoard();
@@ -627,12 +641,23 @@ export default function ExcalidrawApp() {
           <MainMenu.DefaultItems.ClearCanvas />
         </MainMenu>
       </Excalidraw>
+      {welcomeOpen && <div className="welcome-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) finishWelcome(); }}>
+        <section className="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabIndex={-1}>
+          <div className="welcome-mark"><Layers size={23} /></div>
+          <div className="engineering-panel-eyebrow">YOUR LOCAL ENGINEERING STUDIO</div>
+          <h1 id="welcome-title">Welcome to Forgeboard</h1>
+          <p>Design cloud and system diagrams on this device. Start with the bundled AWS icon pack, insert an architecture pattern, or open a blank canvas.</p>
+          <div className="welcome-actions"><button className="primary-action" autoFocus onClick={() => finishWelcome("aws")}>Browse AWS services</button><button className="secondary-action" onClick={() => finishWelcome("starters")}>Explore architecture starters</button></div>
+          <div className="welcome-footer"><span>Everything stays in this browser.</span><button onClick={() => finishWelcome()}>Start with a blank canvas</button></div>
+        </section>
+      </div>}
       {toolsOpen && apiInstance && <EngineeringPanel
         api={apiInstance}
         boards={boards}
         activeBoardId={activeBoardId}
         saveStatus={saveStatus}
         libraryItems={libraryItems}
+        initialTab={initialPanelTab}
         theme={theme}
         onToggleTheme={toggleTheme}
         onClose={() => setToolsOpen(false)}
