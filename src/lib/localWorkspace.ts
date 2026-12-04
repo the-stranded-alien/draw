@@ -25,12 +25,14 @@ const DB_NAME = "forgeboard-workspace";
 const DB_VERSION = 1;
 const STORE_NAME = "boards";
 const ACTIVE_KEY = "forgeboard-active-board";
+// Read once to migrate scenes saved by the single-board version of the app.
 const LEGACY_KEY = "draw-excalidraw-scene";
 const DEFAULT_BOARD_ID = "board-default";
 const BACKUP_PREFERENCE_KEYS = [
   "forgeboard-favorite-aws-icons",
   "forgeboard-recent-aws-icons",
-  "forgeboard-theme",
+  "forgeboard-settings",
+  "forgeboard-library-items",
 ];
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -230,6 +232,19 @@ export async function importLocalWorkspaceBackup(source: string): Promise<{ boar
             return;
           }
         } catch { /* Keep malformed preference values out of local storage. */ }
+        return;
+      }
+      if (key === "forgeboard-library-items") {
+        // Merge saved library items by id so a restore never drops local ones.
+        try {
+          const incomingItems: unknown = JSON.parse(value);
+          const currentItems: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+          if (Array.isArray(incomingItems) && Array.isArray(currentItems)) {
+            const byId = new Map<string, unknown>();
+            [...currentItems, ...incomingItems].forEach((item) => { if (item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string") byId.set((item as { id: string }).id, item); });
+            localStorage.setItem(key, JSON.stringify([...byId.values()]));
+          }
+        } catch { /* Keep the current library if the backup copy is malformed. */ }
         return;
       }
       localStorage.setItem(key, value);

@@ -1,0 +1,45 @@
+.wrap {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center; padding: 24px;
+  pointer-events: none;
+}
+.card {
+  width: min(480px, 100%); padding: 24px;
+  text-align: center; pointer-events: auto;
+  animation: rise 260ms var(--fb-ease);
+}
+.providers { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.providers i { width: 28px; height: 4px; border-radius: 2px; }
+.card h2 {
+  margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.035em; color: var(--fb-text);
+}
+.card > p { margin: 8px 0 22px; color: var(--fb-text-3); font-size: 13.5px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.actions button {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  color: var(--fb-text); text-align: left; background: var(--fb-surface);
+  border: 1px solid var(--fb-border); border-radius: var(--fb-radius-md); box-shadow: var(--fb-shadow-sm);
+  cursor: pointer; transition: border-color var(--fb-fast), box-shadow var(--fb-fast), transform var(--fb-fast) var(--fb-ease);
+}
+.actions button:hover {
+  border-color: var(--fb-accent); transform: translateY(-1px);
+  box-shadow: var(--fb-shadow-md), 0 0 0 3px color-mix(in srgb, var(--fb-accent) 12%, transparent);
+}
+.icon {
+  width: 36px; height: 36px; flex: none; display: grid; place-items: center;
+  color: var(--fb-on-accent); background: var(--fb-accent-gradient); border-radius: var(--fb-radius-sm);
+  box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--fb-accent) 60%, transparent);
+}
+.actions strong { display: block; font-size: 13.5px; font-weight: 650; }
+.actions small { display: block; margin-top: 2px; color: var(--fb-text-3); font-size: 12px; }
+.palette {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 4px 8px;
+  color: var(--fb-text-3); background: transparent; border: 0; border-radius: var(--fb-radius-sm); font-size: 12px; cursor: pointer;
+}
+.palette:hover { color: var(--fb-text); background: var(--fb-hover); }
+.palette kbd {
+  font: 600 10.5px/1 var(--fb-font); padding: 3px 5px;
+  background: var(--fb-surface); border: 1px solid var(--fb-border); border-radius: 3px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }

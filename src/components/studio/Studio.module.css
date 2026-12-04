@@ -1,0 +1,7 @@
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--fb-bg); }
+.body { position: relative; min-height: 0; flex: 1; display: flex; }
+.canvas { position: relative; min-width: 0; flex: 1; }
+.canvas[data-drag-over]::after {
+  content: ""; position: absolute; inset: 6px; z-index: 3; pointer-events: none;
+  border: 2px dashed color-mix(in srgb, var(--fb-accent) 60%, transparent); border-radius: var(--fb-radius-md);
+}

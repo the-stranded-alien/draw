@@ -32,6 +32,14 @@ SOFTWARE.
 
 The AWS service, category, and boundary SVGs in `public/aws-icons/` are copied unmodified from the official [AWS Architecture Icons package](https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip), release dated July 31, 2026. AWS states that customers and partners may use its toolkits and assets to create architecture diagrams and related materials. Use the AWS marks only in that context and follow the current [AWS Architecture Icons guidance](https://aws.amazon.com/architecture/icons/). This permission is separate from the MIT license above; it does not make these assets MIT licensed or permit other uses. The bundled catalog is in `src/lib/awsIconCatalog.json`; release details are in `src/lib/awsIconPack.ts`.
 
+## Azure Public Service Icons
+
+The SVGs in `public/cloud-icons/azure/` are copied unmodified from Microsoft's [Azure Public Service Icons V25](https://learn.microsoft.com/azure/architecture/icons/) package. Microsoft permits the use of these icons in architectural diagrams, training materials, or documentation, and allows copying, distributing, and displaying them only for that permitted use. Don't crop, flip, rotate, or distort the icons, and don't use them to represent your own product or service. These terms are separate from the MIT license above. Microsoft's terms of use are included in the downloaded package. The catalog is generated into `src/lib/cloudIcons/azure.json` by `scripts/import-cloud-icons.mjs`.
+
+## Google Cloud icons
+
+The SVGs in `public/cloud-icons/gcp/` are copied unmodified from the Google Cloud product, category, and legacy icon packages published at [cloud.google.com/icons](https://cloud.google.com/icons), which Google provides for diagrams and technical documentation. The packages don't include a separate license file. Google Cloud product names and icons are trademarks of Google LLC and aren't covered by the MIT license above. The catalog is generated into `src/lib/cloudIcons/gcp.json` by `scripts/import-cloud-icons.mjs`.
+
 ## Mermaid and YAML import dependencies
 
 The browser-side format converters include these MIT-licensed packages and their contributors:

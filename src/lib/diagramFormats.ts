@@ -31,6 +31,8 @@ export type ImportShape = {
   imageData?: string;
   imageMimeType?: string;
   imageSource?: string;
+  /** Cloud icons to show on the shape, as "provider:Icon name" (templates only). */
+  icons?: string[];
 };
 
 export function shapesToSkeleton(shapes: ImportShape[]): ExcalidrawElementSkeleton[] {

@@ -1,0 +1,145 @@
+"use client";
+
+// Everything the ⌘K palette can do: actions, boards, icons from every cloud,
+// templates, and styles.
+
+import { useMemo } from "react";
+import type { ReactNode } from "react";
+import {
+  Boxes, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
+  Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
+} from "lucide-react";
+import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
+import type { DragPayload } from "@/lib/canvas";
+import { ALL_CLOUD_ICONS, providerInfo } from "@/lib/cloudIcons";
+import type { ExportFormat } from "@/lib/fileIO";
+import type { LocalBoard } from "@/lib/localWorkspace";
+import { ACCENTS, THEMES } from "@/lib/preferences";
+import type { Settings } from "@/lib/preferences";
+import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
+import type { ViewState } from "./Header";
+import type { LibraryTab } from "./LibraryPanel";
+import type { SettingsTab } from "./SettingsDialog";
+
+export type CommandGroup = "Suggested" | "Actions" | "Boards" | "Icons" | "Templates" | "Appearance";
+
+export type Command = {
+  id: string;
+  group: CommandGroup;
+  label: string;
+  /** Extra words that should match, lower case. */
+  keywords?: string;
+  hint?: string;
+  shortcut?: string;
+  icon?: ReactNode;
+  /** Shown before the user types anything. */
+  suggested?: boolean;
+  run: () => void;
+};
+
+const mod = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
+
+type Options = {
+  open: boolean;
+  settings: Settings;
+  updateSettings: (patch: Partial<Settings>) => void;
+  boards: LocalBoard[];
+  activeBoardId?: string;
+  view: ViewState;
+  favorites: string[];
+  recents: string[];
+  onOpenBoard: (id: string) => void;
+  onCreateBoard: () => void;
+  onImport: () => void;
+  onExport: (format: ExportFormat) => void;
+  onViewChange: (change: Partial<Pick<ViewState, "grid" | "snap" | "background">>) => void;
+  onZoom: (mode: "fit" | "selection" | "reset") => void;
+  onOpenSettings: (tab?: SettingsTab) => void;
+  onOpenPanel: (panel: "review" | "ai") => void;
+  onOpenLibrary: (tab?: LibraryTab) => void;
+  onToggleLibrary: () => void;
+  onInsert: (payload: DragPayload) => void;
+  onClearBoard: () => void;
+};
+
+// eslint-disable-next-line @next/next/no-img-element
+const iconImage = (src: string) => <img src={src} alt="" width={18} height={18} loading="lazy" draggable={false} />;
+
+export function useCommands(options: Options): Command[] {
+  const { open, settings, boards, activeBoardId, view, favorites, recents } = options;
+  // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
+  return useMemo(() => {
+    if (!open) return [];
+    const o = options;
+    const actions: Command[] = [
+      { id: "new-board", group: "Actions", label: "New board", icon: <FilePlus2 size={16} />, run: o.onCreateBoard, suggested: true },
+      { id: "import", group: "Actions", label: "Import a file…", keywords: "open drawio mermaid terraform plantuml cloudformation", shortcut: `${mod}O`, icon: <FileInput size={16} />, run: o.onImport, suggested: true },
+      { id: "browse-icons", group: "Actions", label: "Browse cloud icons", keywords: "library aws azure gcp", shortcut: "/", icon: <Library size={16} />, run: () => o.onOpenLibrary("cloud"), suggested: true },
+      { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout", icon: <LayoutTemplate size={16} />, run: () => o.onOpenLibrary("templates") },
+      { id: "browse-styles", group: "Actions", label: "Browse style presets", keywords: "colors palette preset connector", icon: <PenTool size={16} />, run: () => o.onOpenLibrary("styles") },
+      { id: "toggle-library", group: "Actions", label: "Show or hide the library", shortcut: `${mod}\\`, icon: <PanelLeft size={16} />, run: o.onToggleLibrary },
+      { id: "export-png", group: "Actions", label: "Export as PNG", keywords: "download image", icon: <FileImage size={16} />, run: () => o.onExport("png") },
+      { id: "export-svg", group: "Actions", label: "Export as SVG", keywords: "download vector", icon: <FileImage size={16} />, run: () => o.onExport("svg") },
+      { id: "export-copy", group: "Actions", label: "Copy as PNG", keywords: "clipboard", shortcut: "⇧⌥C", icon: <ClipboardCopy size={16} />, run: () => o.onExport("clipboard") },
+      { id: "export-html", group: "Actions", label: "Export as read-only HTML", icon: <FileCode2 size={16} />, run: () => o.onExport("html") },
+      { id: "export-file", group: "Actions", label: "Save a Forgeboard file", keywords: "export download", shortcut: `${mod}S`, icon: <Download size={16} />, run: () => o.onExport("forgeboard") },
+      { id: "export-drawio", group: "Actions", label: "Export to diagrams.net", keywords: "drawio", icon: <FileCode2 size={16} />, run: () => o.onExport("drawio") },
+      { id: "export-mermaid", group: "Actions", label: "Export as Mermaid", icon: <FileCode2 size={16} />, run: () => o.onExport("mermaid") },
+      { id: "export-plantuml", group: "Actions", label: "Export as PlantUML", icon: <FileCode2 size={16} />, run: () => o.onExport("plantuml") },
+      { id: "grid", group: "Actions", label: view.grid ? "Hide grid" : "Show grid", shortcut: `${mod}'`, icon: <Grid3x3 size={16} />, run: () => o.onViewChange({ grid: !view.grid }) },
+      { id: "snap", group: "Actions", label: view.snap ? "Turn off snapping" : "Turn on snapping", icon: <Magnet size={16} />, run: () => o.onViewChange({ snap: !view.snap }) },
+      { id: "fit", group: "Actions", label: "Zoom to fit", shortcut: "⇧1", icon: <Maximize size={16} />, run: () => o.onZoom("fit") },
+      { id: "style", group: "Actions", label: settings.canvasStyle === "precise" ? "Switch to Sketch style" : "Switch to Precise style", keywords: "canvas hand-drawn clean", icon: <PenTool size={16} />, run: () => o.updateSettings(settings.canvasStyle === "precise" ? { canvasStyle: "sketch", font: "hand", arrowType: "round" } : { canvasStyle: "precise", font: "sans", arrowType: "elbow" }) },
+      { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
+      { id: "ai", group: "Actions", label: "Draft with on-device AI", keywords: "generate", icon: <Sparkles size={16} />, run: () => o.onOpenPanel("ai") },
+      { id: "settings", group: "Actions", label: "Open settings", shortcut: `${mod},`, icon: <SettingsIcon size={16} />, run: () => o.onOpenSettings() },
+      { id: "clear", group: "Actions", label: "Clear board…", keywords: "delete everything", icon: <Trash2 size={16} />, run: o.onClearBoard },
+    ];
+    const appearance: Command[] = [
+      ...THEMES.map((theme): Command => ({
+        id: `theme-${theme.id}`, group: "Appearance", label: `Theme: ${theme.label}`, keywords: "color mode dark light",
+        hint: settings.theme === theme.id ? "Current" : undefined,
+        icon: theme.id === "system" ? <Monitor size={16} /> : <span className="cmd-swatch" style={{ background: `linear-gradient(135deg, ${theme.swatch[0]} 50%, ${theme.swatch[1]} 50%)`, borderColor: theme.swatch[2] }} />,
+        run: () => o.updateSettings({ theme: theme.id }),
+      })),
+      ...ACCENTS.map((accent): Command => ({
+        id: `accent-${accent.id}`, group: "Appearance", label: `Accent: ${accent.label}`, keywords: "color",
+        hint: settings.accent === accent.id ? "Current" : undefined,
+        icon: <span className="cmd-swatch" style={{ background: `linear-gradient(135deg, ${accent.color}, ${accent.color2})` }} />,
+        run: () => o.updateSettings({ accent: accent.id }),
+      })),
+      { id: "corners", group: "Appearance", label: settings.corners === "sharp" ? "Use rounded corners" : "Use sharp corners", icon: <Palette size={16} />, run: () => o.updateSettings({ corners: settings.corners === "sharp" ? "rounded" : "sharp" }) },
+      { id: "density", group: "Appearance", label: settings.density === "compact" ? "Use comfortable density" : "Use compact density", icon: <Palette size={16} />, run: () => o.updateSettings({ density: settings.density === "compact" ? "comfortable" : "compact" }) },
+    ];
+    const boardCommands: Command[] = boards.map((board) => ({
+      id: `board-${board.id}`, group: "Boards", label: board.name, keywords: "switch open board",
+      hint: board.id === activeBoardId ? "Open" : new Date(board.updatedAt).toLocaleDateString(),
+      icon: <Boxes size={16} />, run: () => o.onOpenBoard(board.id),
+    }));
+    const suggestedIcons = new Set([...favorites, ...recents].slice(0, 6));
+    const icons: Command[] = ALL_CLOUD_ICONS.map((icon) => ({
+      id: `icon-${icon.id}`, group: "Icons", label: icon.name, keywords: `${icon.keywords} ${icon.provider} ${providerInfo(icon.provider).label.toLowerCase()} icon`,
+      hint: providerInfo(icon.provider).short, icon: iconImage(icon.src), suggested: suggestedIcons.has(icon.id),
+      run: () => o.onInsert({ kind: "icon", id: icon.id }),
+    }));
+    const templates: Command[] = [
+      ...STARTER_TEMPLATES.map((template): Command => ({
+        id: `template-${template.id}`, group: "Templates", label: template.name.replace(" • ", ": "), keywords: `${template.description} starter template`.toLowerCase(),
+        hint: template.provider ? providerInfo(template.provider).short : undefined, icon: <LayoutTemplate size={16} />,
+        run: () => o.onInsert({ kind: "template", id: template.id }),
+      })),
+      ...LAYOUTS.map((layout): Command => ({
+        id: `layout-${layout.id}`, group: "Templates", label: `Layout: ${layout.name}`, keywords: layout.description.toLowerCase(),
+        icon: <LayoutTemplate size={16} />, run: () => o.onInsert({ kind: "layout", id: layout.id }),
+      })),
+      ...BOUNDARIES.map((preset): Command => ({
+        id: `boundary-${preset.id}`, group: "Templates", label: `Boundary: ${preset.name}`, keywords: `${preset.provider} group container frame`,
+        hint: providerInfo(preset.provider).short, icon: <span className="cmd-swatch" style={{ borderColor: preset.color, borderStyle: preset.dashed ? "dashed" : "solid", background: "transparent" }} />,
+        run: () => o.onInsert({ kind: "boundary", id: preset.id }),
+      })),
+    ];
+    return [...actions, ...boardCommands, ...icons, ...templates, ...appearance];
+    // `options` callbacks are recreated each render; the listed values are what change the result.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, settings, boards, activeBoardId, view.grid, view.snap, favorites, recents]);
+}

@@ -1,10 +1,12 @@
 import type { ImportShape } from "@/lib/diagramFormats";
+import type { Provider } from "@/lib/preferences";
 
 export type StarterTemplate = {
   id: string;
   name: string;
   description: string;
   category?: string;
+  provider?: Provider;
   shapes: ImportShape[];
 };
 
@@ -19,7 +21,17 @@ const flow = (x1: number, y1: number, x2: number, y2: number, text = ""): Import
   points: [[0, 0], [x2 - x1, y2 - y1]], text, stroke: "#495057", endArrowhead: "arrow",
 });
 
-export const STARTER_TEMPLATES: StarterTemplate[] = [
+/** A service box that names its icon exactly, e.g. svc("Front Door", 0, 0, "azure:Front Door and CDN Profiles"). */
+const svc = (text: string, x: number, y: number, icon: string | string[], fill = "#ffffff"): ImportShape => ({
+  type: "rectangle", x, y, width: 170, height: 62, text, fill, stroke: "#495057", icons: Array.isArray(icon) ? icon : [icon],
+});
+const zone = (text: string, x: number, y: number, width: number, height: number, stroke: string): ImportShape =>
+  ({ type: "rectangle", x, y, width, height, text, fill: "transparent", stroke });
+
+const AZ = "#0078d4";
+const GCP = "#4285f4";
+
+const AWS_STARTERS: StarterTemplate[] = [
   {
     id: "aws-ha-web",
     name: "AWS • Highly available web app",
@@ -222,4 +234,164 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       flow(910, 217, 910, 330), flow(1015, 256, 1000, 330),
     ],
   },
+];
+
+const AZURE_STARTERS: StarterTemplate[] = [
+  {
+    id: "azure-web-app",
+    name: "Azure • Web app with SQL",
+    description: "Front Door and WAF in front of App Service, Azure SQL, Redis, and Key Vault.",
+    provider: "azure",
+    shapes: [
+      svc("Users", 40, 200, "azure:Users"),
+      svc("Front Door + WAF", 270, 200, "azure:Front Door and CDN Profiles"),
+      zone("Resource group • rg-web-prod", 500, 60, 640, 420, AZ),
+      svc("App Service", 540, 200, "azure:App Services"),
+      svc("Azure SQL", 800, 120, "azure:SQL Database"),
+      svc("Azure Cache for Redis", 800, 280, "azure:Cache Redis"),
+      svc("Key Vault", 540, 380, "azure:Key Vaults"),
+      svc("Application Insights", 940, 390, "azure:Application Insights"),
+      flow(210, 231, 270, 231), flow(440, 231, 540, 231), flow(710, 220, 800, 151),
+      flow(710, 242, 800, 311), flow(625, 262, 625, 380),
+    ],
+  },
+  {
+    id: "azure-aks",
+    name: "Azure • AKS microservices",
+    description: "Application Gateway ingress, AKS, Container Registry, Cosmos DB, and monitoring.",
+    provider: "azure",
+    shapes: [
+      box("Clients", 40, 220, "#dbeafe", "ellipse"),
+      zone("Virtual network • 10.1.0.0/16", 250, 60, 760, 420, AZ),
+      svc("Application Gateway", 290, 220, "azure:Application Gateways"),
+      zone("AKS subnet", 520, 110, 450, 340, AZ),
+      svc("AKS cluster", 560, 150, "azure:Kubernetes Services"),
+      svc("Orders service", 560, 270, "azure:Kubernetes Services"),
+      svc("Catalog service", 770, 270, "azure:Kubernetes Services"),
+      svc("Container Registry", 1080, 100, "azure:Container Registries"),
+      svc("Cosmos DB", 1080, 260, "azure:Azure Cosmos DB"),
+      svc("Azure Monitor", 1080, 410, "azure:Monitor"),
+      flow(210, 251, 290, 251), flow(460, 251, 560, 181), flow(645, 212, 645, 270),
+      flow(730, 301, 770, 301), flow(940, 301, 1080, 291), flow(1080, 131, 730, 170),
+    ],
+  },
+  {
+    id: "azure-event-driven",
+    name: "Azure • Event-driven processing",
+    description: "Event Grid and Service Bus feeding Functions, with Cosmos DB and Storage.",
+    provider: "azure",
+    shapes: [
+      svc("Producer app", 40, 200, "azure:App Services"),
+      svc("API Management", 270, 200, "azure:API Management Services"),
+      svc("Service Bus", 500, 110, "azure:Azure Service Bus"),
+      svc("Event Grid", 500, 290, "azure:Event Grid Topics"),
+      svc("Function • Orders", 740, 110, "azure:Function Apps"),
+      svc("Function • Audit", 740, 290, "azure:Function Apps"),
+      svc("Cosmos DB", 980, 110, "azure:Azure Cosmos DB"),
+      svc("Blob storage", 980, 290, "azure:Storage Accounts"),
+      flow(210, 231, 270, 231), flow(440, 220, 500, 141), flow(440, 242, 500, 321),
+      flow(670, 141, 740, 141), flow(670, 321, 740, 321), flow(910, 141, 980, 141), flow(910, 321, 980, 321),
+    ],
+  },
+  {
+    id: "azure-hub-spoke",
+    name: "Azure • Hub-and-spoke network",
+    description: "Hub VNet with Firewall, Bastion, and VPN gateway peered to two spokes.",
+    provider: "azure",
+    shapes: [
+      svc("On-premises", 40, 240, "azure:Local Network Gateways"),
+      zone("Hub VNet • 10.0.0.0/16", 260, 100, 420, 360, AZ),
+      svc("VPN gateway", 300, 150, "azure:Virtual Network Gateways"),
+      svc("Azure Firewall", 480, 240, "azure:Firewalls"),
+      svc("Bastion", 300, 360, "azure:Bastions"),
+      zone("Spoke VNet • Web", 760, 40, 360, 200, AZ),
+      svc("App Service", 860, 110, "azure:App Services"),
+      zone("Spoke VNet • Data", 760, 300, 360, 200, AZ),
+      svc("SQL Database", 860, 370, "azure:SQL Database"),
+      flow(210, 271, 300, 181), flow(470, 181, 520, 240), flow(650, 255, 860, 141),
+      flow(650, 287, 860, 401),
+    ],
+  },
+];
+
+const GCP_STARTERS: StarterTemplate[] = [
+  {
+    id: "gcp-cloud-run",
+    name: "Google Cloud • Cloud Run web app",
+    description: "Load balancing, Cloud Armor, Cloud Run, Cloud SQL, and Memorystore.",
+    provider: "gcp",
+    shapes: [
+      box("Users", 40, 200, "#dbeafe", "ellipse"),
+      zone("Project • web-prod", 250, 60, 900, 420, GCP),
+      svc("Load balancer + Armor", 290, 200, ["gcp:Cloud Load Balancing", "gcp:Cloud Armor"]),
+      svc("Cloud CDN", 290, 360, "gcp:Cloud CDN"),
+      svc("Cloud Run", 540, 200, "gcp:Cloud Run"),
+      svc("Cloud SQL", 800, 110, "gcp:Cloud SQL"),
+      svc("Memorystore", 800, 290, "gcp:Memorystore"),
+      svc("Secret Manager", 540, 370, "gcp:Secret Manager"),
+      flow(210, 231, 290, 231), flow(460, 231, 540, 231), flow(710, 220, 800, 141),
+      flow(710, 242, 800, 321), flow(625, 262, 625, 370),
+    ],
+  },
+  {
+    id: "gcp-gke",
+    name: "Google Cloud • GKE platform",
+    description: "Regional GKE behind a load balancer, with Artifact Registry and Cloud Build.",
+    provider: "gcp",
+    shapes: [
+      box("Developers", 40, 90, "#dbeafe", "ellipse"),
+      svc("Cloud Build", 270, 90, "gcp:Cloud Build"),
+      svc("Artifact Registry", 500, 90, "gcp:Artifact Registry"),
+      zone("VPC network • prod", 240, 200, 760, 300, GCP),
+      svc("Load balancer", 280, 320, "gcp:Cloud Load Balancing"),
+      svc("GKE • regional", 520, 320, "gcp:GKE"),
+      svc("Cloud SQL", 780, 260, "gcp:Cloud SQL"),
+      svc("Pub/Sub", 780, 390, "gcp:Pub/Sub"),
+      svc("Cloud Monitoring", 1060, 320, "gcp:Cloud Monitoring"),
+      flow(210, 121, 270, 121), flow(440, 121, 500, 121), flow(585, 152, 605, 320),
+      flow(450, 351, 520, 351), flow(690, 340, 780, 291), flow(690, 362, 780, 421), flow(940, 351, 1060, 351),
+    ],
+  },
+  {
+    id: "gcp-data-pipeline",
+    name: "Google Cloud • Streaming analytics",
+    description: "Pub/Sub ingestion, Dataflow processing, BigQuery, and Looker dashboards.",
+    provider: "gcp",
+    shapes: [
+      svc("Event sources", 40, 200, "gcp:Cloud Functions"),
+      svc("Pub/Sub", 270, 200, "gcp:Pub/Sub"),
+      svc("Dataflow", 500, 200, "gcp:Dataflow"),
+      svc("Cloud Storage • raw", 500, 360, "gcp:Cloud Storage"),
+      svc("BigQuery", 740, 200, "gcp:BigQuery"),
+      svc("Looker", 980, 120, "gcp:Looker"),
+      svc("Vertex AI", 980, 290, "gcp:Vertex AI"),
+      flow(210, 231, 270, 231), flow(440, 231, 500, 231), flow(670, 231, 740, 231),
+      flow(585, 262, 585, 360), flow(910, 220, 980, 151), flow(910, 242, 980, 321),
+    ],
+  },
+  {
+    id: "gcp-shared-vpc",
+    name: "Google Cloud • Shared VPC landing zone",
+    description: "Host project with a shared VPC, service projects, NAT, and hybrid connectivity.",
+    provider: "gcp",
+    shapes: [
+      svc("On-premises", 40, 240, "gcp:Cloud Interconnect"),
+      zone("Host project • network-hub", 250, 40, 420, 460, GCP),
+      svc("Shared VPC", 300, 100, "gcp:Virtual Private Cloud"),
+      svc("Cloud Interconnect", 300, 240, "gcp:Cloud Interconnect"),
+      svc("Cloud NAT", 300, 380, "gcp:Cloud NAT"),
+      svc("Cloud DNS", 480, 240, "gcp:Cloud DNS"),
+      zone("Service project • apps", 740, 40, 360, 200, GCP),
+      svc("Compute Engine", 830, 110, "gcp:Compute Engine"),
+      zone("Service project • data", 740, 300, 360, 200, GCP),
+      svc("Cloud SQL", 830, 370, "gcp:Cloud SQL"),
+      flow(210, 271, 300, 271), flow(470, 131, 830, 141), flow(470, 120, 830, 401),
+    ],
+  },
+];
+
+export const STARTER_TEMPLATES: StarterTemplate[] = [
+  ...AWS_STARTERS.map((template) => ({ ...template, provider: "aws" as const })),
+  ...AZURE_STARTERS,
+  ...GCP_STARTERS,
 ];

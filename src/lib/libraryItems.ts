@@ -1,5 +1,5 @@
-// Pre-built library items loaded into the Excalidraw library panel on startup.
-// Shapes use only standard Excalidraw element types (rectangle, ellipse, diamond,
+// Bundled shapes for the Library panel (sections and names: libraryCatalog.ts).
+// Shapes use only standard canvas element types (rectangle, ellipse, diamond,
 // line, arrow, text) so they render without any custom element API.
 
 let _c = 0;
