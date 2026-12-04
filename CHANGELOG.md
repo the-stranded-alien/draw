@@ -2,6 +2,10 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.6.1 — 2026-12-05
+
+- Fixed the deploy: `npm ci` on the CI runner (Node 22, npm 10) rejected the lock file written by npm 11, so v0.3.0–v0.6.0 passed locally but never published. The lock file now satisfies both npm versions.
+
 ## 0.6.0 — 2026-12-05
 
 Batch 4: restyle and icon actions.
