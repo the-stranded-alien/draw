@@ -16,14 +16,14 @@ export const PROVIDERS: { id: Provider; label: string; short: string; color: str
     terms: "AWS permits customers and partners to use the icon toolkit to create architecture diagrams.",
   },
   {
-    id: "azure", label: "Azure", short: "Azure", color: "#0078d4",
-    source: "Azure Public Service Icons V25 (learn.microsoft.com/azure/architecture/icons)",
-    terms: "Microsoft permits the use of these icons in architectural diagrams, training materials, or documentation. Icons must not be cropped, flipped, rotated, or distorted.",
-  },
-  {
     id: "gcp", label: "Google Cloud", short: "GCP", color: "#4285f4",
     source: "Google Cloud product, category, and legacy icons (cloud.google.com/icons)",
     terms: "Published by Google for use in diagrams and technical documentation.",
+  },
+  {
+    id: "azure", label: "Azure", short: "Azure", color: "#0078d4",
+    source: "Azure Public Service Icons V25 (learn.microsoft.com/azure/architecture/icons)",
+    terms: "Microsoft permits the use of these icons in architectural diagrams, training materials, or documentation. Icons must not be cropped, flipped, rotated, or distorted.",
   },
 ];
 
@@ -53,11 +53,11 @@ const build = (provider: Provider, list: { id: string; name: string; category: s
 
 export const CLOUD_ICONS: Record<Provider, CloudIcon[]> = {
   aws: build("aws", awsCatalog, AWS_ICON_ALIASES),
-  azure: build("azure", azureCatalog, AZURE_ALIASES),
   gcp: build("gcp", gcpCatalog, GCP_ALIASES),
+  azure: build("azure", azureCatalog, AZURE_ALIASES),
 };
 
-export const ALL_CLOUD_ICONS = [...CLOUD_ICONS.aws, ...CLOUD_ICONS.azure, ...CLOUD_ICONS.gcp];
+export const ALL_CLOUD_ICONS = [...CLOUD_ICONS.aws, ...CLOUD_ICONS.gcp, ...CLOUD_ICONS.azure];
 export const CLOUD_ICONS_BY_ID = new Map(ALL_CLOUD_ICONS.map((icon) => [icon.id, icon]));
 
 const AWS_CATEGORY_LABELS: Record<string, string> = {

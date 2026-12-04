@@ -6,9 +6,9 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 
 - **Command palette** (⌘K): run any action, switch boards, change theme or accent, and insert any icon or template.
 - **Library panel** (/ to search, ⌘\ to toggle). Drag any item onto the canvas, or click to place it at the center of the view.
-  - **Cloud:** 1,236 official icons: 344 from AWS, 643 from Azure, and 249 from Google Cloud. Switch provider and filter by category, and search all three at once by name or abbreviation (S3, AKS, GKE…). Each provider has its own boundaries (for example, VPC, resource group, or project), and a boundary wraps the current selection. Favorites and recently used icons work across providers.
+  - **Cloud:** 1,236 official icons: 344 from AWS, 249 from Google Cloud, and 643 from Azure. Switch provider and filter by category, and search all three at once by name or abbreviation (S3, AKS, GKE…). Each provider has its own boundaries (for example, VPC, resource group, or project), and a boundary wraps the current selection. Favorites and recently used icons work across providers.
   - **Shapes:** generic, system design, Azure and Google Cloud, Kubernetes and platform, data structure, and interview shapes, plus your own saved selections.
-  - **Templates:** 20 architecture starters (12 for AWS, 4 for Azure, and 4 for Google Cloud), plus network layouts and interview whiteboards, filtered by provider. Starters are placed beside existing work.
+  - **Templates:** 20 architecture starters (12 for AWS, 4 for Google Cloud, and 4 for Azure), plus network layouts and interview whiteboards, filtered by provider. Starters are placed beside existing work.
   - **Styles:** one-click shape styles, provider color palettes, and connector presets (request, async, dependency, data stream…). They restyle the selection, or set the defaults for new shapes.
 - **Appearance:** seven themes (System, Light, Paper, Arctic, Dark, Midnight, Carbon), seven accent colors, sharp or rounded corners, compact or comfortable density, and reduced motion.
 - **Settings** (⌘,): canvas defaults (font, arrow type, stroke width, background, grid, snap), library defaults (provider, icon size, labels), and behavior options. Each section has a reset button.
@@ -35,4 +35,4 @@ npm run import:cloud-icons -- --azure <dir> --gcp-core <dir> --gcp-category <dir
 
 ## Licensing
 
-Third-party licenses and the AWS, Azure, and Google Cloud icon usage terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The file is also served as `/third-party-notices.txt` and linked from Settings → About.
+Third-party licenses and the AWS, Google Cloud, and Azure icon usage terms are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The file is also served as `/third-party-notices.txt` and linked from Settings → About.

@@ -124,7 +124,7 @@ export default function CommandPalette({ open, onOpenChange, commands }: Props) 
           <div className={styles.footer}>
             <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
             <span><kbd>↵</kbd> run</span>
-            <span>Icons from AWS, Azure, and Google Cloud are searchable here</span>
+            <span>Icons from AWS, Google Cloud, and Azure are searchable here</span>
           </div>
         </RadixDialog.Content>
       </RadixDialog.Portal>

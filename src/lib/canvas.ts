@@ -270,15 +270,6 @@ export const BOUNDARIES: BoundaryPreset[] = [
     { name: "Private subnet", width: 300, height: 210, color: "#00a4a6" },
     { name: "Security group", width: 300, height: 210, color: "#dd344c" },
   ]),
-  ...boundaryPresets("azure", [
-    { name: "Entra tenant", width: 800, height: 520, color: "#0078d4" },
-    { name: "Subscription", width: 760, height: 500, color: "#f2c811" },
-    { name: "Resource group", width: 650, height: 420, color: "#0078d4", dashed: true },
-    { name: "Azure region", width: 760, height: 500, color: "#50e6ff", dashed: true },
-    { name: "Virtual network", width: 600, height: 380, color: "#5c2d91" },
-    { name: "Subnet", width: 300, height: 210, color: "#107c10" },
-    { name: "NSG", width: 300, height: 210, color: "#d13438" },
-  ]),
   ...boundaryPresets("gcp", [
     { name: "Organization", width: 820, height: 540, color: "#5f6368" },
     { name: "Folder", width: 760, height: 500, color: "#fbbc04" },
@@ -287,6 +278,15 @@ export const BOUNDARIES: BoundaryPreset[] = [
     { name: "Zone", width: 360, height: 280, color: "#34a853", dashed: true },
     { name: "VPC network", width: 600, height: 380, color: "#4285f4" },
     { name: "Subnet", width: 300, height: 210, color: "#ea4335" },
+  ]),
+  ...boundaryPresets("azure", [
+    { name: "Entra tenant", width: 800, height: 520, color: "#0078d4" },
+    { name: "Subscription", width: 760, height: 500, color: "#f2c811" },
+    { name: "Resource group", width: 650, height: 420, color: "#0078d4", dashed: true },
+    { name: "Azure region", width: 760, height: 500, color: "#50e6ff", dashed: true },
+    { name: "Virtual network", width: 600, height: 380, color: "#5c2d91" },
+    { name: "Subnet", width: 300, height: 210, color: "#107c10" },
+    { name: "NSG", width: 300, height: 210, color: "#d13438" },
   ]),
 ];
 
@@ -332,6 +332,19 @@ export const LAYOUTS: Layout[] = [
     ],
   },
   {
+    id: "gcp-project-zones",
+    provider: "gcp",
+    name: "Google Cloud project and zones",
+    description: "Project, VPC network, and a region with two zones.",
+    build: () => [
+      boundarySkeleton("Project", 0, 0, 1000, 640, "#4285f4"),
+      boundarySkeleton("VPC network", 28, 48, 944, 560, "#4285f4"),
+      boundarySkeleton("Region · us-central1", 52, 104, 896, 476, "#34a853", true),
+      boundarySkeleton("Zone a", 76, 160, 412, 396, "#34a853", true),
+      boundarySkeleton("Zone b", 512, 160, 412, 396, "#34a853", true),
+    ],
+  },
+  {
     id: "azure-hub-spoke",
     provider: "azure",
     name: "Azure hub and spoke",
@@ -344,19 +357,6 @@ export const LAYOUTS: Layout[] = [
       boundarySkeleton("AzureBastionSubnet", 56, 392, 392, 150, "#107c10"),
       boundarySkeleton("Spoke VNet · workload A", 528, 56, 480, 240, "#5c2d91"),
       boundarySkeleton("Spoke VNet · workload B", 528, 328, 480, 240, "#5c2d91"),
-    ],
-  },
-  {
-    id: "gcp-project-zones",
-    provider: "gcp",
-    name: "Google Cloud project and zones",
-    description: "Project, VPC network, and a region with two zones.",
-    build: () => [
-      boundarySkeleton("Project", 0, 0, 1000, 640, "#4285f4"),
-      boundarySkeleton("VPC network", 28, 48, 944, 560, "#4285f4"),
-      boundarySkeleton("Region · us-central1", 52, 104, 896, 476, "#34a853", true),
-      boundarySkeleton("Zone a", 76, 160, 412, 396, "#34a853", true),
-      boundarySkeleton("Zone b", 512, 160, 412, 396, "#34a853", true),
     ],
   },
   {

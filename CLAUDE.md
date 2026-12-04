@@ -26,7 +26,7 @@ src/
     useSettings.ts      one versioned settings object; applies data-theme/base/accent/corners/density/motion to <html>
     useBoards.ts        local boards: load, 300 ms autosave, switch, snapshots, backups
     Header.tsx          board menu, palette trigger, canvas style, View, More, theme/accent menu, Export
-    LibraryPanel.tsx    Cloud (AWS/Azure/GCP) / Shapes / Templates / Styles; ItemPreview renders lazy SVG previews
+    LibraryPanel.tsx    Cloud (AWS/GCP/Azure) / Shapes / Templates / Styles; ItemPreview renders lazy SVG previews
     CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
     SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
     ToolPanels.tsx      floating Architecture review and on-device AI panels

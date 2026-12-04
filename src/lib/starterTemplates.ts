@@ -392,6 +392,6 @@ const GCP_STARTERS: StarterTemplate[] = [
 
 export const STARTER_TEMPLATES: StarterTemplate[] = [
   ...AWS_STARTERS.map((template) => ({ ...template, provider: "aws" as const })),
-  ...AZURE_STARTERS,
   ...GCP_STARTERS,
+  ...AZURE_STARTERS,
 ];

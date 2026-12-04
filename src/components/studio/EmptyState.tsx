@@ -22,7 +22,7 @@ export default function EmptyState({ onBrowseIcons, onTemplates, onImport, onPal
         <h2>Start your diagram</h2>
         <p>Draw with the toolbar above, or start from something ready-made.</p>
         <div className={styles.actions}>
-          <button onClick={onBrowseIcons}><span className={styles.icon}><Shapes size={18} /></span><span><strong>Add cloud icons</strong><small>{iconCount}+ official AWS, Azure, and Google Cloud icons</small></span></button>
+          <button onClick={onBrowseIcons}><span className={styles.icon}><Shapes size={18} /></span><span><strong>Add cloud icons</strong><small>{iconCount}+ official AWS, Google Cloud, and Azure icons</small></span></button>
           <button onClick={onTemplates}><span className={styles.icon}><LayoutTemplate size={18} /></span><span><strong>Use a template</strong><small>Architecture starters and layouts for every cloud</small></span></button>
           <button onClick={onImport}><span className={styles.icon}><FileInput size={18} /></span><span><strong>Import a file</strong><small>diagrams.net, Mermaid, Terraform, CloudFormation…</small></span></button>
         </div>

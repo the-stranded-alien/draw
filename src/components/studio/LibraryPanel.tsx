@@ -1,6 +1,6 @@
 "use client";
 
-// The docked library: cloud icons (AWS, Azure, Google Cloud), reusable shapes,
+// The docked library: cloud icons (AWS, Google Cloud, Azure), reusable shapes,
 // templates, and style presets. Every item can be dragged onto the canvas or
 // clicked to place it at the viewport center.
 
@@ -43,7 +43,7 @@ type Props = {
 type PreviewProps = { base: ThemeBase; insertStyle: InsertStyle };
 
 const TAB_LABELS: Record<LibraryTab, string> = { cloud: "Cloud", shapes: "Shapes", templates: "Templates", styles: "Styles" };
-const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Azure, Google Cloud", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
+const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Google Cloud, Azure", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
 
 const matches = (needle: string, ...fields: (string | undefined)[]) => !needle || fields.some((field) => field?.toLowerCase().includes(needle));
 
@@ -237,7 +237,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
           ) : category === "favorites" ? (
             favoriteIcons.length
               ? <Section title="Favorites" count={favoriteIcons.length}><div className={styles.iconGrid}>{favoriteIcons.map((icon) => iconTile(icon, true))}</div></Section>
-              : <Empty>Star any icon to keep it here. Favorites work across AWS, Azure, and Google Cloud.</Empty>
+              : <Empty>Star any icon to keep it here. Favorites work across AWS, Google Cloud, and Azure.</Empty>
           ) : category !== "all" ? (
             <Section title={categoryLabel(category)} count={CLOUD_ICONS[provider].filter((icon) => icon.category === category).length} accent={info.color}>
               <div className={styles.iconGrid}>{CLOUD_ICONS[provider].filter((icon) => icon.category === category).map((icon) => iconTile(icon))}</div>
@@ -255,7 +255,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             </>
           )}
           <p className={styles.attribution}>
-            {needle ? "Official AWS, Azure, and Google Cloud architecture icons." : info.source}{" "}
+            {needle ? "Official AWS, Google Cloud, and Azure architecture icons." : info.source}{" "}
             Used under each provider&apos;s diagram guidelines. See Settings → About.
           </p>
         </Tabs.Content>
