@@ -46,6 +46,7 @@ src/
     preferences.ts      Settings type and defaults, themes, accents, localStorage keys (forgeboard-*)
     diagramStarters.ts  diagram templates built with the shape kit (bound connectors, frames)
     shapes/             core shapes: kit.ts builders (rect, polygon, cylinder, labelBox…) and one module per section; each shape has id, keywords, size, ports, build()
+    iconPacks.ts        extra icon packs (tech logos, Kubernetes, generic), lazy-loaded JSON catalogs in iconPacks/
     cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms
     cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching
     stylePresets.ts     shape, provider, and connector style presets
@@ -59,6 +60,7 @@ src/
 - **Don't duplicate engine controls.** Shape tools, styling, alignment, layers, and arrows come from the engine's toolbar and properties panel. Add Forgeboard UI only for things the engine lacks.
 - **Theme the engine through CSS variables** in `globals.css`, using the doubled `.excalidraw.excalidraw` selector so overrides beat the engine stylesheet, which loads later.
 - **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
+- **Extra icon packs** come from `npm run import:icon-packs` (sources and version pins in `scripts/icon-packs.config.mjs`). Logos stay unmodified and labeled as trademarks. Brands without an allowed logo get labeled placeholders, never redrawn logos.
 - **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
 - **Accessibility is tested.** `tests/e2e/a11y.spec.ts` runs axe on every theme and the main dialogs; new UI must pass it. Text tokens and accents are checked for AA contrast in `tests/unit/contrast.test.ts`.

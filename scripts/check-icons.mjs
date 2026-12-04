@@ -1,4 +1,4 @@
-// Verifies that every bundled cloud icon has exactly one catalog entry and that
+// Verifies that every bundled icon (cloud and extra packs) has exactly one catalog entry and that
 // every catalog entry points at an existing SVG.
 
 import { readdir, readFile } from "node:fs/promises";
@@ -10,6 +10,10 @@ const packs = [
   { provider: "aws", catalog: "src/lib/cloudIcons/aws.json", dir: "public/aws-icons", prefix: "/aws-icons/" },
   { provider: "azure", catalog: "src/lib/cloudIcons/azure.json", dir: "public/cloud-icons/azure", prefix: "/cloud-icons/azure/" },
   { provider: "gcp", catalog: "src/lib/cloudIcons/gcp.json", dir: "public/cloud-icons/gcp", prefix: "/cloud-icons/gcp/" },
+  // Extra packs from scripts/import-icon-packs.mjs.
+  { provider: "tech", catalog: "src/lib/iconPacks/tech.json", dir: "public/icon-packs/tech", prefix: "/icon-packs/tech/", min: 300 },
+  { provider: "kubernetes", catalog: "src/lib/iconPacks/kubernetes.json", dir: "public/icon-packs/kubernetes", prefix: "/icon-packs/kubernetes/", min: 40 },
+  { provider: "generic", catalog: "src/lib/iconPacks/generic.json", dir: "public/icon-packs/generic", prefix: "/icon-packs/generic/", min: 100 },
 ];
 
 async function collectSvgFiles(directory) {
@@ -38,6 +42,7 @@ for (const pack of packs) {
     if (!files.has(icon.src)) failures.push(`${pack.provider}: missing SVG ${icon.src}`);
   }
   for (const file of files) if (!seen.has(file)) failures.push(`${pack.provider}: SVG without a catalog entry ${file}`);
+  if (pack.min && catalog.length < pack.min) failures.push(`${pack.provider}: only ${catalog.length} icons (expected at least ${pack.min})`);
   console.log(`${pack.provider}: ${catalog.length} icons`);
 }
 

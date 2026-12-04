@@ -12,6 +12,7 @@ import type { ShapeItem } from "@/lib/libraryCatalog";
 import type { StylePreset } from "@/lib/stylePresets";
 import type { Provider, Settings, ThemeBase } from "@/lib/preferences";
 import { CloudTab, useCloudMatches } from "./library/CloudTab";
+import { IconsTab, useIconPackMatches } from "./library/IconsTab";
 import { NeedleContext, moveBetweenTiles, tiles } from "./library/parts";
 import type { PreviewProps } from "./library/parts";
 import { ShapesTab, useShapeMatches } from "./library/ShapesTab";
@@ -21,7 +22,7 @@ import type { TemplateFilter } from "./library/TemplatesTab";
 import { Button, IconButton } from "./ui";
 import styles from "./LibraryPanel.module.css";
 
-export type LibraryTab = "cloud" | "shapes" | "templates" | "styles";
+export type LibraryTab = "cloud" | "icons" | "shapes" | "templates" | "styles";
 export type LibraryPanelHandle = { focusSearch: (tab?: LibraryTab) => void };
 
 type Props = {
@@ -43,8 +44,8 @@ type Props = {
 };
 
 
-const TAB_LABELS: Record<LibraryTab, string> = { cloud: "Cloud", shapes: "Shapes", templates: "Templates", styles: "Styles" };
-const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Google Cloud, Azure", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
+const TAB_LABELS: Record<LibraryTab, string> = { cloud: "Cloud", icons: "Icons", shapes: "Shapes", templates: "Templates", styles: "Styles" };
+const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Google Cloud, Azure", icons: "Search logos, Kubernetes, generic icons", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
 
 const RECENT_KEY = "forgeboard-recent-searches";
 const readRecent = (): string[] => {
@@ -72,20 +73,20 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
 
   const setProvider = (next: Provider) => { props.onSettings({ provider: next }); setCategory("all"); };
   const cloud = useCloudMatches(needle, provider);
+  const packs = useIconPackMatches(needle, tab === "icons");
   const shapeMatches = useShapeMatches(needle, savedShapes, settings.showClassicShapes);
   const templates = useTemplateMatches(needle, templateFilter);
   const styleMatches = useStyleMatches(needle);
-  const counts: Record<LibraryTab, number> = { cloud: cloud.count, shapes: shapeMatches.length, templates: templates.count, styles: styleMatches.length };
+  const counts: Record<LibraryTab, number> = { cloud: cloud.count, icons: packs.count, shapes: shapeMatches.length, templates: templates.count, styles: styleMatches.length };
   // When this tab has nothing, point at the tab with the most matches.
   const elsewhere = needle && !counts[tab]
     ? (Object.keys(counts) as LibraryTab[]).filter((key) => key !== tab && counts[key] > 0).sort((a, b) => counts[b] - counts[a])[0]
     : undefined;
 
   // Remember searches that found something, after a pause in typing.
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [recentSearches, setRecentSearches] = useState<string[]>(readRecent);
   const [searchFocused, setSearchFocused] = useState(false);
-  useEffect(() => setRecentSearches(readRecent()), []);
-  const total = counts.cloud + counts.shapes + counts.templates + counts.styles;
+  const total = counts.cloud + counts.icons + counts.shapes + counts.templates + counts.styles;
   useEffect(() => {
     if (needle.length < 2 || !total) return;
     const timer = window.setTimeout(() => {
@@ -154,6 +155,9 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
         <Tabs.Content value="cloud" className={styles.content}>
           <CloudTab needle={needle} query={query} provider={provider} setProvider={setProvider} category={category} setCategory={setCategory}
             favorites={favorites} recents={recents} showRecents={settings.showRecents} matches={cloud} onInsert={onInsert} onToggleFavorite={onToggleFavorite} />
+        </Tabs.Content>
+        <Tabs.Content value="icons" className={styles.content}>
+          <IconsTab needle={needle} query={query} matches={packs} onInsert={onInsert} />
         </Tabs.Content>
         <Tabs.Content value="shapes" className={styles.content}>
           <ShapesTab needle={needle} query={query} savedShapes={savedShapes} shapeMatches={shapeMatches} showClassic={settings.showClassicShapes} preview={preview}

@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import packageJson from "../../../package.json";
 import { CLOUD_ICONS, PROVIDERS } from "@/lib/cloudIcons";
+import { ICON_PACKS } from "@/lib/iconPacks";
 import { useRef, useState } from "react";
 import { accentVariants, normalizeHex } from "@/lib/color";
 import { downloadTextFile } from "@/lib/diagramFormats";
@@ -233,6 +234,12 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
               <div key={provider.id}>
                 <dt><i style={{ background: provider.color }} />{provider.label} icons</dt>
                 <dd>{provider.source}. {CLOUD_ICONS[provider.id].length} icons.<small>{provider.terms}</small></dd>
+              </div>
+            ))}
+            {ICON_PACKS.map((pack) => (
+              <div key={pack.id}>
+                <dt>{pack.label}</dt>
+                <dd>{pack.source}. License: {pack.license}.<small>{pack.terms}</small></dd>
               </div>
             ))}
             <div><dt>Licenses</dt><dd><a href="/third-party-notices.txt" target="_blank" rel="noreferrer">Open-source and icon notices</a></dd></div>

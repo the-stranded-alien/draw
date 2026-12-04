@@ -44,6 +44,20 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByText("Start your diagram")).toBeHidden();
   });
 
+  test("inserts tech logos and Kubernetes icons from the Icons tab", async ({ page }) => {
+    await openApp(page);
+    await page.getByRole("tab", { name: "Icons" }).click();
+    await page.getByRole("radio", { name: "AI & ML" }).click();
+    await page.locator('button[title^="Anthropic"]').click();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
+    const before = await elementCount(page);
+    await page.getByRole("radio", { name: "Kubernetes" }).click();
+    await page.locator('button[title^="Deployment"]').click();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
+    await page.getByLabel("Search the library").fill("openai");
+    await expect(page.locator('button[title^="OpenAI"][data-placeholder]').first()).toBeVisible();
+  });
+
   test("finds core shapes by keyword and toggles classic shapes", async ({ page }) => {
     await openApp(page);
     await page.getByRole("tab", { name: "Shapes" }).click();

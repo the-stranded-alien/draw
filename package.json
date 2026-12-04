@@ -1,6 +1,6 @@
 {
   "name": "forgeboard",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "scripts": {
     "predev": "cp THIRD_PARTY_NOTICES.md public/third-party-notices.txt",
@@ -11,6 +11,7 @@
     "lint": "eslint",
     "check:icons": "node scripts/check-icons.mjs",
     "import:cloud-icons": "node scripts/import-cloud-icons.mjs",
+    "import:icon-packs": "node scripts/import-icon-packs.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

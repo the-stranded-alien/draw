@@ -2,8 +2,9 @@
 
 import { useCallback } from "react";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
-import { BOUNDARIES, LAYOUTS, insertBoundary, insertCloudIcon, insertDiagram, insertLayout, insertLibraryElements, insertTemplate } from "@/lib/canvas";
+import { BOUNDARIES, LAYOUTS, insertBoundary, insertCloudIcon, insertDiagram, insertIconImage, insertLayout, insertLibraryElements, insertTemplate } from "@/lib/canvas";
 import { DIAGRAM_STARTERS_BY_ID } from "@/lib/diagramStarters";
+import { findPackIcon } from "@/lib/iconPacks";
 import type { DragPayload, InsertStyle, ScenePoint } from "@/lib/canvas";
 import { CLOUD_ICONS_BY_ID } from "@/lib/cloudIcons";
 import { ALL_BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
@@ -41,6 +42,10 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
       } else if (payload.kind === "layout") {
         const layout = LAYOUTS.find((entry) => entry.id === payload.id);
         if (layout) { insertLayout(editor, layout, insertStyle, at); name = layout.name; }
+      } else if (payload.kind === "pack-icon") {
+        const icon = await findPackIcon(payload.id);
+        // Placeholders carry no logo, so they always get their name.
+        if (icon) { await insertIconImage(editor, icon, { packIcon: icon.id }, insertStyle, at, icon.placeholder); name = icon.name; }
       } else if (payload.kind === "diagram") {
         const starter = DIAGRAM_STARTERS_BY_ID.get(payload.id);
         if (starter) { insertDiagram(editor, starter.build(), insertStyle, at); name = starter.name; }

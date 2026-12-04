@@ -174,16 +174,21 @@ const svgFile = (id: string, dataURL: string) => ({ id: id as never, mimeType: M
 export const iconTag = (icon: CloudIcon) => ({ cloudIcon: icon.id });
 
 export async function insertCloudIcon(api: ExcalidrawImperativeAPI, icon: CloudIcon, style: InsertStyle, at?: ScenePoint) {
+  return insertIconImage(api, icon, iconTag(icon), style, at);
+}
+
+/** Any bundled SVG icon as an image, labeled when the setting is on (or when `alwaysLabel`). */
+export async function insertIconImage(api: ExcalidrawImperativeAPI, icon: { name: string; src: string }, tag: Record<string, unknown>, style: InsertStyle, at?: ScenePoint, alwaysLabel = false) {
   const dataURL = await loadSvgDataUrl(icon.src);
   const fileId = nanoid();
   const size = style.iconSize;
   const files = [svgFile(fileId, dataURL)];
-  if (!style.labelIcons) {
-    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: iconTag(icon) }], style), { at, style, files });
+  if (!style.labelIcons && !alwaysLabel) {
+    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: tag }], style), { at, style, files });
     return;
   }
   const [image, label] = skeletonToElements([
-    { type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: iconTag(icon) },
+    { type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: tag },
     { type: "text", x: 0, y: size + 8, text: icon.name, customData: { cloudIconLabel: true }, fontSize: size >= 96 ? 18 : size <= 48 ? 12 : 14, textAlign: "center" },
   ], style);
   // Text is measured during conversion, so center it under the icon afterwards.
@@ -403,4 +408,5 @@ export type DragPayload =
   | { kind: "layout"; id: string }
   | { kind: "shape"; id: string }
   | { kind: "template"; id: string }
-  | { kind: "diagram"; id: string };
+  | { kind: "diagram"; id: string }
+  | { kind: "pack-icon"; id: string };

@@ -1,0 +1,4611 @@
+[
+ {
+  "id": "tech:anthropic",
+  "name": "Anthropic",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/anthropic.svg",
+  "color": "#191919",
+  "keywords": "anthropic anthropic ",
+  "source": "https://www.anthropic.com"
+ },
+ {
+  "id": "tech:claude",
+  "name": "Claude",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/claude.svg",
+  "color": "#D97757",
+  "keywords": "claude claude ",
+  "source": "https://claude.ai"
+ },
+ {
+  "id": "tech:googlegemini",
+  "name": "Google Gemini",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/googlegemini.svg",
+  "color": "#8E75B2",
+  "keywords": "google gemini googlegemini ",
+  "source": "https://gemini.google.com"
+ },
+ {
+  "id": "tech:meta",
+  "name": "Meta",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/meta.svg",
+  "color": "#0467DF",
+  "keywords": "meta meta ",
+  "guidelines": "https://www.facebook.com/brand/resources/meta/company-brand",
+  "source": "https://www.meta.com"
+ },
+ {
+  "id": "tech:mistralai",
+  "name": "Mistral AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/mistralai.svg",
+  "color": "#FA520F",
+  "keywords": "mistral ai mistralai ",
+  "source": "https://chat.mistral.ai"
+ },
+ {
+  "id": "tech:huggingface",
+  "name": "Hugging Face",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/huggingface.svg",
+  "color": "#FFD21E",
+  "keywords": "hugging face huggingface ",
+  "guidelines": "https://huggingface.co/brand",
+  "source": "https://huggingface.co/brand"
+ },
+ {
+  "id": "tech:ollama",
+  "name": "Ollama",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/ollama.svg",
+  "color": "#000000",
+  "keywords": "ollama ollama ",
+  "source": "https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922"
+ },
+ {
+  "id": "tech:deepseek",
+  "name": "DeepSeek",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/deepseek.svg",
+  "color": "#5786FE",
+  "keywords": "deepseek deepseek ",
+  "source": "https://www.deepseek.com"
+ },
+ {
+  "id": "tech:perplexity",
+  "name": "Perplexity",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/perplexity.svg",
+  "color": "#1FB8CD",
+  "keywords": "perplexity perplexity ",
+  "source": "https://www.perplexity.ai"
+ },
+ {
+  "id": "tech:nvidia",
+  "name": "NVIDIA",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/nvidia.svg",
+  "color": "#76B900",
+  "keywords": "nvidia nvidia ",
+  "source": "https://www.nvidia.com/en-us"
+ },
+ {
+  "id": "tech:langchain",
+  "name": "LangChain",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/langchain.svg",
+  "color": "#7FC8FF",
+  "keywords": "langchain langchain ",
+  "source": "https://www.langchain.com/langchain"
+ },
+ {
+  "id": "tech:langgraph",
+  "name": "LangGraph",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/langgraph.svg",
+  "color": "#7FC8FF",
+  "keywords": "langgraph langgraph ",
+  "source": "https://www.langchain.com/langgraph"
+ },
+ {
+  "id": "tech:pytorch",
+  "name": "PyTorch",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/pytorch.svg",
+  "color": "#EE4C2C",
+  "keywords": "pytorch pytorch ",
+  "guidelines": "https://github.com/pytorch/pytorch.github.io/blob/381117ec296f002b2de475402ef29cca6c55e209/assets/brand-guidelines/PyTorch-Brand-Guidelines.pdf",
+  "source": "https://github.com/pytorch/pytorch.github.io/blob/8f083bd12192ca12d5e1c1f3d236f4831d823d8f/assets/images/logo.svg"
+ },
+ {
+  "id": "tech:tensorflow",
+  "name": "TensorFlow",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/tensorflow.svg",
+  "color": "#FF6F00",
+  "keywords": "tensorflow tensorflow ",
+  "source": "https://www.tensorflow.org"
+ },
+ {
+  "id": "tech:keras",
+  "name": "Keras",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/keras.svg",
+  "color": "#D00000",
+  "keywords": "keras keras ",
+  "source": "https://keras.io"
+ },
+ {
+  "id": "tech:scikitlearn",
+  "name": "scikit-learn",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/scikitlearn.svg",
+  "color": "#F7931E",
+  "keywords": "scikit-learn scikitlearn ",
+  "source": "https://github.com/scikit-learn/scikit-learn/blob/c5ef2e985c13119001aa697e446ebb3dbcb326e5/doc/logos/scikit-learn-logo.svg"
+ },
+ {
+  "id": "tech:onnx",
+  "name": "ONNX",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/onnx.svg",
+  "color": "#005CED",
+  "keywords": "onnx onnx ",
+  "source": "https://github.com/onnx/onnx.github.io/blob/382e7036b616ce1555499ac41730245a2478513c/images/ONNX-ICON.svg"
+ },
+ {
+  "id": "tech:mlflow",
+  "name": "MLflow",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/mlflow.svg",
+  "color": "#0194E2",
+  "keywords": "mlflow mlflow ",
+  "source": "https://github.com/mlflow/mlflow/blob/855881f93703b15ffe643003fb4d7c84f0ec2502/assets/icon.svg"
+ },
+ {
+  "id": "tech:weightsandbiases",
+  "name": "Weights & Biases",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/weightsandbiases.svg",
+  "color": "#FFBE00",
+  "keywords": "weights & biases weightsandbiases ",
+  "source": "https://wandb.ai"
+ },
+ {
+  "id": "tech:ray",
+  "name": "Ray",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/ray.svg",
+  "color": "#028CF0",
+  "keywords": "ray ray ",
+  "source": "https://github.com/ray-project/ray/blob/6522935291caa120e83697c6c9b3a450617c9283/dashboard/client/src/logo.svg"
+ },
+ {
+  "id": "tech:replicate",
+  "name": "Replicate",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/replicate.svg",
+  "color": "#000000",
+  "keywords": "replicate replicate ",
+  "source": "https://replicate.com"
+ },
+ {
+  "id": "tech:openrouter",
+  "name": "OpenRouter",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/openrouter.svg",
+  "color": "#94A3B8",
+  "keywords": "openrouter openrouter ",
+  "source": "https://openrouter.ai"
+ },
+ {
+  "id": "tech:modal",
+  "name": "Modal",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/modal.svg",
+  "color": "#7FEE64",
+  "keywords": "modal modal ",
+  "source": "https://modal.com"
+ },
+ {
+  "id": "tech:githubcopilot",
+  "name": "GitHub Copilot",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/githubcopilot.svg",
+  "color": "#000000",
+  "keywords": "github copilot githubcopilot ",
+  "license": "MIT",
+  "source": "https://primer.style/foundations/icons/copilot-24"
+ },
+ {
+  "id": "tech:cursor",
+  "name": "Cursor",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/cursor.svg",
+  "color": "#000000",
+  "keywords": "cursor cursor ",
+  "source": "https://cursor.com/brand"
+ },
+ {
+  "id": "tech:windsurf",
+  "name": "Windsurf",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/windsurf.svg",
+  "color": "#0B100F",
+  "keywords": "windsurf windsurf ",
+  "guidelines": "https://windsurf.com/brand",
+  "source": "https://windsurf.com/brand"
+ },
+ {
+  "id": "tech:googlecolab",
+  "name": "Google Colab",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/googlecolab.svg",
+  "color": "#F9AB00",
+  "keywords": "google colab googlecolab ",
+  "source": "https://colab.research.google.com"
+ },
+ {
+  "id": "tech:jupyter",
+  "name": "Jupyter",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/jupyter.svg",
+  "color": "#F37626",
+  "keywords": "jupyter jupyter ",
+  "guidelines": "https://github.com/jupyter/design",
+  "source": "https://github.com/jupyter/design/blob/80716ee75dd7b2a6ec6abcd89922d020483589b1/logos/Logo%20Mark/logomark-whitebody-whitemoons/logomark-whitebody-whitemoons.svg"
+ },
+ {
+  "id": "tech:anaconda",
+  "name": "Anaconda",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/anaconda.svg",
+  "color": "#44A833",
+  "keywords": "anaconda anaconda ",
+  "source": "https://www.anaconda.com"
+ },
+ {
+  "id": "tech:pandas",
+  "name": "pandas",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/pandas.svg",
+  "color": "#150458",
+  "keywords": "pandas pandas ",
+  "guidelines": "https://pandas.pydata.org/about/citing.html",
+  "source": "https://pandas.pydata.org/about/citing.html"
+ },
+ {
+  "id": "tech:numpy",
+  "name": "NumPy",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/numpy.svg",
+  "color": "#013243",
+  "keywords": "numpy numpy ",
+  "guidelines": "https://github.com/numpy/numpy/blob/main/branding/logo/logoguidelines.md",
+  "source": "https://numpy.org/press-kit/"
+ },
+ {
+  "id": "tech:polars",
+  "name": "Polars",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/polars.svg",
+  "color": "#0075FF",
+  "keywords": "polars polars ",
+  "source": "https://pola.rs"
+ },
+ {
+  "id": "tech:streamlit",
+  "name": "Streamlit",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/streamlit.svg",
+  "color": "#FF4B4B",
+  "keywords": "streamlit streamlit ",
+  "guidelines": "https://www.streamlit.io/brand",
+  "source": "https://www.streamlit.io/brand"
+ },
+ {
+  "id": "tech:gradio",
+  "name": "Gradio",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/gradio.svg",
+  "color": "#F97316",
+  "keywords": "gradio gradio ",
+  "source": "https://www.gradio.app"
+ },
+ {
+  "id": "tech:qwen",
+  "name": "QWen",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/qwen.svg",
+  "color": "#6950EF",
+  "keywords": "qwen qwen ",
+  "source": "https://qwen.ai"
+ },
+ {
+  "id": "tech:moonshotai",
+  "name": "Moonshot AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/moonshotai.svg",
+  "color": "#000000",
+  "keywords": "moonshot ai moonshotai ",
+  "source": "https://www.moonshot.cn"
+ },
+ {
+  "id": "tech:elevenlabs",
+  "name": "ElevenLabs",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/elevenlabs.svg",
+  "color": "#000000",
+  "keywords": "elevenlabs elevenlabs ",
+  "guidelines": "https://elevenlabs.io/brand",
+  "source": "https://elevenlabs.io/brand"
+ },
+ {
+  "id": "tech:googlecloud",
+  "name": "Google Cloud",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/googlecloud.svg",
+  "color": "#4285F4",
+  "keywords": "google cloud googlecloud ",
+  "source": "https://cloud.google.com"
+ },
+ {
+  "id": "tech:databricks",
+  "name": "Databricks",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/databricks.svg",
+  "color": "#FF3621",
+  "keywords": "databricks databricks ",
+  "guidelines": "https://brand.databricks.com/Styleguide/Guide/",
+  "source": "https://www.databricks.com"
+ },
+ {
+  "id": "tech:milvus",
+  "name": "Milvus",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/milvus.svg",
+  "color": "#00A1EA",
+  "keywords": "milvus milvus ",
+  "source": "https://github.com/milvus-io/artwork/blob/e30bffa2b0632b0d4cefcdd4e1a2c09fee5b0d28/icon/black/milvus-icon-black.svg"
+ },
+ {
+  "id": "tech:qdrant",
+  "name": "Qdrant",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/qdrant.svg",
+  "color": "#DC244C",
+  "keywords": "qdrant qdrant ",
+  "guidelines": "https://qdrant.tech/brand-resources/",
+  "source": "https://qdrant.tech/img/brand-resources-logos/qdrant-brandmark-white.svg"
+ },
+ {
+  "id": "tech:vllm",
+  "name": "vLLM",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/vllm.svg",
+  "color": "#30A2FF",
+  "keywords": "vllm vllm ",
+  "source": "https://github.com/vllm-project/media-kit/blob/79b2ea5db25b723f2d81dae203a87c5b9a076722/vLLM-Logo.svg"
+ },
+ {
+  "id": "tech:cloudflareworkers",
+  "name": "Cloudflare Workers",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/cloudflareworkers.svg",
+  "color": "#F38020",
+  "keywords": "cloudflare workers cloudflareworkers ",
+  "guidelines": "https://www.cloudflare.com/trademark/",
+  "source": "https://www.cloudflare.com/developer-platform/products/"
+ },
+ {
+  "id": "tech:lmstudio",
+  "name": "LM Studio",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/lmstudio.svg",
+  "color": "#000000",
+  "keywords": "lm studio lmstudio bionic lm studio bionic lmstudio",
+  "source": "https://files.lmstudio.ai/lmstudio_icon2.svg"
+ },
+ {
+  "id": "tech:postgresql",
+  "name": "PostgreSQL",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/postgresql.svg",
+  "color": "#4169E1",
+  "keywords": "postgresql postgresql ",
+  "guidelines": "https://www.postgresql.org/about/policies/trademarks/",
+  "source": "https://wiki.postgresql.org/wiki/Logo"
+ },
+ {
+  "id": "tech:mysql",
+  "name": "MySQL",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/mysql.svg",
+  "color": "#4479A1",
+  "keywords": "mysql mysql ",
+  "guidelines": "https://www.mysql.com/about/legal/logos.html",
+  "source": "https://www.mysql.com/about/legal/logos.html"
+ },
+ {
+  "id": "tech:mariadb",
+  "name": "MariaDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/mariadb.svg",
+  "color": "#003545",
+  "keywords": "mariadb mariadb ",
+  "guidelines": "https://mariadb.com/about-us/logos/",
+  "source": "https://mariadb.com/about-us/logos/"
+ },
+ {
+  "id": "tech:sqlite",
+  "name": "SQLite",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/sqlite.svg",
+  "color": "#003B57",
+  "keywords": "sqlite sqlite ",
+  "source": "https://github.com/sqlite/sqlite/blob/43e862723ec680542ca6f608f9963c0993dd7324/art/sqlite370.eps"
+ },
+ {
+  "id": "tech:cockroachlabs",
+  "name": "Cockroach Labs",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/cockroachlabs.svg",
+  "color": "#6933FF",
+  "keywords": "cockroach labs cockroachlabs ",
+  "source": "https://www.cockroachlabs.com"
+ },
+ {
+  "id": "tech:mongodb",
+  "name": "MongoDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/mongodb.svg",
+  "color": "#47A248",
+  "keywords": "mongodb mongodb ",
+  "source": "https://www.mongodb.com/pressroom"
+ },
+ {
+  "id": "tech:couchbase",
+  "name": "Couchbase",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/couchbase.svg",
+  "color": "#EA2328",
+  "keywords": "couchbase couchbase ",
+  "source": "https://www.couchbase.com"
+ },
+ {
+  "id": "tech:apachecouchdb",
+  "name": "Apache CouchDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/apachecouchdb.svg",
+  "color": "#E42528",
+  "keywords": "apache couchdb apachecouchdb ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:redis",
+  "name": "Redis",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/redis.svg",
+  "color": "#FF4438",
+  "keywords": "redis redis ",
+  "guidelines": "https://redis.io/brand-guidelines",
+  "source": "https://redis.io/brand-guidelines"
+ },
+ {
+  "id": "tech:etcd",
+  "name": "etcd",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/etcd.svg",
+  "color": "#419EDA",
+  "keywords": "etcd etcd ",
+  "source": "https://cncf-branding.netlify.app/projects/etcd/"
+ },
+ {
+  "id": "tech:apachecassandra",
+  "name": "Apache Cassandra",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/apachecassandra.svg",
+  "color": "#1287B1",
+  "keywords": "apache cassandra apachecassandra ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://www.apache.org/logos"
+ },
+ {
+  "id": "tech:scylladb",
+  "name": "ScyllaDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/scylladb.svg",
+  "color": "#6CD5E7",
+  "keywords": "scylladb scylladb ",
+  "guidelines": "https://www.scylladb.com/media-kit",
+  "source": "https://www.scylladb.com/media-kit"
+ },
+ {
+  "id": "tech:apachehbase",
+  "name": "Apache HBase",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/apachehbase.svg",
+  "color": "#BE160C",
+  "keywords": "apache hbase apachehbase ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:neo4j",
+  "name": "Neo4j",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/neo4j.svg",
+  "color": "#4581C3",
+  "keywords": "neo4j neo4j ",
+  "guidelines": "https://neo4j.com/brand/#logo",
+  "source": "https://neo4j.com/brand/#logo"
+ },
+ {
+  "id": "tech:arangodb",
+  "name": "ArangoDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/arangodb.svg",
+  "color": "#DDDF72",
+  "keywords": "arangodb arangodb ",
+  "guidelines": "https://www.arangodb.com/resources/logos",
+  "source": "https://www.arangodb.com/resources/logos"
+ },
+ {
+  "id": "tech:influxdb",
+  "name": "InfluxDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/influxdb.svg",
+  "color": "#22ADF6",
+  "keywords": "influxdb influxdb ",
+  "guidelines": "https://influxdata.github.io/branding/logo/usage/",
+  "source": "https://influxdata.github.io/branding/logo/downloads/"
+ },
+ {
+  "id": "tech:timescale",
+  "name": "Timescale",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/timescale.svg",
+  "color": "#FDB515",
+  "keywords": "timescale timescale ",
+  "source": "https://www.timescale.com"
+ },
+ {
+  "id": "tech:elasticsearch",
+  "name": "Elasticsearch",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/elasticsearch.svg",
+  "color": "#005571",
+  "keywords": "elasticsearch elasticsearch ",
+  "source": "https://www.elastic.co/brand"
+ },
+ {
+  "id": "tech:opensearch",
+  "name": "OpenSearch",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/opensearch.svg",
+  "color": "#005EB8",
+  "keywords": "opensearch opensearch ",
+  "guidelines": "https://opensearch.org/trademark-brand-policy.html",
+  "source": "https://opensearch.org/trademark-brand-policy.html"
+ },
+ {
+  "id": "tech:apachesolr",
+  "name": "Apache Solr",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/apachesolr.svg",
+  "color": "#D9411E",
+  "keywords": "apache solr apachesolr ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:meilisearch",
+  "name": "Meilisearch",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/meilisearch.svg",
+  "color": "#FF5CAA",
+  "keywords": "meilisearch meilisearch ",
+  "source": "https://www.meilisearch.com"
+ },
+ {
+  "id": "tech:algolia",
+  "name": "Algolia",
+  "category": "databases",
+  "categories": [
+   "databases",
+   "saas"
+  ],
+  "src": "/icon-packs/tech/algolia.svg",
+  "color": "#003DFF",
+  "keywords": "algolia algolia ",
+  "guidelines": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide",
+  "source": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide#/basics/algolia-logo"
+ },
+ {
+  "id": "tech:clickhouse",
+  "name": "ClickHouse",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/clickhouse.svg",
+  "color": "#FFCC01",
+  "keywords": "clickhouse clickhouse ",
+  "source": "https://github.com/ClickHouse/ClickHouse/blob/12bd453a43819176d25ecf247033f6cb1af54beb/website/images/logo-clickhouse.svg"
+ },
+ {
+  "id": "tech:apachedruid",
+  "name": "Apache Druid",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/apachedruid.svg",
+  "color": "#29F1FB",
+  "keywords": "apache druid apachedruid ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:snowflake",
+  "name": "Snowflake",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/snowflake.svg",
+  "color": "#29B5E8",
+  "keywords": "snowflake snowflake ",
+  "guidelines": "https://www.snowflake.com/brand-guidelines/",
+  "source": "https://www.snowflake.com/brand-guidelines/"
+ },
+ {
+  "id": "tech:googlebigquery",
+  "name": "Google BigQuery",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/googlebigquery.svg",
+  "color": "#669DF6",
+  "keywords": "google bigquery googlebigquery ",
+  "guidelines": "https://about.google/brand-resource-center",
+  "source": "https://cloud.google.com/icons"
+ },
+ {
+  "id": "tech:duckdb",
+  "name": "DuckDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/duckdb.svg",
+  "color": "#FFF000",
+  "keywords": "duckdb duckdb ",
+  "source": "https://duckdb.org"
+ },
+ {
+  "id": "tech:supabase",
+  "name": "Supabase",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/supabase.svg",
+  "color": "#3FCF8E",
+  "keywords": "supabase supabase ",
+  "source": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg"
+ },
+ {
+  "id": "tech:firebase",
+  "name": "Firebase",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/firebase.svg",
+  "color": "#DD2C00",
+  "keywords": "firebase firebase ",
+  "guidelines": "https://firebase.google.com/brand-guidelines",
+  "source": "https://firebase.google.com/brand-guidelines"
+ },
+ {
+  "id": "tech:planetscale",
+  "name": "PlanetScale",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/planetscale.svg",
+  "color": "#000000",
+  "keywords": "planetscale planetscale ",
+  "source": "https://planetscale.com"
+ },
+ {
+  "id": "tech:neon",
+  "name": "Neon",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/neon.svg",
+  "color": "#34D59A",
+  "keywords": "neon neon ",
+  "guidelines": "https://neon.com/brand",
+  "source": "https://neon.com/brand"
+ },
+ {
+  "id": "tech:fauna",
+  "name": "Fauna",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/fauna.svg",
+  "color": "#3A1AB6",
+  "keywords": "fauna fauna ",
+  "source": "https://fauna.com"
+ },
+ {
+  "id": "tech:surrealdb",
+  "name": "SurrealDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/surrealdb.svg",
+  "color": "#FF00A0",
+  "keywords": "surrealdb surrealdb ",
+  "source": "https://github.com/surrealdb/surrealdb/blob/b5b4601b09b8f1c1334675bbeb4e7408df8dc882/img/logo.svg"
+ },
+ {
+  "id": "tech:singlestore",
+  "name": "SingleStore",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/singlestore.svg",
+  "color": "#AA00FF",
+  "keywords": "singlestore singlestore ",
+  "source": "https://www.singlestore.com/brand/"
+ },
+ {
+  "id": "tech:tidb",
+  "name": "TiDB",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/tidb.svg",
+  "color": "#DC150B",
+  "keywords": "tidb tidb ",
+  "guidelines": "https://www.pingcap.com/tidb-brand-guidelines/",
+  "source": "https://www.pingcap.com/tidb-brand-guidelines/"
+ },
+ {
+  "id": "tech:prisma",
+  "name": "Prisma",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/prisma.svg",
+  "color": "#2D3748",
+  "keywords": "prisma prisma ",
+  "source": "https://github.com/prisma/presskit/tree/4bcb64181f266723439d955d60afa1c55fefa715"
+ },
+ {
+  "id": "tech:drizzle",
+  "name": "Drizzle",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/drizzle.svg",
+  "color": "#C5F74F",
+  "keywords": "drizzle drizzle ",
+  "source": "https://orm.drizzle.team"
+ },
+ {
+  "id": "tech:dgraph",
+  "name": "Dgraph",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/dgraph.svg",
+  "color": "#E50695",
+  "keywords": "dgraph dgraph ",
+  "source": "https://dgraph.io"
+ },
+ {
+  "id": "tech:apachekafka",
+  "name": "Apache Kafka",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachekafka.svg",
+  "color": "#231F20",
+  "keywords": "apache kafka apachekafka ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachespark",
+  "name": "Apache Spark",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachespark.svg",
+  "color": "#E25A1C",
+  "keywords": "apache spark apachespark ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apacheflink",
+  "name": "Apache Flink",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apacheflink.svg",
+  "color": "#E6526F",
+  "keywords": "apache flink apacheflink ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apacheairflow",
+  "name": "Apache Airflow",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apacheairflow.svg",
+  "color": "#017CEE",
+  "keywords": "apache airflow apacheairflow ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachehadoop",
+  "name": "Apache Hadoop",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachehadoop.svg",
+  "color": "#66CCFF",
+  "keywords": "apache hadoop apachehadoop ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachehive",
+  "name": "Apache Hive",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachehive.svg",
+  "color": "#FDEE21",
+  "keywords": "apache hive apachehive ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachepulsar",
+  "name": "Apache Pulsar",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachepulsar.svg",
+  "color": "#188FFF",
+  "keywords": "apache pulsar apachepulsar ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachenifi",
+  "name": "Apache NiFi",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachenifi.svg",
+  "color": "#728E9B",
+  "keywords": "apache nifi apachenifi ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachearrow",
+  "name": "Apache Arrow",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachearrow.svg",
+  "color": "#000000",
+  "keywords": "apache arrow apachearrow ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://arrow.apache.org/visual_identity"
+ },
+ {
+  "id": "tech:apacheparquet",
+  "name": "Apache Parquet",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apacheparquet.svg",
+  "color": "#50ABF1",
+  "keywords": "apache parquet apacheparquet ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachesuperset",
+  "name": "Apache Superset",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachesuperset.svg",
+  "color": "#20A6C9",
+  "keywords": "apache superset apachesuperset ",
+  "guidelines": "https://www.apache.org/foundation/marks/",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachestorm",
+  "name": "Apache Storm",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachestorm.svg",
+  "color": "#225593",
+  "keywords": "apache storm apachestorm ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachekylin",
+  "name": "Apache Kylin",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachekylin.svg",
+  "color": "#F09D13",
+  "keywords": "apache kylin apachekylin ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachedoris",
+  "name": "Apache Doris",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apachedoris.svg",
+  "color": "#444FD9",
+  "keywords": "apache doris apachedoris ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apacherocketmq",
+  "name": "Apache RocketMQ",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apacherocketmq.svg",
+  "color": "#D77310",
+  "keywords": "apache rocketmq apacherocketmq ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:rabbitmq",
+  "name": "RabbitMQ",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/rabbitmq.svg",
+  "color": "#FF6600",
+  "keywords": "rabbitmq rabbitmq ",
+  "guidelines": "https://www.rabbitmq.com/trademark-guidelines.html",
+  "source": "https://www.rabbitmq.com"
+ },
+ {
+  "id": "tech:natsdotio",
+  "name": "NATS.io",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/natsdotio.svg",
+  "color": "#27AAE1",
+  "keywords": "nats.io natsdotio ",
+  "source": "https://github.com/cncf/artwork/blob/88bc5e7a0cc7f3770ba6edddc92e1ab8a6006171/projects/nats/icon/black/nats-icon-black.svg"
+ },
+ {
+  "id": "tech:airbyte",
+  "name": "Airbyte",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/airbyte.svg",
+  "color": "#615EFF",
+  "keywords": "airbyte airbyte ",
+  "source": "https://airbyte.com"
+ },
+ {
+  "id": "tech:prefect",
+  "name": "Prefect",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/prefect.svg",
+  "color": "#070E10",
+  "keywords": "prefect prefect ",
+  "source": "https://www.prefect.io"
+ },
+ {
+  "id": "tech:trino",
+  "name": "Trino",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/trino.svg",
+  "color": "#DD00A1",
+  "keywords": "trino trino ",
+  "source": "https://github.com/trinodb/docs.trino.io/blob/653a46f6bdc64b5f67302dc9ab8a0c432ca25e70/352/_static/trino.svg"
+ },
+ {
+  "id": "tech:presto",
+  "name": "Presto",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/presto.svg",
+  "color": "#5890FF",
+  "keywords": "presto presto ",
+  "source": "https://github.com/prestodb/presto/blob/414ab2a6bbdcca6479c2615b048920adac34dd20/presto-docs/src/main/resources/logo/web/fb/dark-blue/Presto_FB_Lockups_DARKBLUE_BG-14.svg"
+ },
+ {
+  "id": "tech:looker",
+  "name": "Looker",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/looker.svg",
+  "color": "#4285F4",
+  "keywords": "looker looker ",
+  "source": "https://looker.com"
+ },
+ {
+  "id": "tech:metabase",
+  "name": "Metabase",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/metabase.svg",
+  "color": "#509EE3",
+  "keywords": "metabase metabase ",
+  "source": "https://www.metabase.com"
+ },
+ {
+  "id": "tech:grafana",
+  "name": "Grafana",
+  "category": "data",
+  "categories": [
+   "data",
+   "observability"
+  ],
+  "src": "/icon-packs/tech/grafana.svg",
+  "color": "#F46800",
+  "keywords": "grafana grafana ",
+  "source": "https://grafana.com"
+ },
+ {
+  "id": "tech:mixpanel",
+  "name": "Mixpanel",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/mixpanel.svg",
+  "color": "#7856FF",
+  "keywords": "mixpanel mixpanel ",
+  "guidelines": "https://brand.mixpanel.com",
+  "source": "https://mixpanel.com"
+ },
+ {
+  "id": "tech:posthog",
+  "name": "PostHog",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/posthog.svg",
+  "color": "#000000",
+  "keywords": "posthog posthog ",
+  "guidelines": "https://posthog.com/handbook/company/brand-assets",
+  "source": "https://posthog.com/handbook/company/brand-assets"
+ },
+ {
+  "id": "tech:apacheecharts",
+  "name": "Apache ECharts",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/apacheecharts.svg",
+  "color": "#AA344D",
+  "keywords": "apache echarts apacheecharts ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:prometheus",
+  "name": "Prometheus",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/prometheus.svg",
+  "color": "#E6522C",
+  "keywords": "prometheus prometheus ",
+  "source": "https://prometheus.io"
+ },
+ {
+  "id": "tech:opentelemetry",
+  "name": "OpenTelemetry",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/opentelemetry.svg",
+  "color": "#000000",
+  "keywords": "opentelemetry opentelemetry otel",
+  "guidelines": "https://cncf-branding.netlify.app/projects/opentelemetry/",
+  "license": "CC-BY-4.0",
+  "source": "https://cncf-branding.netlify.app/projects/opentelemetry/"
+ },
+ {
+  "id": "tech:jaeger",
+  "name": "Jaeger",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/jaeger.svg",
+  "color": "#66CFE3",
+  "keywords": "jaeger jaeger ",
+  "guidelines": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/jaeger-logo-guide.pdf",
+  "source": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/icon/black/jaeger-icon-black.svg"
+ },
+ {
+  "id": "tech:fluentd",
+  "name": "Fluentd",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/fluentd.svg",
+  "color": "#0E83C8",
+  "keywords": "fluentd fluentd ",
+  "license": "Apache-2.0",
+  "source": "https://docs.fluentd.org/quickstart/logo"
+ },
+ {
+  "id": "tech:fluentbit",
+  "name": "Fluent Bit",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/fluentbit.svg",
+  "color": "#49BDA5",
+  "keywords": "fluent bit fluentbit ",
+  "source": "https://github.com/fluent/fluent-bit/blob/cdb35721d06242d66a729656282831ccd1589ca2/snap/fluent-bit.svg"
+ },
+ {
+  "id": "tech:elastic",
+  "name": "Elastic",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/elastic.svg",
+  "color": "#005571",
+  "keywords": "elastic elastic ",
+  "source": "https://www.elastic.co/brand"
+ },
+ {
+  "id": "tech:kibana",
+  "name": "Kibana",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/kibana.svg",
+  "color": "#005571",
+  "keywords": "kibana kibana ",
+  "source": "https://www.elastic.co/brand"
+ },
+ {
+  "id": "tech:logstash",
+  "name": "Logstash",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/logstash.svg",
+  "color": "#005571",
+  "keywords": "logstash logstash ",
+  "guidelines": "https://www.elastic.co/brand",
+  "source": "https://www.elastic.co/brand"
+ },
+ {
+  "id": "tech:datadog",
+  "name": "Datadog",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/datadog.svg",
+  "color": "#632CA6",
+  "keywords": "datadog datadog ",
+  "guidelines": "https://www.datadoghq.com/about/resources/",
+  "source": "https://www.datadoghq.com/about/resources"
+ },
+ {
+  "id": "tech:newrelic",
+  "name": "New Relic",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/newrelic.svg",
+  "color": "#1CE783",
+  "keywords": "new relic newrelic ",
+  "guidelines": "https://newrelic.com/about/media-assets#guidelines",
+  "source": "https://newrelic.com/about/media-assets"
+ },
+ {
+  "id": "tech:dynatrace",
+  "name": "Dynatrace",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/dynatrace.svg",
+  "color": "#1496FF",
+  "keywords": "dynatrace dynatrace ",
+  "source": "https://www.dynatrace.com/company/press-kit/"
+ },
+ {
+  "id": "tech:splunk",
+  "name": "Splunk",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/splunk.svg",
+  "color": "#000000",
+  "keywords": "splunk splunk ",
+  "source": "https://www.splunk.com"
+ },
+ {
+  "id": "tech:sentry",
+  "name": "Sentry",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/sentry.svg",
+  "color": "#362D59",
+  "keywords": "sentry sentry ",
+  "source": "https://sentry.io/branding/"
+ },
+ {
+  "id": "tech:pagerduty",
+  "name": "PagerDuty",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/pagerduty.svg",
+  "color": "#06AC38",
+  "keywords": "pagerduty pagerduty ",
+  "guidelines": "https://www.pagerduty.com/brand/",
+  "source": "https://www.pagerduty.com/brand/"
+ },
+ {
+  "id": "tech:opsgenie",
+  "name": "Opsgenie",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/opsgenie.svg",
+  "color": "#172B4D",
+  "keywords": "opsgenie opsgenie ",
+  "source": "https://www.atlassian.com/company/news/press-kit"
+ },
+ {
+  "id": "tech:victoriametrics",
+  "name": "VictoriaMetrics",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/victoriametrics.svg",
+  "color": "#621773",
+  "keywords": "victoriametrics victoriametrics vm",
+  "guidelines": "https://docs.victoriametrics.com/#victoriametrics-logo",
+  "source": "https://github.com/VictoriaMetrics/VictoriaMetrics/blob/24d61bf19374b42ef9839c13c7d35ce8888170e0/docs/assets/images/vm_logo.svg"
+ },
+ {
+  "id": "tech:thanos",
+  "name": "Thanos",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/thanos.svg",
+  "color": "#6D41FF",
+  "keywords": "thanos thanos ",
+  "source": "https://thanos.io"
+ },
+ {
+  "id": "tech:checkmk",
+  "name": "Checkmk",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/checkmk.svg",
+  "color": "#15D1A0",
+  "keywords": "checkmk checkmk ",
+  "source": "https://checkmk.com"
+ },
+ {
+  "id": "tech:uptimekuma",
+  "name": "Uptime Kuma",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/uptimekuma.svg",
+  "color": "#5CDD8B",
+  "keywords": "uptime kuma uptimekuma ",
+  "source": "https://uptime.kuma.pet"
+ },
+ {
+  "id": "tech:statuspage",
+  "name": "Statuspage",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/statuspage.svg",
+  "color": "#172B4D",
+  "keywords": "statuspage statuspage ",
+  "source": "https://www.atlassian.com/company/news/press-kit"
+ },
+ {
+  "id": "tech:betterstack",
+  "name": "Better Stack",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/betterstack.svg",
+  "color": "#000000",
+  "keywords": "better stack betterstack ",
+  "source": "https://betterstack.com"
+ },
+ {
+  "id": "tech:graylog",
+  "name": "Graylog",
+  "category": "observability",
+  "categories": [
+   "observability"
+  ],
+  "src": "/icon-packs/tech/graylog.svg",
+  "color": "#FF3633",
+  "keywords": "graylog graylog ",
+  "source": "https://www.graylog.org"
+ },
+ {
+  "id": "tech:docker",
+  "name": "Docker",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/docker.svg",
+  "color": "#6172FF",
+  "keywords": "docker docker ",
+  "guidelines": "https://www.docker.com/company/newsroom/media-resources/",
+  "source": "https://www.docker.com/company/newsroom/media-resources/"
+ },
+ {
+  "id": "tech:kubernetes",
+  "name": "Kubernetes",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/kubernetes.svg",
+  "color": "#326CE5",
+  "keywords": "kubernetes kubernetes ",
+  "source": "https://github.com/kubernetes/kubernetes/tree/cac53883f4714452f3084a22e4be20d042a9df33/logo"
+ },
+ {
+  "id": "tech:helm",
+  "name": "Helm",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/helm.svg",
+  "color": "#0F1689",
+  "keywords": "helm helm ",
+  "source": "https://helm.sh"
+ },
+ {
+  "id": "tech:argo",
+  "name": "Argo",
+  "category": "devops",
+  "categories": [
+   "devops",
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/argo.svg",
+  "color": "#EF7B4D",
+  "keywords": "argo argo ",
+  "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg"
+ },
+ {
+  "id": "tech:flux",
+  "name": "Flux",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/flux.svg",
+  "color": "#5468FF",
+  "keywords": "flux flux ",
+  "guidelines": "https://www.cncf.io/brand-guidelines/",
+  "license": "https://www.linuxfoundation.org/legal/trademark-usage",
+  "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/flux/icon/black/flux-icon-black.svg"
+ },
+ {
+  "id": "tech:terraform",
+  "name": "Terraform",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/terraform.svg",
+  "color": "#844FBA",
+  "keywords": "terraform terraform ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:opentofu",
+  "name": "OpenTofu",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/opentofu.svg",
+  "color": "#FFDA18",
+  "keywords": "opentofu opentofu opentf terraform",
+  "source": "https://github.com/opentofu/brand-artifacts/blob/0d4d0d6050ca0ff06471400bc3249a64c145f659/symbol-only/transparent/SVG/on-light-mono.svg"
+ },
+ {
+  "id": "tech:pulumi",
+  "name": "Pulumi",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/pulumi.svg",
+  "color": "#8A3391",
+  "keywords": "pulumi pulumi ",
+  "guidelines": "https://www.pulumi.com/brand/",
+  "source": "https://www.pulumi.com"
+ },
+ {
+  "id": "tech:ansible",
+  "name": "Ansible",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/ansible.svg",
+  "color": "#EE0000",
+  "keywords": "ansible ansible ",
+  "source": "https://www.ansible.com/logos"
+ },
+ {
+  "id": "tech:chef",
+  "name": "Chef",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/chef.svg",
+  "color": "#F09820",
+  "keywords": "chef chef ",
+  "source": "https://www.chef.io"
+ },
+ {
+  "id": "tech:puppet",
+  "name": "Puppet",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/puppet.svg",
+  "color": "#FFAE1A",
+  "keywords": "puppet puppet ",
+  "source": "https://puppet.com/company/press-room/"
+ },
+ {
+  "id": "tech:vault",
+  "name": "Vault",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/vault.svg",
+  "color": "#FFEC6E",
+  "keywords": "vault vault ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:consul",
+  "name": "Consul",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/consul.svg",
+  "color": "#F24C53",
+  "keywords": "consul consul ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:nomad",
+  "name": "Nomad",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/nomad.svg",
+  "color": "#00CA8E",
+  "keywords": "nomad nomad ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:packer",
+  "name": "Packer",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/packer.svg",
+  "color": "#02A8EF",
+  "keywords": "packer packer ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:istio",
+  "name": "Istio",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/istio.svg",
+  "color": "#466BB0",
+  "keywords": "istio istio ",
+  "source": "https://github.com/istio/istio/blob/5a047251817eb2523af297607b7614120812e47a/logo/istio-bluelogo-whitebackground-unframed.svg"
+ },
+ {
+  "id": "tech:linkerd",
+  "name": "Linkerd",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/linkerd.svg",
+  "color": "#2BEDA7",
+  "keywords": "linkerd linkerd ",
+  "source": "https://cncf-branding.netlify.app/projects/linkerd/"
+ },
+ {
+  "id": "tech:envoyproxy",
+  "name": "Envoy Proxy",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/envoyproxy.svg",
+  "color": "#AC6199",
+  "keywords": "envoy proxy envoyproxy ",
+  "source": "https://d33wubrfki0l68.cloudfront.net/6f16455dae972425b77c7e31642269b375ec250e/3bd11/img/envoy-logo.svg"
+ },
+ {
+  "id": "tech:nginx",
+  "name": "NGINX",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/nginx.svg",
+  "color": "#009639",
+  "keywords": "nginx nginx ",
+  "guidelines": "https://www.nginx.com/press/",
+  "source": "https://www.nginx.com/press/"
+ },
+ {
+  "id": "tech:haproxy",
+  "name": "HAProxy",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/haproxy.svg",
+  "color": "#169BD6",
+  "keywords": "haproxy haproxy ",
+  "source": "https://github.com/simple-icons/simple-icons/pull/15025#issuecomment-5835041111"
+ },
+ {
+  "id": "tech:traefikproxy",
+  "name": "Traefik Proxy",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/traefikproxy.svg",
+  "color": "#24A1C1",
+  "keywords": "traefik proxy traefikproxy ",
+  "source": "https://traefik.io/traefik"
+ },
+ {
+  "id": "tech:kong",
+  "name": "Kong",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/kong.svg",
+  "color": "#003459",
+  "keywords": "kong kong ",
+  "guidelines": "https://konghq.com/brand/",
+  "source": "https://konghq.com/brand-assets/"
+ },
+ {
+  "id": "tech:cilium",
+  "name": "Cilium",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/cilium.svg",
+  "color": "#F8C517",
+  "keywords": "cilium cilium ",
+  "source": "https://github.com/cilium/cilium/blob/774a91f0e7497d9c9085234005ec81f1065c3783/Documentation/images/logo-solo.svg"
+ },
+ {
+  "id": "tech:podman",
+  "name": "Podman",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/podman.svg",
+  "color": "#892CA0",
+  "keywords": "podman podman ",
+  "source": "https://podman.io"
+ },
+ {
+  "id": "tech:containerd",
+  "name": "containerd",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/containerd.svg",
+  "color": "#575757",
+  "keywords": "containerd containerd ",
+  "source": "https://cncf-branding.netlify.app/projects/containerd/"
+ },
+ {
+  "id": "tech:rancher",
+  "name": "Rancher",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/rancher.svg",
+  "color": "#0075A8",
+  "keywords": "rancher rancher ",
+  "guidelines": "https://rancher.com/brand-guidelines/",
+  "source": "https://rancher.com/brand-guidelines/"
+ },
+ {
+  "id": "tech:redhatopenshift",
+  "name": "Red Hat Open Shift",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/redhatopenshift.svg",
+  "color": "#EE0000",
+  "keywords": "red hat open shift redhatopenshift ",
+  "source": "https://www.openshift.com"
+ },
+ {
+  "id": "tech:k3s",
+  "name": "K3s",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/k3s.svg",
+  "color": "#FFC61C",
+  "keywords": "k3s k3s ",
+  "source": "https://k3s.io"
+ },
+ {
+  "id": "tech:backstage",
+  "name": "Backstage",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/backstage.svg",
+  "color": "#9BF0E1",
+  "keywords": "backstage backstage ",
+  "guidelines": "https://backstage.io/logo_assets/Backstage_Identity_Assets_Overview.pdf",
+  "source": "https://github.com/backstage/backstage/blob/862f2517188849dd7467d059edeb8692e6933c35/microsite/static/logo_assets/svg/Icon_Teal.svg"
+ },
+ {
+  "id": "tech:knative",
+  "name": "Knative",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/knative.svg",
+  "color": "#0865AD",
+  "keywords": "knative knative ",
+  "guidelines": "https://github.com/knative/community/blob/main/BRANDING.MD",
+  "source": "https://github.com/knative/community/blob/fb49068c9b7619685248247d29e48eb3d96f3ac2/icons/logo.svg"
+ },
+ {
+  "id": "tech:falco",
+  "name": "Falco",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/falco.svg",
+  "color": "#00AEC7",
+  "keywords": "falco falco ",
+  "guidelines": "https://falco.org/community/falco-brand",
+  "source": "https://falco.org/community/falco-brand"
+ },
+ {
+  "id": "tech:harbor",
+  "name": "Harbor",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/harbor.svg",
+  "color": "#60B932",
+  "keywords": "harbor harbor ",
+  "guidelines": "https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/README.md",
+  "license": "https://www.linuxfoundation.org/legal/trademark-usage",
+  "source": "https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/projects/harbor/icon/black/harbor-icon-black.svg"
+ },
+ {
+  "id": "tech:cncf",
+  "name": "CNCF",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/cncf.svg",
+  "color": "#231F20",
+  "keywords": "cncf cncf ",
+  "guidelines": "https://www.cncf.io/brand-guidelines/",
+  "source": "https://github.com/cncf/artwork/blob/d2ed716cc0769e6c65d2e58f9a503fca02b60a56/examples/other.md#cncf-logos"
+ },
+ {
+  "id": "tech:linuxfoundation",
+  "name": "Linux Foundation",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/linuxfoundation.svg",
+  "color": "#003778",
+  "keywords": "linux foundation linuxfoundation ",
+  "guidelines": "https://www.linuxfoundation.org/brand-guidelines",
+  "source": "https://www.linuxfoundation.org/brand-guidelines"
+ },
+ {
+  "id": "tech:linux",
+  "name": "Linux",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/linux.svg",
+  "color": "#FCC624",
+  "keywords": "linux linux ",
+  "source": "https://www.linuxfoundation.org/the-linux-mark/"
+ },
+ {
+  "id": "tech:ubuntu",
+  "name": "Ubuntu",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/ubuntu.svg",
+  "color": "#E95420",
+  "keywords": "ubuntu ubuntu ",
+  "guidelines": "https://design.ubuntu.com/brand",
+  "source": "https://design.ubuntu.com/resources"
+ },
+ {
+  "id": "tech:debian",
+  "name": "Debian",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/debian.svg",
+  "color": "#A81D33",
+  "keywords": "debian debian ",
+  "guidelines": "https://www.debian.org/logos/",
+  "license": "CC-BY-SA-3.0",
+  "source": "https://www.debian.org/logos"
+ },
+ {
+  "id": "tech:redhat",
+  "name": "Red Hat",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/redhat.svg",
+  "color": "#EE0000",
+  "keywords": "red hat redhat ",
+  "source": "https://www.redhat.com/en/about/brand/new-brand/details"
+ },
+ {
+  "id": "tech:alpinelinux",
+  "name": "Alpine Linux",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/alpinelinux.svg",
+  "color": "#0D597F",
+  "keywords": "alpine linux alpinelinux ",
+  "source": "https://alpinelinux.org"
+ },
+ {
+  "id": "tech:vagrant",
+  "name": "Vagrant",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/vagrant.svg",
+  "color": "#1868F2",
+  "keywords": "vagrant vagrant ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com/brand"
+ },
+ {
+  "id": "tech:proxmox",
+  "name": "Proxmox",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/proxmox.svg",
+  "color": "#E57000",
+  "keywords": "proxmox proxmox ",
+  "guidelines": "https://www.proxmox.com/en/news/media-kit",
+  "source": "https://www.proxmox.com/en/news/media-kit"
+ },
+ {
+  "id": "tech:vmware",
+  "name": "VMware",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/vmware.svg",
+  "color": "#607078",
+  "keywords": "vmware vmware ",
+  "source": "https://myvmware.workspaceair.com"
+ },
+ {
+  "id": "tech:vercel",
+  "name": "Vercel",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/vercel.svg",
+  "color": "#000000",
+  "keywords": "vercel vercel ",
+  "guidelines": "https://vercel.com/geist/brands",
+  "source": "https://vercel.com/geist/brands"
+ },
+ {
+  "id": "tech:netlify",
+  "name": "Netlify",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/netlify.svg",
+  "color": "#000000",
+  "keywords": "netlify netlify ",
+  "guidelines": "https://www.netlify.com/about/#brand-assets",
+  "source": "https://www.netlify.com/about/#brand-assets"
+ },
+ {
+  "id": "tech:flydotio",
+  "name": "Fly.io",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/flydotio.svg",
+  "color": "#24175B",
+  "keywords": "fly.io flydotio ",
+  "guidelines": "https://fly.io/docs/about/brand",
+  "source": "https://fly.io/docs/about/brand"
+ },
+ {
+  "id": "tech:render",
+  "name": "Render",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/render.svg",
+  "color": "#000000",
+  "keywords": "render render ",
+  "source": "https://render.com"
+ },
+ {
+  "id": "tech:digitalocean",
+  "name": "DigitalOcean",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/digitalocean.svg",
+  "color": "#0080FF",
+  "keywords": "digitalocean digitalocean ",
+  "guidelines": "https://www.digitalocean.com/press/",
+  "source": "https://www.digitalocean.com/press/"
+ },
+ {
+  "id": "tech:hetzner",
+  "name": "Hetzner",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/hetzner.svg",
+  "color": "#D50C2D",
+  "keywords": "hetzner hetzner ",
+  "source": "https://www.hetzner.com"
+ },
+ {
+  "id": "tech:cloudflare",
+  "name": "Cloudflare",
+  "category": "devops",
+  "categories": [
+   "devops",
+   "security"
+  ],
+  "src": "/icon-packs/tech/cloudflare.svg",
+  "color": "#F38020",
+  "keywords": "cloudflare cloudflare ",
+  "guidelines": "https://www.cloudflare.com/trademark/",
+  "source": "https://www.cloudflare.com/logo/"
+ },
+ {
+  "id": "tech:akamai",
+  "name": "Akamai",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/akamai.svg",
+  "color": "#0096D6",
+  "keywords": "akamai akamai ",
+  "source": "https://www.akamai.com"
+ },
+ {
+  "id": "tech:fastly",
+  "name": "Fastly",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/fastly.svg",
+  "color": "#FF282D",
+  "keywords": "fastly fastly ",
+  "source": "https://assets.fastly.com/style-guide/docs/"
+ },
+ {
+  "id": "tech:alibabacloud",
+  "name": "Alibaba Cloud",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/alibabacloud.svg",
+  "color": "#FF6A00",
+  "keywords": "alibaba cloud alibabacloud ",
+  "source": "https://www.alibabagroup.com/en/ir/reports"
+ },
+ {
+  "id": "tech:github",
+  "name": "GitHub",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/github.svg",
+  "color": "#181717",
+  "keywords": "github github ",
+  "guidelines": "https://github.com/logos",
+  "source": "https://github.com/logos"
+ },
+ {
+  "id": "tech:gitlab",
+  "name": "GitLab",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/gitlab.svg",
+  "color": "#FC6D26",
+  "keywords": "gitlab gitlab ",
+  "guidelines": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/",
+  "source": "https://about.gitlab.com/press/press-kit/"
+ },
+ {
+  "id": "tech:bitbucket",
+  "name": "Bitbucket",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/bitbucket.svg",
+  "color": "#0052CC",
+  "keywords": "bitbucket bitbucket ",
+  "guidelines": "https://atlassian.design/foundations/logos",
+  "source": "https://atlassian.design/resources/logo-library"
+ },
+ {
+  "id": "tech:git",
+  "name": "Git",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/git.svg",
+  "color": "#F03C2E",
+  "keywords": "git git ",
+  "license": "CC-BY-3.0",
+  "source": "https://git-scm.com/community/logos"
+ },
+ {
+  "id": "tech:jenkins",
+  "name": "Jenkins",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/jenkins.svg",
+  "color": "#D24939",
+  "keywords": "jenkins jenkins ",
+  "guidelines": "https://www.jenkins.io/press/",
+  "license": "CC-BY-SA-3.0",
+  "source": "https://get.jenkins.io/art/"
+ },
+ {
+  "id": "tech:circleci",
+  "name": "CircleCI",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/circleci.svg",
+  "color": "#343434",
+  "keywords": "circleci circleci ",
+  "source": "https://circleci.com/press"
+ },
+ {
+  "id": "tech:githubactions",
+  "name": "GitHub Actions",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/githubactions.svg",
+  "color": "#2088FF",
+  "keywords": "github actions githubactions ",
+  "source": "https://github.com/features/actions"
+ },
+ {
+  "id": "tech:buildkite",
+  "name": "Buildkite",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/buildkite.svg",
+  "color": "#14CC80",
+  "keywords": "buildkite buildkite ",
+  "guidelines": "https://buildkite.com/brand-assets",
+  "source": "https://buildkite.com/brand-assets"
+ },
+ {
+  "id": "tech:tekton",
+  "name": "Tekton",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/tekton.svg",
+  "color": "#FD495C",
+  "keywords": "tekton tekton ",
+  "guidelines": "https://github.com/cdfoundation/artwork/blob/main/tekton/tekton_brand_guide.pdf",
+  "source": "https://github.com/cdfoundation/artwork/blob/3e748ca9cf9c3136a4a571f7655271b568c16a64/tekton/icon/black/tekton-icon-black.svg"
+ },
+ {
+  "id": "tech:spinnaker",
+  "name": "Spinnaker",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/spinnaker.svg",
+  "color": "#139BB4",
+  "keywords": "spinnaker spinnaker ",
+  "source": "https://github.com/spinnaker/spinnaker.github.io/tree/0cdd37af7541293a810494a1bb4d7df9ef553d60/assets/images"
+ },
+ {
+  "id": "tech:sonarqubeserver",
+  "name": "SonarQube Server",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/sonarqubeserver.svg",
+  "color": "#126ED3",
+  "keywords": "sonarqube server sonarqubeserver ",
+  "source": "https://www.sonarsource.com/company/press-kit"
+ },
+ {
+  "id": "tech:jfrog",
+  "name": "JFrog",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/jfrog.svg",
+  "color": "#40BE46",
+  "keywords": "jfrog jfrog ",
+  "guidelines": "https://jfrog.com/brand-guidelines",
+  "source": "https://jfrog.com/brand-guidelines"
+ },
+ {
+  "id": "tech:sonatype",
+  "name": "Sonatype",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/sonatype.svg",
+  "color": "#1B1C30",
+  "keywords": "sonatype sonatype ",
+  "guidelines": "https://www.sonatype.com/company/press-kit",
+  "source": "https://www.sonatype.com/company/press-kit"
+ },
+ {
+  "id": "tech:travisci",
+  "name": "Travis CI",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/travisci.svg",
+  "color": "#3EAAAF",
+  "keywords": "travis ci travisci ",
+  "source": "https://travis-ci.com/logo"
+ },
+ {
+  "id": "tech:teamcity",
+  "name": "TeamCity",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/teamcity.svg",
+  "color": "#000000",
+  "keywords": "teamcity teamcity ",
+  "guidelines": "https://www.jetbrains.com/company/brand",
+  "source": "https://www.jetbrains.com/company/brand/logos"
+ },
+ {
+  "id": "tech:renovate",
+  "name": "Renovate",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/renovate.svg",
+  "color": "#308BE3",
+  "keywords": "renovate renovate ",
+  "guidelines": "https://docs.renovatebot.com/logo-brand-guidelines",
+  "source": "https://github.com/user-attachments/assets/8533178e-b2c4-4e15-bb3d-8df9e19e3760"
+ },
+ {
+  "id": "tech:dependabot",
+  "name": "Dependabot",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/dependabot.svg",
+  "color": "#025E8C",
+  "keywords": "dependabot dependabot ",
+  "source": "https://dependabot.com"
+ },
+ {
+  "id": "tech:snyk",
+  "name": "Snyk",
+  "category": "cicd",
+  "categories": [
+   "cicd",
+   "security"
+  ],
+  "src": "/icon-packs/tech/snyk.svg",
+  "color": "#4C4A73",
+  "keywords": "snyk snyk ",
+  "source": "https://snyk.io/press-kit"
+ },
+ {
+  "id": "tech:codecov",
+  "name": "Codecov",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/codecov.svg",
+  "color": "#F01F7A",
+  "keywords": "codecov codecov ",
+  "source": "https://codecov.io"
+ },
+ {
+  "id": "tech:npm",
+  "name": "npm",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/npm.svg",
+  "color": "#CB3837",
+  "keywords": "npm npm ",
+  "guidelines": "https://docs.npmjs.com/policies/logos-and-usage",
+  "source": "https://www.npmjs.com"
+ },
+ {
+  "id": "tech:pnpm",
+  "name": "pnpm",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/pnpm.svg",
+  "color": "#F69220",
+  "keywords": "pnpm pnpm ",
+  "source": "https://pnpm.io/logos"
+ },
+ {
+  "id": "tech:yarn",
+  "name": "Yarn",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/yarn.svg",
+  "color": "#2C8EBB",
+  "keywords": "yarn yarn ",
+  "guidelines": "https://github.com/yarnpkg/assets/tree/76d30ca2aebed5b73ea8131d972218fb860bd32d",
+  "license": "CC-BY-4.0",
+  "source": "https://github.com/yarnpkg/assets/blob/76d30ca2aebed5b73ea8131d972218fb860bd32d/yarn-kitten-circle.svg"
+ },
+ {
+  "id": "tech:gradle",
+  "name": "Gradle",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/gradle.svg",
+  "color": "#02303A",
+  "keywords": "gradle gradle ",
+  "guidelines": "https://gradle.com/brand",
+  "source": "https://gradle.com/brand"
+ },
+ {
+  "id": "tech:apachemaven",
+  "name": "Apache Maven",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/apachemaven.svg",
+  "color": "#C71A36",
+  "keywords": "apache maven apachemaven ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:bazel",
+  "name": "Bazel",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/bazel.svg",
+  "color": "#43A047",
+  "keywords": "bazel bazel ",
+  "source": "https://bazel.build"
+ },
+ {
+  "id": "tech:nx",
+  "name": "Nx",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/nx.svg",
+  "color": "#0C0C0D",
+  "keywords": "nx nx ",
+  "guidelines": "https://nx.dev/brands",
+  "source": "https://nx.dev/brands"
+ },
+ {
+  "id": "tech:turborepo",
+  "name": "Turborepo",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/turborepo.svg",
+  "color": "#FF1E56",
+  "keywords": "turborepo turborepo ",
+  "guidelines": "https://vercel.com/geist/brands",
+  "source": "https://vercel.com/geist/brands"
+ },
+ {
+  "id": "tech:vite",
+  "name": "Vite",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/vite.svg",
+  "color": "#9135FF",
+  "keywords": "vite vite ",
+  "source": "https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/vite/vite-icon-color-bracketless.svg"
+ },
+ {
+  "id": "tech:webpack",
+  "name": "Webpack",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/webpack.svg",
+  "color": "#8DD6F9",
+  "keywords": "webpack webpack ",
+  "guidelines": "https://webpack.js.org/branding",
+  "license": "https://js.foundation/about/governance/trademark-policy",
+  "source": "https://webpack.js.org/branding"
+ },
+ {
+  "id": "tech:esbuild",
+  "name": "esbuild",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/esbuild.svg",
+  "color": "#FFCF00",
+  "keywords": "esbuild esbuild ",
+  "source": "https://github.com/evanw/esbuild/blob/ac542f913908d7326b65eb2e01f0559ed135a40e/images/logo.svg"
+ },
+ {
+  "id": "tech:jira",
+  "name": "Jira",
+  "category": "cicd",
+  "categories": [
+   "cicd",
+   "saas"
+  ],
+  "src": "/icon-packs/tech/jira.svg",
+  "color": "#0052CC",
+  "keywords": "jira jira ",
+  "guidelines": "https://atlassian.design/foundations/logos/",
+  "source": "https://atlassian.design/resources/logo-library"
+ },
+ {
+  "id": "tech:confluence",
+  "name": "Confluence",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/confluence.svg",
+  "color": "#172B4D",
+  "keywords": "confluence confluence ",
+  "source": "https://www.atlassian.com/company/news/press-kit"
+ },
+ {
+  "id": "tech:linear",
+  "name": "Linear",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/linear.svg",
+  "color": "#5E6AD2",
+  "keywords": "linear linear ",
+  "source": "https://linear.app"
+ },
+ {
+  "id": "tech:notion",
+  "name": "Notion",
+  "category": "cicd",
+  "categories": [
+   "cicd",
+   "saas"
+  ],
+  "src": "/icon-packs/tech/notion.svg",
+  "color": "#000000",
+  "keywords": "notion notion ",
+  "source": "https://www.notion.so"
+ },
+ {
+  "id": "tech:discord",
+  "name": "Discord",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/discord.svg",
+  "color": "#5865F2",
+  "keywords": "discord discord ",
+  "guidelines": "https://discord.com/branding",
+  "source": "https://discord.com/branding"
+ },
+ {
+  "id": "tech:postman",
+  "name": "Postman",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/postman.svg",
+  "color": "#FF6C37",
+  "keywords": "postman postman ",
+  "source": "https://www.getpostman.com/resources/media-assets/"
+ },
+ {
+  "id": "tech:swagger",
+  "name": "Swagger",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/swagger.svg",
+  "color": "#85EA2D",
+  "keywords": "swagger swagger ",
+  "source": "https://swagger.io"
+ },
+ {
+  "id": "tech:openapiinitiative",
+  "name": "OpenAPI Initiative",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/openapiinitiative.svg",
+  "color": "#6BA539",
+  "keywords": "openapi initiative openapiinitiative ",
+  "guidelines": "https://www.openapis.org/faq/style-guide",
+  "source": "https://www.openapis.org/faq/style-guide"
+ },
+ {
+  "id": "tech:graphql",
+  "name": "GraphQL",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/graphql.svg",
+  "color": "#E10098",
+  "keywords": "graphql graphql ",
+  "guidelines": "https://graphql.org/brand",
+  "source": "https://graphql.org/brand"
+ },
+ {
+  "id": "tech:apollographql",
+  "name": "Apollo GraphQL",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/apollographql.svg",
+  "color": "#311C87",
+  "keywords": "apollo graphql apollographql ",
+  "source": "https://www.apollographql.com"
+ },
+ {
+  "id": "tech:trpc",
+  "name": "tRPC",
+  "category": "cicd",
+  "categories": [
+   "cicd"
+  ],
+  "src": "/icon-packs/tech/trpc.svg",
+  "color": "#2596BE",
+  "keywords": "trpc trpc ",
+  "source": "https://github.com/trpc/trpc/blob/e0df4a2d5b498dd953a65901e04915c6e3f7ecc5/www/static/img/logo-no-text.svg"
+ },
+ {
+  "id": "tech:python",
+  "name": "Python",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/python.svg",
+  "color": "#3776AB",
+  "keywords": "python python ",
+  "guidelines": "https://www.python.org/community/logos/",
+  "source": "https://www.python.org/community/logos/"
+ },
+ {
+  "id": "tech:go",
+  "name": "Go",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/go.svg",
+  "color": "#00ADD8",
+  "keywords": "go go ",
+  "guidelines": "https://blog.golang.org/go-brand",
+  "source": "https://blog.golang.org/go-brand"
+ },
+ {
+  "id": "tech:rust",
+  "name": "Rust",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/rust.svg",
+  "color": "#000000",
+  "keywords": "rust rust ",
+  "guidelines": "https://www.rust-lang.org/policies/media-guide",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://www.rust-lang.org"
+ },
+ {
+  "id": "tech:openjdk",
+  "name": "OpenJDK",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/openjdk.svg",
+  "color": "#000000",
+  "keywords": "openjdk openjdk ",
+  "license": "BSD-3-Clause",
+  "source": "https://hg.openjdk.java.net/duke/duke/file/ca00f100dafc/vector/Agent.svg"
+ },
+ {
+  "id": "tech:kotlin",
+  "name": "Kotlin",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/kotlin.svg",
+  "color": "#7F52FF",
+  "keywords": "kotlin kotlin ",
+  "guidelines": "https://www.jetbrains.com/company/brand/",
+  "source": "https://www.jetbrains.com/company/brand/logos/"
+ },
+ {
+  "id": "tech:typescript",
+  "name": "TypeScript",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/typescript.svg",
+  "color": "#3178C6",
+  "keywords": "typescript typescript ",
+  "guidelines": "https://www.typescriptlang.org/branding",
+  "source": "https://www.typescriptlang.org/branding"
+ },
+ {
+  "id": "tech:javascript",
+  "name": "JavaScript",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/javascript.svg",
+  "color": "#F7DF1E",
+  "keywords": "javascript javascript ",
+  "license": "MIT",
+  "source": "https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg"
+ },
+ {
+  "id": "tech:nodedotjs",
+  "name": "Node.js",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/nodedotjs.svg",
+  "color": "#5FA04E",
+  "keywords": "node.js nodedotjs ",
+  "guidelines": "https://nodejs.org/en/about/branding",
+  "source": "https://nodejs.org/en/about/branding"
+ },
+ {
+  "id": "tech:deno",
+  "name": "Deno",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/deno.svg",
+  "color": "#000000",
+  "keywords": "deno deno ",
+  "guidelines": "https://deno.com/brand",
+  "license": "MIT",
+  "source": "https://github.com/denoland/docs/blob/5dee713844c7447f80acd4093caa9d350d80bf36/static/img/logo.svg"
+ },
+ {
+  "id": "tech:bun",
+  "name": "Bun",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/bun.svg",
+  "color": "#000000",
+  "keywords": "bun bun ",
+  "source": "https://bun.sh/press-kit"
+ },
+ {
+  "id": "tech:dotnet",
+  "name": ".NET",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/dotnet.svg",
+  "color": "#512BD4",
+  "keywords": ".net dotnet ",
+  "guidelines": "https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/dotnet-styleGuide-2024.pdf",
+  "license": "CC0-1.0",
+  "source": "https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg"
+ },
+ {
+  "id": "tech:ruby",
+  "name": "Ruby",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/ruby.svg",
+  "color": "#CC342D",
+  "keywords": "ruby ruby ",
+  "license": "CC-BY-SA-2.5",
+  "source": "https://www.ruby-lang.org/en/about/logo/"
+ },
+ {
+  "id": "tech:php",
+  "name": "PHP",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/php.svg",
+  "color": "#777BB4",
+  "keywords": "php php ",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://php.net/download-logos.php"
+ },
+ {
+  "id": "tech:elixir",
+  "name": "Elixir",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/elixir.svg",
+  "color": "#8847B9",
+  "keywords": "elixir elixir ",
+  "guidelines": "https://elixir-lang.org/trademarks/",
+  "source": "https://github.com/elixir-lang/elixir-lang.github.com/tree/031746384ee23b9be19298c92a9699c56cc05845/images/logo"
+ },
+ {
+  "id": "tech:scala",
+  "name": "Scala",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/scala.svg",
+  "color": "#DC322F",
+  "keywords": "scala scala ",
+  "source": "https://www.scala-lang.org"
+ },
+ {
+  "id": "tech:swift",
+  "name": "Swift",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/swift.svg",
+  "color": "#F05138",
+  "keywords": "swift swift ",
+  "guidelines": "https://developer.apple.com/swift/resources/",
+  "source": "https://developer.apple.com/swift/resources/"
+ },
+ {
+  "id": "tech:cplusplus",
+  "name": "C++",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/cplusplus.svg",
+  "color": "#00599C",
+  "keywords": "c++ cplusplus ",
+  "source": "https://github.com/isocpp/logos/tree/64ef037049f87ac74875dbe72695e59118b52186"
+ },
+ {
+  "id": "tech:c",
+  "name": "C",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/c.svg",
+  "color": "#A8B9CC",
+  "keywords": "c c ",
+  "source": "https://commons.wikimedia.org/wiki/File:The_C_Programming_Language_logo.svg"
+ },
+ {
+  "id": "tech:dart",
+  "name": "Dart",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/dart.svg",
+  "color": "#0175C2",
+  "keywords": "dart dart ",
+  "source": "https://github.com/dart-lang/site-shared/tree/18458ff440afd3d06f04e5cb871c4c5eda29c9d5/src/_assets/image/dart/logo"
+ },
+ {
+  "id": "tech:haskell",
+  "name": "Haskell",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/haskell.svg",
+  "color": "#5D4F85",
+  "keywords": "haskell haskell ",
+  "source": "https://wiki.haskell.org/Thompson-Wheeler_logo"
+ },
+ {
+  "id": "tech:clojure",
+  "name": "Clojure",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/clojure.svg",
+  "color": "#5881D8",
+  "keywords": "clojure clojure ",
+  "source": "https://commons.wikimedia.org/wiki/File:Clojure_logo.svg"
+ },
+ {
+  "id": "tech:erlang",
+  "name": "Erlang",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/erlang.svg",
+  "color": "#A90533",
+  "keywords": "erlang erlang ",
+  "source": "https://github.com/erlang/erlide_eclipse/blob/99d1d61fde8e32ef1630ca0e1b05a6822b3d6489/meta/media/erlang-logo.svg"
+ },
+ {
+  "id": "tech:lua",
+  "name": "Lua",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/lua.svg",
+  "color": "#000080",
+  "keywords": "lua lua ",
+  "guidelines": "https://www.lua.org/images/",
+  "source": "https://www.lua.org/images/"
+ },
+ {
+  "id": "tech:r",
+  "name": "R",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/r.svg",
+  "color": "#276DC3",
+  "keywords": "r r ",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://www.r-project.org/logo/"
+ },
+ {
+  "id": "tech:julia",
+  "name": "Julia",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/julia.svg",
+  "color": "#9558B2",
+  "keywords": "julia julia ",
+  "source": "https://github.com/JuliaLang/julia-logo-graphics/blob/b5551ca7946b4a25746c045c15fbb8806610f8d0/images/julia-dots.svg"
+ },
+ {
+  "id": "tech:zig",
+  "name": "Zig",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/zig.svg",
+  "color": "#F7A41D",
+  "keywords": "zig zig ",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://github.com/ziglang/logo/blob/6446ba8e37a0651da720d8869e1ce9264fa0c0b9/zig-mark.svg"
+ },
+ {
+  "id": "tech:react",
+  "name": "React",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/react.svg",
+  "color": "#61DAFB",
+  "keywords": "react react react native",
+  "source": "https://github.com/facebook/create-react-app/blob/282c03f9525fdf8061ffa1ec50dce89296d916bd/test/fixtures/relative-paths/src/logo.svg"
+ },
+ {
+  "id": "tech:nextdotjs",
+  "name": "Next.js",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/nextdotjs.svg",
+  "color": "#000000",
+  "keywords": "next.js nextdotjs ",
+  "guidelines": "https://vercel.com/design/brands#next-js",
+  "source": "https://vercel.com/design/brands#next-js"
+ },
+ {
+  "id": "tech:placeholder-vuedotjs",
+  "name": "Vue.js",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/placeholder-vuedotjs.svg",
+  "keywords": "vue.js vuedotjs",
+  "placeholder": true
+ },
+ {
+  "id": "tech:nuxt",
+  "name": "Nuxt",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/nuxt.svg",
+  "color": "#00DC82",
+  "keywords": "nuxt nuxt nuxt.js",
+  "guidelines": "https://nuxt.com/design-kit",
+  "source": "https://nuxt.com/design-kit"
+ },
+ {
+  "id": "tech:angular",
+  "name": "Angular",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/angular.svg",
+  "color": "#0F0F11",
+  "keywords": "angular angular ",
+  "guidelines": "https://angular.dev/press-kit",
+  "license": "CC-BY-4.0",
+  "source": "https://angular.dev/press-kit"
+ },
+ {
+  "id": "tech:svelte",
+  "name": "Svelte",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/svelte.svg",
+  "color": "#FF3E00",
+  "keywords": "svelte svelte sapper",
+  "source": "https://github.com/sveltejs/branding/blob/c4dfca6743572087a6aef0e109ffe3d95596e86a/svelte-logo.svg"
+ },
+ {
+  "id": "tech:astro",
+  "name": "Astro",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/astro.svg",
+  "color": "#BC52EE",
+  "keywords": "astro astro ",
+  "source": "https://astro.build/press"
+ },
+ {
+  "id": "tech:remix",
+  "name": "Remix",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/remix.svg",
+  "color": "#000000",
+  "keywords": "remix remix ",
+  "source": "https://drive.google.com/drive/u/0/folders/1pbHnJqg8Y1ATs0Oi8gARH7wccJGv4I2c"
+ },
+ {
+  "id": "tech:solid",
+  "name": "Solid",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/solid.svg",
+  "color": "#2C4F7C",
+  "keywords": "solid solid ",
+  "source": "https://www.solidjs.com/media"
+ },
+ {
+  "id": "tech:tailwindcss",
+  "name": "Tailwind CSS",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/tailwindcss.svg",
+  "color": "#06B6D4",
+  "keywords": "tailwind css tailwindcss ",
+  "guidelines": "https://tailwindcss.com/brand",
+  "source": "https://tailwindcss.com/brand"
+ },
+ {
+  "id": "tech:django",
+  "name": "Django",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/django.svg",
+  "color": "#092E20",
+  "keywords": "django django ",
+  "source": "https://www.djangoproject.com/community/logos/"
+ },
+ {
+  "id": "tech:fastapi",
+  "name": "FastAPI",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/fastapi.svg",
+  "color": "#009688",
+  "keywords": "fastapi fastapi ",
+  "source": "https://github.com/tiangolo/fastapi/blob/ffb4f77a11f83132b521ba0aac6c95792c19e797/docs/en/docs/img/icon-white.svg"
+ },
+ {
+  "id": "tech:flask",
+  "name": "Flask",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/flask.svg",
+  "color": "#3BABC3",
+  "keywords": "flask flask ",
+  "source": "https://github.com/pallets/flask/blob/85c5d93cbd049c4bd0679c36fd1ddcae8c37b642/docs/_static/flask-icon.svg"
+ },
+ {
+  "id": "tech:spring",
+  "name": "Spring",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/spring.svg",
+  "color": "#6DB33F",
+  "keywords": "spring spring ",
+  "source": "https://spring.io/trademarks"
+ },
+ {
+  "id": "tech:springboot",
+  "name": "Spring Boot",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/springboot.svg",
+  "color": "#6DB33F",
+  "keywords": "spring boot springboot ",
+  "source": "https://spring.io/projects"
+ },
+ {
+  "id": "tech:rubyonrails",
+  "name": "Ruby on Rails",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/rubyonrails.svg",
+  "color": "#D30001",
+  "keywords": "ruby on rails rubyonrails ",
+  "guidelines": "https://rubyonrails.org/trademarks/",
+  "source": "https://github.com/simple-icons/simple-icons/issues/9619#issuecomment-1735150580"
+ },
+ {
+  "id": "tech:laravel",
+  "name": "Laravel",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/laravel.svg",
+  "color": "#FF2D20",
+  "keywords": "laravel laravel ",
+  "source": "https://github.com/laravel/art/tree/5a8325b064634b900f25dbb6f1cafd888b2d2211"
+ },
+ {
+  "id": "tech:express",
+  "name": "Express",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/express.svg",
+  "color": "#0A0A0A",
+  "keywords": "express express express.js",
+  "source": "https://github.com/openjs-foundation/artwork/blob/3816245ebbf4707bdafde748350ac8476b6b5b62/projects/express/express-icon-black.svg"
+ },
+ {
+  "id": "tech:nestjs",
+  "name": "NestJS",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/nestjs.svg",
+  "color": "#E0234E",
+  "keywords": "nestjs nestjs ",
+  "source": "https://nestjs.com"
+ },
+ {
+  "id": "tech:fastify",
+  "name": "Fastify",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/fastify.svg",
+  "color": "#000000",
+  "keywords": "fastify fastify ",
+  "source": "https://github.com/fastify/graphics/blob/91e8a3d4754807de3b69440f66c72a737a5fde94/fastify-1000px-square-02.svg"
+ },
+ {
+  "id": "tech:hono",
+  "name": "Hono",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/hono.svg",
+  "color": "#E36002",
+  "keywords": "hono hono ",
+  "source": "https://github.com/honojs/hono/blob/76dbc74407329c46870af6aa4fab0c04036d8ae2/docs/images/hono-logo.svg"
+ },
+ {
+  "id": "tech:flutter",
+  "name": "Flutter",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/flutter.svg",
+  "color": "#02569B",
+  "keywords": "flutter flutter ",
+  "guidelines": "https://flutter.dev/brand",
+  "source": "https://flutter.dev/brand"
+ },
+ {
+  "id": "tech:electron",
+  "name": "Electron",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/electron.svg",
+  "color": "#47848F",
+  "keywords": "electron electron ",
+  "source": "https://www.electronjs.org"
+ },
+ {
+  "id": "tech:placeholder-tauri",
+  "name": "Tauri",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/placeholder-tauri.svg",
+  "keywords": "tauri tauri",
+  "placeholder": true
+ },
+ {
+  "id": "tech:android",
+  "name": "Android",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/android.svg",
+  "color": "#3DDC84",
+  "keywords": "android android ",
+  "guidelines": "https://developer.android.com/distribute/marketing-tools/brand-guidelines#brand-android",
+  "license": "CC-BY-3.0",
+  "source": "https://partnermarketinghub.withgoogle.com/brands/android/visual-identity/visual-identity/logo-lock-ups"
+ },
+ {
+  "id": "tech:ios",
+  "name": "iOS",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/ios.svg",
+  "color": "#000000",
+  "keywords": "ios ios ",
+  "source": "https://en.wikipedia.org/wiki/IOS"
+ },
+ {
+  "id": "tech:apache",
+  "name": "Apache",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/apache.svg",
+  "color": "#D22128",
+  "keywords": "apache apache ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://www.apache.org/foundation/press/kit"
+ },
+ {
+  "id": "tech:apachetomcat",
+  "name": "Apache Tomcat",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/apachetomcat.svg",
+  "color": "#F8DC75",
+  "keywords": "apache tomcat apachetomcat ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:apachelucene",
+  "name": "Apache Lucene",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/apachelucene.svg",
+  "color": "#019B8F",
+  "keywords": "apache lucene apachelucene ",
+  "guidelines": "https://www.apache.org/foundation/marks",
+  "license": "Apache-2.0",
+  "source": "https://apache.org/logos"
+ },
+ {
+  "id": "tech:quarkus",
+  "name": "Quarkus",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/quarkus.svg",
+  "color": "#4695EB",
+  "keywords": "quarkus quarkus ",
+  "source": "https://design.jboss.org/quarkus"
+ },
+ {
+  "id": "tech:htmx",
+  "name": "htmx",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/htmx.svg",
+  "color": "#3366CC",
+  "keywords": "htmx htmx ",
+  "source": "https://github.com/bigskysoftware/htmx/blob/f690d928342b6334fa539cfbd4be515748d2ba0f/www/static/img/htmx_logo.2.png"
+ },
+ {
+  "id": "tech:phoenixframework",
+  "name": "Phoenix Framework",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/phoenixframework.svg",
+  "color": "#FD4F00",
+  "keywords": "phoenix framework phoenixframework ",
+  "source": "https://github.com/phoenixframework/phoenix/blob/e9f1975d5aa15bee22bab6a4acae8f543886b17a/installer/templates/phx_assets/logo.svg"
+ },
+ {
+  "id": "tech:okta",
+  "name": "Okta",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/okta.svg",
+  "color": "#007DC1",
+  "keywords": "okta okta ",
+  "guidelines": "https://www.okta.com/terms-of-use-for-okta-content/",
+  "source": "https://www.okta.com/press-room/media-assets/"
+ },
+ {
+  "id": "tech:auth0",
+  "name": "Auth0",
+  "category": "security",
+  "categories": [
+   "security",
+   "saas"
+  ],
+  "src": "/icon-packs/tech/auth0.svg",
+  "color": "#EB5424",
+  "keywords": "auth0 auth0 ",
+  "source": "https://auth0.com"
+ },
+ {
+  "id": "tech:keycloak",
+  "name": "Keycloak",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/keycloak.svg",
+  "color": "#4D4D4D",
+  "keywords": "keycloak keycloak ",
+  "license": "https://www.linuxfoundation.org/legal/trademark-usage",
+  "source": "https://github.com/keycloak/keycloak-misc/blob/dee033f2d6d6b5c3a6ce8eb84e285f7e5626dbf6/logo/icon-black.svg"
+ },
+ {
+  "id": "tech:clerk",
+  "name": "Clerk",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/clerk.svg",
+  "color": "#6C47FF",
+  "keywords": "clerk clerk ",
+  "source": "https://clerk.com"
+ },
+ {
+  "id": "tech:1password",
+  "name": "1Password",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/1password.svg",
+  "color": "#145FE4",
+  "keywords": "1password 1password ",
+  "guidelines": "https://1password.com/press",
+  "source": "https://1password.com/press"
+ },
+ {
+  "id": "tech:bitwarden",
+  "name": "Bitwarden",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/bitwarden.svg",
+  "color": "#175DDC",
+  "keywords": "bitwarden bitwarden ",
+  "guidelines": "https://bitwarden.com/brand",
+  "source": "https://bitwarden.com/brand"
+ },
+ {
+  "id": "tech:placeholder-letsencrypt",
+  "name": "Let's Encrypt",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/placeholder-letsencrypt.svg",
+  "keywords": "let's encrypt letsencrypt",
+  "placeholder": true
+ },
+ {
+  "id": "tech:openid",
+  "name": "OpenID",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/openid.svg",
+  "color": "#F78C40",
+  "keywords": "openid openid ",
+  "source": "https://openid.net/add-openid/logos/"
+ },
+ {
+  "id": "tech:paloaltonetworks",
+  "name": "Palo Alto Networks",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/paloaltonetworks.svg",
+  "color": "#F04E23",
+  "keywords": "palo alto networks paloaltonetworks ",
+  "guidelines": "https://www.paloaltonetworks.com/company/brand",
+  "source": "https://www.paloaltonetworks.com"
+ },
+ {
+  "id": "tech:trivy",
+  "name": "Trivy",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/trivy.svg",
+  "color": "#1904DA",
+  "keywords": "trivy trivy ",
+  "guidelines": "https://www.aquasec.com/brand",
+  "source": "https://www.aquasec.com/brand"
+ },
+ {
+  "id": "tech:owasp",
+  "name": "OWASP",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/owasp.svg",
+  "color": "#000000",
+  "keywords": "owasp owasp ",
+  "source": "https://github.com/OWASP/www-event-2020-07-virtual/blob/eefbef6c1afdd1dee2af11e7f44ad005b25ad48c/assets/images/logo.svg"
+ },
+ {
+  "id": "tech:hashicorp",
+  "name": "HashiCorp",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/hashicorp.svg",
+  "color": "#000000",
+  "keywords": "hashicorp hashicorp ",
+  "guidelines": "https://www.hashicorp.com/brand",
+  "source": "https://www.hashicorp.com"
+ },
+ {
+  "id": "tech:tailscale",
+  "name": "Tailscale",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/tailscale.svg",
+  "color": "#242424",
+  "keywords": "tailscale tailscale ",
+  "source": "https://tailscale.com/press"
+ },
+ {
+  "id": "tech:wireguard",
+  "name": "WireGuard",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/wireguard.svg",
+  "color": "#88171A",
+  "keywords": "wireguard wireguard ",
+  "guidelines": "https://www.wireguard.com/trademark-policy",
+  "source": "https://www.wireguard.com"
+ },
+ {
+  "id": "tech:openvpn",
+  "name": "OpenVPN",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/openvpn.svg",
+  "color": "#EA7E20",
+  "keywords": "openvpn openvpn ",
+  "guidelines": "https://openvpn.net/legal",
+  "source": "https://openvpn.net"
+ },
+ {
+  "id": "tech:fortinet",
+  "name": "Fortinet",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/fortinet.svg",
+  "color": "#EE3124",
+  "keywords": "fortinet fortinet ",
+  "source": "https://www.fortinet.com"
+ },
+ {
+  "id": "tech:cisco",
+  "name": "Cisco",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/cisco.svg",
+  "color": "#1BA0D7",
+  "keywords": "cisco cisco ",
+  "source": "https://www.cisco.com"
+ },
+ {
+  "id": "tech:junipernetworks",
+  "name": "Juniper Networks",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/junipernetworks.svg",
+  "color": "#84B135",
+  "keywords": "juniper networks junipernetworks ",
+  "guidelines": "https://www.juniper.net/us/en/company/press-center/images/image-library/logos/",
+  "source": "https://www.juniper.net/us/en/company/press-center/images/image-library/logos/"
+ },
+ {
+  "id": "tech:f5",
+  "name": "F5",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/f5.svg",
+  "color": "#E4002B",
+  "keywords": "f5 f5 ",
+  "source": "https://www.f5.com/company/news/press-kit"
+ },
+ {
+  "id": "tech:pomerium",
+  "name": "Pomerium",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/pomerium.svg",
+  "color": "#6F43E7",
+  "keywords": "pomerium pomerium ",
+  "source": "https://www.pomerium.com/static-img/logo-light-icon.svg"
+ },
+ {
+  "id": "tech:stripe",
+  "name": "Stripe",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/stripe.svg",
+  "color": "#635BFF",
+  "keywords": "stripe stripe ",
+  "source": "https://stripe.com/newsroom/information"
+ },
+ {
+  "id": "tech:mailgun",
+  "name": "Mailgun",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/mailgun.svg",
+  "color": "#F06B66",
+  "keywords": "mailgun mailgun ",
+  "source": "https://mailgun.com"
+ },
+ {
+  "id": "tech:resend",
+  "name": "Resend",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/resend.svg",
+  "color": "#000000",
+  "keywords": "resend resend ",
+  "guidelines": "https://resend.com/brand",
+  "source": "https://resend.com/brand"
+ },
+ {
+  "id": "tech:zoom",
+  "name": "Zoom",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/zoom.svg",
+  "color": "#0B5CFF",
+  "keywords": "zoom zoom ",
+  "guidelines": "https://brand.zoom.us/usage-legal/",
+  "source": "https://brand.zoom.us/media-library/"
+ },
+ {
+  "id": "tech:sap",
+  "name": "SAP",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/sap.svg",
+  "color": "#0FAAFF",
+  "keywords": "sap sap ",
+  "source": "https://www.sap.com"
+ },
+ {
+  "id": "tech:shopify",
+  "name": "Shopify",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/shopify.svg",
+  "color": "#7AB55C",
+  "keywords": "shopify shopify ",
+  "guidelines": "https://www.shopify.com/brand-assets",
+  "source": "https://www.shopify.com/brand-assets"
+ },
+ {
+  "id": "tech:hubspot",
+  "name": "HubSpot",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/hubspot.svg",
+  "color": "#FF7A59",
+  "keywords": "hubspot hubspot ",
+  "guidelines": "https://www.hubspot.com/style-guide",
+  "source": "https://www.hubspot.com/style-guide"
+ },
+ {
+  "id": "tech:zendesk",
+  "name": "Zendesk",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/zendesk.svg",
+  "color": "#03363D",
+  "keywords": "zendesk zendesk ",
+  "guidelines": "https://brandland.zendesk.com",
+  "source": "https://brandland.zendesk.com"
+ },
+ {
+  "id": "tech:intercom",
+  "name": "Intercom",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/intercom.svg",
+  "color": "#6AFDEF",
+  "keywords": "intercom intercom ",
+  "guidelines": "https://www.intercom.com/press",
+  "source": "https://www.intercom.com/press"
+ },
+ {
+  "id": "tech:atlassian",
+  "name": "Atlassian",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/atlassian.svg",
+  "color": "#0052CC",
+  "keywords": "atlassian atlassian ",
+  "guidelines": "https://atlassian.design/foundations/logos",
+  "source": "https://atlassian.design/resources/logo-library"
+ },
+ {
+  "id": "tech:airtable",
+  "name": "Airtable",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/airtable.svg",
+  "color": "#18BFFF",
+  "keywords": "airtable airtable ",
+  "source": "https://airtable.com/newsroom"
+ },
+ {
+  "id": "tech:figma",
+  "name": "Figma",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/figma.svg",
+  "color": "#F24E1E",
+  "keywords": "figma figma ",
+  "guidelines": "https://www.figma.com/using-the-figma-brand/",
+  "source": "https://www.figma.com/using-the-figma-brand/"
+ },
+ {
+  "id": "tech:miro",
+  "name": "Miro",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/miro.svg",
+  "color": "#050038",
+  "keywords": "miro miro ",
+  "source": "https://miro.com"
+ },
+ {
+  "id": "tech:dropbox",
+  "name": "Dropbox",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/dropbox.svg",
+  "color": "#0061FF",
+  "keywords": "dropbox dropbox ",
+  "source": "https://www.dropbox.com/branding"
+ },
+ {
+  "id": "tech:box",
+  "name": "Box",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/box.svg",
+  "color": "#0061D5",
+  "keywords": "box box ",
+  "guidelines": "https://www.box.com/en-gb/about-us/press",
+  "source": "https://www.box.com/en-gb/about-us/press"
+ },
+ {
+  "id": "tech:paypal",
+  "name": "PayPal",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/paypal.svg",
+  "color": "#002991",
+  "keywords": "paypal paypal ",
+  "guidelines": "https://newsroom.paypal-corp.com/media-resources",
+  "source": "https://www.paypal.com/us"
+ },
+ {
+  "id": "tech:square",
+  "name": "Square",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/square.svg",
+  "color": "#3E4348",
+  "keywords": "square square ",
+  "source": "https://squareup.com"
+ },
+ {
+  "id": "tech:adyen",
+  "name": "Adyen",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/adyen.svg",
+  "color": "#0ABF53",
+  "keywords": "adyen adyen ",
+  "guidelines": "https://www.adyen.com/press-and-media/presskit",
+  "source": "https://www.adyen.com/press-and-media/presskit"
+ },
+ {
+  "id": "tech:contentful",
+  "name": "Contentful",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/contentful.svg",
+  "color": "#2478CC",
+  "keywords": "contentful contentful ",
+  "source": "https://press.contentful.com/media_kits"
+ },
+ {
+  "id": "tech:sanity",
+  "name": "Sanity",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/sanity.svg",
+  "color": "#0D0E12",
+  "keywords": "sanity sanity ",
+  "license": "MIT",
+  "source": "https://github.com/sanity-io/logos/blob/e298a1ac2757c83910fe08b496a115bc9aef06bd/src/sanityMonogram.tsx"
+ },
+ {
+  "id": "tech:strapi",
+  "name": "Strapi",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/strapi.svg",
+  "color": "#4945FF",
+  "keywords": "strapi strapi ",
+  "guidelines": "https://handbook.strapi.io/strapi-brand-book-2022",
+  "source": "https://handbook.strapi.io/strapi-brand-book-2022/strapi-logo"
+ },
+ {
+  "id": "tech:wordpress",
+  "name": "WordPress",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/wordpress.svg",
+  "color": "#21759B",
+  "keywords": "wordpress wordpress ",
+  "guidelines": "https://wordpressfoundation.org/trademark-policy",
+  "source": "https://wordpress.org/about/logos"
+ },
+ {
+  "id": "tech:zapier",
+  "name": "Zapier",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/zapier.svg",
+  "color": "#FF4F00",
+  "keywords": "zapier zapier ",
+  "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+  "source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design"
+ },
+ {
+  "id": "tech:make",
+  "name": "Make",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/make.svg",
+  "color": "#6D00CC",
+  "keywords": "make make ",
+  "guidelines": "https://www.make.com/en/press",
+  "source": "https://www.make.com/en/press"
+ },
+ {
+  "id": "tech:n8n",
+  "name": "n8n",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/n8n.svg",
+  "color": "#FF91AC",
+  "keywords": "n8n n8n ",
+  "guidelines": "https://guidelines.n8n.design",
+  "source": "https://guidelines.n8n.design/logo"
+ },
+ {
+  "id": "tech:mapbox",
+  "name": "Mapbox",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/mapbox.svg",
+  "color": "#000000",
+  "keywords": "mapbox mapbox ",
+  "guidelines": "https://www.mapbox.com/about/press/brand-guidelines",
+  "source": "https://www.mapbox.com/about/press/brand-guidelines"
+ },
+ {
+  "id": "tech:googlemaps",
+  "name": "Google Maps",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/googlemaps.svg",
+  "color": "#4285F4",
+  "keywords": "google maps googlemaps ",
+  "source": "https://commons.wikimedia.org/wiki/File:Google_Maps_icon.svg"
+ },
+ {
+  "id": "tech:openstreetmap",
+  "name": "OpenStreetMap",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/openstreetmap.svg",
+  "color": "#7EBC6F",
+  "keywords": "openstreetmap openstreetmap ",
+  "guidelines": "https://wiki.osmfoundation.org/wiki/Trademark_Policy",
+  "source": "https://www.openstreetmap.org"
+ },
+ {
+  "id": "tech:cloudinary",
+  "name": "Cloudinary",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/cloudinary.svg",
+  "color": "#3448C5",
+  "keywords": "cloudinary cloudinary ",
+  "source": "https://cloudinary.com"
+ },
+ {
+  "id": "tech:pusher",
+  "name": "Pusher",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/pusher.svg",
+  "color": "#300D4F",
+  "keywords": "pusher pusher ",
+  "source": "https://pusher.com"
+ },
+ {
+  "id": "tech:temporal",
+  "name": "Temporal",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/temporal.svg",
+  "color": "#000000",
+  "keywords": "temporal temporal ",
+  "source": "https://github.com/temporalio/temporaldotio/blob/b6b5f3ed1fda818d5d6c07e27ec15d51a61f2267/public/images/icons/temporal-no-text.svg"
+ },
+ {
+  "id": "tech:placeholder-openai",
+  "name": "OpenAI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-openai.svg",
+  "keywords": "openai gpt chatgpt sora codex openai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-chatgpt",
+  "name": "ChatGPT",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-chatgpt.svg",
+  "keywords": "chatgpt openai chat gpt",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-openai-api",
+  "name": "OpenAI API",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-openai-api.svg",
+  "keywords": "openai api openai api gpt llm inference ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-xai",
+  "name": "xAI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-xai.svg",
+  "keywords": "xai grok xai",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-grok",
+  "name": "Grok",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-grok.svg",
+  "keywords": "grok xai grok llm",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-cohere",
+  "name": "Cohere",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-cohere.svg",
+  "keywords": "cohere command embed rerank llm ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-ai21",
+  "name": "AI21 Labs",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-ai21.svg",
+  "keywords": "ai21 labs jamba llm",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-stability",
+  "name": "Stability AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-stability.svg",
+  "keywords": "stability ai stable diffusion image generation",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-claude-api",
+  "name": "Claude API",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-claude-api.svg",
+  "keywords": "claude api anthropic api claude llm inference ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-gemini-api",
+  "name": "Gemini API",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-gemini-api.svg",
+  "keywords": "gemini api google ai studio gemini llm ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-google-deepmind",
+  "name": "Google DeepMind",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-google-deepmind.svg",
+  "keywords": "google deepmind deepmind gemini gemma google ai lab",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-watsonx",
+  "name": "IBM watsonx",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-watsonx.svg",
+  "keywords": "ibm watsonx ibm watsonx granite llm",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-groq",
+  "name": "Groq",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-groq.svg",
+  "keywords": "groq groq lpu inference ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-together",
+  "name": "Together AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-together.svg",
+  "keywords": "together ai together inference ai api open models",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-fireworks",
+  "name": "Fireworks AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-fireworks.svg",
+  "keywords": "fireworks ai fireworks inference ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-cerebras",
+  "name": "Cerebras",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-cerebras.svg",
+  "keywords": "cerebras cerebras inference wafer ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-sambanova",
+  "name": "SambaNova",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-sambanova.svg",
+  "keywords": "sambanova sambanova inference ai api",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-baseten",
+  "name": "Baseten",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-baseten.svg",
+  "keywords": "baseten baseten model serving inference",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-nvidia-nim",
+  "name": "NVIDIA NIM",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-nvidia-nim.svg",
+  "keywords": "nvidia nim nvidia nim microservices inference",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-zhipu",
+  "name": "Zhipu AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-zhipu.svg",
+  "keywords": "zhipu ai glm zhipu chatglm llm",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-midjourney",
+  "name": "Midjourney",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-midjourney.svg",
+  "keywords": "midjourney image generation",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-runway",
+  "name": "Runway",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-runway.svg",
+  "keywords": "runway video generation gen",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-black-forest-labs",
+  "name": "Black Forest Labs",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-black-forest-labs.svg",
+  "keywords": "black forest labs flux image generation",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-llamaindex",
+  "name": "LlamaIndex",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-llamaindex.svg",
+  "keywords": "llamaindex rag framework agents",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-pinecone",
+  "name": "Pinecone",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-pinecone.svg",
+  "keywords": "pinecone vector database rag",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-weaviate",
+  "name": "Weaviate",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-weaviate.svg",
+  "keywords": "weaviate vector database rag",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-chroma",
+  "name": "Chroma",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-chroma.svg",
+  "keywords": "chroma vector database embeddings rag",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-langfuse",
+  "name": "Langfuse",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-langfuse.svg",
+  "keywords": "langfuse llm observability tracing evaluation",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-arize",
+  "name": "Arize",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-arize.svg",
+  "keywords": "arize ml observability llm evaluation phoenix",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-kubeflow",
+  "name": "Kubeflow",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-kubeflow.svg",
+  "keywords": "kubeflow ml pipelines kubernetes mlops",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-jax",
+  "name": "JAX",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-jax.svg",
+  "keywords": "jax google jax ml framework",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-llm",
+  "name": "LLM",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-llm.svg",
+  "keywords": "llm large language model llm ai model",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-vector-db",
+  "name": "Vector database",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-vector-db.svg",
+  "keywords": "vector database vector store embeddings rag retrieval",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-embeddings",
+  "name": "Embeddings",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-embeddings.svg",
+  "keywords": "embeddings embedding model vectors rag",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-ai-agent",
+  "name": "AI agent",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-ai-agent.svg",
+  "keywords": "ai agent agent tool use llm automation",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-mcp",
+  "name": "MCP server",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-mcp.svg",
+  "keywords": "mcp server model context protocol tools agent",
+  "placeholder": true
+ },
+ {
+  "id": "tech:placeholder-guardrails",
+  "name": "Guardrails",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/placeholder-guardrails.svg",
+  "keywords": "guardrails safety moderation filter llm",
+  "placeholder": true
+ }
+]

@@ -22,6 +22,7 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Frames as PDF or ZIP** (Export menu): one page per frame, with an optional legend panel and title block (board name, page, author, date). Light or dark pages.
 - **Insert legend** (More menu): lists the cloud icons and connector styles used on the board.
 - **Swap provider** (⌘K → "Swap icons to…"): turns AWS icons into their Azure or Google Cloud equivalents (and back) for the selection or the whole board, in one undoable step. Icons with no equivalent stay put and are listed.
+- **Icon packs** (library → Icons): 370 tech logos, including AI labs, their products, and their APIs, plus 41 Kubernetes icons and 115 generic concept icons. Logos are trademarks of their owners; see Settings → About.
 - **Templates:** a gallery of diagram starters (flowchart, sequence, ERD, class, state, C4 with frames, mind map, org chart, network), cloud architectures, layouts, and whiteboards. Use one on the current board or start a new board from it.
 - **Canvas extras:** dot-grid and blueprint backdrops (View → Backdrop), a minimap, and zoom to fit in the canvas corner.
 - **Works offline:** install it as an app from the browser. After the first visit the app opens without a connection; icons are cached as you use them.

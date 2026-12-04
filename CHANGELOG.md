@@ -2,6 +2,23 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.13.0 — 2026-12-05
+
+### Added
+- **Icons tab** in the library, with three new packs. They load on first use, so startup is unchanged.
+  - **Tech logos (370):** AI & ML, databases, data and streaming, observability, DevOps and platform, CI/CD, languages and frameworks, security and identity, and SaaS. The AI set covers labs (Anthropic, Google, Meta, Mistral, DeepSeek, Hugging Face, NVIDIA…), products (Claude, Gemini, Copilot, Cursor…), and APIs and inference platforms (Claude API, OpenRouter, Replicate, Groq…).
+  - **Kubernetes (41):** resources, control plane, and infrastructure, from the Kubernetes community set.
+  - **Generic (115):** people, devices, content, communication, security, data, system, status, and commerce concepts.
+- Search covers every pack, with exact and prefix name matches ranked first. Tiles show each icon's pack and license, and the library remembers the last pack you used.
+- `npm run import:icon-packs` re-imports the packs from pinned sources, and `check:icons` verifies them.
+
+### Licensing
+- Logos are imported unmodified from Simple Icons and are trademarks of their owners. Settings → About and the third-party notices say so, and list each logo that carries its own license.
+- Brands Simple Icons doesn't publish (for example OpenAI, xAI, Cohere, and several inference APIs) appear as neutral labeled placeholders with no logo artwork. So do logos whose license forbids commercial use or derivatives (Vue.js, Tauri, Let's Encrypt).
+
+### Changed
+- The library tabs fit five tabs on one row.
+
 ## 0.12.0 — 2026-12-05
 
 ### Added

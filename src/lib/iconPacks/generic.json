@@ -1,0 +1,807 @@
+[
+ {
+  "id": "generic:user",
+  "name": "User",
+  "category": "People",
+  "src": "/icon-packs/generic/user.svg",
+  "keywords": "user people"
+ },
+ {
+  "id": "generic:users",
+  "name": "Users",
+  "category": "People",
+  "src": "/icon-packs/generic/users.svg",
+  "keywords": "users people"
+ },
+ {
+  "id": "generic:user-round",
+  "name": "User round",
+  "category": "People",
+  "src": "/icon-packs/generic/user-round.svg",
+  "keywords": "user round people"
+ },
+ {
+  "id": "generic:contact",
+  "name": "Contact",
+  "category": "People",
+  "src": "/icon-packs/generic/contact.svg",
+  "keywords": "contact people"
+ },
+ {
+  "id": "generic:bot",
+  "name": "Bot",
+  "category": "People",
+  "src": "/icon-packs/generic/bot.svg",
+  "keywords": "bot people"
+ },
+ {
+  "id": "generic:building",
+  "name": "Building",
+  "category": "People",
+  "src": "/icon-packs/generic/building.svg",
+  "keywords": "building people"
+ },
+ {
+  "id": "generic:building-2",
+  "name": "Building",
+  "category": "People",
+  "src": "/icon-packs/generic/building-2.svg",
+  "keywords": "building people"
+ },
+ {
+  "id": "generic:store",
+  "name": "Store",
+  "category": "People",
+  "src": "/icon-packs/generic/store.svg",
+  "keywords": "store people"
+ },
+ {
+  "id": "generic:factory",
+  "name": "Factory",
+  "category": "People",
+  "src": "/icon-packs/generic/factory.svg",
+  "keywords": "factory people"
+ },
+ {
+  "id": "generic:landmark",
+  "name": "Landmark",
+  "category": "People",
+  "src": "/icon-packs/generic/landmark.svg",
+  "keywords": "landmark people"
+ },
+ {
+  "id": "generic:laptop",
+  "name": "Laptop",
+  "category": "Devices",
+  "src": "/icon-packs/generic/laptop.svg",
+  "keywords": "laptop devices"
+ },
+ {
+  "id": "generic:monitor",
+  "name": "Monitor",
+  "category": "Devices",
+  "src": "/icon-packs/generic/monitor.svg",
+  "keywords": "monitor devices"
+ },
+ {
+  "id": "generic:smartphone",
+  "name": "Smartphone",
+  "category": "Devices",
+  "src": "/icon-packs/generic/smartphone.svg",
+  "keywords": "smartphone devices"
+ },
+ {
+  "id": "generic:tablet",
+  "name": "Tablet",
+  "category": "Devices",
+  "src": "/icon-packs/generic/tablet.svg",
+  "keywords": "tablet devices"
+ },
+ {
+  "id": "generic:server",
+  "name": "Server",
+  "category": "Devices",
+  "src": "/icon-packs/generic/server.svg",
+  "keywords": "server devices"
+ },
+ {
+  "id": "generic:hard-drive",
+  "name": "Hard drive",
+  "category": "Devices",
+  "src": "/icon-packs/generic/hard-drive.svg",
+  "keywords": "hard drive devices"
+ },
+ {
+  "id": "generic:cpu",
+  "name": "Cpu",
+  "category": "Devices",
+  "src": "/icon-packs/generic/cpu.svg",
+  "keywords": "cpu devices"
+ },
+ {
+  "id": "generic:memory-stick",
+  "name": "Memory stick",
+  "category": "Devices",
+  "src": "/icon-packs/generic/memory-stick.svg",
+  "keywords": "memory stick devices"
+ },
+ {
+  "id": "generic:printer",
+  "name": "Printer",
+  "category": "Devices",
+  "src": "/icon-packs/generic/printer.svg",
+  "keywords": "printer devices"
+ },
+ {
+  "id": "generic:router",
+  "name": "Router",
+  "category": "Devices",
+  "src": "/icon-packs/generic/router.svg",
+  "keywords": "router devices"
+ },
+ {
+  "id": "generic:wifi",
+  "name": "Wifi",
+  "category": "Devices",
+  "src": "/icon-packs/generic/wifi.svg",
+  "keywords": "wifi devices"
+ },
+ {
+  "id": "generic:camera",
+  "name": "Camera",
+  "category": "Devices",
+  "src": "/icon-packs/generic/camera.svg",
+  "keywords": "camera devices"
+ },
+ {
+  "id": "generic:watch",
+  "name": "Watch",
+  "category": "Devices",
+  "src": "/icon-packs/generic/watch.svg",
+  "keywords": "watch devices"
+ },
+ {
+  "id": "generic:tv",
+  "name": "Tv",
+  "category": "Devices",
+  "src": "/icon-packs/generic/tv.svg",
+  "keywords": "tv devices"
+ },
+ {
+  "id": "generic:gamepad-2",
+  "name": "Gamepad",
+  "category": "Devices",
+  "src": "/icon-packs/generic/gamepad-2.svg",
+  "keywords": "gamepad devices"
+ },
+ {
+  "id": "generic:file",
+  "name": "File",
+  "category": "Content",
+  "src": "/icon-packs/generic/file.svg",
+  "keywords": "file content"
+ },
+ {
+  "id": "generic:file-text",
+  "name": "File text",
+  "category": "Content",
+  "src": "/icon-packs/generic/file-text.svg",
+  "keywords": "file text content"
+ },
+ {
+  "id": "generic:file-code",
+  "name": "File code",
+  "category": "Content",
+  "src": "/icon-packs/generic/file-code.svg",
+  "keywords": "file code content"
+ },
+ {
+  "id": "generic:file-json",
+  "name": "File json",
+  "category": "Content",
+  "src": "/icon-packs/generic/file-json.svg",
+  "keywords": "file json content"
+ },
+ {
+  "id": "generic:folder",
+  "name": "Folder",
+  "category": "Content",
+  "src": "/icon-packs/generic/folder.svg",
+  "keywords": "folder content"
+ },
+ {
+  "id": "generic:folder-open",
+  "name": "Folder open",
+  "category": "Content",
+  "src": "/icon-packs/generic/folder-open.svg",
+  "keywords": "folder open content"
+ },
+ {
+  "id": "generic:image",
+  "name": "Image",
+  "category": "Content",
+  "src": "/icon-packs/generic/image.svg",
+  "keywords": "image content"
+ },
+ {
+  "id": "generic:video",
+  "name": "Video",
+  "category": "Content",
+  "src": "/icon-packs/generic/video.svg",
+  "keywords": "video content"
+ },
+ {
+  "id": "generic:music",
+  "name": "Music",
+  "category": "Content",
+  "src": "/icon-packs/generic/music.svg",
+  "keywords": "music content"
+ },
+ {
+  "id": "generic:book",
+  "name": "Book",
+  "category": "Content",
+  "src": "/icon-packs/generic/book.svg",
+  "keywords": "book content"
+ },
+ {
+  "id": "generic:book-open",
+  "name": "Book open",
+  "category": "Content",
+  "src": "/icon-packs/generic/book-open.svg",
+  "keywords": "book open content"
+ },
+ {
+  "id": "generic:newspaper",
+  "name": "Newspaper",
+  "category": "Content",
+  "src": "/icon-packs/generic/newspaper.svg",
+  "keywords": "newspaper content"
+ },
+ {
+  "id": "generic:archive",
+  "name": "Archive",
+  "category": "Content",
+  "src": "/icon-packs/generic/archive.svg",
+  "keywords": "archive content"
+ },
+ {
+  "id": "generic:package",
+  "name": "Package",
+  "category": "Content",
+  "src": "/icon-packs/generic/package.svg",
+  "keywords": "package content"
+ },
+ {
+  "id": "generic:box",
+  "name": "Box",
+  "category": "Content",
+  "src": "/icon-packs/generic/box.svg",
+  "keywords": "box content"
+ },
+ {
+  "id": "generic:mail",
+  "name": "Mail",
+  "category": "Communication",
+  "src": "/icon-packs/generic/mail.svg",
+  "keywords": "mail communication"
+ },
+ {
+  "id": "generic:message-square",
+  "name": "Message square",
+  "category": "Communication",
+  "src": "/icon-packs/generic/message-square.svg",
+  "keywords": "message square communication"
+ },
+ {
+  "id": "generic:message-circle",
+  "name": "Message circle",
+  "category": "Communication",
+  "src": "/icon-packs/generic/message-circle.svg",
+  "keywords": "message circle communication"
+ },
+ {
+  "id": "generic:phone",
+  "name": "Phone",
+  "category": "Communication",
+  "src": "/icon-packs/generic/phone.svg",
+  "keywords": "phone communication"
+ },
+ {
+  "id": "generic:send",
+  "name": "Send",
+  "category": "Communication",
+  "src": "/icon-packs/generic/send.svg",
+  "keywords": "send communication"
+ },
+ {
+  "id": "generic:bell",
+  "name": "Bell",
+  "category": "Communication",
+  "src": "/icon-packs/generic/bell.svg",
+  "keywords": "bell communication"
+ },
+ {
+  "id": "generic:megaphone",
+  "name": "Megaphone",
+  "category": "Communication",
+  "src": "/icon-packs/generic/megaphone.svg",
+  "keywords": "megaphone communication"
+ },
+ {
+  "id": "generic:rss",
+  "name": "Rss",
+  "category": "Communication",
+  "src": "/icon-packs/generic/rss.svg",
+  "keywords": "rss communication"
+ },
+ {
+  "id": "generic:share-2",
+  "name": "Share",
+  "category": "Communication",
+  "src": "/icon-packs/generic/share-2.svg",
+  "keywords": "share communication"
+ },
+ {
+  "id": "generic:at-sign",
+  "name": "At sign",
+  "category": "Communication",
+  "src": "/icon-packs/generic/at-sign.svg",
+  "keywords": "at sign communication"
+ },
+ {
+  "id": "generic:lock",
+  "name": "Lock",
+  "category": "Security",
+  "src": "/icon-packs/generic/lock.svg",
+  "keywords": "lock security"
+ },
+ {
+  "id": "generic:unlock",
+  "name": "Unlock",
+  "category": "Security",
+  "src": "/icon-packs/generic/unlock.svg",
+  "keywords": "unlock security"
+ },
+ {
+  "id": "generic:key",
+  "name": "Key",
+  "category": "Security",
+  "src": "/icon-packs/generic/key.svg",
+  "keywords": "key security"
+ },
+ {
+  "id": "generic:key-round",
+  "name": "Key round",
+  "category": "Security",
+  "src": "/icon-packs/generic/key-round.svg",
+  "keywords": "key round security"
+ },
+ {
+  "id": "generic:shield",
+  "name": "Shield",
+  "category": "Security",
+  "src": "/icon-packs/generic/shield.svg",
+  "keywords": "shield security"
+ },
+ {
+  "id": "generic:shield-check",
+  "name": "Shield check",
+  "category": "Security",
+  "src": "/icon-packs/generic/shield-check.svg",
+  "keywords": "shield check security"
+ },
+ {
+  "id": "generic:fingerprint",
+  "name": "Fingerprint",
+  "category": "Security",
+  "src": "/icon-packs/generic/fingerprint.svg",
+  "keywords": "fingerprint security"
+ },
+ {
+  "id": "generic:scan-face",
+  "name": "Scan face",
+  "category": "Security",
+  "src": "/icon-packs/generic/scan-face.svg",
+  "keywords": "scan face security"
+ },
+ {
+  "id": "generic:eye",
+  "name": "Eye",
+  "category": "Security",
+  "src": "/icon-packs/generic/eye.svg",
+  "keywords": "eye security"
+ },
+ {
+  "id": "generic:eye-off",
+  "name": "Eye off",
+  "category": "Security",
+  "src": "/icon-packs/generic/eye-off.svg",
+  "keywords": "eye off security"
+ },
+ {
+  "id": "generic:database",
+  "name": "Database",
+  "category": "Data",
+  "src": "/icon-packs/generic/database.svg",
+  "keywords": "database data"
+ },
+ {
+  "id": "generic:chart-bar",
+  "name": "Chart bar",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-bar.svg",
+  "keywords": "chart bar data"
+ },
+ {
+  "id": "generic:chart-line",
+  "name": "Chart line",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-line.svg",
+  "keywords": "chart line data"
+ },
+ {
+  "id": "generic:chart-pie",
+  "name": "Chart pie",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-pie.svg",
+  "keywords": "chart pie data"
+ },
+ {
+  "id": "generic:table",
+  "name": "Table",
+  "category": "Data",
+  "src": "/icon-packs/generic/table.svg",
+  "keywords": "table data"
+ },
+ {
+  "id": "generic:sheet",
+  "name": "Sheet",
+  "category": "Data",
+  "src": "/icon-packs/generic/sheet.svg",
+  "keywords": "sheet data"
+ },
+ {
+  "id": "generic:calculator",
+  "name": "Calculator",
+  "category": "Data",
+  "src": "/icon-packs/generic/calculator.svg",
+  "keywords": "calculator data"
+ },
+ {
+  "id": "generic:sigma",
+  "name": "Sigma",
+  "category": "Data",
+  "src": "/icon-packs/generic/sigma.svg",
+  "keywords": "sigma data"
+ },
+ {
+  "id": "generic:filter",
+  "name": "Filter",
+  "category": "Data",
+  "src": "/icon-packs/generic/filter.svg",
+  "keywords": "filter data"
+ },
+ {
+  "id": "generic:list",
+  "name": "List",
+  "category": "Data",
+  "src": "/icon-packs/generic/list.svg",
+  "keywords": "list data"
+ },
+ {
+  "id": "generic:settings",
+  "name": "Settings",
+  "category": "System",
+  "src": "/icon-packs/generic/settings.svg",
+  "keywords": "settings system"
+ },
+ {
+  "id": "generic:cog",
+  "name": "Cog",
+  "category": "System",
+  "src": "/icon-packs/generic/cog.svg",
+  "keywords": "cog system"
+ },
+ {
+  "id": "generic:wrench",
+  "name": "Wrench",
+  "category": "System",
+  "src": "/icon-packs/generic/wrench.svg",
+  "keywords": "wrench system"
+ },
+ {
+  "id": "generic:terminal",
+  "name": "Terminal",
+  "category": "System",
+  "src": "/icon-packs/generic/terminal.svg",
+  "keywords": "terminal system"
+ },
+ {
+  "id": "generic:code",
+  "name": "Code",
+  "category": "System",
+  "src": "/icon-packs/generic/code.svg",
+  "keywords": "code system"
+ },
+ {
+  "id": "generic:bug",
+  "name": "Bug",
+  "category": "System",
+  "src": "/icon-packs/generic/bug.svg",
+  "keywords": "bug system"
+ },
+ {
+  "id": "generic:git-branch",
+  "name": "Git branch",
+  "category": "System",
+  "src": "/icon-packs/generic/git-branch.svg",
+  "keywords": "git branch system"
+ },
+ {
+  "id": "generic:git-merge",
+  "name": "Git merge",
+  "category": "System",
+  "src": "/icon-packs/generic/git-merge.svg",
+  "keywords": "git merge system"
+ },
+ {
+  "id": "generic:workflow",
+  "name": "Workflow",
+  "category": "System",
+  "src": "/icon-packs/generic/workflow.svg",
+  "keywords": "workflow system"
+ },
+ {
+  "id": "generic:zap",
+  "name": "Zap",
+  "category": "System",
+  "src": "/icon-packs/generic/zap.svg",
+  "keywords": "zap system"
+ },
+ {
+  "id": "generic:cloud",
+  "name": "Cloud",
+  "category": "System",
+  "src": "/icon-packs/generic/cloud.svg",
+  "keywords": "cloud system"
+ },
+ {
+  "id": "generic:cloud-upload",
+  "name": "Cloud upload",
+  "category": "System",
+  "src": "/icon-packs/generic/cloud-upload.svg",
+  "keywords": "cloud upload system"
+ },
+ {
+  "id": "generic:cloud-download",
+  "name": "Cloud download",
+  "category": "System",
+  "src": "/icon-packs/generic/cloud-download.svg",
+  "keywords": "cloud download system"
+ },
+ {
+  "id": "generic:globe",
+  "name": "Globe",
+  "category": "System",
+  "src": "/icon-packs/generic/globe.svg",
+  "keywords": "globe system"
+ },
+ {
+  "id": "generic:network",
+  "name": "Network",
+  "category": "System",
+  "src": "/icon-packs/generic/network.svg",
+  "keywords": "network system"
+ },
+ {
+  "id": "generic:link",
+  "name": "Link",
+  "category": "System",
+  "src": "/icon-packs/generic/link.svg",
+  "keywords": "link system"
+ },
+ {
+  "id": "generic:layers",
+  "name": "Layers",
+  "category": "System",
+  "src": "/icon-packs/generic/layers.svg",
+  "keywords": "layers system"
+ },
+ {
+  "id": "generic:puzzle",
+  "name": "Puzzle",
+  "category": "System",
+  "src": "/icon-packs/generic/puzzle.svg",
+  "keywords": "puzzle system"
+ },
+ {
+  "id": "generic:plug",
+  "name": "Plug",
+  "category": "System",
+  "src": "/icon-packs/generic/plug.svg",
+  "keywords": "plug system"
+ },
+ {
+  "id": "generic:power",
+  "name": "Power",
+  "category": "System",
+  "src": "/icon-packs/generic/power.svg",
+  "keywords": "power system"
+ },
+ {
+  "id": "generic:circle-alert",
+  "name": "Circle alert",
+  "category": "Status",
+  "src": "/icon-packs/generic/circle-alert.svg",
+  "keywords": "circle alert status"
+ },
+ {
+  "id": "generic:triangle-alert",
+  "name": "Triangle alert",
+  "category": "Status",
+  "src": "/icon-packs/generic/triangle-alert.svg",
+  "keywords": "triangle alert status"
+ },
+ {
+  "id": "generic:circle-check",
+  "name": "Circle check",
+  "category": "Status",
+  "src": "/icon-packs/generic/circle-check.svg",
+  "keywords": "circle check status"
+ },
+ {
+  "id": "generic:circle-x",
+  "name": "Circle x",
+  "category": "Status",
+  "src": "/icon-packs/generic/circle-x.svg",
+  "keywords": "circle x status"
+ },
+ {
+  "id": "generic:info",
+  "name": "Info",
+  "category": "Status",
+  "src": "/icon-packs/generic/info.svg",
+  "keywords": "info status"
+ },
+ {
+  "id": "generic:clock",
+  "name": "Clock",
+  "category": "Status",
+  "src": "/icon-packs/generic/clock.svg",
+  "keywords": "clock status"
+ },
+ {
+  "id": "generic:timer",
+  "name": "Timer",
+  "category": "Status",
+  "src": "/icon-packs/generic/timer.svg",
+  "keywords": "timer status"
+ },
+ {
+  "id": "generic:calendar",
+  "name": "Calendar",
+  "category": "Status",
+  "src": "/icon-packs/generic/calendar.svg",
+  "keywords": "calendar status"
+ },
+ {
+  "id": "generic:hourglass",
+  "name": "Hourglass",
+  "category": "Status",
+  "src": "/icon-packs/generic/hourglass.svg",
+  "keywords": "hourglass status"
+ },
+ {
+  "id": "generic:activity",
+  "name": "Activity",
+  "category": "Status",
+  "src": "/icon-packs/generic/activity.svg",
+  "keywords": "activity status"
+ },
+ {
+  "id": "generic:gauge",
+  "name": "Gauge",
+  "category": "Status",
+  "src": "/icon-packs/generic/gauge.svg",
+  "keywords": "gauge status"
+ },
+ {
+  "id": "generic:flag",
+  "name": "Flag",
+  "category": "Status",
+  "src": "/icon-packs/generic/flag.svg",
+  "keywords": "flag status"
+ },
+ {
+  "id": "generic:star",
+  "name": "Star",
+  "category": "Status",
+  "src": "/icon-packs/generic/star.svg",
+  "keywords": "star status"
+ },
+ {
+  "id": "generic:heart",
+  "name": "Heart",
+  "category": "Status",
+  "src": "/icon-packs/generic/heart.svg",
+  "keywords": "heart status"
+ },
+ {
+  "id": "generic:thumbs-up",
+  "name": "Thumbs up",
+  "category": "Status",
+  "src": "/icon-packs/generic/thumbs-up.svg",
+  "keywords": "thumbs up status"
+ },
+ {
+  "id": "generic:shopping-cart",
+  "name": "Shopping cart",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/shopping-cart.svg",
+  "keywords": "shopping cart commerce"
+ },
+ {
+  "id": "generic:credit-card",
+  "name": "Credit card",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/credit-card.svg",
+  "keywords": "credit card commerce"
+ },
+ {
+  "id": "generic:wallet",
+  "name": "Wallet",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/wallet.svg",
+  "keywords": "wallet commerce"
+ },
+ {
+  "id": "generic:receipt",
+  "name": "Receipt",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/receipt.svg",
+  "keywords": "receipt commerce"
+ },
+ {
+  "id": "generic:banknote",
+  "name": "Banknote",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/banknote.svg",
+  "keywords": "banknote commerce"
+ },
+ {
+  "id": "generic:tag",
+  "name": "Tag",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/tag.svg",
+  "keywords": "tag commerce"
+ },
+ {
+  "id": "generic:truck",
+  "name": "Truck",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/truck.svg",
+  "keywords": "truck commerce"
+ },
+ {
+  "id": "generic:map-pin",
+  "name": "Map pin",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/map-pin.svg",
+  "keywords": "map pin commerce"
+ },
+ {
+  "id": "generic:map",
+  "name": "Map",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/map.svg",
+  "keywords": "map commerce"
+ },
+ {
+  "id": "generic:navigation",
+  "name": "Navigation",
+  "category": "Commerce",
+  "src": "/icon-packs/generic/navigation.svg",
+  "keywords": "navigation commerce"
+ }
+]

@@ -8,6 +8,8 @@ import { BOUNDARIES, DRAG_MIME } from "@/lib/canvas";
 import type { DragPayload, InsertStyle } from "@/lib/canvas";
 import { categoryLabel, providerInfo } from "@/lib/cloudIcons";
 import type { CloudIcon } from "@/lib/cloudIcons";
+import { packInfo } from "@/lib/iconPacks";
+import type { PackIcon } from "@/lib/iconPacks";
 import type { ShapeItem } from "@/lib/libraryCatalog";
 import type { StylePreset } from "@/lib/stylePresets";
 import type { Provider, ThemeBase } from "@/lib/preferences";
@@ -105,8 +107,8 @@ export const CHUNK = 16; // four rows of four
  * their images) only when it scrolls near the viewport, so a provider with hundreds of icons
  * costs a few dozen tiles up front.
  */
-export function IconGrid({ icons, render }: { icons: CloudIcon[]; render: (icon: CloudIcon) => React.ReactNode }) {
-  const chunks: CloudIcon[][] = [];
+export function IconGrid<T extends { id: string }>({ icons, render }: { icons: T[]; render: (icon: T) => React.ReactNode }) {
+  const chunks: T[][] = [];
   for (let i = 0; i < icons.length; i += CHUNK) chunks.push(icons.slice(i, i + CHUNK));
   return <>{chunks.map((chunk) => <IconChunk key={chunk[0].id} rows={Math.ceil(chunk.length / 4)}>{chunk.map(render)}</IconChunk>)}</>;
 }
@@ -154,6 +156,29 @@ export function IconTile({ icon, favorite, showProvider, onInsert, onToggleFavor
         onClick={onToggleFavorite}
       >
         <Star size={12} fill={favorite ? "currentColor" : "none"} />
+      </button>
+    </div>
+  );
+}
+
+/** A tile for an icon from an extra pack (tech logos, Kubernetes, generic). */
+export function PackTile({ icon, onInsert }: { icon: PackIcon; onInsert: () => void }) {
+  const pack = packInfo(icon.pack);
+  const note = icon.placeholder ? "Labeled placeholder: this brand's logo isn't bundled"
+    : icon.pack === "tech" ? `Trademark of its owner${icon.license ? ` · ${icon.license}` : ""}` : pack.license;
+  return (
+    <div className={styles.iconTile}>
+      <button
+        className={styles.iconButton}
+        draggable
+        onDragStart={(event) => startDrag(event, { kind: "pack-icon", id: icon.id })}
+        onClick={onInsert}
+        title={`${icon.name}\n${pack.label} · ${note} · click or drag to add`}
+        data-placeholder={icon.placeholder || undefined}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={icon.src} alt="" width={36} height={36} loading="lazy" draggable={false} />
+        <span><Highlight text={icon.name} /></span>
       </button>
     </div>
   );
