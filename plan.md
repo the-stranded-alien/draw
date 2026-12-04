@@ -1,4 +1,4 @@
-# Forgeboard: next 10 UI overhaul priorities
+# Forgeboard: UI overhaul delivery and remaining priorities
 
 ## Product constraints
 
@@ -19,7 +19,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 11 complete:** Added a grouped Draw menu for select, rectangle, ellipse, diamond, arrow, text, frame, and pan tools.
 - **Batch 12 complete:** Bound orthogonal connectors to the selected shapes so they stay attached when moved; relationship labels now belong to the connector.
 - **Batch 13 complete:** Added a named frame action around selected shapes, with sizing based on selection bounds.
-- **Next:** Finish keyboard/focus and large-diagram polish, then review any remaining AWS boundary workflow gaps.
+- **Batch 14 complete:** Added Escape dismissal and contained Tab/Shift+Tab navigation to the first-run guide.
+- **Next:** Finish advanced AWS boundary and swimlane workflows, and profile responsiveness on very large diagrams.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -77,7 +78,7 @@ Add a local Settings/About view for theme and canvas preferences, keyboard short
 
 **Outcome:** Users can understand which version they are using, where assets came from, and how the browser stores their work.
 
-## 10. **Started in batch 6.** Finish responsive, accessible, and discoverable workflows
+## 10. **Partly delivered in batches 6, 9, and 14.** Finish responsive, accessible, and discoverable workflows
 
 Add a command palette or command search for tools and actions, document shortcuts in context, improve keyboard navigation and focus states, and make panels work well on smaller screens. Add a concise first-run guide, empty states that explain what to do next, and polished confirmation and recovery messages. Check performance with the complete AWS pack and large diagrams, then verify the production static export and core workflows.
 
@@ -90,6 +91,10 @@ Add a command palette or command search for tools and actions, document shortcut
 3. **Delivered in batches 3 and 11.** Add the first contextual properties inspector controls and grouped drawing tools; continue with advanced tool options as needed.
 4. **Partly delivered in batches 7, 10, 12, and 13.** Add labeled, bound orthogonal connectors, smart object snapping, and named frames; continue with AWS boundary grouping and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
-6. **Partly delivered in batches 6 and 9.** Add the searchable command list, responsive layout, and first-run guide; continue with focus and large-diagram polish.
+6. **Partly delivered in batches 6, 9, and 14.** Add the searchable command list, responsive layout, first-run guide, and modal focus handling; continue with large-diagram profiling and final accessibility polish.
+
+## Remaining work
+
+The core overhaul is implemented and pushed in focused batches. The next engineering-focused increments should deepen AWS boundary nesting and swimlanes, add endpoint adjustment for bound connectors, and profile rendering with very large diagrams before considering this roadmap complete.
 
 Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.

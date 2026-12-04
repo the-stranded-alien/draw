@@ -659,7 +659,14 @@ export default function ExcalidrawApp() {
         </MainMenu>
       </Excalidraw>
       {welcomeOpen && <div className="welcome-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) finishWelcome(); }}>
-        <section className="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabIndex={-1}>
+        <section className="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabIndex={-1} onKeyDown={(event) => {
+          if (event.key === "Escape") { event.preventDefault(); finishWelcome(); return; }
+          if (event.key !== "Tab") return;
+          const actions = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+          if (!actions.length) return;
+          if (event.shiftKey && document.activeElement === actions[0]) { event.preventDefault(); actions[actions.length - 1].focus(); }
+          else if (!event.shiftKey && document.activeElement === actions[actions.length - 1]) { event.preventDefault(); actions[0].focus(); }
+        }}>
           <div className="welcome-mark"><Layers size={23} /></div>
           <div className="engineering-panel-eyebrow">YOUR LOCAL ENGINEERING STUDIO</div>
           <h1 id="welcome-title">Welcome to Forgeboard</h1>
