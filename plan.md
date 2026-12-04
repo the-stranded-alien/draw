@@ -1,6 +1,6 @@
 # Forgeboard: next enhancements
 
-Status: in progress. Batch 1 shipped as v0.3.0 and batch 2 as v0.4.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
+Status: in progress. Batches 1–3 shipped as v0.3.0–v0.5.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
 
 ## Where things stand
 
@@ -94,7 +94,7 @@ Product constraints don't change: static export, browser-only, no accounts, serv
 
 1. **Tests, CI gate, and shell refactor** (P0, items 1–3). Done in v0.3.0.
 2. **Multi-cloud imports and label matching** (item 4). Done in v0.4.0.
-3. **Swap provider and multi-cloud review** (items 5–6).
+3. **Swap provider and multi-cloud review** (items 5–6). Done in v0.5.0.
 4. **Restyle board and icon context actions** (items 7–8).
 5. **Library management, version history, and board gallery** (items 9–11).
 6. **Presentation, multi-frame export, and legend** (items 12–14).
@@ -104,6 +104,6 @@ Each batch ships with tests for what it adds, a passing CI gate, updated docs, a
 
 ## Open questions
 
-- **Swap provider:** should it keep the original icon as an undoable alternative, or replace it outright?
+- **Swap provider:** decided: replace outright, as one undoable step.
 - **Board gallery:** should it become the start screen, or stay one click away from the canvas?
 - **Offline app:** is it worth the service-worker complexity, given GitHub Pages hosting? The alternative is a downloadable single-file HTML build.

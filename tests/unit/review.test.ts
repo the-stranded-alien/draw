@@ -31,4 +31,21 @@ describe("reviewArchitecture", () => {
   it("ignores deleted elements", () => {
     expect(ids([{ ...text("Internet"), isDeleted: true }, shape("a"), shape("b"), shape("c")])).not.toContain("edge");
   });
+
+  it("groups provider-specific findings by provider", () => {
+    const azure = reviewArchitecture([shape("a"), shape("b"), text("Azure App Service"), text("Azure SQL Database"), text("Public IP")] as never);
+    const scopes = new Set(azure.map((finding) => finding.scope));
+    expect(scopes).toEqual(new Set(["general", "azure"]));
+    expect(azure.map((finding) => finding.id)).toEqual(expect.arrayContaining(["azure-edge", "azure-database", "azure-secrets"]));
+    const fixed = ids([shape("a"), shape("b"), text("Azure App Service"), text("Key Vault"), text("NSG"), text("SQL Database geo-replica"), text("Public IP")]);
+    expect(fixed).not.toContain("azure-edge");
+    expect(fixed).not.toContain("azure-secrets");
+    expect(fixed).not.toContain("azure-database");
+  });
+
+  it("checks Google Cloud workloads", () => {
+    const gcp = ids([shape("a"), shape("b"), text("Cloud Run"), text("Cloud SQL"), text("External IP")]);
+    expect(gcp).toEqual(expect.arrayContaining(["gcp-edge", "gcp-database", "gcp-secrets", "gcp-zones"]));
+    expect(gcp).not.toContain("edge");
+  });
 });

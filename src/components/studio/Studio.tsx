@@ -16,6 +16,8 @@ import { exportBoard, importIntoBoard, IMPORT_ACCEPT } from "@/lib/fileIO";
 import type { ExportFormat } from "@/lib/fileIO";
 import { applyStylePreset } from "@/lib/stylePresets";
 import type { StylePreset } from "@/lib/stylePresets";
+import { describeSwap, swapProvider } from "@/lib/providerSwap";
+import type { Provider } from "@/lib/preferences";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
 import EmptyState from "./EmptyState";
@@ -114,6 +116,13 @@ export default function Studio() {
   const closeLibraryOnNarrow = useCallback(() => { if (window.innerWidth <= NARROW) setLibraryOpen(false); }, []);
   const insert = useInsert({ apiRef, insertStyle, savedShapes: library.savedShapes, onIconUsed: iconPrefs.pushRecent, onInserted: closeLibraryOnNarrow, notify });
 
+  const swapIcons = useCallback(async (provider: Provider) => {
+    const editor = apiRef.current;
+    if (!editor) return;
+    try { notify(describeSwap(await swapProvider(editor, provider), provider)); }
+    catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons."); }
+  }, [notify]);
+
   const applyStyle = useCallback((preset: StylePreset) => {
     if (apiRef.current) notify(applyStylePreset(apiRef.current, preset));
   }, [notify]);
@@ -185,6 +194,7 @@ export default function Studio() {
     onToggleLibrary: toggleLibrary,
     onInsert: (payload) => void insert(payload),
     onClearBoard: requestClear,
+    onSwapProvider: (provider) => void swapIcons(provider),
   });
 
   useShortcuts({

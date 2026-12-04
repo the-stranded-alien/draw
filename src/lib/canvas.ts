@@ -104,9 +104,27 @@ export function placeSkeleton(api: ExcalidrawImperativeAPI, skeleton: Skeleton[]
 }
 
 /** Centers converted elements on `at` (default: viewport center), adds and selects them. */
+/**
+ * Clicked (not dropped) items land at the viewport center. When something is already
+ * there, step right along a row, then down, so repeated clicks don't stack items.
+ */
+function freeSpotNear(api: ExcalidrawImperativeAPI, center: ScenePoint, width: number, height: number): ScenePoint {
+  const existing = api.getSceneElements().filter((element) => !element.isDeleted);
+  if (!existing.length) return center;
+  const gap = 32;
+  const overlaps = (point: ScenePoint) => existing.some((element) =>
+    element.x < point.x + width / 2 + gap / 2 && element.x + element.width > point.x - width / 2 - gap / 2
+    && element.y < point.y + height / 2 + gap / 2 && element.y + element.height > point.y - height / 2 - gap / 2);
+  for (let index = 0; index < 36; index += 1) {
+    const point = { x: center.x + (index % 6) * (width + gap), y: center.y + Math.floor(index / 6) * (height + gap) };
+    if (!overlaps(point)) return point;
+  }
+  return center;
+}
+
 export function placeElements(api: ExcalidrawImperativeAPI, converted: readonly ExcalidrawElement[], options: PlaceOptions): ExcalidrawElement[] {
   const box = bounds(converted);
-  const target = options.at ?? viewportCenter(api);
+  const target = options.at ?? freeSpotNear(api, viewportCenter(api), box.maxX - box.minX, box.maxY - box.minY);
   const dx = target.x - (box.minX + box.maxX) / 2;
   const dy = target.y - (box.minY + box.maxY) / 2;
   const groupId = options.group ? nanoid() : null;
@@ -152,18 +170,21 @@ export function loadSvgDataUrl(src: string): Promise<string> {
 
 const svgFile = (id: string, dataURL: string) => ({ id: id as never, mimeType: MIME_TYPES.svg, dataURL: dataURL as never, created: Date.now() });
 
+/** Marks an image element with the icon it shows, so it can be swapped or restyled later. */
+export const iconTag = (icon: CloudIcon) => ({ cloudIcon: icon.id });
+
 export async function insertCloudIcon(api: ExcalidrawImperativeAPI, icon: CloudIcon, style: InsertStyle, at?: ScenePoint) {
   const dataURL = await loadSvgDataUrl(icon.src);
   const fileId = nanoid();
   const size = style.iconSize;
   const files = [svgFile(fileId, dataURL)];
   if (!style.labelIcons) {
-    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width: size, height: size, fileId }], style), { at, style, files });
+    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: iconTag(icon) }], style), { at, style, files });
     return;
   }
   const [image, label] = skeletonToElements([
-    { type: "image", x: 0, y: 0, width: size, height: size, fileId },
-    { type: "text", x: 0, y: size + 8, text: icon.name, fontSize: size >= 96 ? 18 : size <= 48 ? 12 : 14, textAlign: "center" },
+    { type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: iconTag(icon) },
+    { type: "text", x: 0, y: size + 8, text: icon.name, customData: { cloudIconLabel: true }, fontSize: size >= 96 ? 18 : size <= 48 ? 12 : 14, textAlign: "center" },
   ], style);
   // Text is measured during conversion, so center it under the icon afterwards.
   const centeredLabel = { ...label, x: image.x + image.width / 2 - label.width / 2 } as ExcalidrawElement;
@@ -229,7 +250,7 @@ export async function insertTemplate(api: ExcalidrawImperativeAPI, shapes: Impor
     const size = icons.length > 1 ? 26 : 32;
     const totalWidth = icons.length * size + (icons.length - 1) * 3;
     icons.forEach(({ icon }, iconIndex) => skeleton.push({
-      type: "image", width: size, height: size, fileId: fileIds.get(icon.src)!,
+      type: "image", width: size, height: size, fileId: fileIds.get(icon.src)!, customData: iconTag(icon),
       x: shape.x + ((shape.width ?? 150) - totalWidth) / 2 + iconIndex * (size + 3), y: shape.y - 3,
     } as Skeleton));
   });

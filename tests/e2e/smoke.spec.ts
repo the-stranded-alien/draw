@@ -107,4 +107,28 @@ test.describe("Forgeboard smoke", () => {
     });
     await expect.poll(images).toBe(2);
   });
+
+  test("swaps icons to another provider and reviews by provider", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("ec2");
+    await page.locator('button[title^="Amazon EC2"]').filter({ hasNotText: "Auto Scaling" }).first().click();
+    await expect.poll(() => elementCount(page)).toBe(2);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("ControlOrMeta+k");
+    const input = page.getByRole("combobox", { name: "Search commands" });
+    await input.fill("swap icons to azure");
+    await input.press("Enter");
+    await expect(page.getByText("Swapped 1 icon to Azure.")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => {
+      const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+      const elements = JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string; text?: string }[];
+      return elements.find((element) => element.type === "text")?.text;
+    })).toBe("Virtual Machine");
+
+    await page.keyboard.press("ControlOrMeta+k");
+    await input.fill("architecture review");
+    await input.press("Enter");
+    await expect(page.getByRole("region", { name: "Azure findings" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "General findings" })).toBeVisible();
+  });
 });

@@ -18,6 +18,10 @@
   --fb-text-3: #6b7380;
   --fb-danger: #c81e1e;
   --fb-warn: #b45309;
+  /* Provider brand marks, used only as small identifying dots. */
+  --fb-provider-aws: #ff9900;
+  --fb-provider-gcp: #4285f4;
+  --fb-provider-azure: #0078d4;
   --fb-on-accent: #ffffff;
   --fb-shadow-sm: 0 1px 2px rgba(16, 24, 40, .07);
   --fb-shadow-md: 0 4px 14px rgba(16, 24, 40, .09), 0 1px 3px rgba(16, 24, 40, .06);

@@ -6,16 +6,16 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
-  Boxes, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
+  ArrowLeftRight, Boxes, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
   Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
 } from "lucide-react";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
 import type { DragPayload } from "@/lib/canvas";
-import { ALL_CLOUD_ICONS, providerInfo } from "@/lib/cloudIcons";
+import { ALL_CLOUD_ICONS, PROVIDERS, providerInfo } from "@/lib/cloudIcons";
 import type { ExportFormat } from "@/lib/fileIO";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import { ACCENTS, THEMES } from "@/lib/preferences";
-import type { Settings } from "@/lib/preferences";
+import type { Provider, Settings } from "@/lib/preferences";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { ViewChange, ViewState, ZoomMode } from "./useCanvasView";
 import type { LibraryTab } from "./LibraryPanel";
@@ -60,6 +60,7 @@ type Options = {
   onToggleLibrary: () => void;
   onInsert: (payload: DragPayload) => void;
   onClearBoard: () => void;
+  onSwapProvider: (provider: Provider) => void;
 };
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -86,6 +87,7 @@ export function useCommands(options: Options): Command[] {
     onToggleLibrary: () => latest.current.onToggleLibrary(),
     onInsert: (payload) => latest.current.onInsert(payload),
     onClearBoard: () => latest.current.onClearBoard(),
+    onSwapProvider: (provider) => latest.current.onSwapProvider(provider),
   }), []);
 
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
@@ -110,6 +112,11 @@ export function useCommands(options: Options): Command[] {
       { id: "snap", group: "Actions", label: view.snap ? "Turn off snapping" : "Turn on snapping", icon: <Magnet size={16} />, run: () => o.onViewChange({ snap: !view.snap }) },
       { id: "fit", group: "Actions", label: "Zoom to fit", shortcut: "⇧1", icon: <Maximize size={16} />, run: () => o.onZoom("fit") },
       { id: "style", group: "Actions", label: settings.canvasStyle === "precise" ? "Switch to Sketch style" : "Switch to Precise style", keywords: "canvas hand-drawn clean", icon: <PenTool size={16} />, run: () => o.updateSettings(settings.canvasStyle === "precise" ? { canvasStyle: "sketch", font: "hand", arrowType: "round" } : { canvasStyle: "precise", font: "sans", arrowType: "elbow" }) },
+      ...PROVIDERS.map((provider): Command => ({
+        id: `swap-${provider.id}`, group: "Actions", label: `Swap icons to ${provider.label}`,
+        keywords: "swap convert migrate provider equivalent replace cloud aws azure gcp", icon: <ArrowLeftRight size={16} />,
+        hint: "Selection, or the whole board", run: () => o.onSwapProvider(provider.id),
+      })),
       { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
       { id: "ai", group: "Actions", label: "Draft with on-device AI", keywords: "generate", icon: <Sparkles size={16} />, run: () => o.onOpenPanel("ai") },
       { id: "settings", group: "Actions", label: "Open settings", shortcut: `${mod},`, icon: <SettingsIcon size={16} />, run: () => o.onOpenSettings() },

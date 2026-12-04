@@ -2,6 +2,15 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.5.0 — 2026-12-05
+
+Batch 3: swap provider and multi-cloud review.
+
+- Swap icons to AWS, Google Cloud, or Azure from the command palette. It works on the selection, or on the whole board when nothing is selected. A table of 55 equivalent services drives it (EC2 ↔ Compute Engine ↔ Virtual Machine, S3 ↔ Cloud Storage ↔ Storage Account, and so on). Icon labels are renamed too, the change undoes in one step, and icons with no equivalent are listed.
+- Icons placed from now on remember which service they show, so swaps and reviews can recognize them.
+- Architecture review adds Azure checks (public IP without NSG/firewall/WAF, database redundancy, Key Vault, zones, managed identities) and Google Cloud checks (Cloud Armor/IAP, Cloud SQL HA, Secret Manager, zonal vs regional, service accounts). Findings are grouped by provider, and providers are detected from icons as well as labels.
+- Fixed: clicking several library items in a row no longer stacks them on top of each other.
+
 ## 0.4.0 — 2026-12-05
 
 Batch 2: multi-cloud imports.

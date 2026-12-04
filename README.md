@@ -14,7 +14,8 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Settings** (⌘,): canvas defaults (font, arrow type, stroke width, background, grid, snap), library defaults (provider, icon size, labels), and behavior options. Each section has a reset button.
 - **Canvas styles:** Precise (clean lines, sans-serif text, elbow arrows) or Sketch (hand-drawn). Applies to new shapes and inserted items.
 - **Boards:** create, rename, duplicate, delete, and restore earlier versions from the board menu. Boards autosave to IndexedDB with a localStorage fallback.
-- **More menu:** label-based architecture review, and drafting with the browser's on-device AI model where available.
+- **Swap provider** (⌘K → "Swap icons to…"): turns AWS icons into their Azure or Google Cloud equivalents (and back) for the selection or the whole board, in one undoable step. Icons with no equivalent stay put and are listed.
+- **More menu:** architecture review with general, AWS, Google Cloud, and Azure checks grouped by provider, and drafting with the browser's on-device AI model where available.
 
 ## Import and export
 

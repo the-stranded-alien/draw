@@ -12,6 +12,13 @@
 .body { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
 .intro { margin: 0; color: var(--fb-text-3); font-size: 12px; line-height: 1.5; }
 
+.findingGroup + .findingGroup { margin-top: 14px; }
+.groupTitle { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-text-2); }
+.groupTitle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fb-border-strong); }
+.groupTitle[data-scope="aws"]::before { background: var(--fb-provider-aws); }
+.groupTitle[data-scope="gcp"]::before { background: var(--fb-provider-gcp); }
+.groupTitle[data-scope="azure"]::before { background: var(--fb-provider-azure); }
+.groupTitle span { margin-left: auto; font-weight: 600; letter-spacing: 0; color: var(--fb-text-3); }
 .findings { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .findings li { padding: 10px 10px 6px 12px; border: 1px solid var(--fb-border); border-left: 3px solid var(--fb-warn); border-radius: var(--fb-radius-sm); }
 .findings p { margin: 0; font-size: 13px; line-height: 1.5; }

@@ -103,7 +103,7 @@ export async function shapesToSceneData(shapes: ImportShape[]): Promise<{ skelet
         fillStyle: "solid", roughness: 0,
         ...(shape.text ? { label: { text: shape.text, fontSize: 12, verticalAlign: "bottom" as const } } : {}),
       } as ExcalidrawElementSkeleton);
-      skeleton.push({ type: "image", x: shape.x + width / 2 - 16, y: shape.y - 3, width: 32, height: 32, fileId });
+      skeleton.push({ type: "image", x: shape.x + width / 2 - 16, y: shape.y - 3, width: 32, height: 32, fileId, customData: { cloudIconSrc: shape.imageSource } });
       continue;
     }
     if (!shape.imageData || !shape.imageMimeType) {

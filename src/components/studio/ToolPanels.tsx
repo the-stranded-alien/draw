@@ -9,8 +9,8 @@ import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { addSkeletonToScene } from "@/lib/diagramFormats";
 import { generateMermaidLocally, localAIAvailability } from "@/lib/localAI";
-import { focusFinding, reviewArchitecture } from "@/lib/review";
-import type { ReviewFinding } from "@/lib/review";
+import { SCOPE_LABELS, focusFinding, reviewArchitecture } from "@/lib/review";
+import type { ReviewFinding, ReviewScope } from "@/lib/review";
 import { Button, IconButton } from "./ui";
 import styles from "./ToolPanels.module.css";
 
@@ -43,17 +43,26 @@ export function ReviewPanel({ api, sceneVersion, onClose }: { api: ExcalidrawImp
     <FloatingPanel title="Architecture review" icon={<CheckCircle2 size={15} />} onClose={onClose}>
       <p className={styles.intro}>Checks run on diagram labels in this browser. They can&apos;t confirm how a live system is configured.</p>
       {visible.length ? (
-        <ul className={styles.findings}>
-          {visible.map((finding) => (
-            <li key={finding.id}>
-              <p>{finding.message}</p>
-              <div className={styles.findingActions}>
-                {finding.relatedIds.length > 0 && <Button size="sm" variant="ghost" onClick={() => focusFinding(api, finding)}>Show on canvas<ArrowUpRight size={13} /></Button>}
-                <Button size="sm" variant="ghost" onClick={() => setDismissed((current) => [...current, finding.id])}>Dismiss</Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        (Object.keys(SCOPE_LABELS) as ReviewScope[]).map((scope) => {
+          const group = visible.filter((finding) => finding.scope === scope);
+          if (!group.length) return null;
+          return (
+            <section key={scope} className={styles.findingGroup} aria-label={`${SCOPE_LABELS[scope]} findings`}>
+              <h3 className={styles.groupTitle} data-scope={scope}>{SCOPE_LABELS[scope]}<span>{group.length}</span></h3>
+              <ul className={styles.findings}>
+                {group.map((finding) => (
+                  <li key={finding.id}>
+                    <p>{finding.message}</p>
+                    <div className={styles.findingActions}>
+                      {finding.relatedIds.length > 0 && <Button size="sm" variant="ghost" onClick={() => focusFinding(api, finding)}>Show on canvas<ArrowUpRight size={13} /></Button>}
+                      <Button size="sm" variant="ghost" onClick={() => setDismissed((current) => [...current, finding.id])}>Dismiss</Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
       ) : (
         <div className={styles.allClear}><CheckCircle2 size={18} />{findings.length ? "All findings dismissed." : "No gaps found by these checks."}</div>
       )}
