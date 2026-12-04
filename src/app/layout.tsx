@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Draw",
-  description: "Collaborative hand-drawn style whiteboard — powered by Excalidraw.",
+  title: "Forgeboard — Engineering Diagram Studio",
+  description: "A self-hosted workspace for cloud, platform, and system architecture diagrams.",
+  applicationName: "Forgeboard",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import {
   Excalidraw, MainMenu, serializeAsJSON,
-  exportToBlob, exportToSvg, exportToClipboard,
+  exportToBlob, exportToSvg, exportToClipboard, restore,
 } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon,
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -76,6 +76,7 @@ function TopBar({
   onToggleTheme: () => void;
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const importRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
@@ -144,8 +145,35 @@ function TopBar({
     }
   }, [apiRef]);
 
+  const saveScene = useCallback(() => {
+    const api = apiRef.current;
+    if (!api) return;
+    const json = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    Object.assign(document.createElement("a"), { href: url, download: "engineering-diagram.excalidraw" }).click();
+    URL.revokeObjectURL(url);
+  }, [apiRef]);
+
+  const loadScene = useCallback(async (file?: File) => {
+    const api = apiRef.current;
+    if (!api || !file) return;
+    try {
+      const payload = JSON.parse(await file.text());
+      const restored = restore(payload, api.getAppState(), api.getSceneElements());
+      api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+      api.addFiles(Object.values(restored.files));
+      api.scrollToContent(restored.elements, { fitToContent: true });
+      api.setToast({ message: "Diagram imported", duration: 2000 });
+    } catch {
+      api.setToast({ message: "Could not import this diagram file", duration: 2500 });
+    }
+    if (importRef.current) importRef.current.value = "";
+  }, [apiRef]);
+
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "0 4px 0 2px" }}>
+      <span className="workspace-brand" title="Self-hosted engineering diagram workspace">FORGEBOARD</span>
+      <Divider />
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}
@@ -156,6 +184,16 @@ function TopBar({
       <IconBtn title="Copy as image" onClick={copyImage}><Copy size={13} /></IconBtn>
       <IconBtn title="Save PNG" onClick={savePng}><ImageDown size={13} /></IconBtn>
       <IconBtn title="Save SVG" onClick={saveSvg}><FileCode2 size={13} /></IconBtn>
+      <IconBtn title="Download editable diagram" onClick={saveScene}><Download size={13} /></IconBtn>
+      <IconBtn title="Import diagram" onClick={() => importRef.current?.click()}><Upload size={13} /></IconBtn>
+      <input
+        ref={importRef}
+        type="file"
+        accept=".excalidraw,.json,application/json"
+        aria-label="Import an Excalidraw diagram"
+        className="visually-hidden-input"
+        onChange={(event) => void loadScene(event.target.files?.[0])}
+      />
 
       <Divider />
 

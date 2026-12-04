@@ -731,6 +731,136 @@ const timeseries = item("cloud-timeseries", [
   T("InfluxDB / Prometheus",0,36,190, 28, { fontSize: 10, strokeColor: "#087f5b" }),
 ]);
 
+// ── Expanded engineering packs ────────────────────────────────────────────────
+// Clean, editable service cards intentionally use neutral geometry rather than
+// vendor artwork, so these packs remain easy to customize and redistribute.
+function serviceCard(id: string, title: string, subtitle: string, color: string, accent: string) {
+  return item(id, [
+    R(0, 0, 190, 82, { backgroundColor: color, fillStyle: S, roughness: 0, strokeColor: accent, strokeWidth: 1.5 }),
+    R(0, 0, 190, 28, { backgroundColor: accent, fillStyle: S, roughness: 0, strokeColor: accent }),
+    T(title, 4, 0, 182, 28, { fontSize: 13 }),
+    T(subtitle, 6, 36, 178, 34, { fontSize: 10, strokeColor: accent }),
+  ]);
+}
+
+const awsMore = [
+  serviceCard("AWS • Step Functions", "Step Functions", "Workflow orchestration", "#f3e8ff", "#9333ea"),
+  serviceCard("AWS • ECR", "ECR", "Container image registry", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • App Runner", "App Runner", "Managed web applications", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • Batch", "AWS Batch", "Batch job scheduling", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • Transfer Family", "Transfer Family", "SFTP / FTPS / FTP", "#dbeafe", "#2563eb"),
+  serviceCard("AWS • Backup", "AWS Backup", "Centralized data protection", "#dbeafe", "#2563eb"),
+  serviceCard("AWS • Lake Formation", "Lake Formation", "Data lake governance", "#dbeafe", "#2563eb"),
+  serviceCard("AWS • Glue", "Glue", "ETL and data catalog", "#dbeafe", "#2563eb"),
+  serviceCard("AWS • Athena", "Athena", "SQL on object storage", "#dbeafe", "#2563eb"),
+  serviceCard("AWS • MSK", "Amazon MSK", "Managed Kafka", "#fef3c7", "#d97706"),
+  serviceCard("AWS • SES", "SES", "Email delivery", "#fef3c7", "#d97706"),
+  serviceCard("AWS • CloudTrail", "CloudTrail", "Audit and API history", "#dcfce7", "#16a34a"),
+  serviceCard("AWS • Config", "AWS Config", "Resource inventory / rules", "#dcfce7", "#16a34a"),
+  serviceCard("AWS • KMS", "KMS", "Key management", "#fee2e2", "#dc2626"),
+  serviceCard("AWS • GuardDuty", "GuardDuty", "Threat detection", "#fee2e2", "#dc2626"),
+  serviceCard("AWS • Organizations", "Organizations", "Multi-account governance", "#fee2e2", "#dc2626"),
+  serviceCard("AWS • Transit Gateway", "Transit Gateway", "Hub-and-spoke routing", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • PrivateLink", "PrivateLink", "Private service access", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • Direct Connect", "Direct Connect", "Dedicated network link", "#ede9fe", "#7c3aed"),
+  serviceCard("AWS • CloudFormation", "CloudFormation", "Infrastructure as code", "#dcfce7", "#16a34a"),
+  serviceCard("AWS • CodeBuild", "CodeBuild", "Managed build service", "#dcfce7", "#16a34a"),
+  serviceCard("AWS • CodeDeploy", "CodeDeploy", "Automated deployments", "#dcfce7", "#16a34a"),
+  serviceCard("AWS • Control Tower", "Control Tower", "Landing zone governance", "#fee2e2", "#dc2626"),
+];
+
+const azurePack = [
+  serviceCard("Azure • Virtual Network", "Virtual Network", "Subnets / peering", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • App Service", "App Service", "Web apps / APIs", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Functions", "Azure Functions", "Serverless compute", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • AKS", "AKS", "Managed Kubernetes", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Blob Storage", "Blob Storage", "Object storage", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • SQL Database", "Azure SQL", "Managed relational DB", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Cosmos DB", "Cosmos DB", "Globally distributed NoSQL", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Service Bus", "Service Bus", "Queues / topics", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Event Grid", "Event Grid", "Event routing", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Front Door", "Front Door", "Global edge / WAF", "#dbeafe", "#2563eb"),
+  serviceCard("Azure • Key Vault", "Key Vault", "Secrets / keys / certs", "#fee2e2", "#dc2626"),
+  serviceCard("Azure • Monitor", "Azure Monitor", "Metrics / logs / alerts", "#dcfce7", "#16a34a"),
+];
+
+const gcpPack = [
+  serviceCard("GCP • VPC", "VPC Network", "Subnets / routes / firewall", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Cloud Run", "Cloud Run", "Serverless containers", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • GKE", "GKE", "Managed Kubernetes", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Cloud Functions", "Cloud Functions", "Event-driven compute", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Cloud Storage", "Cloud Storage", "Object storage", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Cloud SQL", "Cloud SQL", "Managed relational DB", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • BigQuery", "BigQuery", "Analytics warehouse", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Pub/Sub", "Pub/Sub", "Messaging and events", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Load Balancing", "Cloud Load Balancing", "Global traffic distribution", "#dcfce7", "#16a34a"),
+  serviceCard("GCP • Secret Manager", "Secret Manager", "Secrets and credentials", "#fee2e2", "#dc2626"),
+  serviceCard("GCP • Cloud Armor", "Cloud Armor", "DDoS / WAF protection", "#fee2e2", "#dc2626"),
+  serviceCard("GCP • Cloud Monitoring", "Cloud Monitoring", "Metrics / logs / alerts", "#dcfce7", "#16a34a"),
+];
+
+const platformPack = [
+  serviceCard("Kubernetes • Namespace", "Namespace", "Workload boundary", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • Ingress", "Ingress", "HTTP routing / TLS", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • Service", "Service", "ClusterIP / NodePort / LB", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • Deployment", "Deployment", "Replicas / rolling updates", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • StatefulSet", "StatefulSet", "Stable identity / storage", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • ConfigMap", "ConfigMap", "Non-secret configuration", "#dbeafe", "#2563eb"),
+  serviceCard("Kubernetes • Secret", "Secret", "Credentials / certificates", "#fee2e2", "#dc2626"),
+  serviceCard("Kubernetes • Persistent Volume", "Persistent Volume", "Durable storage", "#dbeafe", "#2563eb"),
+  serviceCard("Platform • PostgreSQL", "PostgreSQL", "Relational database", "#dbeafe", "#2563eb"),
+  serviceCard("Platform • Redis", "Redis", "Cache / streams", "#fee2e2", "#dc2626"),
+  serviceCard("Platform • Kafka", "Kafka", "Topics / partitions / brokers", "#fef3c7", "#d97706"),
+  serviceCard("Platform • Prometheus", "Prometheus", "Metrics collection", "#fee2e2", "#dc2626"),
+  serviceCard("Platform • Grafana", "Grafana", "Dashboards / alerting", "#fef3c7", "#d97706"),
+  serviceCard("Platform • GitHub Actions", "CI Pipeline", "Build / test / deploy", "#e5e7eb", "#4b5563"),
+  serviceCard("Platform • Terraform", "Terraform", "Infrastructure as code", "#ede9fe", "#7c3aed"),
+  serviceCard("Network • Firewall", "Firewall", "Policy enforcement", "#fee2e2", "#dc2626"),
+  serviceCard("Network • VPN", "VPN Gateway", "Encrypted remote access", "#ede9fe", "#7c3aed"),
+  serviceCard("Network • DNS", "DNS", "Name resolution", "#dbeafe", "#2563eb"),
+  serviceCard("Security • Identity Provider", "Identity Provider", "OIDC / SAML / SSO", "#fee2e2", "#dc2626"),
+  serviceCard("Security • Policy Engine", "Policy Engine", "Authorization / policy", "#fee2e2", "#dc2626"),
+];
+
+const starterArchitectures = [
+  item("STARTER • Highly available web app", [
+    T("HIGHLY AVAILABLE WEB APP", 0, 0, 600, 36, { fontSize: 18, textAlign: "left" }),
+    R(0, 55, 600, 300, { strokeStyle: "dashed", strokeColor: "#9775fa", roughness: 0 }),
+    T("CLOUD VPC  •  2 AVAILABILITY ZONES", 0, 55, 600, 28, { fontSize: 12, strokeColor: "#6741d9" }),
+    R(20, 100, 260, 215, { strokeStyle: "dashed", strokeColor: "#69db7c", roughness: 0 }),
+    T("PUBLIC SUBNET  •  AZ A", 20, 100, 260, 24, { fontSize: 10, strokeColor: "#2b8a3e" }),
+    R(320, 100, 260, 215, { strokeStyle: "dashed", strokeColor: "#69db7c", roughness: 0 }),
+    T("PUBLIC SUBNET  •  AZ B", 320, 100, 260, 24, { fontSize: 10, strokeColor: "#2b8a3e" }),
+    serviceCard("starter-web-cdn", "CDN + WAF", "TLS / edge cache", "#ede9fe", "#7c3aed").elements.map((e) => ({ ...e, x: e.x + 205, y: e.y + 115 })),
+    // Add service blocks as single geometries within the layout.
+    R(190, 390, 220, 70, { backgroundColor: "#ede9fe", fillStyle: S, roughness: 0 }),
+    T("Managed Database  •  Multi-AZ", 190, 390, 220, 35, { fontSize: 12 }),
+    A([[300, 315], [300, 390]]), A([[160, 160], [220, 190]]), A([[440, 160], [380, 190]]),
+  ].flat()),
+  item("STARTER • Event-driven processing", [
+    T("EVENT-DRIVEN PROCESSING", 0, 0, 600, 36, { fontSize: 18, textAlign: "left" }),
+    serviceCard("starter-producer", "API / Producer", "Accepts work", "#dbeafe", "#2563eb").elements.map((e) => ({ ...e, y: e.y + 80 })),
+    serviceCard("starter-event-bus", "Event Bus", "Routes by event rules", "#fef3c7", "#d97706").elements.map((e) => ({ ...e, x: e.x + 240, y: e.y + 80 })),
+    serviceCard("starter-worker", "Worker Pool", "Idempotent consumers", "#dcfce7", "#16a34a").elements.map((e) => ({ ...e, x: e.x + 490, y: e.y + 80 })),
+    serviceCard("starter-dlq", "Dead Letter Queue", "Retry / replay", "#fee2e2", "#dc2626").elements.map((e) => ({ ...e, x: e.x + 240, y: e.y + 260 })),
+    A([[190, 120], [240, 120]]), A([[430, 120], [490, 120]]), A([[335, 162], [335, 260]]),
+  ].flat()),
+  item("STARTER • Kubernetes platform", [
+    T("KUBERNETES APPLICATION PLATFORM", 0, 0, 650, 36, { fontSize: 18, textAlign: "left" }),
+    R(0, 55, 650, 260, { strokeStyle: "dashed", strokeColor: "#2563eb", roughness: 0 }),
+    T("CLUSTER", 0, 55, 650, 26, { fontSize: 12, strokeColor: "#2563eb" }),
+    R(20, 95, 290, 190, { strokeStyle: "dashed", strokeColor: "#4dabf7", roughness: 0 }),
+    T("NAMESPACE: FRONTEND", 20, 95, 290, 24, { fontSize: 10, strokeColor: "#1971c2" }),
+    R(340, 95, 290, 190, { strokeStyle: "dashed", strokeColor: "#4dabf7", roughness: 0 }),
+    T("NAMESPACE: BACKEND", 340, 95, 290, 24, { fontSize: 10, strokeColor: "#1971c2" }),
+    serviceCard("starter-ingress", "Ingress", "TLS / routes", "#dbeafe", "#2563eb").elements.map((e) => ({ ...e, x: e.x + 230, y: e.y + 72 })),
+    serviceCard("starter-web", "Web Deployment", "3 replicas", "#dcfce7", "#16a34a").elements.map((e) => ({ ...e, x: e.x + 50, y: e.y + 125 })),
+    serviceCard("starter-api", "API Deployment", "3 replicas", "#dcfce7", "#16a34a").elements.map((e) => ({ ...e, x: e.x + 370, y: e.y + 125 })),
+    serviceCard("starter-data", "Managed Data", "DB + cache", "#ede9fe", "#7c3aed").elements.map((e) => ({ ...e, x: e.x + 230, y: e.y + 350 })),
+    A([[190, 40], [240, 40]]), A([[240, 82], [190, 115]]), A([[430, 157], [530, 157]]),
+  ].flat()),
+];
+
 // ── Export ────────────────────────────────────────────────────────────────────
 
 export const LIBRARY_ITEMS = [
@@ -756,11 +886,13 @@ export const LIBRARY_ITEMS = [
   iam, cognito, secretsMgr, waf,
   // AWS — Monitoring / DevOps
   cloudwatch, xray, codecommit, codepipeline,
+  // Expanded provider packs
+  ...awsMore, ...azurePack, ...gcpPack, ...platformPack,
   // Data structures
   array, linkedList, binaryTree, stack, queue, hashMap,
   graph, dag, twoPointers, slidingWindow, minHeap, dpTable,
   // Interview tools
   bigOTable, sdChecklist, algoApproach,
   // Templates
-  systemDesignTemplate, codingTemplate,
+  systemDesignTemplate, codingTemplate, ...starterArchitectures,
 ];

@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Forgeboard
 
-## Getting Started
+Forgeboard is a self-hosted engineering diagram studio built on the Excalidraw editor. It stores the current board in the browser and includes editable engineering component libraries for cloud and platform architecture.
 
-First, run the development server:
+## Included libraries
+
+- AWS service cards across compute, storage, databases, networking, messaging, security, and operations
+- Azure and Google Cloud service cards
+- Kubernetes, infrastructure, networking, security, observability, and CI/CD components
+- System design, data structure, interview, and reusable starter architecture diagrams
+
+Open the library panel in the editor to browse and place components. Starter diagrams are library entries; add one to the canvas and then edit its shapes like any other drawing. The service cards use editable neutral shapes and text rather than vendor logos.
+
+## Working with diagrams
+
+- The current board autosaves in this browser's local storage.
+- Use the toolbar to export PNG, SVG, or an editable `.excalidraw` scene file.
+- Import an `.excalidraw` or compatible JSON scene from the toolbar.
+- Use the editor's menu for library management, canvas color, and other built-in tools.
+
+Local storage is browser-specific. Download an editable scene file to back up or move a board to another browser or host.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Licensing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Excalidraw is included under its MIT license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Cloud service names are used descriptively, and the bundled editable cards are not official vendor icon artwork. Review any third-party assets you add to the library under their own licenses.

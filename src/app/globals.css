@@ -13,3 +13,23 @@ html, body {
 .excalidraw .layer-ui__wrapper__footer-center {
   display: none !important;
 }
+
+.workspace-brand {
+  padding: 0 8px 0 5px;
+  color: var(--color-on-surface, #343a40);
+  font: 750 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.visually-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
