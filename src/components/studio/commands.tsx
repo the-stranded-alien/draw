@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
-  ArrowLeftRight, Boxes, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
+  ArrowLeftRight, Boxes, Paintbrush, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
   Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
 } from "lucide-react";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
@@ -61,6 +61,7 @@ type Options = {
   onInsert: (payload: DragPayload) => void;
   onClearBoard: () => void;
   onSwapProvider: (provider: Provider) => void;
+  onRestyleBoard: () => void;
 };
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -88,6 +89,7 @@ export function useCommands(options: Options): Command[] {
     onInsert: (payload) => latest.current.onInsert(payload),
     onClearBoard: () => latest.current.onClearBoard(),
     onSwapProvider: (provider) => latest.current.onSwapProvider(provider),
+    onRestyleBoard: () => latest.current.onRestyleBoard(),
   }), []);
 
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
@@ -117,6 +119,7 @@ export function useCommands(options: Options): Command[] {
         keywords: "swap convert migrate provider equivalent replace cloud aws azure gcp", icon: <ArrowLeftRight size={16} />,
         hint: "Selection, or the whole board", run: () => o.onSwapProvider(provider.id),
       })),
+      { id: "restyle", group: "Actions", label: `Apply ${settings.canvasStyle === "sketch" ? "Sketch" : "Precise"} style to this board`, keywords: "restyle canvas style font roughness arrows existing", icon: <Paintbrush size={16} />, run: o.onRestyleBoard },
       { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
       { id: "ai", group: "Actions", label: "Draft with on-device AI", keywords: "generate", icon: <Sparkles size={16} />, run: () => o.onOpenPanel("ai") },
       { id: "settings", group: "Actions", label: "Open settings", shortcut: `${mod},`, icon: <SettingsIcon size={16} />, run: () => o.onOpenSettings() },

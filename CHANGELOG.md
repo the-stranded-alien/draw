@@ -2,6 +2,13 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.6.0 — 2026-12-05
+
+Batch 4: restyle and icon actions.
+
+- "Apply Precise/Sketch style to this board" in the View menu and the command palette. It updates roughness, fills, fonts (re-measuring text), and arrow type on existing content. Curved or straight arrows become elbow arrows anchored to the shapes they connect, and back. One undo reverts it.
+- Selecting a cloud icon shows a toolbar with Replace (searchable icon picker across all three clouds), Label on/off, size S/M/L (resizes around the center and keeps the label underneath), and Other clouds (jump to the equivalent service).
+
 ## 0.5.0 — 2026-12-05
 
 Batch 3: swap provider and multi-cloud review.

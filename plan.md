@@ -1,6 +1,6 @@
 # Forgeboard: next enhancements
 
-Status: in progress. Batches 1–3 shipped as v0.3.0–v0.5.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
+Status: in progress. Batches 1–4 shipped as v0.3.0–v0.6.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
 
 ## Where things stand
 
@@ -95,7 +95,7 @@ Product constraints don't change: static export, browser-only, no accounts, serv
 1. **Tests, CI gate, and shell refactor** (P0, items 1–3). Done in v0.3.0.
 2. **Multi-cloud imports and label matching** (item 4). Done in v0.4.0.
 3. **Swap provider and multi-cloud review** (items 5–6). Done in v0.5.0.
-4. **Restyle board and icon context actions** (items 7–8).
+4. **Restyle board and icon context actions** (items 7–8). Done in v0.6.0.
 5. **Library management, version history, and board gallery** (items 9–11).
 6. **Presentation, multi-frame export, and legend** (items 12–14).
 7. **Theme editor, accessibility audit, offline app, and load performance** (items 15–18).

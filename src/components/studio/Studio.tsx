@@ -17,9 +17,11 @@ import type { ExportFormat } from "@/lib/fileIO";
 import { applyStylePreset } from "@/lib/stylePresets";
 import type { StylePreset } from "@/lib/stylePresets";
 import { describeSwap, swapProvider } from "@/lib/providerSwap";
+import { restyleBoard } from "@/lib/restyle";
 import type { Provider } from "@/lib/preferences";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
+import { IconActions } from "./IconActions";
 import EmptyState from "./EmptyState";
 import Header from "./Header";
 import LibraryPanel from "./LibraryPanel";
@@ -123,6 +125,14 @@ export default function Studio() {
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons."); }
   }, [notify]);
 
+  const restyle = useCallback(() => {
+    const editor = apiRef.current;
+    if (!editor) return;
+    const changed = restyleBoard(editor, settings);
+    const name = settings.canvasStyle === "sketch" ? "Sketch" : "Precise";
+    notify(changed ? `Applied ${name} style to ${changed} element${changed === 1 ? "" : "s"}. Undo with ⌘Z.` : `This board already uses the ${name} style.`);
+  }, [notify, settings]);
+
   const applyStyle = useCallback((preset: StylePreset) => {
     if (apiRef.current) notify(applyStylePreset(apiRef.current, preset));
   }, [notify]);
@@ -195,6 +205,7 @@ export default function Studio() {
     onInsert: (payload) => void insert(payload),
     onClearBoard: requestClear,
     onSwapProvider: (provider) => void swapIcons(provider),
+    onRestyleBoard: restyle,
   });
 
   useShortcuts({
@@ -231,6 +242,7 @@ export default function Studio() {
         onExport={(format) => void runExport(format)}
         onViewChange={changeView}
         onZoom={canvasView.zoom}
+        onRestyleBoard={restyle}
         onOpenSettings={openSettings}
         onOpenPanel={setPanel}
         onOpenPalette={() => setPaletteOpen(true)}
@@ -277,6 +289,7 @@ export default function Studio() {
               onPalette={() => setPaletteOpen(true)}
             />
           )}
+          {api && <IconActions api={api} fontFamily={insertStyle.fontFamily} notify={notify} />}
           {api && panel === "review" && <ReviewPanel api={api} sceneVersion={sceneVersion} onClose={() => setPanel(null)} />}
           {api && panel === "ai" && <AIDraftPanel api={api} onClose={() => setPanel(null)} />}
         </main>

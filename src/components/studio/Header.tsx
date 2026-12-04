@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle, Check, ChevronDown, ClipboardCopy, Copy, Download, FileCode2, FileImage, FileInput, FilePlus2,
-  Grid3x3, History, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
+  Grid3x3, History, Paintbrush, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
   ScanSearch, Search, Settings, ShieldCheck, Sparkles, Trash2, ZoomIn,
 } from "lucide-react";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -38,6 +38,7 @@ type Props = {
   onExport: (format: ExportFormat) => void;
   onViewChange: (change: ViewChange) => void;
   onZoom: (mode: ZoomMode) => void;
+  onRestyleBoard: () => void;
   onOpenSettings: (tab?: SettingsTab) => void;
   onOpenPanel: (panel: "review" | "ai") => void;
   onOpenPalette: () => void;
@@ -195,6 +196,10 @@ export default function Header(props: Props) {
           <MenuItem icon={<Maximize size={14} />} onSelect={() => props.onZoom("fit")} shortcut="Shift+1">Zoom to fit</MenuItem>
           <MenuItem icon={<ScanSearch size={14} />} disabled={!view.hasSelection} onSelect={() => props.onZoom("selection")} shortcut="Shift+2">Zoom to selection</MenuItem>
           <MenuItem icon={<ZoomIn size={14} />} onSelect={() => props.onZoom("reset")} shortcut={`${mod}0`}>Reset zoom</MenuItem>
+          <MenuSeparator />
+          <MenuItem icon={<Paintbrush size={14} />} onSelect={props.onRestyleBoard}>
+            Apply {settings.canvasStyle === "sketch" ? "Sketch" : "Precise"} style to this board
+          </MenuItem>
         </Menu>
 
         <Menu trigger={<IconButton label="More tools"><MoreHorizontal size={16} /></IconButton>} width={250}>

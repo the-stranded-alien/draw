@@ -131,4 +131,31 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByRole("region", { name: "Azure findings" })).toBeVisible();
     await expect(page.getByRole("region", { name: "General findings" })).toBeVisible();
   });
+
+  test("resizes and relabels an icon from its toolbar", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    const bar = page.getByRole("toolbar", { name: "Actions for AWS Lambda" });
+    await expect(bar).toBeVisible();
+    await bar.getByRole("radio", { name: "L" }).click();
+    await bar.getByRole("button", { name: "Label" }).click();
+    const saved = () => page.evaluate(() => {
+      const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+      const elements = JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string; width: number; isDeleted?: boolean }[];
+      return { image: elements.find((element) => element.type === "image")?.width, labels: elements.filter((element) => element.type === "text" && !element.isDeleted).length };
+    });
+    await expect.poll(saved).toEqual({ image: 96, labels: 0 });
+  });
+
+  test("applies the canvas style to an existing board", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await expect.poll(() => elementCount(page)).toBe(2);
+    await page.getByRole("radio", { name: "Sketch" }).click();
+    await page.getByRole("button", { name: "View" }).click();
+    await page.getByRole("menuitem", { name: "Apply Sketch style to this board" }).click();
+    await expect(page.getByText("Applied Sketch style to 1 element. Undo with ⌘Z.")).toBeVisible();
+  });
 });

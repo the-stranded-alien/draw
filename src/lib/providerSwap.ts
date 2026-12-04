@@ -146,7 +146,7 @@ export async function swapProvider(api: ExcalidrawImperativeAPI, target: Provide
 }
 
 /** Replaces a label's text, re-measuring it and keeping it centered where it was. */
-function relabelText(element: ExcalidrawTextElement, text: string): ExcalidrawElement {
+export function relabelText(element: ExcalidrawTextElement, text: string): ExcalidrawElement {
   const [measured] = convertToExcalidrawElements([{
     type: "text", x: 0, y: 0, text, fontSize: element.fontSize, fontFamily: element.fontFamily, textAlign: element.textAlign,
   }]);
