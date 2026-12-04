@@ -105,12 +105,17 @@ function getSceneCenter(api: ExcalidrawImperativeAPI) {
 
 async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
   const center = getSceneCenter(api);
-  const minX = Math.min(...shapes.map((shape) => shape.x));
-  const maxX = Math.max(...shapes.map((shape) => shape.x + (shape.width ?? 0)));
-  const minY = Math.min(...shapes.map((shape) => shape.y));
-  const maxY = Math.max(...shapes.map((shape) => shape.y + (shape.height ?? 0)));
-  const dx = center.x - (minX + maxX) / 2;
-  const dy = center.y - (minY + maxY) / 2;
+  const minX = Math.min(...shapes.map((shape) => Math.min(shape.x, shape.x + (shape.width ?? 0))));
+  const maxX = Math.max(...shapes.map((shape) => Math.max(shape.x, shape.x + (shape.width ?? 0))));
+  const minY = Math.min(...shapes.map((shape) => Math.min(shape.y, shape.y + (shape.height ?? 0))));
+  const maxY = Math.max(...shapes.map((shape) => Math.max(shape.y, shape.y + (shape.height ?? 0))));
+  const existing = api.getSceneElements().filter((element) => !element.isDeleted);
+  const target = existing.length ? {
+    x: Math.max(center.x, Math.max(...existing.map((element) => element.x + element.width)) + 180 + (maxX - minX) / 2),
+    y: (Math.min(...existing.map((element) => element.y)) + Math.max(...existing.map((element) => element.y + element.height))) / 2,
+  } : center;
+  const dx = target.x - (minX + maxX) / 2;
+  const dy = target.y - (minY + maxY) / 2;
   const serviceIcons = await Promise.all(shapes.map(async (shape) => {
     if (!shape.text || /region|availability zone|subnet|data lake|vpc|organization|boundary|^aws cloud/i.test(shape.text)) return [];
     const matched = AWS_TEMPLATE_ICON_RULES.filter(([pattern]) => pattern.test(shape.text!))
@@ -173,6 +178,7 @@ async function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) 
   const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
   api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
   api.scrollToContent(elements, { fitToContent: true });
+  if (existing.length) api.setToast({ message: "Starter added beside the existing diagram", duration: 2200 });
 }
 
 function insertAwsBoundary(api: ExcalidrawImperativeAPI, preset: AwsBoundaryPreset) {
