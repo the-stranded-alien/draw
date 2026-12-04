@@ -251,8 +251,21 @@ body { background: #edf2f4; color: var(--forgeboard-ink); }
 .component-preview { width:30px; height:30px; display:grid; place-items:center; color:var(--forgeboard-accent); background:var(--forgeboard-accent-soft); border-radius:9px; }
 .component-library-grid strong { max-width:100%; overflow:hidden; text-overflow:ellipsis; text-transform:capitalize; font-size:11px; }
 .component-library-grid small { color:var(--forgeboard-muted); font-size:9px; }
+.aws-icon-info { position:absolute; top:4px; right:30px; width:22px; height:22px; display:grid; place-items:center; color:#74818b; background:#fff; border:0; border-radius:6px; cursor:pointer; }
+.aws-icon-info:hover,.aws-icon-info[aria-expanded="true"] { color:var(--forgeboard-accent); background:var(--forgeboard-accent-soft); }
+.aws-icon-detail { margin-top:14px; padding:15px; background:linear-gradient(145deg,#fff,#f5faf8); border:1px solid #cfe4de; border-radius:13px; box-shadow:0 8px 24px rgba(36,72,75,.08); }
+.aws-icon-detail-heading { display:flex; align-items:center; gap:12px; }
+.aws-icon-detail-heading > div { min-width:0; flex:1; }
+.aws-icon-detail-heading strong,.aws-icon-detail-heading span { display:block; }
+.aws-icon-detail-heading strong { color:var(--forgeboard-ink); font-size:13px; }
+.aws-icon-detail-heading span { margin-top:4px; color:var(--forgeboard-muted); font-size:10px; }
+.aws-icon-detail dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; }
+.aws-icon-detail dl div { min-width:0; }
+.aws-icon-detail dt { color:var(--forgeboard-muted); font-size:9px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
+.aws-icon-detail dd { overflow-wrap:anywhere; margin:5px 0 0; color:#41535b; font-size:10px; line-height:1.45; }
 .excalidraw button[aria-label*="library" i],.excalidraw button[title*="library" i] { display:none !important; }
 @media (max-width:620px) { .component-library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .engineering-panel-content { padding:16px; } .engineering-panel-header { padding:17px 18px 14px; } }
+@media (max-width:620px) { .aws-icon-detail dl { grid-template-columns:1fr; gap:8px; } }
 
 @media (max-width: 620px) {
   .workspace-brand { display: none; }

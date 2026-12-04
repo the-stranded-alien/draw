@@ -7,7 +7,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, Shapes, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
+import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Info, Search, Shapes, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
@@ -281,6 +281,7 @@ export default function EngineeringPanel({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
   const [iconView, setIconView] = useState<AwsIconView>("all");
+  const [selectedAwsIconId, setSelectedAwsIconId] = useState<string | null>(null);
   const [starterQuery, setStarterQuery] = useState("");
   const [starterCategory, setStarterCategory] = useState("All patterns");
   const [componentQuery, setComponentQuery] = useState("");
@@ -360,6 +361,7 @@ export default function EngineeringPanel({
         return left.name.localeCompare(right.name);
       });
   }, [category, favorites, iconView, query, recent]);
+  const selectedAwsIcon = awsIconCatalog.find((icon) => icon.id === selectedAwsIconId);
   const starterCategories = useMemo(() => ["All patterns", ...new Set(STARTER_TEMPLATES.map((item) => item.category ?? "Architecture"))], []);
   const visibleStarters = useMemo(() => STARTER_TEMPLATES.filter((item) => {
     const itemCategory = item.category ?? "Architecture";
@@ -493,9 +495,15 @@ export default function EngineeringPanel({
                 <span>{icon.name}</span><small>{icon.category}</small>
               </button>
               <button type="button" className={favorites.includes(icon.id) ? "aws-icon-favorite active" : "aws-icon-favorite"} onClick={() => toggleFavorite(icon.id)} aria-pressed={favorites.includes(icon.id)} aria-label={favorites.includes(icon.id) ? `Remove ${icon.name} from favorites` : `Favorite ${icon.name}`}><Star size={13} fill={favorites.includes(icon.id) ? "currentColor" : "none"} /></button>
+              <button type="button" className="aws-icon-info" onClick={() => setSelectedAwsIconId(selectedAwsIconId === icon.id ? null : icon.id)} aria-expanded={selectedAwsIconId === icon.id} aria-label={`Details for ${icon.name}`}><Info size={13} /></button>
             </div>)}
             {!visibleIcons.length && <div className="panel-empty">{iconView === "favorites" && !favorites.length ? "Favorite AWS icons to keep them here." : iconView === "recent" && !recent.length ? "Icons you add will appear here." : "No AWS icons match these filters."}</div>}
           </div>
+          {selectedAwsIcon && <section className="aws-icon-detail" aria-label={`${selectedAwsIcon.name} details`}>
+            <div className="aws-icon-detail-heading"><Image src={selectedAwsIcon.src} alt="" width={48} height={48} unoptimized /><div><strong>{selectedAwsIcon.name}</strong><span>{selectedAwsIcon.category} · AWS Architecture Icons</span></div><button type="button" className="panel-close" onClick={() => setSelectedAwsIconId(null)} aria-label="Close service details"><X size={16} /></button></div>
+            <dl><div><dt>Common search terms</dt><dd>{AWS_ICON_ALIASES[selectedAwsIcon.name]?.join(", ") || "Search by official service name or category."}</dd></div><div><dt>Bundled artwork</dt><dd>{selectedAwsIcon.src.replace(/^\//, "")}</dd></div><div><dt>Pack release</dt><dd>{AWS_ICON_PACK.releaseDate}</dd></div></dl>
+            <button className="primary-action" onClick={() => void insertAwsIcon(selectedAwsIcon)}><ArrowRight size={14} />Add to canvas</button>
+          </section>}
           <p className="panel-license-note">{AWS_ICON_PACK.name} • release {AWS_ICON_PACK.releaseDate} • <a href={AWS_ICON_PACK.source} target="_blank" rel="noreferrer">AWS usage guidance</a> · <a href={AWS_ICON_PACK.packageSource} target="_blank" rel="noreferrer">source package</a></p>
         </div>}
 
