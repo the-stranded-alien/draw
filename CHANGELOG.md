@@ -2,6 +2,15 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.7.0 — 2026-12-05
+
+Batch 5: library, versions, and boards.
+
+- Saved library: a Manage dialog to rename items, file them into folders (shown as groups in the Shapes tab), reorder them by dragging or with buttons, and export or import a `.forgeboard-library` file. Library files from the engine's own format import too.
+- Version history: a timeline of automatic and named versions with a large preview. "Save version…" makes a named checkpoint (up to 30 are kept alongside the 10 latest automatic ones). Restoring keeps the current board as a version so you can switch back. Versions survive backups.
+- Board gallery: all boards with thumbnails, search, sort by recent or name, tags with filter chips, inline rename, duplicate, delete, and "New from template".
+- Fixed: menus opened inside dialogs appeared behind them, and long menus ran off the screen; menus now sit on top and scroll.
+
 ## 0.6.1 — 2026-12-05
 
 - Fixed the deploy: `npm ci` on the CI runner (Node 22, npm 10) rejected the lock file written by npm 11, so v0.3.0–v0.6.0 passed locally but never published. The lock file now satisfies both npm versions.

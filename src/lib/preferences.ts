@@ -84,6 +84,7 @@ export const themeBase = (theme: ResolvedTheme): ThemeBase =>
 export const PREF_KEYS = {
   settings: "forgeboard-settings",
   libraryItems: "forgeboard-library-items",
+  libraryMeta: "forgeboard-library-meta",
   favoriteIcons: "forgeboard-favorite-aws-icons",
   recentIcons: "forgeboard-recent-aws-icons",
   // Read only, to migrate from the first shell version.

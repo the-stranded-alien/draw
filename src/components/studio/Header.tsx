@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle, Check, ChevronDown, ClipboardCopy, Copy, Download, FileCode2, FileImage, FileInput, FilePlus2,
-  Grid3x3, History, Paintbrush, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
+  Grid3x3, History, LayoutGrid, Paintbrush, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
   ScanSearch, Search, Settings, ShieldCheck, Sparkles, Trash2, ZoomIn,
 } from "lucide-react";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -32,7 +32,8 @@ type Props = {
   onCreateBoard: () => void;
   onRenameBoard: (id: string, name: string) => void;
   onDuplicateBoard: (id: string) => void;
-  onRestoreSnapshot: (id: string) => void;
+  onOpenHistory: () => void;
+  onOpenGallery: () => void;
   onDeleteBoard: (id: string) => void;
   onImport: () => void;
   onExport: (format: ExportFormat) => void;
@@ -138,15 +139,14 @@ export default function Header(props: Props) {
                 </MenuItem>
               ))}
             </div>
+            <MenuItem icon={<LayoutGrid size={14} />} onSelect={props.onOpenGallery}>All boards…</MenuItem>
             <MenuSeparator />
             <MenuItem icon={<FilePlus2 size={14} />} onSelect={props.onCreateBoard}>New board</MenuItem>
             <MenuItem icon={<FileInput size={14} />} onSelect={props.onImport} shortcut={`${mod}O`}>Import file…</MenuItem>
             <MenuSeparator />
             <MenuItem icon={<PenLine size={14} />} onSelect={() => setTimeout(startRename, 0)}>Rename</MenuItem>
             <MenuItem icon={<Copy size={14} />} onSelect={() => activeBoard && props.onDuplicateBoard(activeBoard.id)}>Duplicate</MenuItem>
-            <MenuItem icon={<History size={14} />} disabled={!activeBoard?.snapshots?.length} onSelect={() => activeBoard && props.onRestoreSnapshot(activeBoard.id)}>
-              Restore previous version
-            </MenuItem>
+            <MenuItem icon={<History size={14} />} onSelect={props.onOpenHistory}>Version history…</MenuItem>
             <MenuItem icon={<Trash2 size={14} />} danger disabled={boards.length < 2} onSelect={() => activeBoard && props.onDeleteBoard(activeBoard.id)}>
               Delete board…
             </MenuItem>

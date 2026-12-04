@@ -3,9 +3,35 @@ export type LocalBoard = {
   name: string;
   scene: string;
   updatedAt: number;
-  snapshots?: { scene: string; updatedAt: number }[];
+  snapshots?: BoardSnapshot[];
   snapshotAt?: number;
+  tags?: string[];
 };
+
+/** A saved version of a board. Named versions are checkpoints the user made on purpose. */
+export type BoardSnapshot = { scene: string; updatedAt: number; name?: string };
+
+const AUTO_SNAPSHOTS = 10;
+const NAMED_SNAPSHOTS = 30;
+
+/** Keeps every named version (up to 30) and the 10 most recent automatic ones, oldest first. */
+export function pruneSnapshots(input: BoardSnapshot[]): BoardSnapshot[] {
+  // One entry per moment; a named version wins over an automatic one.
+  const byTime = new Map<number, BoardSnapshot>();
+  input.forEach((snapshot) => {
+    const existing = byTime.get(snapshot.updatedAt);
+    if (!existing || (!existing.name && snapshot.name)) byTime.set(snapshot.updatedAt, snapshot);
+  });
+  const snapshots = [...byTime.values()].sort((a, b) => a.updatedAt - b.updatedAt);
+  const named = snapshots.filter((snapshot) => snapshot.name).slice(-NAMED_SNAPSHOTS);
+  const auto = snapshots.filter((snapshot) => !snapshot.name).slice(-AUTO_SNAPSHOTS);
+  return [...named, ...auto].sort((a, b) => a.updatedAt - b.updatedAt);
+}
+
+/** Normalizes tags: trimmed, lower case, unique, at most 8. */
+export function cleanTags(tags: readonly string[]): string[] {
+  return [...new Set(tags.map((tag) => tag.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean))].slice(0, 8);
+}
 
 type WorkspaceDatabase = {
   boards: LocalBoard[];
@@ -33,6 +59,7 @@ const BACKUP_PREFERENCE_KEYS = [
   "forgeboard-recent-aws-icons",
   "forgeboard-settings",
   "forgeboard-library-items",
+  "forgeboard-library-meta",
 ];
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -76,14 +103,15 @@ async function writeOneBoard(database: IDBDatabase, board: LocalBoard): Promise<
     const request = store.get(board.id);
     request.onsuccess = () => {
       const previous = request.result as LocalBoard | undefined;
-      const snapshots = [...(previous?.snapshots ?? [])];
+      // The caller's list wins (it may add, rename, or remove versions); otherwise keep the stored one.
+      const snapshots = [...(board.snapshots ?? previous?.snapshots ?? [])];
       const lastSnapshotAt = previous?.snapshotAt ?? previous?.updatedAt ?? board.updatedAt;
       if (previous?.scene && board.scene !== previous.scene && board.updatedAt - lastSnapshotAt >= 5 * 60 * 1000) {
         snapshots.push({ scene: previous.scene, updatedAt: previous.updatedAt });
       }
       savedBoard = {
         ...board,
-        snapshots: snapshots.slice(-10),
+        snapshots: pruneSnapshots(snapshots),
         snapshotAt: previous?.scene && board.scene !== previous.scene && board.updatedAt - lastSnapshotAt >= 5 * 60 * 1000
           ? board.updatedAt
           : lastSnapshotAt,
@@ -195,7 +223,7 @@ export function parseWorkspaceBackup(source: string): { backup: Partial<LocalWor
         if (!snapshot || typeof snapshot.scene !== "string" || typeof snapshot.updatedAt !== "number") return;
         try {
           const parsed = JSON.parse(snapshot.scene) as { elements?: unknown };
-          if (Array.isArray(parsed.elements)) snapshots.push(snapshot);
+          if (Array.isArray(parsed.elements)) snapshots.push({ scene: snapshot.scene, updatedAt: snapshot.updatedAt, ...(typeof snapshot.name === "string" && snapshot.name.trim() ? { name: snapshot.name.trim() } : {}) });
         } catch { /* Skip invalid recovery points while retaining the valid board. */ }
       });
     }
@@ -204,8 +232,9 @@ export function parseWorkspaceBackup(source: string): { backup: Partial<LocalWor
       name: candidate.name.trim() ? `Imported · ${candidate.name.trim()}` : `Imported board ${index + 1}`,
       scene: candidate.scene,
       updatedAt: Date.now(),
-      snapshots,
+      snapshots: pruneSnapshots(snapshots),
       snapshotAt: Date.now(),
+      ...(Array.isArray(candidate.tags) ? { tags: cleanTags(candidate.tags.filter((tag): tag is string => typeof tag === "string")) } : {}),
     };
   });
 
@@ -237,6 +266,14 @@ export function mergePreference(key: string, incomingValue: string, currentValue
         if (item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string") byId.set((item as { id: string }).id, item);
       });
       return JSON.stringify([...byId.values()]);
+    } catch { return null; }
+  }
+  if (key === "forgeboard-library-meta") {
+    try {
+      const incoming: unknown = JSON.parse(incomingValue);
+      const current: unknown = JSON.parse(currentValue ?? "{}");
+      if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return null;
+      return JSON.stringify({ ...(current && typeof current === "object" ? current : {}), ...incoming });
     } catch { return null; }
   }
   return incomingValue;

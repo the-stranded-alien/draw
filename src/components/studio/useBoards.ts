@@ -8,6 +8,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import {
   createBoardId, exportLocalWorkspaceBackup, importLocalWorkspaceBackup, loadLocalWorkspace,
   removeLocalBoard, saveLocalBoard, setActiveLocalBoard,
+  cleanTags, pruneSnapshots,
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import { downloadTextFile } from "@/lib/diagramFormats";
@@ -73,7 +74,7 @@ export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message:
       return;
     }
     const previous = boardsRef.current.find((board) => board.id === id);
-    const board: LocalBoard = { id, name: previous?.name ?? "Untitled board", scene, updatedAt: Date.now(), snapshots: previous?.snapshots, snapshotAt: previous?.snapshotAt };
+    const board: LocalBoard = { ...previous, id, name: previous?.name ?? "Untitled board", scene, updatedAt: Date.now() };
     try {
       try { localStorage.setItem(fallbackKey(id), scene); } catch { /* IndexedDB is the primary store. */ }
       const saved = await saveLocalBoard(board);
@@ -117,10 +118,10 @@ export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message:
     setSaveState({ kind: "saved", at: board.updatedAt });
   }, [api, flush, setActive]);
 
-  const create = useCallback(async () => {
+  const create = useCallback(async (name?: string) => {
     if (!api) return;
     await flush();
-    const board: LocalBoard = { id: createBoardId(), name: `Untitled board ${boardsRef.current.length + 1}`, scene: "", updatedAt: Date.now() };
+    const board: LocalBoard = { id: createBoardId(), name: name?.trim() || `Untitled board ${boardsRef.current.length + 1}`, scene: "", updatedAt: Date.now() };
     await saveLocalBoard(board);
     setBoards((current) => [board, ...current]);
     setActive(board.id);
@@ -156,18 +157,49 @@ export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message:
     setBoards(remaining);
   }, [open, setBoards]);
 
-  const restoreSnapshot = useCallback(async (id: string) => {
+  /** Saves the current board as a named version. */
+  const saveVersion = useCallback(async (name: string) => {
+    await flush();
+    const board = boardsRef.current.find((entry) => entry.id === activeIdRef.current);
+    if (!board) return;
+    const label = name.trim() || `Version ${new Date().toLocaleString()}`;
+    const now = Date.now();
+    const saved = await saveLocalBoard({ ...board, snapshots: pruneSnapshots([...(board.snapshots ?? []), { scene: board.scene, updatedAt: now, name: label }]) });
+    setBoards((current) => current.map((entry) => (entry.id === board.id ? saved : entry)));
+    notify(`Saved version “${label}”`);
+  }, [flush, notify, setBoards]);
+
+  /** Restores a version of the active board, keeping the current state as a version so the restore can be undone. */
+  const restoreVersion = useCallback(async (updatedAt: number) => {
+    await flush();
+    const board = boardsRef.current.find((entry) => entry.id === activeIdRef.current);
+    const snapshot = board?.snapshots?.find((entry) => entry.updatedAt === updatedAt);
+    if (!board || !snapshot || !api) return;
+    const now = Date.now();
+    const snapshots = board.scene && board.scene !== snapshot.scene
+      ? pruneSnapshots([...(board.snapshots ?? []), { scene: board.scene, updatedAt: board.updatedAt, name: `Before restoring ${snapshot.name ? `“${snapshot.name}”` : new Date(snapshot.updatedAt).toLocaleString()}` }])
+      : board.snapshots ?? [];
+    const saved = await saveLocalBoard({ ...board, scene: snapshot.scene, updatedAt: now, snapshots, snapshotAt: now });
+    setBoards((current) => current.map((entry) => (entry.id === board.id ? saved : entry)));
+    lastSaved.current = snapshot.scene;
+    loadSceneInto(api, snapshot.scene, false);
+    notify(`Restored ${snapshot.name ? `“${snapshot.name}”` : `the version from ${new Date(snapshot.updatedAt).toLocaleString()}`}`);
+  }, [api, flush, notify, setBoards]);
+
+  const deleteVersion = useCallback(async (updatedAt: number) => {
+    const board = boardsRef.current.find((entry) => entry.id === activeIdRef.current);
+    if (!board) return;
+    const saved = await saveLocalBoard({ ...board, snapshots: (board.snapshots ?? []).filter((entry) => entry.updatedAt !== updatedAt) });
+    setBoards((current) => current.map((entry) => (entry.id === board.id ? saved : entry)));
+  }, [setBoards]);
+
+  const setTags = useCallback(async (id: string, tags: string[]) => {
     const board = boardsRef.current.find((entry) => entry.id === id);
-    const snapshot = board?.snapshots?.at(-1);
-    if (!board || !snapshot) return;
-    const saved = await saveLocalBoard({ ...board, scene: snapshot.scene, updatedAt: Date.now(), snapshots: board.snapshots?.slice(0, -1) });
-    setBoards((current) => current.map((entry) => (entry.id === id ? saved : entry)));
-    if (id === activeIdRef.current && api) {
-      lastSaved.current = snapshot.scene;
-      loadSceneInto(api, snapshot.scene, false);
-    }
-    notify(`Restored the version from ${new Date(snapshot.updatedAt).toLocaleString()}`);
-  }, [api, notify, setBoards]);
+    if (!board) return;
+    const updated = { ...board, tags: cleanTags(tags) };
+    setBoards((current) => current.map((entry) => (entry.id === id ? updated : entry)));
+    await saveLocalBoard(updated);
+  }, [setBoards]);
 
   const exportBackup = useCallback(async () => {
     try {
@@ -198,7 +230,10 @@ export function useBoards(api: ExcalidrawImperativeAPI | null, notify: (message:
 
   const activeBoard = boards.find((board) => board.id === activeId);
 
-  return { boards, activeBoard, saveState, scheduleSave, open, create, rename, duplicate, remove, restoreSnapshot, exportBackup, importBackup };
+  return {
+    boards, activeBoard, saveState, scheduleSave, open, create, rename, duplicate, remove,
+    saveVersion, restoreVersion, deleteVersion, setTags, exportBackup, importBackup,
+  };
 }
 
 export type BoardsController = ReturnType<typeof useBoards>;

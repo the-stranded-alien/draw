@@ -191,3 +191,9 @@
 .styleTile:active { transform: scale(.97); }
 /* The canvas shows colors inverted in dark mode; previews match it. */
 [data-base="dark"] .styleTile svg { filter: invert(93%) hue-rotate(180deg); }
+
+.sectionActions { display: inline-flex; gap: 2px; }
+.folder { margin-top: 12px; }
+.folderTitle { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--fb-text-2); }
+.folderTitle::before { content: ""; width: 10px; height: 8px; border-radius: 1px 3px 2px 2px; background: var(--fb-border-strong); }
+.folderTitle span { font-weight: 500; color: var(--fb-text-3); }

@@ -37,6 +37,7 @@ type Props = {
   onApplyStyle: (preset: StylePreset) => void;
   onSaveSelection: () => void;
   onRemoveSaved: (id: string) => void;
+  onManageLibrary: () => void;
   onClose: () => void;
 };
 
@@ -264,12 +265,34 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
           <Section
             title="Saved"
             count={savedShapes.length}
-            action={<Button size="sm" variant="ghost" onClick={props.onSaveSelection}><BookmarkPlus size={14} />Save selection</Button>}
+            action={(
+              <span className={styles.sectionActions}>
+                <Button size="sm" variant="ghost" onClick={props.onSaveSelection}><BookmarkPlus size={14} />Save selection</Button>
+                <Button size="sm" variant="ghost" onClick={props.onManageLibrary} title="Rename, organize, export, or import saved items">Manage</Button>
+              </span>
+            )}
           >
             {savedShapes.length === 0 && !needle && <Empty>Select shapes on the canvas and choose “Save selection” to reuse them on any board.</Empty>}
-            {savedShapes.some((item) => shapeMatches.includes(item)) && (
-              <div className={styles.shapeGrid}>{shapeMatches.filter((item) => item.custom).map((item) => <ShapeTile key={item.id} item={item} {...preview} onInsert={onInsert} onRemoveSaved={props.onRemoveSaved} />)}</div>
-            )}
+            {(() => {
+              const saved = shapeMatches.filter((item) => item.custom);
+              if (!saved.length) return null;
+              const unfiled = saved.filter((item) => item.section === "Saved");
+              const folders = [...new Set(saved.map((item) => item.section).filter((section) => section !== "Saved"))].sort((a, b) => a.localeCompare(b));
+              return (
+                <>
+                  {unfiled.length > 0 && <div className={styles.shapeGrid}>{unfiled.map((item) => <ShapeTile key={item.id} item={item} {...preview} onInsert={onInsert} onRemoveSaved={props.onRemoveSaved} />)}</div>}
+                  {folders.map((folder) => {
+                    const inFolder = saved.filter((item) => item.section === folder);
+                    return (
+                      <div key={folder} className={styles.folder}>
+                        <h4 className={styles.folderTitle}>{folder}<span>{inFolder.length}</span></h4>
+                        <div className={styles.shapeGrid}>{inFolder.map((item) => <ShapeTile key={item.id} item={item} {...preview} onInsert={onInsert} onRemoveSaved={props.onRemoveSaved} />)}</div>
+                      </div>
+                    );
+                  })}
+                </>
+              );
+            })()}
           </Section>
           {SHAPE_SECTIONS.map((section) => {
             const items = shapeMatches.filter((item) => !item.custom && item.section === section);

@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
-  ArrowLeftRight, Boxes, Paintbrush, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
+  ArrowLeftRight, Boxes, History, LayoutGrid, Paintbrush, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
   Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
 } from "lucide-react";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
@@ -62,6 +62,8 @@ type Options = {
   onClearBoard: () => void;
   onSwapProvider: (provider: Provider) => void;
   onRestyleBoard: () => void;
+  onOpenHistory: () => void;
+  onOpenGallery: () => void;
 };
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -90,6 +92,8 @@ export function useCommands(options: Options): Command[] {
     onClearBoard: () => latest.current.onClearBoard(),
     onSwapProvider: (provider) => latest.current.onSwapProvider(provider),
     onRestyleBoard: () => latest.current.onRestyleBoard(),
+    onOpenHistory: () => latest.current.onOpenHistory(),
+    onOpenGallery: () => latest.current.onOpenGallery(),
   }), []);
 
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
@@ -97,6 +101,8 @@ export function useCommands(options: Options): Command[] {
     if (!open) return [];
     const actions: Command[] = [
       { id: "new-board", group: "Actions", label: "New board", icon: <FilePlus2 size={16} />, run: o.onCreateBoard, suggested: true },
+      { id: "gallery", group: "Actions", label: "All boards", keywords: "gallery home boards thumbnails tags browse", icon: <LayoutGrid size={16} />, run: o.onOpenGallery, suggested: true },
+      { id: "history", group: "Actions", label: "Version history", keywords: "versions snapshots restore undo checkpoint save version", icon: <History size={16} />, run: o.onOpenHistory },
       { id: "import", group: "Actions", label: "Import a file…", keywords: "open drawio mermaid terraform plantuml cloudformation", shortcut: `${mod}O`, icon: <FileInput size={16} />, run: o.onImport, suggested: true },
       { id: "browse-icons", group: "Actions", label: "Browse cloud icons", keywords: "library aws azure gcp", shortcut: "/", icon: <Library size={16} />, run: () => o.onOpenLibrary("cloud"), suggested: true },
       { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout", icon: <LayoutTemplate size={16} />, run: () => o.onOpenLibrary("templates") },

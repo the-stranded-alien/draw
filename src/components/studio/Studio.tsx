@@ -17,11 +17,15 @@ import type { ExportFormat } from "@/lib/fileIO";
 import { applyStylePreset } from "@/lib/stylePresets";
 import type { StylePreset } from "@/lib/stylePresets";
 import { describeSwap, swapProvider } from "@/lib/providerSwap";
+import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { restyleBoard } from "@/lib/restyle";
 import type { Provider } from "@/lib/preferences";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
 import { IconActions } from "./IconActions";
+import { ManageLibraryDialog } from "./ManageLibraryDialog";
+import { BoardGallery } from "./BoardGallery";
+import { VersionHistoryDialog } from "./VersionHistoryDialog";
 import EmptyState from "./EmptyState";
 import Header from "./Header";
 import LibraryPanel from "./LibraryPanel";
@@ -69,6 +73,9 @@ export default function Studio() {
   const [panel, setPanel] = useState<"review" | "ai" | null>(null);
   const [settingsDialog, setSettingsDialog] = useState<{ open: boolean; tab: SettingsTab }>({ open: false, tab: "appearance" });
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [manageLibraryOpen, setManageLibraryOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -170,10 +177,16 @@ export default function Studio() {
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't import this file."); }
   }, [notify]);
 
-  const createBoard = useCallback(async () => {
-    await boards.create();
+  const createBoard = useCallback(async (name?: string) => {
+    await boards.create(name);
     changeView({ grid: settings.gridOnNewBoards, snap: settings.snapOnNewBoards, background: settings.canvasBackground });
   }, [boards, changeView, settings.canvasBackground, settings.gridOnNewBoards, settings.snapOnNewBoards]);
+
+  const createFromTemplate = useCallback(async (templateId: string) => {
+    const template = STARTER_TEMPLATES.find((entry) => entry.id === templateId);
+    await createBoard(template?.name.replace(" • ", ": "));
+    if (template) await insert({ kind: "template", id: templateId });
+  }, [createBoard, insert]);
 
   const { clearBoard } = canvasView;
   const requestClear = useCallback(() => {
@@ -206,6 +219,8 @@ export default function Studio() {
     onClearBoard: requestClear,
     onSwapProvider: (provider) => void swapIcons(provider),
     onRestyleBoard: restyle,
+    onOpenHistory: () => setHistoryOpen(true),
+    onOpenGallery: () => setGalleryOpen(true),
   });
 
   useShortcuts({
@@ -236,7 +251,8 @@ export default function Studio() {
         onCreateBoard={() => void createBoard()}
         onRenameBoard={(id, name) => void boards.rename(id, name)}
         onDuplicateBoard={(id) => void boards.duplicate(id)}
-        onRestoreSnapshot={(id) => void boards.restoreSnapshot(id)}
+        onOpenHistory={() => setHistoryOpen(true)}
+        onOpenGallery={() => setGalleryOpen(true)}
         onDeleteBoard={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
         onImport={openImport}
         onExport={(format) => void runExport(format)}
@@ -265,6 +281,7 @@ export default function Studio() {
             hasSelection={view.hasSelection}
             onSaveSelection={library.saveSelection}
             onRemoveSaved={library.removeSaved}
+            onManageLibrary={() => setManageLibraryOpen(true)}
             onClose={() => setLibraryOpen(false)}
           />
         )}
@@ -295,6 +312,30 @@ export default function Studio() {
         </main>
       </div>
 
+      <VersionHistoryDialog
+        open={historyOpen}
+        onOpenChange={setHistoryOpen}
+        board={boards.activeBoard}
+        base={base}
+        onSave={boards.saveVersion}
+        onRestore={boards.restoreVersion}
+        onDelete={boards.deleteVersion}
+      />
+      <BoardGallery
+        open={galleryOpen}
+        onOpenChange={setGalleryOpen}
+        boards={boards.boards}
+        activeBoardId={activeBoardId}
+        base={base}
+        onOpen={(id) => void boards.open(id)}
+        onCreate={() => void createBoard()}
+        onCreateFromTemplate={(id) => void createFromTemplate(id)}
+        onRename={(id, name) => void boards.rename(id, name)}
+        onDuplicate={(id) => void boards.duplicate(id)}
+        onDelete={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
+        onSetTags={(id, tags) => void boards.setTags(id, tags)}
+      />
+      <ManageLibraryDialog open={manageLibraryOpen} onOpenChange={setManageLibraryOpen} library={library} insertStyle={insertStyle} base={base} />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} commands={commands} />
 
       <SettingsDialog

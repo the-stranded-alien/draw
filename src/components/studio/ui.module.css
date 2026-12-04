@@ -33,7 +33,7 @@
 
 /* Menus */
 .menu {
-  z-index: 50; min-width: 220px; padding: 4px;
+  z-index: 70; /* above dialogs (61), so menus inside dialogs work */ min-width: 220px; padding: 4px; max-height: min(var(--radix-dropdown-menu-content-available-height, 80vh), 520px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--fb-surface); color: var(--fb-text);
   border: 1px solid var(--fb-border); border-radius: var(--fb-radius-md);
   box-shadow: var(--fb-shadow-lg);

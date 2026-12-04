@@ -158,4 +158,61 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("menuitem", { name: "Apply Sketch style to this board" }).click();
     await expect(page.getByText("Applied Sketch style to 1 element. Undo with ⌘Z.")).toBeVisible();
   });
+
+  test("saves a named version and restores it", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await expect.poll(() => elementCount(page)).toBe(2);
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByRole("combobox", { name: "Search commands" }).fill("version history");
+    await page.keyboard.press("Enter");
+    await page.getByLabel("Version name").fill("One icon");
+    await page.getByRole("button", { name: "Save version" }).click();
+    await expect(page.getByRole("button", { name: /One icon/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.getByLabel("Search the library").fill("dynamodb");
+    await page.locator('button[title^="Amazon DynamoDB"]').first().click();
+    await expect.poll(() => elementCount(page)).toBe(4);
+
+    await page.getByRole("button", { name: /My first board/ }).click();
+    await page.getByRole("menuitem", { name: "Version history…" }).click();
+    await page.getByRole("button", { name: /One icon/ }).click();
+    await page.getByRole("button", { name: "Restore this version" }).click();
+    await expect(page.getByText("Restored “One icon”")).toBeVisible();
+    await expect.poll(() => elementCount(page)).toBe(2);
+  });
+
+  test("creates a board from a template in the gallery", async ({ page }) => {
+    await openApp(page);
+    await page.getByRole("button", { name: /My first board/ }).click();
+    await page.getByRole("menuitem", { name: "All boards…" }).click();
+    await page.getByRole("button", { name: "New from template" }).click();
+    await page.getByRole("menuitem", { name: "Azure: Hub-and-spoke network" }).click();
+    await expect(page.getByRole("button", { name: /Azure: Hub-and-spoke network/ })).toBeVisible();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(5);
+  });
+
+  test("renames and exports saved library items", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.getByRole("tab", { name: "Shapes" }).click();
+    await page.getByLabel("Search the library").fill("");
+    await page.getByRole("button", { name: "Save selection" }).click();
+    await page.getByRole("button", { name: "Manage", exact: true }).click();
+    const name = page.getByLabel("Name for item 1");
+    await name.fill("Function");
+    await name.press("Enter");
+    const folder = page.getByLabel(/Folder for/);
+    await folder.fill("Compute");
+    await folder.press("Enter");
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Export library" }).click();
+    expect((await download).suggestedFilename()).toMatch(/\.forgeboard-library$/);
+    await page.getByRole("button", { name: "Done" }).click();
+    await expect(page.getByRole("heading", { name: /Compute/ })).toBeVisible();
+    await expect(page.locator('button[title^="Function:"]')).toBeVisible();
+  });
 });

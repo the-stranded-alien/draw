@@ -13,7 +13,9 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Appearance:** seven themes (System, Light, Paper, Arctic, Dark, Midnight, Carbon), seven accent colors, sharp or rounded corners, compact or comfortable density, and reduced motion.
 - **Settings** (⌘,): canvas defaults (font, arrow type, stroke width, background, grid, snap), library defaults (provider, icon size, labels), and behavior options. Each section has a reset button.
 - **Canvas styles:** Precise (clean lines, sans-serif text, elbow arrows) or Sketch (hand-drawn). Applies to new shapes and inserted items.
-- **Boards:** create, rename, duplicate, delete, and restore earlier versions from the board menu. Boards autosave to IndexedDB with a localStorage fallback.
+- **Boards:** the board gallery (board menu → All boards) shows thumbnails with search, sort, tags, and "New from template". Boards autosave to IndexedDB with a localStorage fallback.
+- **Version history:** automatic versions every few minutes plus named versions you save; preview and restore any of them (restoring keeps the current board as a version).
+- **Saved library:** save any selection, then rename, file into folders, reorder, and export or import it as a `.forgeboard-library` file (Shapes → Manage).
 - **Icon toolbar:** select a cloud icon to replace it, show or hide its label, resize it (S/M/L), or switch to its equivalent on another cloud.
 - **Restyle a board** (View → Apply … style to this board): brings existing shapes, text, and arrows in line with the current Precise or Sketch style, in one undoable step.
 - **Swap provider** (⌘K → "Swap icons to…"): turns AWS icons into their Azure or Google Cloud equivalents (and back) for the selection or the whole board, in one undoable step. Icons with no equivalent stay put and are listed.
