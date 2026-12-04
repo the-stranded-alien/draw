@@ -19,7 +19,7 @@ import {
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal, Grid3X3, ZoomIn,
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal, Grid3X3, ZoomIn, Magnet,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -111,6 +111,7 @@ function TopBar({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [gridEnabled, setGridEnabled] = useState(() => apiRef.current?.getAppState().gridModeEnabled ?? false);
+  const [snapEnabled, setSnapEnabled] = useState(() => apiRef.current?.getAppState().objectsSnapModeEnabled ?? false);
   const importRef = useRef<HTMLInputElement>(null);
   const selectedElements = apiRef.current?.getSceneElements().filter((element) => selectedIds.includes(element.id)) ?? [];
   const firstSelected = selectedElements[0];
@@ -294,7 +295,8 @@ function TopBar({
       <details className="view-dropdown">
         <summary className="toolbar-action" title="Canvas view options"><Grid3X3 size={14} />View</summary>
         <div className="view-dropdown-menu">
-          <button className={gridEnabled ? "view-menu-active" : ""} onClick={() => { const api = apiRef.current; if (!api) return; const next = !gridEnabled; setGridEnabled(next); api.updateScene({ appState: { gridModeEnabled: next } }); }}><Grid3X3 size={14} />{gridEnabled ? "Hide grid" : "Show grid"}</button>
+          <button className={gridEnabled ? "view-menu-active" : ""} onClick={() => { const api = apiRef.current; if (!api) return; const next = !gridEnabled; setGridEnabled(next); if (next) setSnapEnabled(false); api.updateScene({ appState: { gridModeEnabled: next, objectsSnapModeEnabled: next ? false : snapEnabled } }); }}><Grid3X3 size={14} />{gridEnabled ? "Hide grid" : "Show grid"}</button>
+          <button className={snapEnabled ? "view-menu-active" : ""} onClick={() => { const api = apiRef.current; if (!api) return; const next = !snapEnabled; setSnapEnabled(next); api.updateScene({ appState: { objectsSnapModeEnabled: next } }); }}><Magnet size={14} />{snapEnabled ? "Turn off smart guides" : "Snap to objects"}</button>
           <div className="view-menu-label">Canvas background</div>
           <div className="canvas-swatches">{[{ name: "White", color: "#ffffff" }, { name: "Paper", color: "#f7f7f2" }, { name: "Mist", color: "#eaf1f2" }, { name: "Dark", color: "#202a36" }].map((swatch) => <button key={swatch.color} className="canvas-swatch" style={{ backgroundColor: swatch.color }} title={swatch.name} aria-label={`${swatch.name} canvas background`} onClick={() => apiRef.current?.updateScene({ appState: { viewBackgroundColor: swatch.color } })} />)}</div>
           <div className="view-menu-label">Zoom</div>

@@ -15,6 +15,7 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 7 complete:** Added an orthogonal connector action for two selected shapes, with an optional editable relationship label and clear validation feedback.
 - **Batch 8 complete:** Merged previously saved Excalidraw library items into the unified searchable component library and kept updates synchronized locally.
 - **Batch 9 complete:** Added a first-run guide with direct entry points to AWS services and architecture starters, plus a blank-canvas option. Dismissal is stored only in local browser storage.
+- **Batch 10 complete:** Added smart object snapping to the View menu alongside grid, backgrounds, zoom, and fit controls.
 - **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and finish keyboard/focus and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
@@ -55,7 +56,7 @@ Add reliable connection points, orthogonal connector routing, clearer arrow labe
 
 **Outcome:** Complex architecture diagrams communicate flow, grouping, and ownership more clearly.
 
-## 7. **Delivered in batch 4.** Give users more canvas and view options
+## 7. **Delivered in batches 4 and 10.** Give users more canvas and view options
 
 Offer background and theme choices, optional grid and snap-to-grid, alignment guides, zoom presets, fit-to-content, zoom-to-selection, and clear controls for panning and resetting the view. Keep these options in a compact view menu and ensure exports follow the selected background and theme when appropriate.
 
@@ -84,7 +85,7 @@ Add a command palette or command search for tools and actions, document shortcut
 1. **Delivered in batches 1 and 8.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
-4. **Partly delivered in batch 7.** Add a labeled orthogonal connector action; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.
+4. **Partly delivered in batches 7 and 10.** Add a labeled orthogonal connector action and smart object snapping; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. **Partly delivered in batches 6 and 9.** Add the searchable command list, responsive layout, and first-run guide; continue with focus and large-diagram polish.
 
