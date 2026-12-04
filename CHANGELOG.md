@@ -2,6 +2,10 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.10.1 — 2026-12-05
+
+- Removed a throwaway local test script that was committed by mistake and failed CI, and ignored that file pattern so it can't recur. v0.10.0 never deployed; this release ships it.
+
 ## 0.10.0 — 2026-12-05
 
 Plan 4, batch 1: design foundations.

@@ -49,3 +49,6 @@ Plan.md
 # test output
 /test-results/
 /playwright-report/
+
+# Throwaway local screenshot specs
+tests/e2e/zz-*.spec.ts
