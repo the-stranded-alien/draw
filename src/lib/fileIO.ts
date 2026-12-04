@@ -8,7 +8,7 @@ import {
   addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml,
   importDrawio, importInfrastructureWithSummary, importPlantUml, shapesToSceneData, shapesToSkeleton,
 } from "@/lib/diagramFormats";
-import { getAwsServiceIconsForLabel } from "@/lib/awsServiceIcons";
+import { getAwsServiceIconsForLabel } from "@/lib/cloudIcons/labelMatching";
 
 export const IMPORT_ACCEPT = ".forgeboard,.excalidraw,.json,.drawio,.xml,.mmd,.mermaid,.puml,.plantuml,.tf,.yaml,.yml,.template";
 

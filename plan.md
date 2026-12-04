@@ -1,6 +1,6 @@
 # Forgeboard: next enhancements
 
-Status: proposed 2026-12-05. Nothing in this plan has started.
+Status: in progress. Batch 1 shipped as v0.3.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
 
 ## Where things stand
 

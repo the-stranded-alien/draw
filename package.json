@@ -1,6 +1,6 @@
 {
   "name": "forgeboard",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "predev": "cp THIRD_PARTY_NOTICES.md public/third-party-notices.txt",
@@ -10,7 +10,11 @@
     "start": "next start",
     "lint": "eslint",
     "check:icons": "node scripts/check-icons.mjs",
-    "import:cloud-icons": "node scripts/import-cloud-icons.mjs"
+    "import:cloud-icons": "node scripts/import-cloud-icons.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npx tsc --noEmit && npm run check:icons && npm test"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
@@ -26,11 +30,13 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

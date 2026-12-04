@@ -3,7 +3,7 @@
 // Everything the ⌘K palette can do: actions, boards, icons from every cloud,
 // templates, and styles.
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   Boxes, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
@@ -17,7 +17,7 @@ import type { LocalBoard } from "@/lib/localWorkspace";
 import { ACCENTS, THEMES } from "@/lib/preferences";
 import type { Settings } from "@/lib/preferences";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
-import type { ViewState } from "./Header";
+import type { ViewChange, ViewState, ZoomMode } from "./useCanvasView";
 import type { LibraryTab } from "./LibraryPanel";
 import type { SettingsTab } from "./SettingsDialog";
 
@@ -52,8 +52,8 @@ type Options = {
   onCreateBoard: () => void;
   onImport: () => void;
   onExport: (format: ExportFormat) => void;
-  onViewChange: (change: Partial<Pick<ViewState, "grid" | "snap" | "background">>) => void;
-  onZoom: (mode: "fit" | "selection" | "reset") => void;
+  onViewChange: (change: ViewChange) => void;
+  onZoom: (mode: ZoomMode) => void;
   onOpenSettings: (tab?: SettingsTab) => void;
   onOpenPanel: (panel: "review" | "ai") => void;
   onOpenLibrary: (tab?: LibraryTab) => void;
@@ -65,12 +65,32 @@ type Options = {
 // eslint-disable-next-line @next/next/no-img-element
 const iconImage = (src: string) => <img src={src} alt="" width={18} height={18} loading="lazy" draggable={false} />;
 
+type Callbacks = Omit<Options, "open" | "settings" | "boards" | "activeBoardId" | "view" | "favorites" | "recents">;
+
 export function useCommands(options: Options): Command[] {
   const { open, settings, boards, activeBoardId, view, favorites, recents } = options;
+  // Commands call through a ref, so new callback identities don't rebuild the list.
+  const latest = useRef<Callbacks>(options);
+  useEffect(() => { latest.current = options; });
+  const o = useMemo<Callbacks>(() => ({
+    updateSettings: (patch) => latest.current.updateSettings(patch),
+    onOpenBoard: (id) => latest.current.onOpenBoard(id),
+    onCreateBoard: () => latest.current.onCreateBoard(),
+    onImport: () => latest.current.onImport(),
+    onExport: (format) => latest.current.onExport(format),
+    onViewChange: (change) => latest.current.onViewChange(change),
+    onZoom: (mode) => latest.current.onZoom(mode),
+    onOpenSettings: (tab) => latest.current.onOpenSettings(tab),
+    onOpenPanel: (panel) => latest.current.onOpenPanel(panel),
+    onOpenLibrary: (tab) => latest.current.onOpenLibrary(tab),
+    onToggleLibrary: () => latest.current.onToggleLibrary(),
+    onInsert: (payload) => latest.current.onInsert(payload),
+    onClearBoard: () => latest.current.onClearBoard(),
+  }), []);
+
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
   return useMemo(() => {
     if (!open) return [];
-    const o = options;
     const actions: Command[] = [
       { id: "new-board", group: "Actions", label: "New board", icon: <FilePlus2 size={16} />, run: o.onCreateBoard, suggested: true },
       { id: "import", group: "Actions", label: "Import a file…", keywords: "open drawio mermaid terraform plantuml cloudformation", shortcut: `${mod}O`, icon: <FileInput size={16} />, run: o.onImport, suggested: true },
@@ -139,7 +159,5 @@ export function useCommands(options: Options): Command[] {
       })),
     ];
     return [...actions, ...boardCommands, ...icons, ...templates, ...appearance];
-    // `options` callbacks are recreated each render; the listed values are what change the result.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, settings, boards, activeBoardId, view.grid, view.snap, favorites, recents]);
+  }, [o, open, settings, boards, activeBoardId, view.grid, view.snap, favorites, recents]);
 }

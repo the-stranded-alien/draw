@@ -163,7 +163,8 @@ export async function exportLocalWorkspaceBackup(): Promise<LocalWorkspaceBackup
   };
 }
 
-export async function importLocalWorkspaceBackup(source: string): Promise<{ boards: LocalBoard[]; activeBoardId: string; addedCount: number }> {
+/** Validates a backup file and returns its boards as new copies. Pure: no storage access. */
+export function parseWorkspaceBackup(source: string): { backup: Partial<LocalWorkspaceBackup>; incoming: LocalBoard[] } {
   let payload: unknown;
   try {
     payload = JSON.parse(source);
@@ -208,13 +209,48 @@ export async function importLocalWorkspaceBackup(source: string): Promise<{ boar
     };
   });
 
+  return { backup, incoming };
+}
+
+/**
+ * Merges one preference from a backup with the current value. Favorites, recents, and saved
+ * library items are combined so a restore never drops local data; other keys are replaced.
+ * Returns the value to store, or null to leave the current value untouched.
+ */
+export function mergePreference(key: string, incomingValue: string, currentValue: string | null): string | null {
+  if (key === "forgeboard-favorite-aws-icons" || key === "forgeboard-recent-aws-icons") {
+    try {
+      const incomingIds: unknown = JSON.parse(incomingValue);
+      const currentIds: unknown = JSON.parse(currentValue ?? "[]");
+      if (!Array.isArray(incomingIds) || !Array.isArray(currentIds)) return null;
+      const merged = [...new Set([...incomingIds, ...currentIds].filter((id): id is string => typeof id === "string"))];
+      return JSON.stringify(key === "forgeboard-recent-aws-icons" ? merged.slice(0, 24) : merged);
+    } catch { return null; }
+  }
+  if (key === "forgeboard-library-items") {
+    try {
+      const incomingItems: unknown = JSON.parse(incomingValue);
+      const currentItems: unknown = JSON.parse(currentValue ?? "[]");
+      if (!Array.isArray(incomingItems) || !Array.isArray(currentItems)) return null;
+      const byId = new Map<string, unknown>();
+      [...currentItems, ...incomingItems].forEach((item) => {
+        if (item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string") byId.set((item as { id: string }).id, item);
+      });
+      return JSON.stringify([...byId.values()]);
+    } catch { return null; }
+  }
+  return incomingValue;
+}
+
+export async function importLocalWorkspaceBackup(source: string): Promise<{ boards: LocalBoard[]; activeBoardId: string; addedCount: number }> {
+  const { backup, incoming } = parseWorkspaceBackup(source);
   const database = await openDatabase();
   const currentBoards = await getAllBoards(database);
   const boards = [...incoming, ...currentBoards].sort((left, right) => right.updatedAt - left.updatedAt);
   await writeBoards(database, boards);
   database.close();
 
-  const oldActive = backup.boards.findIndex((board) => board.id === backup.activeBoardId);
+  const oldActive = (backup.boards ?? []).findIndex((board) => board.id === backup.activeBoardId);
   const activeBoardId = incoming[oldActive >= 0 ? oldActive : 0].id;
   setActiveLocalBoard(activeBoardId);
 
@@ -222,32 +258,8 @@ export async function importLocalWorkspaceBackup(source: string): Promise<{ boar
     BACKUP_PREFERENCE_KEYS.forEach((key) => {
       const value = backup.preferences?.[key];
       if (typeof value !== "string") return;
-      if (key === "forgeboard-favorite-aws-icons" || key === "forgeboard-recent-aws-icons") {
-        try {
-          const incomingIds: unknown = JSON.parse(value);
-          const currentIds: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-          if (Array.isArray(incomingIds) && Array.isArray(currentIds)) {
-            const merged = [...new Set([...incomingIds, ...currentIds].filter((id): id is string => typeof id === "string"))];
-            localStorage.setItem(key, JSON.stringify(key === "forgeboard-recent-aws-icons" ? merged.slice(0, 24) : merged));
-            return;
-          }
-        } catch { /* Keep malformed preference values out of local storage. */ }
-        return;
-      }
-      if (key === "forgeboard-library-items") {
-        // Merge saved library items by id so a restore never drops local ones.
-        try {
-          const incomingItems: unknown = JSON.parse(value);
-          const currentItems: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-          if (Array.isArray(incomingItems) && Array.isArray(currentItems)) {
-            const byId = new Map<string, unknown>();
-            [...currentItems, ...incomingItems].forEach((item) => { if (item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string") byId.set((item as { id: string }).id, item); });
-            localStorage.setItem(key, JSON.stringify([...byId.values()]));
-          }
-        } catch { /* Keep the current library if the backup copy is malformed. */ }
-        return;
-      }
-      localStorage.setItem(key, value);
+      const merged = mergePreference(key, value, localStorage.getItem(key));
+      if (merged !== null) localStorage.setItem(key, merged);
     });
   }
   return { boards, activeBoardId, addedCount: incoming.length };

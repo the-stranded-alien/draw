@@ -9,7 +9,12 @@ npm run dev       # Start dev server at localhost:3000
 npm run build     # Static export to out/
 npm run lint      # ESLint
 npx tsc --noEmit  # Type check
+npm test          # Unit tests (Vitest, tests/unit)
+npm run test:e2e  # Smoke tests (Playwright) against out/; run npm run build first
+npm run check     # lint + types + icon catalogs + unit tests
 ```
+
+**Releases:** each delivered batch bumps `package.json` (minor), adds a `CHANGELOG.md` entry, and is tagged `vX.Y.Z` on `main`. The deploy workflow publishes only after every check passes.
 
 ## Architecture
 
@@ -22,9 +27,8 @@ src/
     layout.tsx          Inter via next/font, metadata
     globals.css         design tokens (--fb-*), reset, engine theme mapping and hidden engine chrome
   components/studio/
-    Studio.tsx          app shell: header + library + canvas + panels; insert, drag and drop, shortcuts
-    useSettings.ts      one versioned settings object; applies data-theme/base/accent/corners/density/motion to <html>
-    useBoards.ts        local boards: load, 300 ms autosave, switch, snapshots, backups
+    Studio.tsx          app shell: composes the hooks below with header, library, canvas, and panels
+    use*.ts             useSettings, useBoards, useCanvasView, useIconPrefs, useSavedLibrary, useInsert, useShortcuts
     Header.tsx          board menu, palette trigger, canvas style, View, More, theme/accent menu, Export
     LibraryPanel.tsx    Cloud (AWS/GCP/Azure) / Shapes / Templates / Styles; ItemPreview renders lazy SVG previews
     CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
@@ -37,7 +41,8 @@ src/
     canvas.ts           all scene insertion (placeSkeleton/placeElements), canvas styles, AWS icons, templates, layouts
     fileIO.ts           import/export; loadSceneInto resets transient UI state
     preferences.ts      Settings type and defaults, themes, accents, localStorage keys (forgeboard-*)
-    cloudIcons.ts       unified AWS/Azure/GCP catalog, search, categories, provider terms
+    cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms
+    cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching
     stylePresets.ts     shape, provider, and connector style presets
     libraryCatalog.ts   sections and names for bundled shapes
     review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts

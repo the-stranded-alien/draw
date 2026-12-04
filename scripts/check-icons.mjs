@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packs = [
-  { provider: "aws", catalog: "src/lib/awsIconCatalog.json", dir: "public/aws-icons", prefix: "/aws-icons/" },
+  { provider: "aws", catalog: "src/lib/cloudIcons/aws.json", dir: "public/aws-icons", prefix: "/aws-icons/" },
   { provider: "azure", catalog: "src/lib/cloudIcons/azure.json", dir: "public/cloud-icons/azure", prefix: "/cloud-icons/azure/" },
   { provider: "gcp", catalog: "src/lib/cloudIcons/gcp.json", dir: "public/cloud-icons/gcp", prefix: "/cloud-icons/gcp/" },
 ];

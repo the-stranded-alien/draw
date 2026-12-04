@@ -45,3 +45,7 @@ Plan.md
 
 # generated / local tooling
 .playwright-mcp/
+
+# test output
+/test-results/
+/playwright-report/

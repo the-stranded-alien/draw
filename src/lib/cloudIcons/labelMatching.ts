@@ -1,4 +1,4 @@
-import awsIconCatalog from "@/lib/awsIconCatalog.json";
+import awsIconCatalog from "@/lib/cloudIcons/aws.json";
 
 const SERVICE_ICON_RULES: [RegExp, string][] = [
   [/\bec2\b|amazon ec2|aws_instance/i, "Amazon EC2"],

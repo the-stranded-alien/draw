@@ -7,7 +7,7 @@ import type { ExcalidrawImperativeAPI, AppState } from "@excalidraw/excalidraw/t
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { getAwsServiceIconsForLabel } from "@/lib/awsServiceIcons";
+import { getAwsServiceIconsForLabel } from "@/lib/cloudIcons/labelMatching";
 import type { ImportShape } from "@/lib/diagramFormats";
 import type { Provider, Settings } from "@/lib/preferences";
 import { ALL_CLOUD_ICONS } from "@/lib/cloudIcons";
@@ -31,7 +31,7 @@ export const insertStyleFrom = (settings: Settings): InsertStyle => ({
 });
 
 /** Sets the editor's defaults for newly drawn shapes. */
-export function applyCanvasDefaults(api: ExcalidrawImperativeAPI, settings: Settings) {
+export function applyCanvasDefaults(api: ExcalidrawImperativeAPI, settings: Pick<Settings, "canvasStyle" | "font" | "arrowType" | "strokeWidth">) {
   api.updateScene({
     appState: {
       currentItemRoughness: settings.canvasStyle === "sketch" ? 1 : 0,

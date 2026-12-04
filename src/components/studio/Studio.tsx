@@ -2,32 +2,24 @@
 
 // Forgeboard's app shell: header, docked library, canvas, and secondary
 // surfaces. The canvas engine supplies the drawing toolbar and the
-// properties panel; everything around them is Forgeboard's.
+// properties panel; everything around them is Forgeboard's. State lives in
+// focused hooks (settings, boards, view, library, inserting, shortcuts).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Excalidraw, hashElementsVersion, newElementWith } from "@excalidraw/excalidraw";
-import type { AppState, ExcalidrawImperativeAPI, LibraryItems } from "@excalidraw/excalidraw/types";
+import { Excalidraw, hashElementsVersion } from "@excalidraw/excalidraw";
+import type { AppState, ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import "@excalidraw/excalidraw/index.css";
-import {
-  BOUNDARIES, DRAG_MIME, LAYOUTS, applyCanvasDefaults, clientToScene, insertBoundary, insertCloudIcon,
-  insertLayout, insertLibraryElements, insertStyleFrom, insertTemplate,
-} from "@/lib/canvas";
-import type { DragPayload, ScenePoint } from "@/lib/canvas";
-import { CLOUD_ICONS_BY_ID } from "@/lib/cloudIcons";
+import { DRAG_MIME, applyCanvasDefaults, clientToScene, insertStyleFrom } from "@/lib/canvas";
+import type { DragPayload } from "@/lib/canvas";
 import { exportBoard, importIntoBoard, IMPORT_ACCEPT } from "@/lib/fileIO";
 import type { ExportFormat } from "@/lib/fileIO";
-import { BUILT_IN_SHAPES, BUILT_IN_SHAPE_IDS } from "@/lib/libraryCatalog";
-import type { ShapeItem } from "@/lib/libraryCatalog";
-import { PREF_KEYS, isStringArray, readJsonPref, writePref } from "@/lib/preferences";
-import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { applyStylePreset } from "@/lib/stylePresets";
 import type { StylePreset } from "@/lib/stylePresets";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
 import EmptyState from "./EmptyState";
 import Header from "./Header";
-import type { ViewState } from "./Header";
 import LibraryPanel from "./LibraryPanel";
 import type { LibraryPanelHandle, LibraryTab } from "./LibraryPanel";
 import SettingsDialog from "./SettingsDialog";
@@ -35,20 +27,28 @@ import type { SettingsTab } from "./SettingsDialog";
 import { AIDraftPanel, ReviewPanel } from "./ToolPanels";
 import { ConfirmDialog } from "./ui";
 import { useBoards } from "./useBoards";
+import { useCanvasView } from "./useCanvasView";
+import { useIconPrefs } from "./useIconPrefs";
+import { useInsert } from "./useInsert";
+import { loadSavedLibrary, useSavedLibrary } from "./useSavedLibrary";
 import { useSettings } from "./useSettings";
+import { useShortcuts } from "./useShortcuts";
 import styles from "./Studio.module.css";
 
 type Confirm = { kind: "delete-board"; id: string; name: string } | { kind: "clear-board" } | null;
 
 const NARROW = 720;
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-
-function loadSavedLibrary(): LibraryItems {
-  const parsed = readJsonPref<unknown[]>(PREF_KEYS.libraryItems, [], Array.isArray);
-  // Earlier versions stored the built-in shapes here too; keep only user items.
-  return (parsed as LibraryItems).filter((item) => item && typeof item === "object" && Array.isArray(item.elements) && !BUILT_IN_SHAPE_IDS.has(item.id));
-}
+const EXCALIDRAW_UI = {
+  canvasActions: {
+    changeViewBackgroundColor: false,
+    clearCanvas: false,
+    export: false,
+    loadScene: false,
+    saveAsImage: false,
+    saveToActiveFile: false,
+    toggleTheme: null,
+  },
+} as const;
 
 export default function Studio() {
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
@@ -60,10 +60,6 @@ export default function Studio() {
   const settingsCtl = useSettings();
   const { settings, update: updateSettings, base } = settingsCtl;
   const [libraryOpen, setLibraryOpen] = useState(() => settings.openLibraryOnStart && window.innerWidth > NARROW);
-  const [savedLibrary, setSavedLibrary] = useState<LibraryItems>(loadSavedLibrary);
-  const [favorites, setFavorites] = useState<string[]>(() => readJsonPref(PREF_KEYS.favoriteIcons, [], isStringArray));
-  const [recents, setRecents] = useState<string[]>(() => readJsonPref(PREF_KEYS.recentIcons, [], isStringArray));
-  const [view, setView] = useState<ViewState>({ grid: false, snap: false, background: "#ffffff", hasSelection: false });
   const [isEmpty, setIsEmpty] = useState(false);
   const [sceneVersion, setSceneVersion] = useState(0);
   const [panel, setPanel] = useState<"review" | "ai" | null>(null);
@@ -74,6 +70,10 @@ export default function Studio() {
 
   const notify = useCallback((message: string) => apiRef.current?.setToast({ message, duration: 3000, closable: true }), []);
   const boards = useBoards(api, notify);
+  const iconPrefs = useIconPrefs();
+  const library = useSavedLibrary(apiRef, notify);
+  const canvasView = useCanvasView(apiRef, notify);
+  const { view, changeView } = canvasView;
   const insertStyle = useMemo(() => insertStyleFrom(settings), [settings]);
 
   // ── Preferences ────────────────────────────────────────────────────────────
@@ -82,9 +82,7 @@ export default function Studio() {
   const activeBoardId = boards.activeBoard?.id;
   const { canvasStyle, font, arrowType, strokeWidth } = settings;
   useEffect(() => {
-    if (api) applyCanvasDefaults(api, { ...settings, canvasStyle, font, arrowType, strokeWidth });
-    // Only the drawing defaults matter here; other settings changes shouldn't reset the current tool style.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (api) applyCanvasDefaults(api, { canvasStyle, font, arrowType, strokeWidth });
   }, [api, canvasStyle, font, arrowType, strokeWidth, activeBoardId]);
 
   useEffect(() => {
@@ -93,36 +91,15 @@ export default function Studio() {
     return () => cancelAnimationFrame(frame);
   }, [libraryOpen, settings.density]);
 
-  const toggleFavorite = useCallback((id: string) => {
-    setFavorites((current) => {
-      const next = current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id];
-      writePref(PREF_KEYS.favoriteIcons, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
-  const pushRecent = useCallback((id: string) => {
-    setRecents((current) => {
-      const next = [id, ...current.filter((entry) => entry !== id)].slice(0, 24);
-      writePref(PREF_KEYS.recentIcons, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
   // ── Editor change tracking ─────────────────────────────────────────────────
 
   const lastKey = useRef("");
   const panelRef = useRef(panel);
   useEffect(() => { panelRef.current = panel; }, [panel]);
 
+  const { trackAppState } = canvasView;
   const handleChange = useCallback((elements: readonly ExcalidrawElement[], appState: AppState) => {
-    const hasSelection = Object.values(appState.selectedElementIds).some(Boolean);
-    setView((current) => (
-      current.grid === appState.gridModeEnabled && current.snap === appState.objectsSnapModeEnabled
-      && current.background === appState.viewBackgroundColor && current.hasSelection === hasSelection
-        ? current
-        : { grid: appState.gridModeEnabled, snap: appState.objectsSnapModeEnabled, background: appState.viewBackgroundColor, hasSelection }
-    ));
+    trackAppState(appState);
     // Only content and saved canvas settings trigger a save; scrolling and selection don't.
     const key = `${hashElementsVersion(elements)}|${appState.viewBackgroundColor}|${appState.gridModeEnabled}`;
     if (key === lastKey.current) return;
@@ -130,69 +107,16 @@ export default function Studio() {
     setIsEmpty(!elements.some((element) => !element.isDeleted));
     if (panelRef.current === "review") setSceneVersion((version) => version + 1);
     boards.scheduleSave();
-  }, [boards]);
+  }, [boards, trackAppState]);
 
-  // ── Inserting library content ──────────────────────────────────────────────
+  // ── Inserting and styling ──────────────────────────────────────────────────
 
-  const savedShapes = useMemo<ShapeItem[]>(() => savedLibrary.map((item, index) => ({
-    id: item.id, elements: item.elements, section: "Saved", custom: true, name: item.name || `Saved item ${savedLibrary.length - index}`,
-  })), [savedLibrary]);
-
-  const insert = useCallback(async (payload: DragPayload, at?: ScenePoint) => {
-    const editor = apiRef.current;
-    if (!editor) return;
-    try {
-      if (payload.kind === "icon") {
-        const icon = CLOUD_ICONS_BY_ID.get(payload.id);
-        if (!icon) return;
-        await insertCloudIcon(editor, icon, insertStyle, at);
-        pushRecent(icon.id);
-      } else if (payload.kind === "boundary") {
-        const preset = BOUNDARIES.find((entry) => entry.id === payload.id);
-        if (preset) insertBoundary(editor, preset, insertStyle, at);
-      } else if (payload.kind === "layout") {
-        const layout = LAYOUTS.find((entry) => entry.id === payload.id);
-        if (layout) insertLayout(editor, layout, insertStyle, at);
-      } else if (payload.kind === "template") {
-        const template = STARTER_TEMPLATES.find((entry) => entry.id === payload.id);
-        if (template) await insertTemplate(editor, template.shapes, insertStyle, at);
-      } else {
-        const item = [...savedShapes, ...BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
-        if (item) insertLibraryElements(editor, item.elements, insertStyle, at);
-      }
-      if (window.innerWidth <= NARROW) setLibraryOpen(false);
-    } catch (error) {
-      notify(error instanceof Error ? error.message : "Couldn't add this item.");
-    }
-  }, [insertStyle, notify, pushRecent, savedShapes]);
+  const closeLibraryOnNarrow = useCallback(() => { if (window.innerWidth <= NARROW) setLibraryOpen(false); }, []);
+  const insert = useInsert({ apiRef, insertStyle, savedShapes: library.savedShapes, onIconUsed: iconPrefs.pushRecent, onInserted: closeLibraryOnNarrow, notify });
 
   const applyStyle = useCallback((preset: StylePreset) => {
     if (apiRef.current) notify(applyStylePreset(apiRef.current, preset));
   }, [notify]);
-
-  const saveSelectionToLibrary = useCallback(() => {
-    const editor = apiRef.current;
-    if (!editor) return;
-    const selectedIds = editor.getAppState().selectedElementIds;
-    const selected = editor.getSceneElements().filter((element) => selectedIds[element.id]);
-    if (!selected.length) {
-      notify("Select shapes on the canvas first.");
-      return;
-    }
-    const boundText = editor.getSceneElements().filter((element) => element.type === "text" && element.containerId && selectedIds[element.containerId] && !selectedIds[element.id]);
-    void editor.updateLibrary({
-      libraryItems: [{ id: crypto.randomUUID(), status: "unpublished", created: Date.now(), elements: [...selected, ...boundText] }],
-      merge: true,
-      openLibraryMenu: false,
-    });
-    notify("Saved to your library");
-  }, [notify]);
-
-  const removeSaved = useCallback((id: string) => {
-    void apiRef.current?.updateLibrary({ libraryItems: (items) => items.filter((item) => item.id !== id) });
-  }, []);
-
-  // ── Drag and drop from the library ─────────────────────────────────────────
 
   const onDragOverCapture = (event: React.DragEvent) => {
     if (!event.dataTransfer.types.includes(DRAG_MIME)) return;
@@ -227,47 +151,12 @@ export default function Studio() {
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't import this file."); }
   }, [notify]);
 
-  const changeView = useCallback((change: Partial<Pick<ViewState, "grid" | "snap" | "background">>) => {
-    const editor = apiRef.current;
-    if (!editor) return;
-    const current = editor.getAppState();
-    editor.updateScene({
-      appState: {
-        gridModeEnabled: change.grid ?? current.gridModeEnabled,
-        objectsSnapModeEnabled: change.snap ?? current.objectsSnapModeEnabled,
-        viewBackgroundColor: change.background ?? current.viewBackgroundColor,
-      },
-    });
-  }, []);
-
   const createBoard = useCallback(async () => {
     await boards.create();
     changeView({ grid: settings.gridOnNewBoards, snap: settings.snapOnNewBoards, background: settings.canvasBackground });
   }, [boards, changeView, settings.canvasBackground, settings.gridOnNewBoards, settings.snapOnNewBoards]);
 
-  const zoom = useCallback((mode: "fit" | "selection" | "reset") => {
-    const editor = apiRef.current;
-    if (!editor) return;
-    const elements = editor.getSceneElements();
-    if (mode === "reset") {
-      editor.updateScene({ appState: { zoom: { value: 1 as AppState["zoom"]["value"] } } });
-      return;
-    }
-    const selectedIds = editor.getAppState().selectedElementIds;
-    const target = mode === "selection" ? elements.filter((element) => selectedIds[element.id]) : elements;
-    if (target.length) editor.scrollToContent(target, { fitToContent: true, animate: true });
-  }, []);
-
-  const clearBoard = useCallback(() => {
-    const editor = apiRef.current;
-    if (!editor) return;
-    editor.updateScene({
-      elements: editor.getSceneElements().map((element) => newElementWith(element, { isDeleted: true })),
-      captureUpdate: "IMMEDIATELY",
-    });
-    notify("Board cleared. Undo restores it.");
-  }, [notify]);
-
+  const { clearBoard } = canvasView;
   const requestClear = useCallback(() => {
     if (settings.confirmClear) setConfirm({ kind: "clear-board" });
     else clearBoard();
@@ -277,49 +166,36 @@ export default function Studio() {
     setLibraryOpen(true);
     requestAnimationFrame(() => libraryRef.current?.focusSearch(tab));
   }, []);
-
+  const toggleLibrary = useCallback(() => setLibraryOpen((open) => !open), []);
   const openSettings = useCallback((tab?: SettingsTab) => setSettingsDialog({ open: true, tab: tab ?? "appearance" }), []);
+  const openImport = useCallback(() => importInputRef.current?.click(), []);
 
   const commands = useCommands({
     open: paletteOpen,
-    settings, updateSettings, boards: boards.boards, activeBoardId, view, favorites, recents,
+    settings, updateSettings, boards: boards.boards, activeBoardId, view, favorites: iconPrefs.favorites, recents: iconPrefs.recents,
     onOpenBoard: (id) => void boards.open(id),
     onCreateBoard: () => void createBoard(),
-    onImport: () => importInputRef.current?.click(),
+    onImport: openImport,
     onExport: (format) => void runExport(format),
     onViewChange: changeView,
-    onZoom: zoom,
+    onZoom: canvasView.zoom,
     onOpenSettings: openSettings,
     onOpenPanel: setPanel,
     onOpenLibrary: openLibrary,
-    onToggleLibrary: () => setLibraryOpen((open) => !open),
+    onToggleLibrary: toggleLibrary,
     onInsert: (payload) => void insert(payload),
     onClearBoard: requestClear,
   });
 
-  // ── Keyboard shortcuts (capture phase, ahead of the editor's own) ─────────
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const mod = event.metaKey || event.ctrlKey;
-      const key = event.key.toLowerCase();
-      if (mod && !event.shiftKey && !event.altKey && key === "k") {
-        event.preventDefault();
-        event.stopPropagation();
-        setPaletteOpen((open) => !open);
-        return;
-      }
-      if (isTyping(event.target)) return;
-      if (!mod && !event.altKey && event.key === "/") { event.preventDefault(); event.stopPropagation(); openLibrary(); }
-      else if (mod && key === "\\") { event.preventDefault(); setLibraryOpen((open) => !open); }
-      else if (mod && key === ",") { event.preventDefault(); event.stopPropagation(); openSettings(); }
-      else if (mod && !event.shiftKey && key === "o") { event.preventDefault(); event.stopPropagation(); importInputRef.current?.click(); }
-      else if (mod && !event.shiftKey && key === "s") { event.preventDefault(); event.stopPropagation(); void runExport("forgeboard"); }
-      else if (event.shiftKey && event.altKey && event.code === "KeyC") { event.preventDefault(); event.stopPropagation(); void runExport("clipboard"); }
-    };
-    window.addEventListener("keydown", onKeyDown, { capture: true });
-    return () => window.removeEventListener("keydown", onKeyDown, { capture: true });
-  }, [openLibrary, openSettings, runExport]);
+  useShortcuts({
+    onPalette: () => setPaletteOpen((open) => !open),
+    onLibrarySearch: () => openLibrary(),
+    onToggleLibrary: toggleLibrary,
+    onSettings: () => openSettings(),
+    onImport: openImport,
+    onSaveFile: () => void runExport("forgeboard"),
+    onCopyPng: () => void runExport("clipboard"),
+  });
 
   const initialData = useMemo(() => ({ libraryItems: loadSavedLibrary() }), []);
 
@@ -333,7 +209,7 @@ export default function Studio() {
         activeBoard={boards.activeBoard}
         saveState={boards.saveState}
         view={view}
-        onToggleLibrary={() => setLibraryOpen((open) => !open)}
+        onToggleLibrary={toggleLibrary}
         onSettings={updateSettings}
         onOpenBoard={(id) => void boards.open(id)}
         onCreateBoard={() => void createBoard()}
@@ -341,10 +217,10 @@ export default function Studio() {
         onDuplicateBoard={(id) => void boards.duplicate(id)}
         onRestoreSnapshot={(id) => void boards.restoreSnapshot(id)}
         onDeleteBoard={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
-        onImport={() => importInputRef.current?.click()}
+        onImport={openImport}
         onExport={(format) => void runExport(format)}
         onViewChange={changeView}
-        onZoom={zoom}
+        onZoom={canvasView.zoom}
         onOpenSettings={openSettings}
         onOpenPanel={setPanel}
         onOpenPalette={() => setPaletteOpen(true)}
@@ -358,15 +234,15 @@ export default function Studio() {
             base={base}
             settings={settings}
             onSettings={updateSettings}
-            savedShapes={savedShapes}
-            favorites={favorites}
-            recents={recents}
-            onToggleFavorite={toggleFavorite}
+            savedShapes={library.savedShapes}
+            favorites={iconPrefs.favorites}
+            recents={iconPrefs.recents}
+            onToggleFavorite={iconPrefs.toggleFavorite}
             onInsert={(payload) => void insert(payload)}
             onApplyStyle={applyStyle}
             hasSelection={view.hasSelection}
-            onSaveSelection={saveSelectionToLibrary}
-            onRemoveSaved={removeSaved}
+            onSaveSelection={library.saveSelection}
+            onRemoveSaved={library.removeSaved}
             onClose={() => setLibraryOpen(false)}
           />
         )}
@@ -377,31 +253,17 @@ export default function Studio() {
             initialData={initialData}
             theme={base}
             onChange={handleChange}
-            onLibraryChange={(items) => {
-              const userItems = items.filter((item) => !BUILT_IN_SHAPE_IDS.has(item.id));
-              setSavedLibrary(userItems);
-              writePref(PREF_KEYS.libraryItems, JSON.stringify(userItems));
-            }}
+            onLibraryChange={library.onLibraryChange}
             aiEnabled={false}
             autoFocus
             handleKeyboardGlobally
-            UIOptions={{
-              canvasActions: {
-                changeViewBackgroundColor: false,
-                clearCanvas: false,
-                export: false,
-                loadScene: false,
-                saveAsImage: false,
-                saveToActiveFile: false,
-                toggleTheme: null,
-              },
-            }}
+            UIOptions={EXCALIDRAW_UI}
           />
           {isEmpty && settings.showEmptyGuide && boards.saveState.kind !== "loading" && (
             <EmptyState
               onBrowseIcons={() => openLibrary("cloud")}
               onTemplates={() => openLibrary("templates")}
-              onImport={() => importInputRef.current?.click()}
+              onImport={openImport}
               onPalette={() => setPaletteOpen(true)}
             />
           )}
@@ -447,7 +309,7 @@ export default function Studio() {
         accept=".json,application/json"
         onChange={(event) => {
           const file = event.currentTarget.files?.[0];
-          if (file) void boards.importBackup(file).then(() => { settingsCtl.reload(); setFavorites(readJsonPref(PREF_KEYS.favoriteIcons, [], isStringArray)); });
+          if (file) void boards.importBackup(file).then(() => { settingsCtl.reload(); iconPrefs.reload(); });
           event.currentTarget.value = "";
         }}
       />

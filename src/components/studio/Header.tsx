@@ -15,7 +15,8 @@ import type { SaveState } from "./useBoards";
 import { Button, IconButton, Menu, MenuCheckItem, MenuItem, MenuLabel, MenuSeparator, Segmented } from "./ui";
 import styles from "./Header.module.css";
 
-export type ViewState = { grid: boolean; snap: boolean; background: string; hasSelection: boolean };
+import type { ViewChange, ViewState, ZoomMode } from "./useCanvasView";
+export type { ViewState };
 
 type Props = {
   settings: AppSettings;
@@ -35,8 +36,8 @@ type Props = {
   onDeleteBoard: (id: string) => void;
   onImport: () => void;
   onExport: (format: ExportFormat) => void;
-  onViewChange: (change: Partial<Pick<ViewState, "grid" | "snap" | "background">>) => void;
-  onZoom: (mode: "fit" | "selection" | "reset") => void;
+  onViewChange: (change: ViewChange) => void;
+  onZoom: (mode: ZoomMode) => void;
   onOpenSettings: (tab?: SettingsTab) => void;
   onOpenPanel: (panel: "review" | "ai") => void;
   onOpenPalette: () => void;

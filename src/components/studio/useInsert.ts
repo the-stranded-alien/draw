@@ -1,0 +1,50 @@
+"use client";
+
+import { useCallback } from "react";
+import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import { BOUNDARIES, LAYOUTS, insertBoundary, insertCloudIcon, insertLayout, insertLibraryElements, insertTemplate } from "@/lib/canvas";
+import type { DragPayload, InsertStyle, ScenePoint } from "@/lib/canvas";
+import { CLOUD_ICONS_BY_ID } from "@/lib/cloudIcons";
+import { BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
+import type { ShapeItem } from "@/lib/libraryCatalog";
+import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
+
+type Options = {
+  apiRef: React.RefObject<ExcalidrawImperativeAPI | null>;
+  insertStyle: InsertStyle;
+  savedShapes: ShapeItem[];
+  onIconUsed: (id: string) => void;
+  onInserted: () => void;
+  notify: (message: string) => void;
+};
+
+/** Adds any library payload (icon, boundary, layout, template, shape) to the canvas. */
+export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInserted, notify }: Options) {
+  return useCallback(async (payload: DragPayload, at?: ScenePoint) => {
+    const editor = apiRef.current;
+    if (!editor) return;
+    try {
+      if (payload.kind === "icon") {
+        const icon = CLOUD_ICONS_BY_ID.get(payload.id);
+        if (!icon) return;
+        await insertCloudIcon(editor, icon, insertStyle, at);
+        onIconUsed(icon.id);
+      } else if (payload.kind === "boundary") {
+        const preset = BOUNDARIES.find((entry) => entry.id === payload.id);
+        if (preset) insertBoundary(editor, preset, insertStyle, at);
+      } else if (payload.kind === "layout") {
+        const layout = LAYOUTS.find((entry) => entry.id === payload.id);
+        if (layout) insertLayout(editor, layout, insertStyle, at);
+      } else if (payload.kind === "template") {
+        const template = STARTER_TEMPLATES.find((entry) => entry.id === payload.id);
+        if (template) await insertTemplate(editor, template.shapes, insertStyle, at);
+      } else {
+        const item = [...savedShapes, ...BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
+        if (item) insertLibraryElements(editor, item.elements, insertStyle, at);
+      }
+      onInserted();
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Couldn't add this item.");
+    }
+  }, [apiRef, insertStyle, notify, onIconUsed, onInserted, savedShapes]);
+}

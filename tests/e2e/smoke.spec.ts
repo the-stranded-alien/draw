@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+/** Live elements on the active board, read from the board's local copy written on every save. */
+async function elementCount(page: Page) {
+  return page.evaluate(() => {
+    const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+    const raw = localStorage.getItem(`forgeboard-backup-${id}`);
+    if (!raw) return 0;
+    return (JSON.parse(raw).elements as { isDeleted?: boolean }[]).filter((element) => !element.isDeleted).length;
+  });
+}
+
+async function openApp(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Search and run commands" })).toBeVisible();
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  return errors;
+}
+
+test.describe("Forgeboard smoke", () => {
+  test("loads without errors or engine branding", async ({ page }) => {
+    const errors = await openApp(page);
+    await expect(page.getByText("Start your diagram")).toBeVisible();
+    const visibleText = await page.locator("body").innerText();
+    expect(visibleText.toLowerCase()).not.toContain("excalidraw");
+    expect(errors).toEqual([]);
+  });
+
+  test("inserts an icon from every provider", async ({ page }) => {
+    await openApp(page);
+    for (const [provider, query] of [["AWS", "lambda"], ["Google Cloud", "bigquery"], ["Azure", "cosmos"]] as const) {
+      await page.getByRole("radio", { name: provider, exact: true }).click();
+      await page.getByRole("radio", { name: "All", exact: true }).first().click();
+      const before = await elementCount(page);
+      await page.getByLabel("Search the library").fill(query);
+      await page.locator(`button[title*="${provider === "AWS" ? "AWS ·" : provider + " ·"}"]`).first().click();
+      await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
+      await page.getByLabel("Search the library").fill("");
+    }
+    await expect(page.getByText("Start your diagram")).toBeHidden();
+  });
+
+  test("applies a style preset to the selection", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
+    await page.getByRole("tab", { name: "Styles" }).click();
+    await page.getByLabel("Search the library").fill("");
+    await expect(page.getByText("Click a style to apply it to the selection.")).toBeVisible();
+    await page.locator('button[title^="Blueprint"]').click();
+    await expect(page.getByText(/Applied “Blueprint”/)).toBeVisible();
+  });
+
+  test("runs commands from the palette and switches theme", async ({ page }) => {
+    await openApp(page);
+    await page.keyboard.press("ControlOrMeta+k");
+    const input = page.getByRole("combobox", { name: "Search commands" });
+    await input.fill("theme midnight");
+    await input.press("Enter");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "midnight");
+    await expect(page.locator("html")).toHaveAttribute("data-base", "dark");
+
+    await page.keyboard.press("ControlOrMeta+k");
+    await input.fill("template serverless api");
+    await input.press("Enter");
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(10);
+  });
+
+  test("keeps the board after a reload", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("s3");
+    await page.locator(`button[title^="Amazon Simple Storage Service"]`).filter({ hasNotText: "Glacier" }).first().click();
+    await expect.poll(() => elementCount(page)).toBe(2);
+    await page.waitForTimeout(600);
+    await page.reload();
+    await expect(page.locator(".excalidraw")).toBeVisible();
+    await expect(page.getByText("Start your diagram")).toBeHidden();
+    await expect.poll(() => elementCount(page)).toBe(2);
+  });
+
+  test("exports SVG", async ({ page }) => {
+    await openApp(page);
+    await page.getByLabel("Search the library").fill("lambda");
+    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Export" }).click();
+    const download = page.waitForEvent("download");
+    await page.getByRole("menuitem", { name: "SVG image" }).click();
+    expect((await download).suggestedFilename()).toMatch(/\.svg$/);
+  });
+});
