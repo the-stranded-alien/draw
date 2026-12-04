@@ -44,5 +44,4 @@ next-env.d.ts
 Plan.md
 
 # generated / local tooling
-public/third-party-notices.txt
 .playwright-mcp/

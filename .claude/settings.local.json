@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Read(//tmp/**)",
+      "Bash(claude mcp *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('mcpServers',{}\\), indent=2\\)\\)\")",
+      "Bash(python3 floating toolbar drawing tool canvas whiteboard *)",
+      "Bash(python3 properties panel sidebar inspector tool settings *)",
+      "Bash(python3 creative tool canvas dark minimal glass *)",
+      "Bash(python3 keyboard shortcuts tooltip interaction state active hover *)",
+      "Bash(python3 color picker swatch opacity slider panel *)",
+      "Bash(python3 whiteboard design tool creative professional *)",
+      "Bash(python3 animation loading button micro-interaction *)",
+      "Bash(python3 react next performance canvas animation *)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw remote -v)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw log --oneline -3)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw add next.config.ts public/CNAME .github/workflows/deploy.yml)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw status)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw add -A)",
+      "Bash(git -C /Users/sahilgupta/Repositories/draw status --short)",
+      "Bash(git *)",
+      "WebFetch(domain:docs.excalidraw.com)",
+      "Bash(gh api *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm show *)",
+      "Bash(npm install *)",
+      "Bash(node *)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(echo \"PID: $!\")",
+      "Bash(open -a \"Google Chrome\" \"http://localhost:3000\")",
+      "Bash(screencapture -x /tmp/draw-screenshot.png)",
+      "Bash(npx tsc *)"
+    ]
+  },
+  "skillOverrides": {
+    "anthropic-skills:computer-use": "name-only"
+  }
+}
