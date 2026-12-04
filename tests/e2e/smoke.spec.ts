@@ -341,3 +341,20 @@ test("generate inserts an editable diagram from text", async ({ page }) => {
   await expect(dialog).toBeHidden();
   await expect(page.getByText(/Inserted table/).first()).toBeVisible();
 });
+
+test("platform templates insert with their pack icons", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("browse templates");
+  await page.keyboard.press("Enter");
+  const gallery = page.getByRole("dialog", { name: "Templates" });
+  await gallery.getByLabel("Search templates").fill("observability");
+  await gallery.getByRole("button", { name: "Use Observability stack on this board" }).click();
+  await expect(gallery).toBeHidden();
+  await expect.poll(() => page.evaluate(() => {
+    const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+    const raw = localStorage.getItem(`forgeboard-backup-${id}`);
+    return raw ? (JSON.parse(raw).elements as { type: string; isDeleted?: boolean }[]).filter((element) => element.type === "image" && !element.isDeleted).length : 0;
+  })).toBe(8);
+});

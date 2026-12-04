@@ -547,7 +547,7 @@ Each logo's source and license (logos remain trademarks of their owners):
 - Gradio: MIT (tech-stack-icons)
 - Gradle: MIT (devicon)
 - Grafana: MIT (devicon)
-- Grafanaloki: MIT (devicon)
+- Grafana Loki: MIT (devicon)
 - Grafbase: MIT (tech-stack-icons)
 - Graphite: MIT (tech-stack-icons)
 - GraphQL: MIT (devicon)

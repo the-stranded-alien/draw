@@ -2,6 +2,20 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.17.0 — 2026-12-05
+
+### Added
+- **Planning boards:** architecture decision record, incident postmortem with a timeline, STRIDE threat model with a trust boundary, sprint board, user story map with release lines, retrospective, and SWOT.
+- **Kubernetes and platform templates:** cluster anatomy, GitOps delivery with Argo CD, service mesh with Envoy sidecars and Istio, and an OpenTelemetry observability stack. They use Kubernetes icons and tech logos, embedded on insert and shown in previews.
+- **13 more cloud starters:**
+  - AWS: multi-tenant SaaS, zero-trust access, and cost-optimized batch.
+  - Google Cloud: data platform, ML pipeline, hybrid connectivity, multi-region serving, and IAM landing zone.
+  - Azure: landing zone, AI search assistant, API platform, data lakehouse, and disaster recovery.
+- The template gallery gains Planning and Platform groups.
+
+### Changed
+- The Loki logo is now named "Grafana Loki".
+
 ## 0.16.0 — 2026-12-05
 
 ### Added

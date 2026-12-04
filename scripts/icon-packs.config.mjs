@@ -8,7 +8,7 @@ export const VERSIONS = {
 
 /** Display names where no source has a proper title (keys as in brandKey: lowercase letters and digits). */
 export const NAME_OVERRIDES = {
-  openai: "OpenAI", deepseek: "DeepSeek", deepmind: "Google DeepMind", aistudio: "Google AI Studio", vertexai: "Vertex AI", azureai: "Azure AI",
+  openai: "OpenAI", loki: "Grafana Loki", grafanaloki: "Grafana Loki", deepseek: "DeepSeek", deepmind: "Google DeepMind", aistudio: "Google AI Studio", vertexai: "Vertex AI", azureai: "Azure AI",
   huggingface: "Hugging Face", llamaindex: "LlamaIndex", langchain: "LangChain", langgraph: "LangGraph", langfuse: "Langfuse", openrouter: "OpenRouter",
   togetherai: "Together AI", together: "Together AI", fireworks: "Fireworks AI", fireworksai: "Fireworks AI", stability: "Stability AI", fluxai: "FLUX",
   geminicli: "Gemini CLI", githubcopilot: "GitHub Copilot", siliconcloud: "SiliconCloud", titaniumsdk: "Titanium SDK", argocd: "Argo CD",

@@ -5975,13 +5975,13 @@
  },
  {
   "id": "tech:grafanaloki",
-  "name": "Grafanaloki",
+  "name": "Grafana Loki",
   "category": "observability",
   "categories": [
    "observability"
   ],
   "src": "/icon-packs/tech/grafanaloki.svg",
-  "keywords": "grafanaloki grafanaloki loki logging monitoring grafana",
+  "keywords": "grafana loki grafanaloki loki logging monitoring grafana",
   "source": "devicon",
   "license": "MIT (devicon)"
  },

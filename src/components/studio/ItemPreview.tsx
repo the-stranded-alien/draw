@@ -5,7 +5,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { exportToSvg } from "@excalidraw/excalidraw";
-import { skeletonToElements } from "@/lib/canvas";
+import { resolveIconSources, skeletonToElements } from "@/lib/canvas";
+import type { Skeleton } from "@/lib/shapes/kit";
 import type { InsertStyle } from "@/lib/canvas";
 import type { ThemeBase } from "@/lib/preferences";
 import styles from "./LibraryPanel.module.css";
@@ -16,11 +17,13 @@ function render(key: string, build: () => readonly unknown[], style: InsertStyle
   let pending = cache.get(key);
   if (!pending) {
     pending = (async () => {
-      const elements = skeletonToElements(build(), style);
+      // Icons named by iconSrc (platform templates) are embedded so the preview shows them.
+      const { items, files } = await resolveIconSources(build() as Skeleton[]);
+      const elements = skeletonToElements(items, style);
       const svg = await exportToSvg({
         elements,
         appState: { exportBackground: false, exportWithDarkMode: theme === "dark", viewBackgroundColor: "transparent" },
-        files: null,
+        files: files.length ? Object.fromEntries(files.map((file) => [file.id, file])) as never : null,
         exportPadding: 4,
         skipInliningFonts: true,
       });

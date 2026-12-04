@@ -422,8 +422,9 @@ export function insertLayout(api: ExcalidrawImperativeAPI, layout: Layout, style
 }
 
 /** A diagram starter: ungrouped, editable shapes with bound connectors (and frames where it has stages). */
-export function insertDiagram(api: ExcalidrawImperativeAPI, skeleton: Skeleton[], style: InsertStyle, at?: ScenePoint) {
-  placeSkeleton(api, skeleton, { at, style, reveal: !at });
+export async function insertDiagram(api: ExcalidrawImperativeAPI, skeleton: Skeleton[], style: InsertStyle, at?: ScenePoint) {
+  const { items, files } = await resolveIconSources(skeleton);
+  placeSkeleton(api, items, { at, style, files, reveal: !at });
 }
 
 // ── Drag and drop ────────────────────────────────────────────────────────────

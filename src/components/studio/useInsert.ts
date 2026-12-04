@@ -48,7 +48,7 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
         if (icon) { await insertIconImage(editor, icon, { packIcon: icon.id }, insertStyle, at, icon.placeholder); name = icon.name; }
       } else if (payload.kind === "diagram") {
         const starter = DIAGRAM_STARTERS_BY_ID.get(payload.id);
-        if (starter) { insertDiagram(editor, starter.build(), insertStyle, at); name = starter.name; }
+        if (starter) { await insertDiagram(editor, starter.build(), insertStyle, at); name = starter.name; }
       } else if (payload.kind === "template") {
         const template = STARTER_TEMPLATES.find((entry) => entry.id === payload.id);
         if (template) { await insertTemplate(editor, template.shapes, insertStyle, at); name = template.name; }

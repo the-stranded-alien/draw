@@ -45,7 +45,8 @@ src/
     canvas.ts           all scene insertion (placeSkeleton/placeElements), canvas styles, AWS icons, templates, layouts
     fileIO.ts           import/export; loadSceneInto resets transient UI state
     preferences.ts      Settings type and defaults, themes, accents, localStorage keys (forgeboard-*)
-    diagramStarters.ts  diagram templates built with the shape kit (bound connectors, frames)
+    diagramStarters.ts  diagram templates built with the shape kit (bound connectors, frames); starters/ adds planning and platform boards
+    shapes/sketch.ts    Sketch: collects skeletons and binds connectors; kit.ts iconBox embeds pack icons via iconSrc on insert
     shapes/             core shapes: kit.ts builders (rect, polygon, cylinder, labelBox…) and one module per section; each shape has id, keywords, size, ports, build()
     iconPacks.ts        extra icon packs (tech logos, Kubernetes, generic), lazy-loaded JSON catalogs in iconPacks/
     cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms

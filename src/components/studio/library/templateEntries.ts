@@ -7,7 +7,7 @@ import { BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
 import type { Provider } from "@/lib/preferences";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 
-export type TemplateGroup = "diagram" | "architecture" | "layout" | "whiteboard";
+export type TemplateGroup = "diagram" | "planning" | "platform" | "architecture" | "layout" | "whiteboard";
 
 export type TemplateEntry = {
   id: string;
@@ -24,6 +24,8 @@ export type TemplateEntry = {
 
 export const TEMPLATE_GROUPS: { value: TemplateGroup; label: string }[] = [
   { value: "diagram", label: "Diagrams" },
+  { value: "planning", label: "Planning" },
+  { value: "platform", label: "Platform" },
   { value: "architecture", label: "Cloud architecture" },
   { value: "layout", label: "Layouts" },
   { value: "whiteboard", label: "Whiteboard" },
@@ -31,7 +33,10 @@ export const TEMPLATE_GROUPS: { value: TemplateGroup; label: string }[] = [
 
 export const TEMPLATE_ENTRIES: TemplateEntry[] = [
   ...DIAGRAM_STARTERS.map((item): TemplateEntry => ({
-    id: item.id, name: item.name, description: item.description, group: "diagram", kind: item.kind, keywords: item.keywords,
+    id: item.id, name: item.name, description: item.description, keywords: item.keywords,
+    // Planning and platform entries have their own group, so the kind tag would repeat it.
+    kind: item.kind === "Planning" || item.kind === "Platform" ? undefined : item.kind,
+    group: item.kind === "Planning" ? "planning" : item.kind === "Platform" ? "platform" : "diagram",
     payload: { kind: "diagram", id: item.id }, build: item.build,
   })),
   ...STARTER_TEMPLATES.map((item): TemplateEntry => ({

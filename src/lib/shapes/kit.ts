@@ -132,3 +132,16 @@ export function cylinder(x: number, y: number, width: number, height: number, st
 }
 
 export const shape = (definition: Omit<CoreShape, "ports"> & { ports?: Point[] }): CoreShape => ({ ports: SIDES, ...definition });
+
+/**
+ * An icon with its name underneath, as a borderless box (arrows bind to it) plus the image,
+ * grouped. `src` is embedded on insert (see resolveIconSources in lib/canvas.ts).
+ */
+export function iconBox(x: number, y: number, name: string, src: string, tag: Record<string, unknown> = {}, width = 120, height = 100): [Skeleton, Skeleton] {
+  const group = `ib-${Math.random().toString(36).slice(2, 10)}`;
+  return [
+    { type: "rectangle", x, y, width, height, strokeColor: "transparent", backgroundColor: "transparent", fillStyle: "solid", strokeWidth: 1, roundness: null, groupIds: [group],
+      label: { text: name, fontSize: 14, verticalAlign: "bottom", strokeColor: INK } },
+    { type: "image", x: x + width / 2 - 26, y: y + 6, width: 52, height: 52, iconSrc: src, customData: tag, groupIds: [group] },
+  ];
+}
