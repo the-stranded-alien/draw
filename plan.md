@@ -21,7 +21,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 13 complete:** Added a named frame action around selected shapes, with sizing based on selection bounds.
 - **Batch 14 complete:** Added Escape dismissal and contained Tab/Shift+Tab navigation to the first-run guide.
 - **Batch 15 complete:** Added a coordinated dark palette for the toolbar, panels, menus, cards, inspector, settings, and onboarding.
-- **Next:** Finish advanced AWS boundary and swimlane workflows, and profile responsiveness on very large diagrams.
+- **Batch 16 complete:** Added reusable Multi-AZ VPC boundary and presentation/application/data swimlane layouts.
+- **Next:** Add endpoint adjustment affordances and profile responsiveness on very large diagrams.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -90,7 +91,7 @@ Add a command palette or command search for tools and actions, document shortcut
 1. **Delivered in batches 1, 8, and 15.** Build the new visual system and app shell, add the coordinated dark palette, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batches 3 and 11.** Add the first contextual properties inspector controls and grouped drawing tools; continue with advanced tool options as needed.
-4. **Partly delivered in batches 7, 10, 12, and 13.** Add labeled, bound orthogonal connectors, smart object snapping, and named frames; continue with AWS boundary grouping and diagram structure. Canvas view options were delivered in batch 4.
+4. **Partly delivered in batches 7, 10, 12, 13, and 16.** Add labeled, bound orthogonal connectors, smart object snapping, named frames, Multi-AZ VPC boundaries, and swimlanes; continue with endpoint adjustment and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. **Partly delivered in batches 6, 9, and 14.** Add the searchable command list, responsive layout, first-run guide, and modal focus handling; continue with large-diagram profiling and final accessibility polish.
 

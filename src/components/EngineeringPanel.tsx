@@ -192,6 +192,50 @@ function insertAwsBoundary(api: ExcalidrawImperativeAPI, preset: AwsBoundaryPres
   api.updateScene({ elements: [boundary, ...scene], captureUpdate: "IMMEDIATELY" });
 }
 
+function insertMultiAzVpcLayout(api: ExcalidrawImperativeAPI) {
+  const center = getSceneCenter(api);
+  const x = center.x - 500;
+  const y = center.y - 320;
+  const boundary = (name: string, x: number, y: number, width: number, height: number, color: string): ExcalidrawElementSkeleton => ({
+    type: "rectangle", x, y, width, height, backgroundColor: "transparent", strokeColor: color,
+    strokeWidth: 2, fillStyle: "solid", roughness: 0,
+    label: { text: name, fontSize: 16, textAlign: "left", verticalAlign: "top" },
+  });
+  const skeleton = [
+    boundary("AWS Region", x, y, 1000, 640, "#8b63cc"),
+    boundary("VPC · 10.0.0.0/16", x + 28, y + 48, 944, 560, "#a17ad9"),
+    boundary("Availability Zone A", x + 52, y + 104, 438, 476, "#6a94c7"),
+    boundary("Availability Zone B", x + 510, y + 104, 438, 476, "#6a94c7"),
+    boundary("Public subnet", x + 70, y + 160, 402, 170, "#58a7c8"),
+    boundary("Private subnet", x + 70, y + 365, 402, 190, "#4c91b6"),
+    boundary("Public subnet", x + 528, y + 160, 402, 170, "#58a7c8"),
+    boundary("Private subnet", x + 528, y + 365, 402, 190, "#4c91b6"),
+  ];
+  const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+  api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+  api.scrollToContent(elements, { fitToContent: true });
+}
+
+function insertThreeTierSwimlanes(api: ExcalidrawImperativeAPI) {
+  const center = getSceneCenter(api);
+  const x = center.x - 500;
+  const y = center.y - 330;
+  const lanes = [
+    { name: "Presentation", color: "#3b9ca6" },
+    { name: "Application services", color: "#4385bd" },
+    { name: "Data", color: "#8268b6" },
+  ];
+  const skeleton = lanes.map((lane, index): ExcalidrawElementSkeleton => ({
+    type: "rectangle", x, y: y + index * 220, width: 1000, height: 200,
+    backgroundColor: "transparent", strokeColor: lane.color, strokeWidth: 2,
+    fillStyle: "solid", roughness: 0,
+    label: { text: lane.name, fontSize: 16, textAlign: "left", verticalAlign: "top" },
+  }));
+  const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+  api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+  api.scrollToContent(elements, { fitToContent: true });
+}
+
 type ArchitectureFinding = { message: string; relatedIds: string[] };
 
 function buildArchitectureReview(elements: readonly ExcalidrawElement[]): ArchitectureFinding[] {
@@ -607,6 +651,7 @@ export default function EngineeringPanel({
           <div className="panel-section-heading"><div><h3>AWS architecture starters</h3><p>Search editable reference patterns and insert one into the current canvas.</p></div></div>
           <div className="starter-filters"><label><Search size={15} /><input value={starterQuery} onChange={(event) => setStarterQuery(event.target.value)} aria-label="Search AWS architecture patterns" placeholder="Search architecture patterns" /></label><select aria-label="Filter AWS starter category" value={starterCategory} onChange={(event) => setStarterCategory(event.target.value)}>{starterCategories.map((item) => <option key={item}>{item}</option>)}</select></div>
           <div className="boundary-presets"><div><strong>AWS boundaries</strong><span>Wrap selected shapes, or add an empty boundary at the viewport center.</span></div><div className="boundary-preset-buttons">{AWS_BOUNDARY_PRESETS.map((preset) => <button key={preset.name} onClick={() => insertAwsBoundary(api, preset)}><span style={{ borderColor: preset.color }} />{preset.name}</button>)}</div></div>
+          <button className="primary-action boundary-layout-action" onClick={() => insertMultiAzVpcLayout(api)}><Cloud size={14} />Add Multi-AZ VPC boundary layout</button>
           <div className="starter-result-count">{visibleStarters.length} of {STARTER_TEMPLATES.length} patterns</div>
           <div className="starter-list">{visibleStarters.map((template) => <article className="starter-card" key={template.id}>
             <div className="starter-card-preview" aria-hidden="true">{template.shapes.slice(0, 6).map((shape, index) => <span key={`${template.id}-${index}`} className={`starter-preview-shape starter-preview-${shape.type}`} style={{ gridColumn: `${index % 3 + 1}`, gridRow: `${Math.floor(index / 3) + 1}` }}>{shape.type === "text" ? "T" : ""}</span>)}</div>
@@ -643,6 +688,7 @@ export default function EngineeringPanel({
           <div className="panel-section-heading"><div><h3>Arrange selection</h3><p>Align or evenly space selected canvas elements. Select two or more shapes first.</p></div></div>
           <section className="connector-builder"><div><strong>Connect two shapes</strong><span>Creates an orthogonal arrow between the two selected shapes.</span></div><label><span className="visually-hidden">Connector label</span><input value={connectorLabel} onChange={(event) => setConnectorLabel(event.target.value)} placeholder="Relationship label (optional)" /></label><button className="primary-action" onClick={() => connectSelectedShapes(api, connectorLabel)}><ArrowRight size={14} />Connect selection</button></section>
           <section className="connector-builder frame-builder"><div><strong>Frame selected shapes</strong><span>Create a named, resizable boundary around a selection.</span></div><label><span className="visually-hidden">Frame name</span><input value={frameName} onChange={(event) => setFrameName(event.target.value)} placeholder="Frame name" /></label><button className="primary-action" onClick={() => frameSelectedShapes(api, frameName)}><Shapes size={14} />Create frame</button></section>
+          <button className="primary-action boundary-layout-action" onClick={() => insertThreeTierSwimlanes(api)}><AlignStartHorizontal size={14} />Add presentation / application / data swimlanes</button>
           <div className="arrange-tools">
             <button onClick={() => arrangeSelection(api, "left")}><AlignStartHorizontal size={16} /><span><strong>Align left</strong><small>Match the left edges</small></span></button>
             <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align horizontal centers</strong><small>Match horizontal centers</small></span></button>
