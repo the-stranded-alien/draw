@@ -92,4 +92,19 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("menuitem", { name: "SVG image" }).click();
     expect((await download).suggestedFilename()).toMatch(/\.svg$/);
   });
+
+  test("imports Azure Terraform with icons", async ({ page }) => {
+    await openApp(page);
+    const terraform = [
+      'resource "azurerm_resource_group" "main" {', '  name = "rg"', "}", "",
+      'resource "azurerm_linux_web_app" "web" {', "  resource_group_name = azurerm_resource_group.main.name", "}", "",
+    ].join("\n");
+    await page.locator('input[type="file"][accept*=".bicep"]').setInputFiles({ name: "main.tf", mimeType: "text/plain", buffer: Buffer.from(terraform) });
+    await expect(page.getByText(/Imported 2 Terraform resources/)).toBeVisible();
+    const images = () => page.evaluate(() => {
+      const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+      return (JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string }[]).filter((element) => element.type === "image").length;
+    });
+    await expect.poll(images).toBe(2);
+  });
 });

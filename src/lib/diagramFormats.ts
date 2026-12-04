@@ -5,6 +5,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { load as loadYaml } from "js-yaml";
 import { nanoid } from "nanoid";
+import { resourceTypeInfo } from "@/lib/cloudIcons/labelMatching";
 
 type ElementWithText = ExcalidrawElement & {
   text?: string;
@@ -416,7 +417,9 @@ function resourceLabel(kind: string, name: string): string {
     Deployment: "Kubernetes Deployment", StatefulSet: "Kubernetes StatefulSet",
     Service: "Kubernetes Service", Ingress: "Kubernetes Ingress", Pod: "Pod",
   };
-  return `${names[kind] ?? kind.replace(/^aws_/, "AWS ").replace(/_/g, " ")}\n${name}`;
+  const known = names[kind] ?? resourceTypeInfo(kind)?.label;
+  const fallback = kind.replace(/^aws_/, "AWS ").replace(/^azurerm_/, "Azure ").replace(/^google_/, "Google ").replace(/^Microsoft\./, "").replace(/_/g, " ");
+  return `${known ?? fallback}\n${name}`;
 }
 
 function graphShapes(nodes: InfraNode[], edges: InfraEdge[]): ImportShape[] {
@@ -427,7 +430,12 @@ function graphShapes(nodes: InfraNode[], edges: InfraEdge[]): ImportShape[] {
     const x = 50 + (index % 4) * 230;
     const y = 50 + Math.floor(index / 4) * 150;
     positions.set(node.id, { x, y });
-    shapes.push({ type: "rectangle", x, y, width: 180, height: 72, text: resourceLabel(node.kind, node.label), fill: /secret|iam|security|kms|waf/i.test(node.kind) ? "#ffe3e3" : "#e9f4ff" });
+    const icon = resourceTypeInfo(node.kind)?.icon;
+    shapes.push({
+      type: "rectangle", x, y, width: 180, height: 72, text: resourceLabel(node.kind, node.label),
+      fill: /secret|iam|security|kms|waf|keyvault|key_vault|firewall/i.test(node.kind) ? "#ffe3e3" : "#e9f4ff",
+      ...(icon ? { imageSource: icon.src } : {}),
+    });
   });
   edges.forEach((edge) => {
     const from = positions.get(edge.from), to = positions.get(edge.to);
@@ -439,23 +447,146 @@ function graphShapes(nodes: InfraNode[], edges: InfraEdge[]): ImportShape[] {
   return shapes;
 }
 
+export type InfrastructureSource = "Terraform" | "CloudFormation" | "ARM template" | "Bicep" | "Deployment Manager" | "Kubernetes" | "Infrastructure file";
+
+type YamlResource = { name?: unknown; type?: unknown; properties?: unknown; metadata?: { dependsOn?: unknown } };
+
+const parseJson = (source: string): unknown => { try { return JSON.parse(source); } catch { return null; } };
+const parseYaml = (source: string): unknown => { try { return loadYaml(source); } catch { return null; } };
+
+function isDeploymentManager(value: unknown): value is { resources: YamlResource[] } {
+  const resources = (value as { resources?: unknown } | null)?.resources;
+  return Array.isArray(resources) && resources.length > 0
+    && resources.every((resource) => typeof resource?.type === "string" && typeof resource?.name === "string")
+    && resources.some((resource) => /^(?:[\w-]+\.v\d\w*\.\w+|gcp-types\/)/.test(resource.type));
+}
+
+function isArmTemplate(value: unknown): value is { resources: unknown } {
+  if (!value || typeof value !== "object" || !("resources" in value)) return false;
+  const template = value as { $schema?: unknown; resources?: unknown };
+  return (typeof template.$schema === "string" && /deploymentTemplate/i.test(template.$schema))
+    || (Array.isArray(template.resources) && template.resources.some((resource) => /^Microsoft\./.test(resource?.type ?? "")));
+}
+
+/** Which infrastructure format a file holds, from its extension and contents. */
+export function detectInfrastructureSource(source: string, extension: string): InfrastructureSource {
+  const trimmed = source.trim();
+  const ext = extension.toLowerCase();
+  if (ext === "bicep" || /^\s*resource\s+\w+\s+'[\w./-]+@[^']*'/m.test(trimmed)) return "Bicep";
+  if (ext === "tf" || /resource\s+"(?:aws|azurerm|google)_\w+"/.test(trimmed)) return "Terraform";
+  const json = parseJson(trimmed);
+  if (json && typeof json === "object") {
+    if ("Resources" in json) return "CloudFormation";
+    if (isArmTemplate(json)) return "ARM template";
+  }
+  if (/(?:^|\n)Resources:\s*\n/.test(trimmed)) return "CloudFormation";
+  if (isDeploymentManager(parseYaml(trimmed))) return "Deployment Manager";
+  if (/(?:^|\n)kind:\s*[\w-]+/.test(trimmed)) return "Kubernetes";
+  return "Infrastructure file";
+}
+
+/** Terraform resources for AWS, Azure (azurerm_*), and Google Cloud (google_*); references become connectors. */
+function terraformGraph(source: string): [InfraNode[], InfraEdge[]] {
+  const nodes: InfraNode[] = [];
+  const edges: InfraEdge[] = [];
+  const blocks = [...source.matchAll(/resource\s+"([\w-]+)"\s+"([\w-]+)"\s*\{([\s\S]*?)\n\}/g)];
+  blocks.forEach((match) => nodes.push({ id: `${match[1]}.${match[2]}`, kind: match[1], label: match[2] }));
+  const ids = new Set(nodes.map((node) => node.id));
+  blocks.forEach((match) => {
+    const to = `${match[1]}.${match[2]}`;
+    const seen = new Set<string>();
+    for (const ref of match[3].matchAll(/\b((?:aws|azurerm|google|google-beta)_[\w]+\.[\w-]+)/g)) {
+      if (ids.has(ref[1]) && ref[1] !== to && !seen.has(ref[1])) {
+        seen.add(ref[1]);
+        edges.push({ from: ref[1], to });
+      }
+    }
+  });
+  return [nodes, edges];
+}
+
+/** Bicep resources by symbolic name; parent, dependsOn, and property references become connectors. */
+function bicepGraph(source: string): [InfraNode[], InfraEdge[]] {
+  const blocks = [...source.matchAll(/^resource\s+(\w+)\s+'([^'@]+)@[^']*'[^=\n]*=\s*(?:if\s*\([^)]*\)\s*)?(?:\[[^\n]*\n)?\{([\s\S]*?)^\}/gm)];
+  const nodes = blocks.map((match) => {
+    const name = match[3].match(/^\s*name:\s*'([^']+)'/m)?.[1];
+    return { id: match[1], kind: match[2], label: name && !name.includes("${") ? name : match[1] };
+  });
+  const edges: InfraEdge[] = [];
+  blocks.forEach((match) => {
+    for (const other of nodes) {
+      if (other.id === match[1]) continue;
+      if (new RegExp(`(?<![\\w.'])${other.id}(?:\\.|\\s*$|\\s*[\\],])`, "m").test(match[3])) edges.push({ from: other.id, to: match[1] });
+    }
+  });
+  return [nodes, edges];
+}
+
+/** A readable name from an ARM name expression such as "[parameters('vnetName')]" or "[concat(variables('app'), '-plan')]". */
+function armName(name: unknown, fallback: string): string {
+  if (typeof name !== "string" || !name) return fallback;
+  if (!name.startsWith("[")) return name;
+  const literals = [...name.matchAll(/'([^']+)'/g)].map((match) => match[1]);
+  return literals.at(-1)?.replace(/^-/, "") ?? fallback;
+}
+
+/** ARM template resources, including nested child resources; dependsOn and parent-child links become connectors. */
+function armGraph(template: { resources: unknown }): [InfraNode[], InfraEdge[]] {
+  type ArmResource = { type?: string; name?: unknown; dependsOn?: unknown; resources?: unknown };
+  const nodes: (InfraNode & { raw: string })[] = [];
+  const pending: { to: string; dependsOn: string[] }[] = [];
+  const edges: InfraEdge[] = [];
+  const visit = (entries: [string | null, ArmResource][], parent?: InfraNode) => {
+    for (const [symbol, resource] of entries) {
+      if (!resource?.type) continue;
+      const kind = parent && !resource.type.includes("/") ? `${parent.kind}/${resource.type}` : resource.type;
+      const raw = typeof resource.name === "string" ? resource.name : "";
+      const id = `${symbol ?? kind}#${nodes.length}`;
+      const node = { id, kind, label: armName(resource.name, symbol ?? kind.split("/").pop() ?? kind), raw };
+      nodes.push(node);
+      if (parent) edges.push({ from: parent.id, to: id });
+      if (Array.isArray(resource.dependsOn)) pending.push({ to: id, dependsOn: resource.dependsOn.filter((dep): dep is string => typeof dep === "string") });
+      if (Array.isArray(resource.resources)) visit(resource.resources.map((child) => [null, child as ArmResource]), node);
+    }
+  };
+  const resources = template.resources;
+  visit(Array.isArray(resources)
+    ? resources.map((resource) => [null, resource as ArmResource])
+    : Object.entries((resources ?? {}) as Record<string, ArmResource>));
+  for (const { to, dependsOn } of pending) {
+    for (const dep of dependsOn) {
+      // A dependency names a symbol, a resource name, or a resourceId('Type', name) expression.
+      const target = nodes.find((node) => node.id !== to && (node.id.startsWith(`${dep}#`) || dep === node.raw || (node.label.length > 2 && dep.includes(`'${node.label}'`))))
+        ?? nodes.filter((node) => node.id !== to && dep.includes(`'${node.kind}'`)).at(0);
+      if (target && !edges.some((edge) => edge.from === target.id && edge.to === to)) edges.push({ from: target.id, to });
+    }
+  }
+  return [nodes, edges];
+}
+
+/** Google Cloud Deployment Manager resources; $(ref.name.…) and metadata.dependsOn become connectors. */
+function deploymentManagerGraph(config: { resources: YamlResource[] }): [InfraNode[], InfraEdge[]] {
+  const nodes = config.resources.map((resource) => ({ id: String(resource.name), kind: String(resource.type).replace(/^gcp-types\/([\w-]+)-(v\w+):(\w+)$/, "$1.$2.$3"), label: String(resource.name) }));
+  const ids = new Set(nodes.map((node) => node.id));
+  const edges: InfraEdge[] = [];
+  config.resources.forEach((resource) => {
+    const to = String(resource.name);
+    const refs = new Set([...JSON.stringify(resource.properties ?? {}).matchAll(/\$\(ref\.([\w-]+)\./g)].map((match) => match[1]));
+    if (Array.isArray(resource.metadata?.dependsOn)) resource.metadata.dependsOn.forEach((dep) => refs.add(String(dep)));
+    refs.forEach((from) => { if (ids.has(from) && from !== to) edges.push({ from, to }); });
+  });
+  return [nodes, edges];
+}
+
 export function importInfrastructure(source: string, extension: string): ImportShape[] {
   const trimmed = source.trim();
   const nodes: InfraNode[] = [];
   const edges: InfraEdge[] = [];
-  const ext = extension.toLowerCase();
-  if (ext === "tf" || /resource\s+"aws_[\w]+"/i.test(trimmed)) {
-    const blocks = [...trimmed.matchAll(/resource\s+"([\w-]+)"\s+"([\w-]+)"\s*\{([\s\S]*?)\n\}/g)];
-    blocks.forEach((match) => nodes.push({ id: `${match[1]}.${match[2]}`, kind: match[1], label: match[2] }));
-    const ids = new Set(nodes.map((node) => node.id));
-    blocks.forEach((match) => {
-      const from = `${match[1]}.${match[2]}`;
-      for (const ref of match[3].matchAll(/\b(aws_[\w]+\.[\w-]+)(?:\.[\w-]+)?\b/g)) {
-        if (ids.has(ref[1]) && ref[1] !== from) edges.push({ from: ref[1], to: from });
-      }
-    });
-    return graphShapes(nodes, edges);
-  }
+  const kind = detectInfrastructureSource(trimmed, extension);
+  if (kind === "Terraform") return graphShapes(...terraformGraph(trimmed));
+  if (kind === "Bicep") return graphShapes(...bicepGraph(trimmed));
+  if (kind === "ARM template") return graphShapes(...armGraph(parseJson(trimmed) as { resources: unknown }));
+  if (kind === "Deployment Manager") return graphShapes(...deploymentManagerGraph(parseYaml(trimmed) as { resources: YamlResource[] }));
 
   let parsed: unknown;
   try { parsed = JSON.parse(trimmed); }
@@ -565,20 +696,16 @@ export function importInfrastructure(source: string, extension: string): ImportS
 export type InfrastructureImportSummary = {
   shapes: ImportShape[];
   resourceCount: number;
-  sourceType: "Terraform" | "CloudFormation" | "Kubernetes" | "Infrastructure file";
+  sourceType: InfrastructureSource;
   notes: string[];
 };
 
 export function importInfrastructureWithSummary(source: string, extension: string): InfrastructureImportSummary {
   const shapes = importInfrastructure(source, extension);
-  const ext = extension.toLowerCase();
-  const isTerraform = ext === "tf" || /resource\s+"aws_[\w]+"/i.test(source);
-  const isJsonCloudFormation = (() => {
-    try { return Boolean(JSON.parse(source)?.Resources); } catch { return false; }
-  })();
-  const isCloudFormation = isJsonCloudFormation || /(?:^|\n)Resources:\s*\n/.test(source);
-  const isKubernetes = !isCloudFormation && /(?:^|\n)kind:\s*[\w-]+/.test(source);
-  const sourceType = isTerraform ? "Terraform" : isCloudFormation ? "CloudFormation" : isKubernetes ? "Kubernetes" : "Infrastructure file";
+  const sourceType = detectInfrastructureSource(source, extension);
+  const isTerraform = sourceType === "Terraform";
+  const isCloudFormation = sourceType === "CloudFormation";
+  const isKubernetes = sourceType === "Kubernetes";
   const resourceCount = shapes.filter((shape) => shape.type !== "arrow" && shape.type !== "line").length;
   const notes: string[] = [];
 
@@ -591,6 +718,16 @@ export function importInfrastructureWithSummary(source: string, extension: strin
   } else if (isCloudFormation) {
     if (/Fn::(?:Sub|Join|If|ImportValue|Select|Transform)|!Sub\b|!Join\b/.test(source)) notes.push("CloudFormation intrinsic expressions are not evaluated");
     notes.push("Resource properties are summarized as labels; Ref, GetAtt, and DependsOn links become connectors");
+  } else if (sourceType === "ARM template") {
+    notes.push("Template expressions are not evaluated; dependsOn and parent-child links become connectors");
+  } else if (sourceType === "Bicep") {
+    const modules = [...source.matchAll(/^module\s+\w+/gm)].length;
+    if (modules) notes.push(`${modules} module${modules === 1 ? "" : "s"} not expanded`);
+    if (/\[\s*for\s/.test(source)) notes.push("Loops are drawn once, not per instance");
+    notes.push("Parent, dependsOn, and symbolic references become connectors");
+  } else if (sourceType === "Deployment Manager") {
+    if (/^imports:/m.test(source)) notes.push("Imported Jinja or Python templates are not expanded");
+    notes.push("$(ref.…) and dependsOn links become connectors");
   } else if (isKubernetes) {
     notes.push("Workload specs and policies are omitted; common Service selectors and named references become connectors");
   } else {

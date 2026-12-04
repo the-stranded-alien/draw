@@ -6,11 +6,11 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 import {
   addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml,
-  importDrawio, importInfrastructureWithSummary, importPlantUml, shapesToSceneData, shapesToSkeleton,
+  detectInfrastructureSource, importDrawio, importInfrastructureWithSummary, importPlantUml, shapesToSceneData, shapesToSkeleton,
 } from "@/lib/diagramFormats";
-import { getAwsServiceIconsForLabel } from "@/lib/cloudIcons/labelMatching";
+import { detectProvider, iconsForLabel } from "@/lib/cloudIcons/labelMatching";
 
-export const IMPORT_ACCEPT = ".forgeboard,.excalidraw,.json,.drawio,.xml,.mmd,.mermaid,.puml,.plantuml,.tf,.yaml,.yml,.template";
+export const IMPORT_ACCEPT = ".forgeboard,.excalidraw,.json,.drawio,.xml,.mmd,.mermaid,.puml,.plantuml,.tf,.bicep,.yaml,.yml,.template";
 
 export type ExportFormat = "forgeboard" | "png" | "svg" | "clipboard" | "drawio" | "mermaid" | "plantuml" | "html";
 
@@ -85,9 +85,10 @@ export async function exportBoard(api: ExcalidrawImperativeAPI, format: ExportFo
 async function addInfrastructure(api: ExcalidrawImperativeAPI, text: string, extension: string) {
   const result = importInfrastructureWithSummary(text, extension);
   if (!result.resourceCount) throw new Error(`No supported ${result.sourceType} resources were found.`);
+  const provider = detectProvider(text);
   const shapes = result.shapes.map((shape) => {
-    if (shape.type !== "rectangle" || !shape.text) return shape;
-    const [icon] = getAwsServiceIconsForLabel(shape.text);
+    if (shape.type !== "rectangle" || !shape.text || shape.imageSource) return shape;
+    const [icon] = iconsForLabel(shape.text, provider);
     return icon ? { ...shape, imageSource: icon.src } : shape;
   });
   const imported = await shapesToSceneData(shapes);
@@ -107,7 +108,7 @@ export async function importIntoBoard(api: ExcalidrawImperativeAPI, file: File):
     return "Imported diagrams.net shapes and connectors. Groups and advanced styling may be simplified."
       + (/image=(?:https?:|\/\/)/i.test(text) ? " External image URLs were not fetched." : "");
   }
-  if (["tf", "yaml", "yml", "template"].includes(extension)) return addInfrastructure(api, text, extension);
+  if (["tf", "bicep", "yaml", "yml", "template"].includes(extension)) return addInfrastructure(api, text, extension);
   if (["puml", "plantuml"].includes(extension) || /^@startuml/i.test(trimmed)) {
     addSkeletonToScene(api, shapesToSkeleton(importPlantUml(text)));
     return "Imported PlantUML components and relationships. Layout directives may be simplified.";
@@ -120,7 +121,9 @@ export async function importIntoBoard(api: ExcalidrawImperativeAPI, file: File):
 
   let payload: unknown;
   try { payload = JSON.parse(text); } catch { throw new Error("This file type isn't supported."); }
-  if (payload && typeof payload === "object" && "Resources" in payload) return addInfrastructure(api, text, "json");
+  if (payload && typeof payload === "object" && ("Resources" in payload || detectInfrastructureSource(text, "json") === "ARM template")) {
+    return addInfrastructure(api, text, "json");
+  }
   if (!payload || typeof payload !== "object" || !Array.isArray((payload as { elements?: unknown }).elements)) {
     throw new Error("This JSON file isn't a Forgeboard board.");
   }

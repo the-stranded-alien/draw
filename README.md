@@ -18,7 +18,7 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 
 ## Import and export
 
-- Import (board menu or ⌘O): Forgeboard files, diagrams.net `.drawio`/XML, Mermaid `.mmd`, PlantUML `.puml`, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Common AWS resources get matching service icons. Imports report what was recognized and what was simplified.
+- Import (board menu or ⌘O): Forgeboard files, diagrams.net `.drawio`/XML, Mermaid `.mmd`, PlantUML `.puml`, Terraform `.tf` (AWS, Azure, and Google Cloud providers), CloudFormation JSON/YAML, Azure ARM JSON and Bicep `.bicep`, Google Cloud Deployment Manager YAML, and Kubernetes YAML. Common resources on all three clouds get matching service icons. Imports report what was recognized and what was simplified.
 - Export: PNG (download or clipboard), SVG, a read-only HTML page, a `.forgeboard` file (⌘S), diagrams.net, Mermaid, and PlantUML.
 - Settings → Data & backup: download or restore a backup of every board and preference. Importing a backup adds copies; it never overwrites.
 

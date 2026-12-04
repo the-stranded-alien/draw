@@ -2,6 +2,15 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.4.0 — 2026-12-05
+
+Batch 2: multi-cloud imports.
+
+- Terraform import understands `azurerm_*` and `google_*` resources (about 120 types), with readable names, provider icons, and reference connectors.
+- New importers: Azure ARM templates (including nested child resources and `dependsOn`), Bicep files (symbolic references, `parent`, and modules noted), and Google Cloud Deployment Manager configs (`$(ref.…)` and `dependsOn`).
+- Label matching covers all three clouds: templates and imports pick Azure or Google Cloud icons when the text names those services, and fall back to AWS otherwise.
+- Import summaries name the detected format and say what was left out.
+
 ## 0.3.0 — 2026-12-05
 
 Batch 1 of the enhancement plan: make it safe to keep changing.

@@ -7,10 +7,9 @@ import type { ExcalidrawImperativeAPI, AppState } from "@excalidraw/excalidraw/t
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { getAwsServiceIconsForLabel } from "@/lib/cloudIcons/labelMatching";
+import { iconByRef, iconsForLabel } from "@/lib/cloudIcons/labelMatching";
 import type { ImportShape } from "@/lib/diagramFormats";
 import type { Provider, Settings } from "@/lib/preferences";
-import { ALL_CLOUD_ICONS } from "@/lib/cloudIcons";
 import type { CloudIcon } from "@/lib/cloudIcons";
 
 export type ScenePoint = { x: number; y: number };
@@ -182,13 +181,6 @@ export function insertLibraryElements(api: ExcalidrawImperativeAPI, elements: re
 
 const BOUNDARY_LABEL = /region|availability zone|subnet|data lake|vpc|organization|boundary|^aws cloud|resource group|virtual network|vnet|project|subscription/i;
 
-/** Resolves a template icon reference ("azure:App Services") to a bundled icon. */
-const iconByRef = (ref: string) => {
-  const [provider, ...rest] = ref.split(":");
-  const name = rest.join(":");
-  return ALL_CLOUD_ICONS.find((icon) => icon.provider === provider && icon.name === name);
-};
-
 /** One template shape as a skeleton. Boundaries get a transparent fill and a top-left label. */
 function templateShape(shape: ImportShape, hasIcons: boolean): Skeleton {
   if (shape.type === "arrow" || shape.type === "line") {
@@ -223,7 +215,7 @@ export async function insertTemplate(api: ExcalidrawImperativeAPI, shapes: Impor
     if (!shape.text || shape.type === "arrow" || shape.type === "line" || shape.type === "text") return [];
     const icons = shape.icons
       ? shape.icons.map(iconByRef).filter((icon): icon is CloudIcon => Boolean(icon))
-      : BOUNDARY_LABEL.test(shape.text) ? [] : getAwsServiceIconsForLabel(shape.text);
+      : BOUNDARY_LABEL.test(shape.text) ? [] : iconsForLabel(shape.text);
     return Promise.all(icons.map(async (icon) => ({ icon, dataURL: await loadSvgDataUrl(icon.src) })));
   }));
   const fileIds = new Map<string, string>();
