@@ -1,71 +1,78 @@
-# Forgeboard: next 10 client-side enhancements
+# Forgeboard: next 10 UI overhaul priorities
 
-Forgeboard is a static, browser-only engineering diagram application. Keep diagrams, imports, exports, preferences, and optional AI processing on the user's device. Do not add accounts, application servers, hosted storage, telemetry services, or features that require a backend.
+## Product constraints
 
-The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
+Forgeboard stays a static, browser-only application. Diagrams, libraries, preferences, settings, and optional AI stay on the user's device. Do not introduce accounts, hosted storage, telemetry, server APIs, or tools that require a backend.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. Batch 6 adds full horizontal/vertical alignment and distribution, a ⌘K/Ctrl+K tools shortcut, and a focus-managed keyboard-operable dialog. Batch 7 adds official AWS service artwork to matching starter components. Batch 8 adds session-only dismissal and reset controls for review findings. Batch 9 places starter diagrams beside existing canvas content instead of overlapping it. Batch 10 maps common Terraform and CloudFormation AWS resources to bundled official icons. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
-## 1. Keep AWS service coverage current and complete — batch 1 complete
+## 1. Redesign the visual system and app shell
 
-The bundled icon pack was checked against AWS's official release page. AWS currently lists the July 31, 2026 package as its latest release and says it does not publish a Q4 package. The app now records the official package URL and release metadata in `src/lib/awsIconPack.ts`. `npm run check:aws-icons` verifies that catalog IDs and paths are unique, every entry has a matching local SVG, and every bundled SVG is in the catalog. Recheck the official AWS page for each future release and update the assets, catalog, metadata, and notice together.
+Replace the current plain-looking app chrome with a cohesive visual system: stronger hierarchy, purposeful color, refined typography, consistent spacing, clear grouping, useful iconography, and polished hover, focus, selected, loading, empty, and error states. Rework the toolbar, panels, cards, menus, and dialogs as one system. Make the workspace feel like a professional engineering studio while keeping the canvas easy to read. Provide distinct light and dark palettes and a restrained default canvas treatment.
 
-**Outcome:** Current inventory and repeatable local checks are in place; keep them current as AWS publishes releases.
+**Outcome:** The application has a memorable, finished visual identity instead of feeling like an unstyled editor wrapper.
 
-## 2. Polish AWS icon discovery and insertion — batch 1 complete
+## 2. Combine Tools and Library into one workspace panel
 
-AWS search recognizes common abbreviations such as S3, EC2, EKS, SQS, IAM, and Bedrock. The picker offers all, favorites, and recent views, category labels, result counts, and keyboard-operable native controls. Insertion places the icon at the canvas viewport center. Favorites and recent items stay in browser storage. Further improvements can follow user feedback on search aliases and large-catalog navigation.
+Replace the separate Tools and Excalidraw Library entry points with one clearly named workspace control and one searchable panel. Organize the panel into useful sections such as AWS icons, other components, starters, boards, review, arrange, and local AI. Add panel navigation, a single search or command field, and consistent ways to insert items. Remove the standalone Excalidraw Library button from the editor UI; bring its reusable items into the combined component library so they remain available in one place.
 
-**Outcome:** Engineers can quickly search and place AWS symbols with locally persisted shortcuts.
+**Outcome:** Users find every reusable asset and engineering tool in one predictable place without duplicate library controls.
 
-## 3. Expand AWS architecture starters — batches 2 and 7 delivered
+## 3. Make the AWS library the centerpiece
 
-The starter library now includes secure serverless APIs, a Bedrock knowledge assistant pattern, and hybrid networking through a transit gateway alongside the existing app, event, data, multi-account, private VPC, EKS, CI/CD, and recovery examples. Matching service components show the bundled official AWS SVG artwork. Starters can be searched and filtered by category, and new patterns are placed beside existing canvas content instead of overlapping it. Continue refining AWS patterns for accuracy and add coverage based on common workload designs.
+Keep the official AWS service pack first in the unified panel and make its 344 bundled service, category, and boundary icons easy to browse. Add polished category navigation, clear icon cards, previews, service aliases, favorite/recent filters, and a useful detail state with source and release information. Make icon insertion obvious and fast, and keep the AWS pack current as AWS publishes releases. Preserve the original AWS artwork and use terms.
 
-**Outcome:** The library now has 12 editable AWS patterns with matching official service icons for common architecture reviews; continue expanding and validating them.
+**Outcome:** AWS diagrams remain the strongest and most visible part of Forgeboard while the broader component library grows around them.
 
-## 4. Add AWS-specific diagram conventions and reusable patterns — batch 2 delivered
+## 4. Build a more useful drawing toolbar
 
-Reusable account, region, VPC, availability-zone, public/private subnet, and security boundary shapes can be inserted into a scene. When shapes are selected, a boundary wraps them and is placed behind the selection. Continue with labeled connectors, route flow conventions, legends, and reusable architecture snippets.
+Redesign the canvas toolbar around common engineering work: select, hand/pan, shapes, text, connectors, frames, and diagram-specific tools. Add grouped tool menus with clear labels and keyboard shortcuts. Keep the main toolbar compact, make secondary options easy to discover, and expose the active tool and its options visibly. Include common flowchart, system design, cloud, network, and container shapes without crowding the canvas.
 
-**Outcome:** Core AWS boundaries are reusable and can wrap selected content; connector conventions and more snippets remain future work.
+**Outcome:** Users can build and edit engineering diagrams directly from a clear, efficient tool strip.
 
-## 5. Improve format round-tripping and explain conversion limits — batch 4 delivered
+## 5. Add a contextual properties inspector
 
-diagrams.net import now restores embedded image assets and the importer reports when group hierarchy or styling may be simplified. Mermaid and PlantUML imports also explain that unsupported syntax or layout directives can be simplified. Continue improving connector geometry, groups, labels, and layout preservation, and consider keeping the original source file alongside a board.
+When one or more elements are selected, offer a focused inspector for fill and stroke color, line width and style, opacity, text, font size, alignment, arrowheads, dimensions, position, grouping, locking, and ordering. Show only relevant controls for the selected element type. Include useful presets for AWS boundaries and engineering diagrams, and keep all settings editable on the canvas.
 
-**Outcome:** Common embedded images survive diagrams.net round trips and import limitations are visible; broader fidelity work remains.
+**Outcome:** Common styling and layout changes are easy to make without hunting through menus.
 
-## 6. Make local projects and backups more dependable — batch 3 delivered
+## 6. Improve connectors and structured diagram editing
 
-Boards and recovery snapshots can now be exported into a portable workspace JSON file with the active board and local AWS icon favorites/recent preferences. Import validates the backup, restores its preferences, and adds board copies under new local IDs without replacing existing boards. The app persists the current theme locally. Keep improving storage error feedback and add a clear local-data removal control.
+Add reliable connection points, orthogonal connector routing, clearer arrow labels, and easy endpoint changes. Improve frames, swimlanes, AWS region/account/VPC boundaries, subnet groupings, and diagram legends. Make it easier to arrange related nodes and connectors together. Draw interaction inspiration from diagrams.net's diagramming controls while keeping Forgeboard's canvas responsive and uncluttered.
 
-**Outcome:** Users can back up, move, and restore local boards without accounts or remote storage.
+**Outcome:** Complex architecture diagrams communicate flow, grouping, and ownership more clearly.
 
-## 7. Strengthen local infrastructure-file views — batch 4 delivered
+## 7. Give users more canvas and view options
 
-Terraform, CloudFormation, and Kubernetes imports now report the recognized resource count and describe key omissions such as unevaluated Terraform expressions, CloudFormation intrinsic functions, or Kubernetes workload specs and policies. Common AWS resources across compute, storage, databases, networking, serverless, security, messaging, and observability receive readable labels and matching official service icons. Continue expanding AWS resource mappings and add a reviewable preview before insertion. Files remain local.
+Offer background and theme choices, optional grid and snap-to-grid, alignment guides, zoom presets, fit-to-content, zoom-to-selection, and clear controls for panning and resetting the view. Keep these options in a compact view menu and ensure exports follow the selected background and theme when appropriate.
 
-**Outcome:** Infrastructure imports explain their recognized scope and limits; richer AWS symbol mapping and previews remain.
+**Outcome:** Users can tune the drawing surface for precise work, presentations, and different visual preferences.
 
-## 8. Make architecture review more useful and explainable — batches 5 and 8 delivered
+## 8. Make starters and reusable patterns easier to apply
 
-The local review now checks AWS availability-zone labels, public edges without visible controls, stateful services without a backup or failover path, APIs without visible authentication, boundaries, and connector labels. Findings select and zoom to related shapes, and users can dismiss or restore the checklist for the current session. Checks use diagram labels only and remain separate from optional AI suggestions. Continue refining rule accuracy.
+Refresh the starter gallery with visual previews, categories, search, and concise descriptions. Let users open a starter as a new board or place it beside existing work. Add insertable AWS patterns for common secure, resilient architectures, with labels and official icons. Make generic and cloud-specific reusable components easy to distinguish.
 
-**Outcome:** Teams can inspect and manage focused review hints without a hosted analyzer; rules remain heuristic.
+**Outcome:** Users can move from a blank page to a useful architecture quickly without risking current work.
 
-## 9. Improve large-diagram editing and accessibility — batch 6 delivered
+## 9. Add a Settings and About area with version details
 
-The Arrange panel now aligns left/center/right and top/middle/bottom, and distributes selections horizontally or vertically. ⌘K/Ctrl+K opens and closes Engineering Tools. The dialog traps focus, supports Escape, and restores focus when it closes; visible focus styling and native keyboard-operable controls support keyboard use. Continue with zoom-to-selection, command search, legends, and large-scene performance.
+Add a local Settings/About view for theme and canvas preferences, keyboard shortcuts, autosave and local storage status, backup/restore, and library credits. Show the application name and version sourced from `package.json`, plus a build or release identifier when available at static build time. Include AWS icon source and release details, third-party notices, browser-local data information, and a clear control for managing local data. Keep this information available offline.
 
-**Outcome:** Core arrangement and keyboard access are in place; large-scene and command discovery work remain.
+**Outcome:** Users can understand which version they are using, where assets came from, and how the browser stores their work.
 
-## 10. Expand other engineering libraries after AWS
+## 10. Finish responsive, accessible, and discoverable workflows
 
-Once AWS completeness and workflows are strong, add license-reviewed Azure and Google Cloud packs, followed by Kubernetes, networking, security, databases, observability, and CI/CD. Bundle assets locally, record each source and license, and use neutral editable symbols when official reusable artwork is unavailable. Keep optional browser-local AI generation and explanation as an enhancement that degrades gracefully when unsupported.
+Add a command palette or command search for tools and actions, document shortcuts in context, improve keyboard navigation and focus states, and make panels work well on smaller screens. Add a concise first-run guide, empty states that explain what to do next, and polished confirmation and recovery messages. Check performance with the complete AWS pack and large diagrams, then verify the production static export and core workflows.
 
-**Outcome:** Forgeboard grows into a broad engineering toolkit while AWS remains the first-class cloud library and no feature requires a server.
+**Outcome:** The redesigned workspace is discoverable, accessible, responsive, and dependable for everyday engineering work.
 
-## Delivery order
+## Suggested delivery batches
 
-Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **5–7** now provide initial conversion feedback, backups, and image round trips; **8–9** have first-pass review and editing/accessibility tools. Next improve diagram fidelity, infrastructure previews, review precision, and large-scene workflows. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
+1. Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
+2. Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
+3. Redesign the canvas toolbar and add the contextual properties inspector.
+4. Improve connectors, boundaries, diagram structure, and canvas/view options.
+5. Refresh the starter gallery and add Settings/About with application version and local-data details.
+6. Finish the command palette, accessibility, responsive behavior, onboarding, and large-diagram polish.
+
+Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.
