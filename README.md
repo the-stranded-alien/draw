@@ -1,24 +1,25 @@
 # Forgeboard
 
-Forgeboard is a self-hosted engineering diagram studio built on the Excalidraw editor. It stores the current board in the browser and includes editable engineering component libraries for cloud and platform architecture.
+Forgeboard is a browser-only engineering diagram studio built on the Excalidraw editor. It is configured as a static export and needs no application backend, user accounts, or server-side storage. Boards and preferences stay on the device unless you export a file.
 
 ## Included libraries
 
-- AWS service cards across compute, storage, databases, networking, messaging, security, and operations
+- 305 official AWS service symbols plus AWS service category and boundary icons, searchable by service/category and available offline
+- AWS reference architecture starters for highly available apps, serverless APIs, event pipelines, data lakes, organizations, private VPCs, EKS, CI/CD, and disaster recovery
 - Azure and Google Cloud service cards
 - Kubernetes, infrastructure, networking, security, observability, and CI/CD components
 - System design, data structure, interview, and reusable starter architecture diagrams
 
-Open the library panel in the editor to browse and place components. Starter diagrams are library entries; add one to the canvas and then edit its shapes like any other drawing. The service cards use editable neutral shapes and text rather than vendor logos.
+Open **Tools** to search and favorite AWS symbols, insert starter architectures, manage local boards, run basic architecture checks, or try the browser's on-device AI when supported. The Excalidraw library panel also contains editable service cards and reusable engineering shapes. AWS symbols are official marks; other cloud cards use editable neutral shapes.
 
 ## Working with diagrams
 
-- The current board autosaves in this browser's local storage.
-- Use the toolbar to export PNG, SVG, or an editable `.excalidraw` scene file.
-- Import an `.excalidraw` or compatible JSON scene from the toolbar.
+- Boards autosave to IndexedDB in this browser, with a localStorage fallback and periodic recovery snapshots.
+- Import editable `.excalidraw` scenes, diagrams.net `.drawio`/XML files, Mermaid `.mmd` files, PlantUML `.puml` files, Terraform `.tf`, CloudFormation JSON/YAML, and Kubernetes YAML. Conversion preserves common shapes and relationships; unsupported constructs are not represented.
+- Export editable `.excalidraw`, diagrams.net XML, Mermaid flowcharts, PlantUML component diagrams, PNG/SVG, or a self-contained read-only HTML handoff.
 - Use the editor's menu for library management, canvas color, and other built-in tools.
 
-Local storage is browser-specific. Download an editable scene file to back up or move a board to another browser or host.
+Local boards are browser-specific. Download an editable scene file to back up or move a board to another browser. There is no live sync or remote storage.
 
 ## Run locally
 
@@ -31,4 +32,4 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Licensing
 
-Excalidraw is included under its MIT license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Cloud service names are used descriptively, and the bundled editable cards are not official vendor icon artwork. Review any third-party assets you add to the library under their own licenses.
+Excalidraw is included under its MIT license; AWS icons have separate usage terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the AWS guidance linked there. Review any third-party assets you add to the library under their own licenses.

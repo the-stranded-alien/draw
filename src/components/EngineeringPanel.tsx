@@ -1,0 +1,330 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { convertToExcalidrawElements, MIME_TYPES, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
+import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
+import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
+import { nanoid } from "nanoid";
+import { AlignStartHorizontal, ArrowRight, BookOpen, Cloud, FolderPlus, Search, ShieldCheck, Sparkles, Star, X } from "lucide-react";
+import awsIconCatalog from "@/lib/awsIconCatalog.json";
+import type { LocalBoard } from "@/lib/localWorkspace";
+import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
+import type { ImportShape } from "@/lib/diagramFormats";
+import { generateMermaidLocally, localAIAvailability } from "@/lib/localAI";
+import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
+
+type AwsIcon = (typeof awsIconCatalog)[number];
+type Tab = "aws" | "starters" | "boards" | "review" | "arrange" | "ai";
+
+type Props = {
+  api: ExcalidrawImperativeAPI;
+  boards: LocalBoard[];
+  activeBoardId: string;
+  saveStatus: string;
+  onClose: () => void;
+  onCreateBoard: () => void;
+  onSwitchBoard: (id: string) => void;
+  onRenameBoard: (id: string, name: string) => void;
+  onDuplicateBoard: (id: string) => void;
+  onDeleteBoard: (id: string) => void;
+  onRestoreSnapshot: (id: string) => void;
+};
+
+const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
+  { id: "aws", label: "AWS icons", icon: Cloud },
+  { id: "starters", label: "Starters", icon: BookOpen },
+  { id: "boards", label: "Boards", icon: FolderPlus },
+  { id: "review", label: "Review", icon: ShieldCheck },
+  { id: "arrange", label: "Arrange", icon: AlignStartHorizontal },
+  { id: "ai", label: "Local AI", icon: Sparkles },
+];
+
+function makeSvgFile(id: string, dataURL: string) {
+  return { id: id as never, mimeType: MIME_TYPES.svg, dataURL: dataURL as never, created: Date.now() };
+}
+
+function getSceneCenter(api: ExcalidrawImperativeAPI) {
+  const appState = api.getAppState();
+  return viewportCoordsToSceneCoords({
+    clientX: appState.offsetLeft + appState.width / 2,
+    clientY: appState.offsetTop + appState.height / 2,
+  }, appState);
+}
+
+function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
+  const center = getSceneCenter(api);
+  const minX = Math.min(...shapes.map((shape) => shape.x));
+  const maxX = Math.max(...shapes.map((shape) => shape.x + (shape.width ?? 0)));
+  const minY = Math.min(...shapes.map((shape) => shape.y));
+  const maxY = Math.max(...shapes.map((shape) => shape.y + (shape.height ?? 0)));
+  const dx = center.x - (minX + maxX) / 2;
+  const dy = center.y - (minY + maxY) / 2;
+  const skeleton = shapes.map((shape) => {
+    if (shape.type === "arrow" || shape.type === "line") {
+      return {
+        type: shape.type, x: shape.x + dx, y: shape.y + dy,
+        points: shape.points ?? [[0, 0], [shape.width ?? 100, shape.height ?? 0]],
+        strokeColor: shape.stroke ?? "#495057", endArrowhead: shape.type === "arrow" ? "arrow" : null,
+        ...(shape.text ? { label: { text: shape.text, fontSize: 14 } } : {}),
+      };
+    }
+    if (shape.type === "text") {
+      return { type: "text", x: shape.x + dx, y: shape.y + dy, text: shape.text ?? "", fontSize: 16 };
+    }
+    return {
+      type: shape.type, x: shape.x + dx, y: shape.y + dy,
+      width: shape.width ?? 150, height: shape.height ?? 70,
+      backgroundColor: shape.fill ?? "#ffffff", strokeColor: shape.stroke ?? "#495057",
+      fillStyle: "solid", roughness: 0,
+      ...(shape.text ? { label: { text: shape.text, fontSize: 14 } } : {}),
+    };
+  }) as ExcalidrawElementSkeleton[];
+  const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+  api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+  api.scrollToContent(elements, { fitToContent: true });
+}
+
+function sceneText(api: ExcalidrawImperativeAPI): string {
+  return api.getSceneElements().filter((element) => element.type === "text")
+    .map((element) => element.type === "text" ? element.text : "").join(" ").toLowerCase();
+}
+
+function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" | "top" | "distribute") {
+  const selectedIds = api.getAppState().selectedElementIds;
+  const scene = api.getSceneElements();
+  const selected = scene.filter((element) => selectedIds[element.id]);
+  if (selected.length < 2) {
+    api.setToast({ message: "Select at least two elements to arrange them", duration: 2000 });
+    return;
+  }
+  const updates = new Map<string, ExcalidrawElement>();
+  if (mode === "left") {
+    const left = Math.min(...selected.map((element) => element.x));
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { x: left }, true)));
+  } else if (mode === "center") {
+    const center = (Math.min(...selected.map((element) => element.x)) + Math.max(...selected.map((element) => element.x + element.width))) / 2;
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { x: center - element.width / 2 }, true)));
+  } else if (mode === "top") {
+    const top = Math.min(...selected.map((element) => element.y));
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { y: top }, true)));
+  } else {
+    const ordered = [...selected].sort((left, right) => left.x - right.x);
+    const start = ordered[0].x;
+    const end = ordered[ordered.length - 1].x + ordered[ordered.length - 1].width;
+    const totalWidth = ordered.reduce((sum, element) => sum + element.width, 0);
+    const gap = Math.max(0, (end - start - totalWidth) / (ordered.length - 1));
+    let x = start;
+    ordered.forEach((element) => {
+      updates.set(element.id, newElementWith(element, { x }, true));
+      x += element.width + gap;
+    });
+  }
+  api.updateScene({ elements: scene.map((element) => updates.get(element.id) ?? element), captureUpdate: "IMMEDIATELY" });
+}
+
+export default function EngineeringPanel({
+  api, boards, activeBoardId, saveStatus, onClose, onCreateBoard,
+  onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
+  onRestoreSnapshot,
+}: Props) {
+  const [tab, setTab] = useState<Tab>("aws");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All categories");
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
+    catch { return []; }
+  });
+  const [recent, setRecent] = useState<string[]>(() => {
+    try { const saved = JSON.parse(localStorage.getItem("forgeboard-recent-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
+    catch { return []; }
+  });
+  const [aiState, setAiState] = useState("Checking for an on-device model…");
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [mermaidDraft, setMermaidDraft] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+
+  useEffect(() => {
+    void localAIAvailability().then(setAiState).catch(() => setAiState("On-device AI is unavailable."));
+  }, []);
+
+  const categories = useMemo(() => ["All categories", ...new Set(awsIconCatalog.map((icon) => icon.category))], []);
+  const visibleIcons = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return [...awsIconCatalog]
+      .filter((icon) => category === "All categories" || icon.category === category)
+      .filter((icon) => !needle || `${icon.name} ${icon.category}`.toLowerCase().includes(needle))
+      .sort((left, right) => {
+        const leftFav = favorites.includes(left.id) ? 1 : 0;
+        const rightFav = favorites.includes(right.id) ? 1 : 0;
+        if (leftFav !== rightFav) return rightFav - leftFav;
+        const leftRecent = recent.indexOf(left.id);
+        const rightRecent = recent.indexOf(right.id);
+        if (leftRecent >= 0 || rightRecent >= 0) return (leftRecent < 0 ? 999 : leftRecent) - (rightRecent < 0 ? 999 : rightRecent);
+        return left.name.localeCompare(right.name);
+      });
+  }, [category, favorites, query, recent]);
+
+  const insertAwsIcon = async (icon: AwsIcon) => {
+    try {
+      const response = await fetch(icon.src);
+      if (!response.ok) throw new Error("Icon asset could not be loaded.");
+      const svg = await response.text();
+      const bytes = new TextEncoder().encode(svg);
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      const dataURL = `data:image/svg+xml;base64,${btoa(binary)}`;
+      const fileId = nanoid();
+      const center = getSceneCenter(api);
+      api.addFiles([makeSvgFile(fileId, dataURL)]);
+      const skeleton = [
+        { type: "image", x: center.x - 42, y: center.y - 54, width: 84, height: 84, fileId },
+        { type: "text", x: center.x - 95, y: center.y + 38, text: icon.name, fontSize: 15 },
+      ] as ExcalidrawElementSkeleton[];
+      const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+      api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+      api.scrollToContent(elements, { fitToContent: true });
+      const nextRecent = [icon.id, ...recent.filter((id) => id !== icon.id)].slice(0, 24);
+      setRecent(nextRecent);
+      localStorage.setItem("forgeboard-recent-aws-icons", JSON.stringify(nextRecent));
+    } catch (error) {
+      api.setToast({ message: error instanceof Error ? error.message : "Could not add the icon", duration: 2500 });
+    }
+  };
+
+  const toggleFavorite = (iconId: string) => {
+    const next = favorites.includes(iconId) ? favorites.filter((id) => id !== iconId) : [...favorites, iconId];
+    setFavorites(next);
+    localStorage.setItem("forgeboard-favorite-aws-icons", JSON.stringify(next));
+  };
+
+  const insertTemplate = (templateId: string) => {
+    const template = STARTER_TEMPLATES.find((item) => item.id === templateId);
+    if (template) applyShapes(api, template.shapes);
+  };
+
+  const createAIDraft = async () => {
+    if (!aiPrompt.trim()) return;
+    setAiBusy(true);
+    setMermaidDraft("");
+    try {
+      const draft = await generateMermaidLocally(aiPrompt);
+      await parseMermaidToExcalidraw(draft);
+      setMermaidDraft(draft);
+      setAiState("Draft ready. Review it, then insert it on the canvas.");
+    } catch (error) {
+      setAiState(error instanceof Error ? error.message : "Could not create a local draft.");
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  const insertAIDraft = async () => {
+    try {
+      const parsed = await parseMermaidToExcalidraw(mermaidDraft);
+      if (parsed.files) api.addFiles(Object.values(parsed.files));
+      const center = getSceneCenter(api);
+      const skeleton = parsed.elements.map((element) => ({
+        ...element,
+        x: "x" in element && typeof element.x === "number" ? element.x + center.x - 300 : 0,
+        y: "y" in element && typeof element.y === "number" ? element.y + center.y - 180 : 0,
+      })) as ExcalidrawElementSkeleton[];
+      const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+      api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+      api.scrollToContent(elements, { fitToContent: true });
+      setMermaidDraft("");
+    } catch (error) {
+      setAiState(error instanceof Error ? error.message : "Could not insert this Mermaid draft.");
+    }
+  };
+
+  const elements = api.getSceneElements();
+  const text = sceneText(api);
+  const arrowCount = elements.filter((element) => element.type === "arrow").length;
+  const reviews = [
+    elements.length < 3 ? "Add a title and identify the system boundary." : "The diagram has content; consider adding a short title and scope.",
+    /aws|amazon|vpc|subnet/.test(text) && !/(az|availability zone|multi-az)/.test(text) ? "AWS architecture: label availability zones and call out single-AZ components." : "AWS availability-zone labels are present or this does not look like an AWS diagram.",
+    /public|internet|0\.0\.0\.0/.test(text) && !/(waf|firewall|security group|network acl)/.test(text) ? "A public or internet-facing component is labeled, but no firewall or WAF is obvious from the diagram." : "No obvious unprotected public edge was detected from labels.",
+    arrowCount > 2 ? `${arrowCount} connectors found. Label important data flows, protocols, and trust-boundary crossings.` : "Add labeled arrows for the main requests and data flows.",
+    !/(private|isolated|trust boundary|account|region)/.test(text) ? "Mark network, account, or trust boundaries where they affect security." : "Boundary or isolation labels are present.",
+  ];
+
+  return (
+    <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className="engineering-panel" role="dialog" aria-modal="true" aria-label="Engineering workspace">
+        <header className="engineering-panel-header">
+          <div><div className="engineering-panel-eyebrow">FORGEBOARD WORKSPACE</div><h2>Engineering tools</h2></div>
+          <button className="panel-close" onClick={onClose} aria-label="Close tools"><X size={18} /></button>
+        </header>
+        <nav className="engineering-tabs" aria-label="Engineering tools">
+          {TABS.map(({ id, label, icon: Icon }) => <button key={id} className={tab === id ? "engineering-tab active" : "engineering-tab"} onClick={() => setTab(id)}><Icon size={15} />{label}</button>)}
+        </nav>
+
+        {tab === "aws" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>Official AWS architecture icons</h3><p>{awsIconCatalog.length} service, category, and boundary symbols bundled for offline use.</p></div></div>
+          <div className="icon-filters">
+            <label className="icon-search"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search services (S3, Lambda…)" autoFocus /></label>
+            <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter AWS icon category">{categories.map((item) => <option key={item}>{item}</option>)}</select>
+          </div>
+          <div className="aws-icon-grid" aria-live="polite">
+            {visibleIcons.map((icon) => <div className="aws-icon-card" key={icon.id}>
+              <button className="aws-icon-insert" onClick={() => void insertAwsIcon(icon)} title={`Add ${icon.name} to canvas`}>
+                <Image src={icon.src} alt="" width={54} height={54} loading="lazy" unoptimized />
+                <span>{icon.name}</span>
+              </button>
+              <button className={favorites.includes(icon.id) ? "aws-icon-favorite active" : "aws-icon-favorite"} onClick={() => toggleFavorite(icon.id)} aria-label={favorites.includes(icon.id) ? `Remove ${icon.name} from favorites` : `Favorite ${icon.name}`}><Star size={13} fill={favorites.includes(icon.id) ? "currentColor" : "none"} /></button>
+            </div>)}
+            {!visibleIcons.length && <div className="panel-empty">No AWS icons match that search.</div>}
+          </div>
+          <p className="panel-license-note">AWS architecture symbols • package release 2026-07-31 • use and attribution terms: <a href="https://aws.amazon.com/architecture/icons/" target="_blank" rel="noreferrer">AWS Architecture Icons</a></p>
+        </div>}
+
+        {tab === "starters" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>AWS architecture starters</h3><p>Insert a fresh, editable example into the current canvas.</p></div></div>
+          <div className="starter-list">{STARTER_TEMPLATES.map((template) => <article className="starter-card" key={template.id}>
+            <div className="starter-card-icon"><Cloud size={18} /></div>
+            <div className="starter-card-copy"><h4>{template.name}</h4><p>{template.description}</p><span>{template.shapes.length} editable components</span></div>
+            <button className="starter-add" onClick={() => insertTemplate(template.id)} aria-label={`Add ${template.name}`}><ArrowRight size={17} /></button>
+          </article>)}</div>
+          <div className="starter-note">Examples are illustrative starting points. Validate service configuration, security, resilience, and costs for your workload.</div>
+        </div>}
+
+        {tab === "boards" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>Boards on this device</h3><p>Stored locally in this browser. Export a scene file to move it elsewhere.</p></div><button className="primary-action" onClick={onCreateBoard}><FolderPlus size={15} />New board</button></div>
+          <div className="board-list">{boards.map((board) => <article key={board.id} className={board.id === activeBoardId ? "board-row selected" : "board-row"}>
+            <button className="board-select" onClick={() => onSwitchBoard(board.id)}><span className="board-mark"><AlignStartHorizontal size={16} /></span><span><strong>{board.name}</strong><small>{board.id === activeBoardId ? saveStatus : `Edited ${new Date(board.updatedAt).toLocaleString()}`}</small></span></button>
+            <div className="board-actions"><button onClick={() => { const name = window.prompt("Rename board", board.name); if (name?.trim()) onRenameBoard(board.id, name.trim()); }}>Rename</button><button onClick={() => onDuplicateBoard(board.id)}>Duplicate</button>{board.snapshots?.length ? <button onClick={() => onRestoreSnapshot(board.id)}>Restore snapshot</button> : null}{boards.length > 1 && <button className="danger-action" onClick={() => { if (window.confirm(`Delete “${board.name}” from this browser?`)) onDeleteBoard(board.id); }}>Delete</button>}</div>
+          </article>)}</div>
+        </div>}
+
+        {tab === "review" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>Local architecture review</h3><p>Simple label-based checks run in this browser. Findings are prompts for review, not guarantees.</p></div></div>
+          <ul className="review-list">{reviews.map((finding, index) => <li key={index}><span className="review-number">{String(index + 1).padStart(2, "0")}</span><span>{finding}</span></li>)}</ul>
+          <div className="review-note">The checks do not parse live cloud configuration and cannot verify that a diagram matches a deployed system.</div>
+        </div>}
+
+        {tab === "arrange" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>Arrange selection</h3><p>Align or evenly space selected canvas elements. Select two or more shapes first.</p></div></div>
+          <div className="arrange-tools">
+            <button onClick={() => arrangeSelection(api, "left")}><AlignStartHorizontal size={16} /><span><strong>Align left</strong><small>Match the left edges</small></span></button>
+            <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align centers</strong><small>Match horizontal centers</small></span></button>
+            <button onClick={() => arrangeSelection(api, "top")}><AlignStartHorizontal size={16} /><span><strong>Align top</strong><small>Match the top edges</small></span></button>
+            <button onClick={() => arrangeSelection(api, "distribute")}><ArrowRight size={16} /><span><strong>Distribute horizontally</strong><small>Evenly space the selection</small></span></button>
+          </div>
+          <p className="review-note">Frames and additional alignment guides are available from the Excalidraw canvas tools.</p>
+        </div>}
+
+        {tab === "ai" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>On-device AI draft</h3><p>Uses Chrome&apos;s built-in model when available. Your prompt stays in the browser; no API key or Forgeboard server is used.</p></div></div>
+          <div className="local-ai-status"><Sparkles size={16} /><span>{aiState}</span></div>
+          <label className="ai-prompt-label" htmlFor="ai-prompt">Describe an architecture to sketch</label>
+          <textarea id="ai-prompt" className="ai-prompt-input" value={aiPrompt} onChange={(event) => setAiPrompt(event.target.value)} placeholder="Example: A private AWS web app with CloudFront, an ALB, two app zones, and a multi-AZ database." />
+          <button className="primary-action ai-generate" disabled={aiBusy || !aiPrompt.trim()} onClick={() => void createAIDraft()}>{aiBusy ? "Generating on device…" : "Generate draft"}</button>
+          {mermaidDraft && <div className="ai-draft-preview"><div className="ai-draft-title">Review Mermaid draft</div><pre>{mermaidDraft}</pre><button className="primary-action" onClick={() => void insertAIDraft()}>Insert editable draft</button></div>}
+          <p className="review-note">On-device AI support depends on the browser and hardware. You can also import a Mermaid file without AI.</p>
+        </div>}
+      </section>
+    </div>
+  );
+}

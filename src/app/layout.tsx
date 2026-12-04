@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Forgeboard — Engineering Diagram Studio",
-  description: "A self-hosted workspace for cloud, platform, and system architecture diagrams.",
+  description: "A static, browser-only workspace for cloud, platform, and system architecture diagrams.",
   applicationName: "Forgeboard",
 };
 

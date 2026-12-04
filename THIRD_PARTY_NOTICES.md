@@ -27,3 +27,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## AWS Architecture Icons
+
+The AWS service, category, and boundary SVGs in `public/aws-icons/` are copied unmodified from the official AWS Architecture Icons package, release dated July 31, 2026. AWS states that customers and partners may use its toolkits and assets to create architecture diagrams and related materials. Use the AWS marks only in that context and follow the current [AWS Architecture Icons guidance](https://aws.amazon.com/architecture/icons/). This permission is separate from the MIT license above; it does not make these assets MIT licensed or permit other uses. The bundled catalog is in `src/lib/awsIconCatalog.json`.
+
+## Mermaid and YAML import dependencies
+
+The browser-side format converters include these MIT-licensed packages and their contributors:
+
+- `@excalidraw/mermaid-to-excalidraw` — Copyright (c) 2023 Excalidraw
+- `@excalidraw/markdown-to-text` — Copyright (c) 2020 Daniel Esteves
+- `mermaid` — Copyright (c) 2014–2022 Knut Sveidqvist
+- `@mermaid-js/parser` — Copyright (c) 2023 Yokozuna59
+- `js-yaml` — Copyright (C) 2011–2015 Vitaly Puzrin
+
+These packages are distributed under the MIT License reproduced above. Their upstream license files are included with the corresponding npm packages.

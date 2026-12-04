@@ -9,7 +9,16 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload,
+  addSkeletonToScene, downloadTextFile, exportDrawio, exportMermaid, exportPlantUml, importDrawio, importInfrastructure, importPlantUml, shapesToSkeleton,
+} from "@/lib/diagramFormats";
+import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
+import EngineeringPanel from "@/components/EngineeringPanel";
+import {
+  createBoardId, loadLocalWorkspace, removeLocalBoard, saveLocalBoard, setActiveLocalBoard,
+} from "@/lib/localWorkspace";
+import type { LocalBoard } from "@/lib/localWorkspace";
+import {
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -17,6 +26,13 @@ const STORAGE_KEY = "draw-excalidraw-scene";
 function loadSavedScene() {
   try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; }
   catch { return null; }
+}
+function loadSavedLibrary() {
+  try {
+    const saved = localStorage.getItem("forgeboard-library-items");
+    const parsed = saved ? JSON.parse(saved) : null;
+    return Array.isArray(parsed) && parsed.length ? parsed : LIBRARY_ITEMS;
+  } catch { return LIBRARY_ITEMS; }
 }
 
 // ── Shared icon button ────────────────────────────────────────────────────────
@@ -69,11 +85,12 @@ const Divider = () => (
 
 // ── Top-right toolbar ─────────────────────────────────────────────────────────
 function TopBar({
-  apiRef, theme, onToggleTheme,
+  apiRef, theme, onToggleTheme, onOpenTools,
 }: {
   apiRef: React.RefObject<ExcalidrawImperativeAPI | null>;
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  onOpenTools: () => void;
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
@@ -149,23 +166,70 @@ function TopBar({
     const api = apiRef.current;
     if (!api) return;
     const json = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
-    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-    Object.assign(document.createElement("a"), { href: url, download: "engineering-diagram.excalidraw" }).click();
-    URL.revokeObjectURL(url);
+    downloadTextFile("forgeboard-diagram.excalidraw", json, "application/json");
+  }, [apiRef]);
+
+  const saveDrawio = useCallback(() => {
+    const api = apiRef.current;
+    if (api) downloadTextFile("forgeboard-diagram.drawio", exportDrawio(api.getSceneElements(), api.getFiles()), "application/xml");
+  }, [apiRef]);
+
+  const saveMermaid = useCallback(() => {
+    const api = apiRef.current;
+    if (api) downloadTextFile("forgeboard-diagram.mmd", exportMermaid(api.getSceneElements()), "text/plain");
+  }, [apiRef]);
+
+  const savePlantUml = useCallback(() => {
+    const api = apiRef.current;
+    if (api) downloadTextFile("forgeboard-diagram.puml", exportPlantUml(api.getSceneElements()), "text/plain");
+  }, [apiRef]);
+
+  const savePortableHtml = useCallback(async () => {
+    const api = apiRef.current;
+    if (!api) return;
+    try {
+      const svg = await exportToSvg({
+        elements: api.getSceneElements(),
+        appState: { ...api.getAppState(), exportBackground: true },
+        files: api.getFiles(),
+        exportPadding: 24,
+      });
+      const svgMarkup = new XMLSerializer().serializeToString(svg);
+      const scene = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local").replace(/</g, "\\u003c");
+      const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forgeboard diagram</title><style>body{margin:0;padding:32px;background:#f6f7f9;color:#222;font:14px system-ui,sans-serif}main{max-width:1200px;margin:auto}svg{display:block;width:100%;height:auto;background:white;border:1px solid #ddd;border-radius:10px}h1{font-size:18px}</style><main><h1>Forgeboard diagram</h1>${svgMarkup}<script type="application/json" id="forgeboard-scene">${scene}</script></main></html>`;
+      downloadTextFile("forgeboard-diagram.html", html, "text/html");
+    } catch { api.setToast({ message: "Portable HTML export failed", duration: 2200 }); }
   }, [apiRef]);
 
   const loadScene = useCallback(async (file?: File) => {
     const api = apiRef.current;
     if (!api || !file) return;
     try {
-      const payload = JSON.parse(await file.text());
-      const restored = restore(payload, api.getAppState(), api.getSceneElements());
-      api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
-      api.addFiles(Object.values(restored.files));
-      api.scrollToContent(restored.elements, { fitToContent: true });
+      const text = await file.text();
+      const extension = file.name.toLowerCase().split(".").pop();
+      if (extension === "drawio" || extension === "xml" || text.trimStart().startsWith("<mxfile")) {
+        addSkeletonToScene(api, shapesToSkeleton(await importDrawio(text)));
+      } else if (["tf", "yaml", "yml", "template"].includes(extension ?? "")) {
+        addSkeletonToScene(api, shapesToSkeleton(importInfrastructure(text, extension ?? "")));
+      } else if (["puml", "plantuml"].includes(extension ?? "") || /^@startuml/i.test(text.trim())) {
+        addSkeletonToScene(api, shapesToSkeleton(importPlantUml(text)));
+      } else if (["mmd", "mermaid"].includes(extension ?? "") || /^(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram)/m.test(text.trim())) {
+        const parsed = await parseMermaidToExcalidraw(text);
+        addSkeletonToScene(api, parsed.elements as never[], parsed.files);
+      } else {
+        const payload = JSON.parse(text);
+        if (payload && typeof payload === "object" && "Resources" in payload) {
+          addSkeletonToScene(api, shapesToSkeleton(importInfrastructure(text, "json")));
+        } else {
+          const restored = restore(payload, api.getAppState(), api.getSceneElements());
+          api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+          api.addFiles(Object.values(restored.files));
+          api.scrollToContent(restored.elements, { fitToContent: true });
+        }
+      }
       api.setToast({ message: "Diagram imported", duration: 2000 });
-    } catch {
-      api.setToast({ message: "Could not import this diagram file", duration: 2500 });
+    } catch (error) {
+      api.setToast({ message: error instanceof Error ? error.message : "Could not import this diagram file", duration: 3000 });
     }
     if (importRef.current) importRef.current.value = "";
   }, [apiRef]);
@@ -174,6 +238,7 @@ function TopBar({
     <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "0 4px 0 2px" }}>
       <span className="workspace-brand" title="Self-hosted engineering diagram workspace">FORGEBOARD</span>
       <Divider />
+      <button className="toolbar-action" onClick={onOpenTools} title="AWS icons, architecture starters, local boards, review, and on-device AI"><Layers size={14} />Tools</button>
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}
@@ -189,11 +254,24 @@ function TopBar({
       <input
         ref={importRef}
         type="file"
-        accept=".excalidraw,.json,application/json"
-        aria-label="Import an Excalidraw diagram"
+        accept=".excalidraw,.json,.drawio,.xml,.mmd,.mermaid,.puml,.plantuml,.tf,.yaml,.yml,.template,application/json,application/xml,text/plain"
+        aria-label="Import an editable diagram, Mermaid, PlantUML, infrastructure, or diagrams.net file"
         className="visually-hidden-input"
         onChange={(event) => void loadScene(event.target.files?.[0])}
       />
+
+      <details className="export-dropdown">
+        <summary className="toolbar-action"><Download size={13} />Export</summary>
+        <div className="export-dropdown-menu">
+          <button onClick={saveScene}>Editable Excalidraw scene</button>
+          <button onClick={saveDrawio}>diagrams.net XML</button>
+          <button onClick={saveMermaid}>Mermaid flowchart</button>
+          <button onClick={savePlantUml}>PlantUML component diagram</button>
+          <button onClick={() => void savePortableHtml()}>Portable read-only HTML</button>
+          <button onClick={savePng}>PNG image</button>
+          <button onClick={saveSvg}>SVG image</button>
+        </div>
+      </details>
 
       <Divider />
 
@@ -211,39 +289,179 @@ function TopBar({
 export default function ExcalidrawApp() {
   const apiRef    = useRef<ExcalidrawImperativeAPI | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const workspaceReady = useRef(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [boards, setBoards] = useState<LocalBoard[]>([]);
+  const boardsRef = useRef<LocalBoard[]>([]);
+  const [activeBoardId, setActiveBoardId] = useState("board-default");
+  const activeBoardIdRef = useRef("board-default");
+  const [saveStatus, setSaveStatus] = useState("Loading local workspace…");
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [apiInstance, setApiInstance] = useState<ExcalidrawImperativeAPI | null>(null);
 
   const [initialData] = useState(() => ({
     ...loadSavedScene(),
-    libraryItems: LIBRARY_ITEMS,
+    libraryItems: loadSavedLibrary(),
   }));
+
+  const updateBoards = useCallback((next: LocalBoard[] | ((current: LocalBoard[]) => LocalBoard[])) => {
+    const resolved = typeof next === "function" ? next(boardsRef.current) : next;
+    boardsRef.current = resolved;
+    setBoards(resolved);
+  }, []);
 
   useEffect(() => {
     // @ts-expect-error — Excalidraw global for font asset resolution
     window.EXCALIDRAW_ASSET_PATH = "/";
   }, []);
 
-  const handleChange = useCallback(() => {
+  useEffect(() => {
+    let cancelled = false;
+    void loadLocalWorkspace().then(({ boards: savedBoards, activeBoardId: savedActiveId }) => {
+      if (cancelled) return;
+      updateBoards(savedBoards);
+      activeBoardIdRef.current = savedActiveId;
+      setActiveBoardId(savedActiveId);
+      const activeBoard = savedBoards.find((board) => board.id === savedActiveId);
+      const api = apiRef.current;
+      if (api && activeBoard?.scene) {
+        const restored = restore(JSON.parse(activeBoard.scene), api.getAppState(), api.getSceneElements());
+        api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+        api.addFiles(Object.values(restored.files));
+      }
+      workspaceReady.current = true;
+      setSaveStatus("Saved on this device");
+    }).catch(() => {
+      workspaceReady.current = true;
+      const legacyScene = localStorage.getItem(STORAGE_KEY) ?? "";
+      updateBoards([{ id: "board-default", name: "My first board", scene: legacyScene, updatedAt: Date.now() }]);
+      setSaveStatus("Using local browser backup");
+    });
+    return () => { cancelled = true; };
+  }, [updateBoards]);
+
+  const persistActiveBoard = useCallback(async () => {
     const api = apiRef.current;
     if (!api) return;
+    const scene = serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local");
+    const boardId = activeBoardIdRef.current;
+    const previous = boardsRef.current.find((board) => board.id === boardId);
+    const board: LocalBoard = {
+      id: boardId,
+      name: previous?.name ?? "My first board",
+      scene,
+      updatedAt: Date.now(),
+      snapshots: previous?.snapshots,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, scene);
+      localStorage.setItem(`forgeboard-backup-${boardId}`, scene);
+      const savedBoard = await saveLocalBoard(board);
+      updateBoards((current) => current.map((entry) => entry.id === boardId ? savedBoard : entry));
+      setSaveStatus(`Saved at ${new Date(board.updatedAt).toLocaleTimeString()}`);
+    } catch {
+      setSaveStatus("Could not save locally; export a backup");
+    }
+  }, [updateBoards]);
+
+  const handleChange = useCallback(() => {
+    if (!workspaceReady.current) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => {
-      try {
-        localStorage.setItem(STORAGE_KEY,
-          serializeAsJSON(api.getSceneElements(), api.getAppState(), api.getFiles(), "local"));
-      } catch { /* quota / private browsing */ }
-    }, 300);
-  }, []);
+    setSaveStatus("Saving locally…");
+    saveTimer.current = setTimeout(() => { void persistActiveBoard(); }, 450);
+  }, [persistActiveBoard]);
+
+  const flushCurrentBoard = useCallback(async () => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    await persistActiveBoard();
+  }, [persistActiveBoard]);
+
+  const switchBoard = useCallback(async (boardId: string) => {
+    if (boardId === activeBoardIdRef.current) return;
+    await flushCurrentBoard();
+    const board = boardsRef.current.find((entry) => entry.id === boardId);
+    const api = apiRef.current;
+    if (!board || !api) return;
+    activeBoardIdRef.current = boardId;
+    setActiveBoardId(boardId);
+    setActiveLocalBoard(boardId);
+    if (board.scene) {
+      const restored = restore(JSON.parse(board.scene), api.getAppState(), api.getSceneElements());
+      api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+      api.addFiles(Object.values(restored.files));
+      api.scrollToContent(restored.elements, { fitToContent: true });
+    } else {
+      api.resetScene();
+    }
+    setSaveStatus("Saved on this device");
+  }, [flushCurrentBoard]);
+
+  const createBoard = useCallback(async () => {
+    await flushCurrentBoard();
+    const board: LocalBoard = { id: createBoardId(), name: `Untitled board ${boardsRef.current.length + 1}`, scene: "", updatedAt: Date.now() };
+    await saveLocalBoard(board);
+    updateBoards((current) => [board, ...current]);
+    activeBoardIdRef.current = board.id;
+    setActiveBoardId(board.id);
+    setActiveLocalBoard(board.id);
+    apiRef.current?.resetScene();
+  }, [flushCurrentBoard, updateBoards]);
+
+  const renameBoard = useCallback(async (boardId: string, name: string) => {
+    const existing = boardsRef.current.find((board) => board.id === boardId);
+    if (!existing) return;
+    const updated = { ...existing, name, updatedAt: Date.now() };
+    updateBoards((current) => current.map((board) => board.id === boardId ? updated : board));
+    await saveLocalBoard(updated);
+  }, [updateBoards]);
+
+  const duplicateBoard = useCallback(async (boardId: string) => {
+    if (boardId === activeBoardIdRef.current) await flushCurrentBoard();
+    const original = boardsRef.current.find((board) => board.id === boardId);
+    if (!original) return;
+    const duplicate = { ...original, id: createBoardId(), name: `${original.name} copy`, updatedAt: Date.now(), snapshots: [] };
+    await saveLocalBoard(duplicate);
+    updateBoards((current) => [duplicate, ...current]);
+  }, [flushCurrentBoard, updateBoards]);
+
+  const deleteBoard = useCallback(async (boardId: string) => {
+    const remaining = boardsRef.current.filter((board) => board.id !== boardId);
+    if (!remaining.length) return;
+    if (activeBoardIdRef.current === boardId) await switchBoard(remaining[0].id);
+    await removeLocalBoard(boardId);
+    updateBoards(remaining);
+  }, [switchBoard, updateBoards]);
+
+  const restoreBoardSnapshot = useCallback(async (boardId: string) => {
+    const board = boardsRef.current.find((entry) => entry.id === boardId);
+    const snapshot = board?.snapshots?.at(-1);
+    if (!board || !snapshot) return;
+    const restoredBoard = { ...board, scene: snapshot.scene, updatedAt: Date.now() };
+    const saved = await saveLocalBoard(restoredBoard);
+    updateBoards((current) => current.map((entry) => entry.id === boardId ? saved : entry));
+    if (boardId === activeBoardIdRef.current) {
+      const api = apiRef.current;
+      if (api) {
+        const restored = restore(JSON.parse(snapshot.scene), api.getAppState(), api.getSceneElements());
+        api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+        api.addFiles(Object.values(restored.files));
+      }
+    }
+  }, [updateBoards]);
 
   useEffect(() => () => { if (saveTimer.current) clearTimeout(saveTimer.current); }, []);
 
   return (
     <div style={{ width: "100vw", height: "100vh" }}>
       <Excalidraw
-        excalidrawAPI={(api) => { apiRef.current = api; }}
+        excalidrawAPI={(api) => { apiRef.current = api; setApiInstance(api); }}
         initialData={initialData}
         theme={theme}
         onChange={handleChange}
+        onLibraryChange={(items) => {
+          try { localStorage.setItem("forgeboard-library-items", JSON.stringify(items)); }
+          catch { /* Library preferences can be re-created if browser storage is full. */ }
+        }}
         autoFocus
         handleKeyboardGlobally
         renderTopRightUI={() => (
@@ -251,6 +469,7 @@ export default function ExcalidrawApp() {
             apiRef={apiRef}
             theme={theme}
             onToggleTheme={() => setTheme(t => t === "light" ? "dark" : "light")}
+            onOpenTools={() => setToolsOpen(true)}
           />
         )}
         UIOptions={{
@@ -274,6 +493,19 @@ export default function ExcalidrawApp() {
           <MainMenu.DefaultItems.ClearCanvas />
         </MainMenu>
       </Excalidraw>
+      {toolsOpen && apiInstance && <EngineeringPanel
+        api={apiInstance}
+        boards={boards}
+        activeBoardId={activeBoardId}
+        saveStatus={saveStatus}
+        onClose={() => setToolsOpen(false)}
+        onCreateBoard={() => void createBoard()}
+        onSwitchBoard={(id) => void switchBoard(id)}
+        onRenameBoard={(id, name) => void renameBoard(id, name)}
+        onDuplicateBoard={(id) => void duplicateBoard(id)}
+        onDeleteBoard={(id) => void deleteBoard(id)}
+        onRestoreSnapshot={(id) => void restoreBoardSnapshot(id)}
+      />}
     </div>
   );
 }
