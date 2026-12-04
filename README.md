@@ -10,7 +10,7 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
   - **Shapes:** generic, system design, Azure and Google Cloud, Kubernetes and platform, data structure, and interview shapes, plus your own saved selections.
   - **Templates:** 20 architecture starters (12 for AWS, 4 for Google Cloud, and 4 for Azure), plus network layouts and interview whiteboards, filtered by provider. Starters are placed beside existing work.
   - **Styles:** one-click shape styles, provider color palettes, and connector presets (request, async, dependency, data stream…). They restyle the selection, or set the defaults for new shapes.
-- **Appearance:** seven themes (System, Light, Paper, Arctic, Dark, Midnight, Carbon), seven accent colors, sharp or rounded corners, compact or comfortable density, and reduced motion.
+- **Appearance:** seven themes (System, Light, Paper, Arctic, Dark, Midnight, Carbon), seven accent colors or any custom color (adjusted per theme to keep AA contrast), sharp or rounded corners, compact or comfortable density, and reduced motion. Share a theme as a JSON file (Settings → Appearance → Theme file).
 - **Settings** (⌘,): canvas defaults (font, arrow type, stroke width, background, grid, snap), library defaults (provider, icon size, labels), and behavior options. Each section has a reset button.
 - **Canvas styles:** Precise (clean lines, sans-serif text, elbow arrows) or Sketch (hand-drawn). Applies to new shapes and inserted items.
 - **Boards:** the board gallery (board menu → All boards) shows thumbnails with search, sort, tags, and "New from template". Boards autosave to IndexedDB with a localStorage fallback.
@@ -22,6 +22,8 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Frames as PDF or ZIP** (Export menu): one page per frame, with an optional legend panel and title block (board name, page, author, date). Light or dark pages.
 - **Insert legend** (More menu): lists the cloud icons and connector styles used on the board.
 - **Swap provider** (⌘K → "Swap icons to…"): turns AWS icons into their Azure or Google Cloud equivalents (and back) for the selection or the whole board, in one undoable step. Icons with no equivalent stay put and are listed.
+- **Works offline:** install it as an app from the browser. After the first visit the app opens without a connection; icons are cached as you use them.
+- **Accessible:** checked with axe on every theme in CI. Library tiles work from the keyboard (↓ from search, arrow keys between tiles), and inserts and style changes are announced to screen readers.
 - **More menu:** architecture review with general, AWS, Google Cloud, and Azure checks grouped by provider, and drafting with the browser's on-device AI model where available.
 
 ## Import and export
@@ -37,6 +39,8 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # static export to out/
 npm run lint
+npm test         # unit tests
+npm run test:e2e # smoke, accessibility, offline, and load-budget tests against out/
 npm run check:icons        # every bundled cloud SVG has exactly one catalog entry
 npm run import:cloud-icons -- --azure <dir> --gcp-core <dir> --gcp-category <dir> --gcp-legacy <dir>   # refresh Azure/GCP packs
 ```

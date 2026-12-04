@@ -5,7 +5,7 @@ export type CanvasStyle = "precise" | "sketch";
 export type ThemeId = "system" | "light" | "paper" | "arctic" | "dark" | "midnight" | "carbon";
 export type ResolvedTheme = Exclude<ThemeId, "system">;
 export type ThemeBase = "light" | "dark";
-export type Accent = "teal" | "blue" | "indigo" | "violet" | "pink" | "orange" | "lime";
+export type Accent = "teal" | "blue" | "indigo" | "violet" | "pink" | "orange" | "lime" | "custom";
 export type Provider = "aws" | "azure" | "gcp";
 
 export type Settings = {
@@ -13,6 +13,8 @@ export type Settings = {
   // Appearance
   theme: ThemeId;
   accent: Accent;
+  /** The picked color when accent is "custom"; variants are derived for each theme. */
+  customAccent: string;
   corners: "sharp" | "rounded";
   density: "compact" | "comfortable";
   motion: "system" | "reduce" | "full";
@@ -39,6 +41,7 @@ export const DEFAULT_SETTINGS: Settings = {
   version: 1,
   theme: "light",
   accent: "teal",
+  customAccent: "#0f766e",
   corners: "sharp",
   density: "comfortable",
   motion: "system",
@@ -68,7 +71,7 @@ export const THEMES: { id: ThemeId; label: string; base: ThemeBase | "auto"; swa
   { id: "carbon", label: "Carbon", base: "dark", swatch: ["#0a0a0a", "#000000", "#fafafa"] },
 ];
 
-export const ACCENTS: { id: Accent; label: string; color: string; color2: string }[] = [
+export const ACCENTS: { id: Exclude<Accent, "custom">; label: string; color: string; color2: string }[] = [
   { id: "teal", label: "Teal", color: "#0f766e", color2: "#0e7490" },
   { id: "blue", label: "Blue", color: "#2563eb", color2: "#4f46e5" },
   { id: "indigo", label: "Indigo", color: "#4f46e5", color2: "#7c3aed" },
@@ -125,7 +128,8 @@ export function loadSettings(): Settings {
   const merged = { ...DEFAULT_SETTINGS, ...migrated, ...stored, version: 1 as const };
   // Drop values that no longer exist (e.g. a removed theme) rather than breaking the UI.
   if (!THEMES.some((theme) => theme.id === merged.theme)) merged.theme = DEFAULT_SETTINGS.theme;
-  if (!ACCENTS.some((accent) => accent.id === merged.accent)) merged.accent = DEFAULT_SETTINGS.accent;
+  if (merged.accent !== "custom" && !ACCENTS.some((accent) => accent.id === merged.accent)) merged.accent = DEFAULT_SETTINGS.accent;
+  if (typeof merged.customAccent !== "string" || !/^#[0-9a-f]{6}$/i.test(merged.customAccent)) merged.customAccent = DEFAULT_SETTINGS.customAccent;
   return merged;
 }
 

@@ -1,6 +1,6 @@
 # Forgeboard: next enhancements
 
-Status: in progress. Batches 1–6 shipped as v0.3.0–v0.8.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
+Status: done. Batches 1–7 shipped as v0.3.0–v0.9.0 (2026-12-05). Versions and changes are in CHANGELOG.md.
 
 ## Where things stand
 
@@ -98,7 +98,9 @@ Product constraints don't change: static export, browser-only, no accounts, serv
 4. **Restyle board and icon context actions** (items 7–8). Done in v0.6.0.
 5. **Library management, version history, and board gallery** (items 9–11). Done in v0.7.0.
 6. **Presentation, multi-frame export, and legend** (items 12–14). Done in v0.8.0.
-7. **Theme editor, accessibility audit, offline app, and load performance** (items 15–18).
+7. **Theme editor, accessibility audit, offline app, and load performance** (items 15–18). Done in v0.9.0.
+   - Catalog code-splitting was measured and deferred. Google Cloud and Azure catalogs are 18 KB gzipped, under 2% of first-load script. Splitting them would make a dozen synchronous lookups async. Chunked icon grids cut the real cost instead: 116 → 24 icon requests on first load, and 650 → 39 tiles mounted when switching to Azure.
+   - Budgets enforced in CI: under 3.3 MB of uncompressed script and at most 40 icon images on first load.
 
 Each batch ships with tests for what it adds, a passing CI gate, updated docs, and browser checks at desktop and phone widths in a light and a dark theme.
 

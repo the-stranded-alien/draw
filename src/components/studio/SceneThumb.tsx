@@ -61,7 +61,7 @@ export function SceneThumb({ scene, cacheKey, theme, label }: { scene: string; c
 
   return (
     <div ref={ref} className={styles.thumb} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} data-empty={markup === "" || undefined}>
-      {markup === null ? <span className={styles.loading} /> : markup === "" ? <span className={styles.blank}>Empty board</span> : <span className={styles.svg} dangerouslySetInnerHTML={{ __html: markup }} />}
+      {markup === null ? <span className={styles.loading} /> : markup === "" ? <span className={styles.blank} data-label="Empty board" /> : <span className={styles.svg} dangerouslySetInnerHTML={{ __html: markup }} />}
     </div>
   );
 }

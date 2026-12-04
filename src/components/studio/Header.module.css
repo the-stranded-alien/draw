@@ -60,6 +60,8 @@
 }
 @media (max-width: 640px) {
   .right > [role="radiogroup"], .themeToggle, .collapsible { display: none; }
+  /* Keep the trigger's name for assistive tech when its label is hidden. */
+  .triggerText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .right { gap: 2px; }
 }
 
@@ -91,3 +93,4 @@
 }
 .accentDot:hover { transform: scale(1.12); }
 .accentDot[aria-checked="true"] { box-shadow: 0 0 0 2px var(--fb-surface), 0 0 0 4px var(--fb-text); }
+.accentDot[data-custom] { outline: 1.5px dashed var(--fb-border-strong); outline-offset: 2px; }

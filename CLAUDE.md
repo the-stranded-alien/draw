@@ -10,7 +10,7 @@ npm run build     # Static export to out/
 npm run lint      # ESLint
 npx tsc --noEmit  # Type check
 npm test          # Unit tests (Vitest, tests/unit)
-npm run test:e2e  # Smoke tests (Playwright) against out/; run npm run build first
+npm run test:e2e  # Smoke, axe accessibility, offline, and load-budget tests (Playwright) against out/; run npm run build first
 npm run check     # lint + types + icon catalogs + unit tests
 ```
 
@@ -56,6 +56,8 @@ src/
 - **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
 - **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
+- **Accessibility is tested.** `tests/e2e/a11y.spec.ts` runs axe on every theme and the main dialogs; new UI must pass it. Text tokens and accents are checked for AA contrast in `tests/unit/contrast.test.ts`.
+- **Offline:** `public/sw.js` caches same-origin GETs only (shell network-first, `/_next/static` cache-first, everything else stale-while-revalidate). Bump its cache names if the caching scheme changes.
 - **Static and local only:** no accounts, servers, telemetry, or network calls beyond bundled assets.
 
 ### Key decisions

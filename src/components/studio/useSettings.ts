@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { accentVariants } from "@/lib/color";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, themeBase } from "@/lib/preferences";
 import type { ResolvedTheme, Settings, ThemeBase } from "@/lib/preferences";
 
@@ -35,7 +36,17 @@ export function useSettings() {
     root.corners = settings.corners;
     root.density = settings.density;
     root.motion = reduceMotion ? "reduce" : "full";
-  }, [base, reduceMotion, resolvedTheme, settings.accent, settings.corners, settings.density]);
+    // A custom accent is set inline, which takes precedence over the [data-accent] rules.
+    const style = document.documentElement.style;
+    if (settings.accent === "custom") {
+      const variant = accentVariants(settings.customAccent)[base];
+      style.setProperty("--fb-accent", variant.accent);
+      style.setProperty("--fb-accent-2", variant.accent2);
+    } else {
+      style.removeProperty("--fb-accent");
+      style.removeProperty("--fb-accent-2");
+    }
+  }, [base, reduceMotion, resolvedTheme, settings.accent, settings.customAccent, settings.corners, settings.density]);
 
   const update = useCallback((patch: Partial<Settings>) => {
     setSettings((current) => {

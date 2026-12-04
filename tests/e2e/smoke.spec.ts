@@ -16,7 +16,7 @@ async function openApp(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Search and run commands" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Search or jump to…" })).toBeVisible();
   await expect(page.locator(".excalidraw")).toBeVisible();
   return errors;
 }
@@ -53,7 +53,7 @@ test.describe("Forgeboard smoke", () => {
     await page.getByLabel("Search the library").fill("");
     await expect(page.getByText("Click a style to apply it to the selection.")).toBeVisible();
     await page.locator('button[title^="Blueprint"]').click();
-    await expect(page.getByText(/Applied “Blueprint”/)).toBeVisible();
+    await expect(page.getByRole("status").getByText(/Applied “Blueprint”/)).toBeVisible();
   });
 
   test("runs commands from the palette and switches theme", async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe("Forgeboard smoke", () => {
       'resource "azurerm_linux_web_app" "web" {', "  resource_group_name = azurerm_resource_group.main.name", "}", "",
     ].join("\n");
     await page.locator('input[type="file"][accept*=".bicep"]').setInputFiles({ name: "main.tf", mimeType: "text/plain", buffer: Buffer.from(terraform) });
-    await expect(page.getByText(/Imported 2 Terraform resources/)).toBeVisible();
+    await expect(page.getByRole("status").getByText(/Imported 2 Terraform resources/)).toBeVisible();
     const images = () => page.evaluate(() => {
       const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
       return (JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string }[]).filter((element) => element.type === "image").length;
@@ -119,7 +119,7 @@ test.describe("Forgeboard smoke", () => {
     const input = page.getByRole("combobox", { name: "Search commands" });
     await input.fill("swap icons to azure");
     await input.press("Enter");
-    await expect(page.getByText("Swapped 1 icon to Azure.")).toBeVisible();
+    await expect(page.getByRole("status").getByText("Swapped 1 icon to Azure.")).toBeVisible();
     await expect.poll(() => page.evaluate(() => {
       const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
       const elements = JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string; text?: string }[];
@@ -157,7 +157,7 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("radio", { name: "Sketch" }).click();
     await page.getByRole("button", { name: "View" }).click();
     await page.getByRole("menuitem", { name: "Apply Sketch style to this board" }).click();
-    await expect(page.getByText("Applied Sketch style to 1 element. Undo with ⌘Z.")).toBeVisible();
+    await expect(page.getByRole("status").getByText("Applied Sketch style to 1 element. Undo with ⌘Z.")).toBeVisible();
   });
 
   test("saves a named version and restores it", async ({ page }) => {
@@ -181,7 +181,7 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("menuitem", { name: "Version history…" }).click();
     await page.getByRole("button", { name: /One icon/ }).click();
     await page.getByRole("button", { name: "Restore this version" }).click();
-    await expect(page.getByText("Restored “One icon”")).toBeVisible();
+    await expect(page.getByRole("status").getByText("Restored “One icon”")).toBeVisible();
     await expect.poll(() => elementCount(page)).toBe(2);
   });
 
@@ -233,7 +233,7 @@ test.describe("Forgeboard smoke", () => {
     await expect(hud).toContainText("Deployment");
     await page.keyboard.press("Escape");
     await expect(hud).toBeHidden();
-    await expect(page.getByRole("button", { name: "Search and run commands" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Search or jump to…" })).toBeVisible();
 
     await page.getByRole("button", { name: "Export" }).click();
     await page.getByRole("menuitem", { name: "Frames as PDF or ZIP…" }).click();
@@ -245,6 +245,6 @@ test.describe("Forgeboard smoke", () => {
     await page.keyboard.press("ControlOrMeta+k");
     await page.getByRole("combobox", { name: "Search commands" }).fill("insert legend");
     await page.keyboard.press("Enter");
-    await expect(page.getByText("Inserted a legend with 2 entries.")).toBeVisible();
+    await expect(page.getByRole("status").getByText("Inserted a legend with 2 entries.")).toBeVisible();
   });
 });

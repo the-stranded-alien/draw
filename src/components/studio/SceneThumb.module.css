@@ -5,3 +5,5 @@
 .loading { width: 40%; height: 6px; border-radius: 3px; background: var(--fb-border); animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .loading { animation: none; } }
+/* Drawn with CSS so it stays decorative inside "Open board" buttons. */
+.blank::after { content: attr(data-label); }

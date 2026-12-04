@@ -4,7 +4,7 @@
 // templates, and style presets. Every item can be dragged onto the canvas or
 // clicked to place it at the viewport center.
 
-import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { BookmarkPlus, Search, Star, X } from "lucide-react";
 import { BOUNDARIES, DRAG_MIME, LAYOUTS, insertStyleFrom, templateSkeleton } from "@/lib/canvas";
@@ -74,6 +74,71 @@ function Chips<T extends string>({ value, options, onChange, label }: { value: T
           {option.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+const TILE_SELECTOR = '[role="tabpanel"][data-state="active"] :is(button[draggable="true"], button[data-tile])';
+const tiles = (root: Element | null) => (root ? [...root.querySelectorAll<HTMLButtonElement>(TILE_SELECTOR)] : []);
+
+/** Arrow keys move between tiles in reading order; up and down move by row. Up from the first row returns to search. */
+function moveBetweenTiles(event: React.KeyboardEvent<HTMLElement>) {
+  const target = event.target as HTMLElement;
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key) || !target.matches(TILE_SELECTOR)) return;
+  const list = tiles(event.currentTarget);
+  const index = list.indexOf(target as HTMLButtonElement);
+  if (index < 0) return;
+  const box = target.getBoundingClientRect();
+  const sameColumn = (step: 1 | -1) => {
+    for (let i = index + step; i >= 0 && i < list.length; i += step) {
+      const other = list[i].getBoundingClientRect();
+      if ((step > 0 ? other.top > box.top + 4 : other.top < box.top - 4) && Math.abs(other.left - box.left) < box.width / 2) return i;
+    }
+    // Rows of different widths: fall back to the nearest tile in the next row.
+    const next = list.findIndex((tile, i) => (step > 0 ? i > index && tile.getBoundingClientRect().top > box.top + 4 : false));
+    if (step > 0) return next;
+    for (let i = index - 1; i >= 0; i -= 1) if (list[i].getBoundingClientRect().top < box.top - 4) return i;
+    return -1;
+  };
+  let to = -1;
+  if (event.key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+  else if (event.key === "ArrowLeft") to = Math.max(0, index - 1);
+  else if (event.key === "Home") to = 0;
+  else if (event.key === "End") to = list.length - 1;
+  else to = sameColumn(event.key === "ArrowDown" ? 1 : -1);
+  event.preventDefault();
+  if (to >= 0) list[to].focus();
+  else if (event.key === "ArrowUp") event.currentTarget.querySelector<HTMLInputElement>('input[aria-label="Search the library"]')?.focus();
+}
+
+const CHUNK = 16; // four rows of four
+
+/**
+ * Long icon lists render in chunks of four rows. A chunk mounts its tiles (and starts loading
+ * their images) only when it scrolls near the viewport, so a provider with hundreds of icons
+ * costs a few dozen tiles up front.
+ */
+function IconGrid({ icons, render }: { icons: CloudIcon[]; render: (icon: CloudIcon) => React.ReactNode }) {
+  const chunks: CloudIcon[][] = [];
+  for (let i = 0; i < icons.length; i += CHUNK) chunks.push(icons.slice(i, i + CHUNK));
+  return <>{chunks.map((chunk) => <IconChunk key={chunk[0].id} rows={Math.ceil(chunk.length / 4)}>{chunk.map(render)}</IconChunk>)}</>;
+}
+
+function IconChunk({ rows, children }: { rows: number; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (shown || !node) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { setShown(true); observer.disconnect(); }
+    }, { rootMargin: "320px 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shown]);
+  return (
+    <div ref={ref} className={styles.iconGrid} style={shown ? undefined : { height: `calc(${rows} * (var(--fb-tile-h) + 2px))` }}>
+      {shown ? children : null}
     </div>
   );
 }
@@ -166,7 +231,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
   const info = providerInfo(provider);
 
   return (
-    <aside className={styles.panel} aria-label="Library">
+    <aside className={styles.panel} aria-label="Library" onKeyDown={moveBetweenTiles}>
       <div className={styles.top}>
         <label className={styles.search}>
           <Search size={14} />
@@ -174,7 +239,14 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             ref={searchRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => { if (event.key === "Escape") { if (query) setQuery(""); else (event.target as HTMLInputElement).blur(); } }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") { if (query) setQuery(""); else (event.target as HTMLInputElement).blur(); }
+              // Down arrow jumps from the search box to the first result.
+              if (event.key === "ArrowDown") {
+                const first = tiles(event.currentTarget.closest("aside"))[0];
+                if (first) { event.preventDefault(); first.focus(); }
+              }
+            }}
             placeholder={PLACEHOLDERS[tab]}
             aria-label="Search the library"
           />
@@ -229,7 +301,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             <>
               {iconResults.map((group) => (
                 <Section key={group.provider} title={providerInfo(group.provider).label} count={group.icons.length} accent={providerInfo(group.provider).color}>
-                  <div className={styles.iconGrid}>{group.icons.slice(0, 120).map((icon) => iconTile(icon, true))}</div>
+                  <IconGrid icons={group.icons.slice(0, 120)} render={(icon) => iconTile(icon, true)} />
                 </Section>
               ))}
               {boundaryMatches.length > 0 && <BoundarySection presets={boundaryMatches} onInsert={onInsert} showProvider />}
@@ -237,11 +309,11 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
             </>
           ) : category === "favorites" ? (
             favoriteIcons.length
-              ? <Section title="Favorites" count={favoriteIcons.length}><div className={styles.iconGrid}>{favoriteIcons.map((icon) => iconTile(icon, true))}</div></Section>
+              ? <Section title="Favorites" count={favoriteIcons.length}><IconGrid icons={favoriteIcons} render={(icon) => iconTile(icon, true)} /></Section>
               : <Empty>Star any icon to keep it here. Favorites work across AWS, Google Cloud, and Azure.</Empty>
           ) : category !== "all" ? (
             <Section title={categoryLabel(category)} count={CLOUD_ICONS[provider].filter((icon) => icon.category === category).length} accent={info.color}>
-              <div className={styles.iconGrid}>{CLOUD_ICONS[provider].filter((icon) => icon.category === category).map((icon) => iconTile(icon))}</div>
+              <IconGrid icons={CLOUD_ICONS[provider].filter((icon) => icon.category === category)} render={(icon) => iconTile(icon)} />
             </Section>
           ) : (
             <>
@@ -251,7 +323,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
               <BoundarySection presets={boundaryMatches} onInsert={onInsert} />
               {categories.map((name) => {
                 const icons = CLOUD_ICONS[provider].filter((icon) => icon.category === name);
-                return <Section key={name} title={categoryLabel(name)} count={icons.length}><div className={styles.iconGrid}>{icons.map((icon) => iconTile(icon))}</div></Section>;
+                return <Section key={name} title={categoryLabel(name)} count={icons.length}><IconGrid icons={icons} render={(icon) => iconTile(icon)} /></Section>;
               })}
             </>
           )}
@@ -397,7 +469,7 @@ function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: () => vo
   const dash = preset.strokeStyle === "dashed" ? "6 4" : preset.strokeStyle === "dotted" ? "1.5 4" : undefined;
   const width = Math.min(preset.strokeWidth ?? 2, 4);
   return (
-    <button className={styles.styleTile} onClick={onApply} title={`${preset.name}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
+    <button className={styles.styleTile} data-tile onClick={onApply} title={`${preset.name}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
       <svg viewBox={preset.group === "connector" ? "0 0 96 24" : "0 0 64 40"} aria-hidden="true">
         {preset.group === "connector" ? (
           <>

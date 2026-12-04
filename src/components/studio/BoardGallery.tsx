@@ -94,7 +94,7 @@ export function BoardGallery(props: Props) {
         {shown.map((board) => (
           <li key={board.id} className={styles.card} data-active={board.id === activeBoardId || undefined}>
             <button type="button" className={styles.open} onClick={() => { close(); props.onOpen(board.id); }} aria-label={`Open ${board.name}`}>
-              <span className={styles.thumb}>{open && <SceneThumb scene={board.scene} cacheKey={`${board.id}-${board.updatedAt}`} theme={base} />}</span>
+              <span className={styles.thumb} aria-hidden>{open && <SceneThumb scene={board.scene} cacheKey={`${board.id}-${board.updatedAt}`} theme={base} />}</span>
             </button>
             <div className={styles.meta}>
               {editing?.id === board.id && editing.field === "name" ? (

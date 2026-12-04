@@ -15,7 +15,7 @@
   --fb-border-strong: #c9ced6;
   --fb-text: #11141a;
   --fb-text-2: #434a56;
-  --fb-text-3: #6b7380;
+  --fb-text-3: #676e7b;
   --fb-danger: #c81e1e;
   --fb-warn: #b45309;
   /* Provider brand marks, used only as small identifying dots. */
@@ -68,7 +68,7 @@
   --fb-border-strong: #d0c3ab;
   --fb-text: #1d1812;
   --fb-text-2: #4d4438;
-  --fb-text-3: #776c5c;
+  --fb-text-3: #736959;
 }
 
 [data-theme="arctic"] {
@@ -80,7 +80,7 @@
   --fb-border-strong: #bfcbdb;
   --fb-text: #0d1726;
   --fb-text-2: #3b4a60;
-  --fb-text-3: #62718a;
+  --fb-text-3: #5d6b83;
 }
 
 /* ── Dark themes ──────────────────────────────────────────────────────────── */

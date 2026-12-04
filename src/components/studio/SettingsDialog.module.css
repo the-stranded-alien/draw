@@ -93,3 +93,11 @@
   .row { flex-direction: column; align-items: flex-start; }
   .shortcutColumns { grid-template-columns: 1fr; }
 }
+
+.customAccent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.colorInput { width: 34px; height: var(--fb-control-h); padding: 2px; background: var(--fb-surface); border: 1px solid var(--fb-border-strong); border-radius: var(--fb-radius-sm); cursor: pointer; }
+.hexInput { width: 96px; height: var(--fb-control-h); padding: 0 8px; font: inherit; font-family: var(--fb-mono); font-size: 12px; color: var(--fb-text); background: var(--fb-surface); border: 1px solid var(--fb-border-strong); border-radius: var(--fb-radius-sm); }
+.hexInput:focus-visible, .colorInput:focus-visible { outline: 2px solid var(--fb-accent); outline-offset: 1px; }
+.variants { display: inline-flex; gap: 4px; }
+.variants i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--fb-border-strong); }
+.hint { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--fb-text-3); }

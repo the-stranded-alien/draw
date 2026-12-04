@@ -16,35 +16,40 @@ type Options = {
   onIconUsed: (id: string) => void;
   onInserted: () => void;
   notify: (message: string) => void;
+  /** Tells screen reader users what was added; no visible toast. */
+  announce: (message: string) => void;
 };
 
 /** Adds any library payload (icon, boundary, layout, template, shape) to the canvas. */
-export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInserted, notify }: Options) {
+export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInserted, notify, announce }: Options) {
   return useCallback(async (payload: DragPayload, at?: ScenePoint) => {
     const editor = apiRef.current;
     if (!editor) return;
+    let name = "";
     try {
       if (payload.kind === "icon") {
         const icon = CLOUD_ICONS_BY_ID.get(payload.id);
         if (!icon) return;
         await insertCloudIcon(editor, icon, insertStyle, at);
+        name = icon.name;
         onIconUsed(icon.id);
       } else if (payload.kind === "boundary") {
         const preset = BOUNDARIES.find((entry) => entry.id === payload.id);
-        if (preset) insertBoundary(editor, preset, insertStyle, at);
+        if (preset) { insertBoundary(editor, preset, insertStyle, at); name = preset.name; }
       } else if (payload.kind === "layout") {
         const layout = LAYOUTS.find((entry) => entry.id === payload.id);
-        if (layout) insertLayout(editor, layout, insertStyle, at);
+        if (layout) { insertLayout(editor, layout, insertStyle, at); name = layout.name; }
       } else if (payload.kind === "template") {
         const template = STARTER_TEMPLATES.find((entry) => entry.id === payload.id);
-        if (template) await insertTemplate(editor, template.shapes, insertStyle, at);
+        if (template) { await insertTemplate(editor, template.shapes, insertStyle, at); name = template.name; }
       } else {
         const item = [...savedShapes, ...BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
-        if (item) insertLibraryElements(editor, item.elements, insertStyle, at);
+        if (item) { insertLibraryElements(editor, item.elements, insertStyle, at); name = item.name; }
       }
+      if (name) announce(`Added ${name} to the board.`);
       onInserted();
     } catch (error) {
       notify(error instanceof Error ? error.message : "Couldn't add this item.");
     }
-  }, [apiRef, insertStyle, notify, onIconUsed, onInserted, savedShapes]);
+  }, [announce, apiRef, insertStyle, notify, onIconUsed, onInserted, savedShapes]);
 }

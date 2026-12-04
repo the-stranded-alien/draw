@@ -51,6 +51,7 @@
 
 /* AWS icons */
 .iconGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+.iconGrid + .iconGrid { margin-top: 2px; }
 .iconTile { position: relative; min-width: 0; }
 .iconButton {
   position: relative; width: 100%; height: var(--fb-tile-h); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;

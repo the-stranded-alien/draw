@@ -2,6 +2,28 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.9.0 — 2026-12-05
+
+Batch 7: personalization, accessibility, offline, and performance.
+
+- Custom accent: pick any color in Settings → Appearance (or the theme menu). Forgeboard derives light- and dark-theme variants that keep 4.5:1 contrast for buttons and accent text, and shows what it adjusted.
+- Theme files: export and import your theme, accent, corners, and density as JSON.
+- Accessibility:
+  - axe runs on all six themes, Settings, the command palette, the board gallery, and Export frames. Serious and critical issues fail CI.
+  - Darkened secondary text on Light, Paper, and Arctic to meet AA, fixing the known Paper/Arctic gap.
+  - Every theme's text tokens and accents are contrast-tested.
+  - The command search button's accessible name now matches its visible label.
+  - Board thumbnails are decorative.
+  - A screen-reader live region announces inserts, toasts, and style changes.
+  - Library tiles are reachable from the keyboard: ↓ from search goes to the first result, arrow keys move between tiles, ↑ from the top row returns to search, and Home/End jump to the ends.
+- Installable and offline: a web app manifest with app icons, and a service worker.
+  - Once you've visited, the app opens without a connection.
+  - Icons and fonts are cached as you use them, so the icon packs never download in bulk.
+- Faster library: icon grids mount in four-row chunks as they scroll into view.
+  - Icon images fetched on first load: 116 → 24 (443 KB → 89 KB).
+  - Tiles mounted when switching to Azure: 650 → 39.
+  - A first-load budget is enforced in CI.
+
 ## 0.8.0 — 2026-12-05
 
 Batch 6: presentation and output.

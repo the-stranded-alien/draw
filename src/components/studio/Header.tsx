@@ -159,10 +159,10 @@ export default function Header(props: Props) {
       </div>
 
       <div className={styles.right}>
-        <button type="button" className={styles.commandTrigger} onClick={props.onOpenPalette} aria-label="Search and run commands" aria-keyshortcuts="Meta+K">
+        <button type="button" className={styles.commandTrigger} onClick={props.onOpenPalette} aria-keyshortcuts="Meta+K" title="Search commands, boards, and icons">
           <Search size={14} />
-          <span className={styles.collapsible}>Search or jump to…</span>
-          <kbd className={styles.collapsible}>{mod}K</kbd>
+          <span className={styles.triggerText}>Search or jump to…</span>
+          <kbd className={styles.collapsible} aria-hidden>{mod}K</kbd>
         </button>
 
         <Segmented
@@ -244,6 +244,17 @@ export default function Header(props: Props) {
                 onClick={() => props.onSettings({ accent: accent.id })}
               />
             ))}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={settings.accent === "custom"}
+              aria-label="Custom accent"
+              title="Custom accent (pick in Settings)"
+              className={styles.accentDot}
+              data-custom
+              style={{ background: settings.customAccent }}
+              onClick={() => settings.accent === "custom" ? props.onOpenSettings("appearance") : props.onSettings({ accent: "custom" })}
+            />
           </div>
           <MenuSeparator />
           <MenuItem icon={<Settings size={14} />} onSelect={() => props.onOpenSettings("appearance")}>More appearance settings…</MenuItem>

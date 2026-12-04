@@ -20,6 +20,7 @@ import { describeSwap, swapProvider } from "@/lib/providerSwap";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { restyleBoard } from "@/lib/restyle";
 import { insertLegend } from "@/lib/legend";
+import { registerOfflineCache } from "@/lib/offline";
 import type { Provider } from "@/lib/preferences";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
@@ -35,6 +36,7 @@ import LibraryPanel from "./LibraryPanel";
 import type { LibraryPanelHandle, LibraryTab } from "./LibraryPanel";
 import SettingsDialog from "./SettingsDialog";
 import type { SettingsTab } from "./SettingsDialog";
+import type { Settings } from "@/lib/preferences";
 import { AIDraftPanel, ReviewPanel } from "./ToolPanels";
 import { ConfirmDialog } from "./ui";
 import { useBoards } from "./useBoards";
@@ -69,7 +71,7 @@ export default function Studio() {
   const backupInputRef = useRef<HTMLInputElement>(null);
 
   const settingsCtl = useSettings();
-  const { settings, update: updateSettings, base } = settingsCtl;
+  const { settings, update: applySettings, base } = settingsCtl;
   const [libraryOpen, setLibraryOpen] = useState(() => settings.openLibraryOnStart && window.innerWidth > NARROW);
   const [isEmpty, setIsEmpty] = useState(false);
   const [sceneVersion, setSceneVersion] = useState(0);
@@ -84,7 +86,19 @@ export default function Studio() {
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [dragOver, setDragOver] = useState(false);
 
-  const notify = useCallback((message: string) => apiRef.current?.setToast({ message, duration: 3000, closable: true }), []);
+  // A polite live region repeats toasts and quiet confirmations for screen readers.
+  const [announcement, setAnnouncement] = useState("");
+  const announce = useCallback((message: string) => setAnnouncement((current) => (current === message ? `${message}\u00a0` : message)), []);
+  const updateSettings = useCallback((patch: Partial<Settings>) => {
+    applySettings(patch);
+    if (patch.canvasStyle) announce(`${patch.canvasStyle === "sketch" ? "Sketch" : "Precise"} style for new shapes.`);
+    else if (patch.theme) announce(`Theme: ${patch.theme}.`);
+    else if (patch.accent) announce(`Accent: ${patch.accent}.`);
+  }, [announce, applySettings]);
+  const notify = useCallback((message: string) => {
+    apiRef.current?.setToast({ message, duration: 3000, closable: true });
+    announce(message);
+  }, [announce]);
   const boards = useBoards(api, notify);
   const iconPrefs = useIconPrefs();
   const library = useSavedLibrary(apiRef, notify);
@@ -93,6 +107,8 @@ export default function Studio() {
   const insertStyle = useMemo(() => insertStyleFrom(settings), [settings]);
 
   // ── Preferences ────────────────────────────────────────────────────────────
+
+  useEffect(registerOfflineCache, []);
 
   // Boards store their own drawing defaults; re-apply the chosen ones after each board loads.
   const activeBoardId = boards.activeBoard?.id;
@@ -128,7 +144,7 @@ export default function Studio() {
   // ── Inserting and styling ──────────────────────────────────────────────────
 
   const closeLibraryOnNarrow = useCallback(() => { if (window.innerWidth <= NARROW) setLibraryOpen(false); }, []);
-  const insert = useInsert({ apiRef, insertStyle, savedShapes: library.savedShapes, onIconUsed: iconPrefs.pushRecent, onInserted: closeLibraryOnNarrow, notify });
+  const insert = useInsert({ apiRef, insertStyle, savedShapes: library.savedShapes, onIconUsed: iconPrefs.pushRecent, onInserted: closeLibraryOnNarrow, notify, announce });
 
   const swapIcons = useCallback(async (provider: Provider) => {
     const editor = apiRef.current;
@@ -265,6 +281,7 @@ export default function Studio() {
 
   return (
     <div className={styles.app} data-presenting={presenting || undefined}>
+      <div className="visually-hidden" role="status" aria-live="polite">{announcement}</div>
       <Header
         settings={settings}
         base={base}

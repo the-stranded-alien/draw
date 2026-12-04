@@ -6,7 +6,11 @@ import {
 } from "lucide-react";
 import packageJson from "../../../package.json";
 import { CLOUD_ICONS, PROVIDERS } from "@/lib/cloudIcons";
+import { useRef, useState } from "react";
+import { accentVariants, normalizeHex } from "@/lib/color";
+import { downloadTextFile } from "@/lib/diagramFormats";
 import { ACCENTS, CANVAS_BACKGROUNDS, THEMES } from "@/lib/preferences";
+import { exportThemeFile, parseThemeFile } from "@/lib/themeFile";
 import type { Settings } from "@/lib/preferences";
 import { BrandMark } from "./Header";
 import type { SaveState } from "./useBoards";
@@ -36,7 +40,7 @@ const NAV: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
 ];
 
 const SECTION_KEYS: Partial<Record<SettingsTab, (keyof Settings)[]>> = {
-  appearance: ["theme", "accent", "corners", "density", "motion"],
+  appearance: ["theme", "accent", "customAccent", "corners", "density", "motion"],
   canvas: ["canvasStyle", "font", "arrowType", "strokeWidth", "canvasBackground", "gridOnNewBoards", "snapOnNewBoards"],
   library: ["provider", "iconSize", "labelIcons", "showRecents"],
   behavior: ["openLibraryOnStart", "showEmptyGuide", "confirmClear"],
@@ -122,7 +126,12 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
                   {accent.label}
                 </button>
               ))}
+              <button type="button" role="radio" aria-checked={settings.accent === "custom"} className={styles.accent} onClick={() => update({ accent: "custom" })}>
+                <i style={{ background: settings.customAccent }} />
+                Custom
+              </button>
             </div>
+            {settings.accent === "custom" && <CustomAccent color={settings.customAccent} onChange={(customAccent) => update({ accent: "custom", customAccent })} />}
           </div>
           <Row title="Corners" description="Sharp edges, or softer rounded ones.">
             <Segmented label="Corners" value={settings.corners} onChange={(corners) => update({ corners })} options={[{ value: "sharp", label: "Sharp" }, { value: "rounded", label: "Rounded" }]} />
@@ -130,6 +139,7 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
           <Row title="Density" description="Compact fits more on smaller screens.">
             <Segmented label="Density" value={settings.density} onChange={(density) => update({ density })} options={[{ value: "comfortable", label: "Comfortable" }, { value: "compact", label: "Compact" }]} />
           </Row>
+          <ThemeFile settings={settings} onImport={update} />
           <Row title="Motion" description="Animations for menus, dialogs, and panels.">
             <Segmented label="Motion" value={settings.motion} onChange={(motion) => update({ motion })} options={[{ value: "system", label: "System" }, { value: "full", label: "On" }, { value: "reduce", label: "Reduced" }]} />
           </Row>
@@ -229,5 +239,61 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
         </Tabs.Content>
       </Tabs.Root>
     </Dialog>
+  );
+}
+
+/** Any accent color; shows the variants used on light and dark themes when they differ. */
+function CustomAccent({ color, onChange }: { color: string; onChange: (color: string) => void }) {
+  const [draft, setDraft] = useState(color);
+  const [prev, setPrev] = useState(color);
+  if (prev !== color) { setPrev(color); setDraft(color); }
+  const variants = accentVariants(color);
+  const commit = (value: string) => {
+    const hex = normalizeHex(value);
+    if (hex) onChange(hex);
+    else setDraft(color);
+  };
+  const adjusted = [variants.light.accent !== color && `${variants.light.accent} on light themes`, variants.dark.accent !== color && `${variants.dark.accent} on dark themes`].filter(Boolean);
+  return (
+    <div className={styles.customAccent}>
+      <input type="color" value={color} onChange={(event) => onChange(event.target.value)} aria-label="Custom accent color" className={styles.colorInput} />
+      <input
+        className={styles.hexInput}
+        value={draft}
+        aria-label="Custom accent hex value"
+        spellCheck={false}
+        maxLength={7}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={(event) => commit(event.target.value)}
+        onKeyDown={(event) => { if (event.key === "Enter") commit(event.currentTarget.value); }}
+      />
+      <span className={styles.variants} aria-hidden>
+        <i style={{ background: variants.light.accent }} title="Light themes" />
+        <i style={{ background: variants.dark.accent }} title="Dark themes" />
+      </span>
+      <p className={styles.hint} aria-live="polite">
+        {adjusted.length ? `Adjusted for readable contrast: ${adjusted.join(", ")}.` : "Meets contrast on every theme as is."}
+      </p>
+    </div>
+  );
+}
+
+function ThemeFile({ settings, onImport }: { settings: Settings; onImport: (patch: Partial<Settings>) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState("");
+  const load = async (file: File) => {
+    try {
+      onImport(parseThemeFile(await file.text()));
+      setMessage(`Applied ${file.name}.`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Couldn't read this theme.");
+    }
+  };
+  return (
+    <Row title="Theme file" description={message || "Share your theme, accent, corners, and density as a small JSON file."}>
+      <input ref={input} type="file" accept=".json,application/json" hidden aria-label="Theme file to import" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void load(file); }} />
+      <Button size="sm" onClick={() => input.current?.click()}><Upload size={13} />Import</Button>
+      <Button size="sm" onClick={() => { downloadTextFile("forgeboard-theme.json", exportThemeFile(settings), "application/json"); setMessage("Theme downloaded."); }}><Download size={13} />Export</Button>
+    </Row>
   );
 }
