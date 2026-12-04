@@ -17,6 +17,7 @@ import { BrandMark } from "./Header";
 import type { SaveState } from "./useBoards";
 import type { SettingsController } from "./useSettings";
 import { Button, Dialog, Segmented, Switch } from "./ui";
+import { startTour } from "./OnboardingTour";
 import styles from "./SettingsDialog.module.css";
 
 export type SettingsTab = "appearance" | "canvas" | "library" | "behavior" | "data" | "shortcuts" | "about";
@@ -190,6 +191,7 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
           <SectionHeader title="Behavior" description="How the workspace responds as you work." onReset={resetSection("behavior")} />
           <Row title="Open the library on start" description="On small screens the library always starts closed."><Switch label="Open the library on start" checked={settings.openLibraryOnStart} onChange={(openLibraryOnStart) => update({ openLibraryOnStart })} /></Row>
           <Row title="Show the empty-board guide" description="Quick actions on a blank board."><Switch label="Show the empty-board guide" checked={settings.showEmptyGuide} onChange={(showEmptyGuide) => update({ showEmptyGuide })} /></Row>
+          <Row title="Welcome tour" description="A three-step tour of the library, the command palette, and export."><Button size="sm" variant="secondary" onClick={() => { onOpenChange(false); window.setTimeout(startTour, 200); }}>Replay tour</Button></Row>
           <Row title="Confirm before clearing a board"><Switch label="Confirm before clearing a board" checked={settings.confirmClear} onChange={(confirmClear) => update({ confirmClear })} /></Row>
         </Tabs.Content>
 

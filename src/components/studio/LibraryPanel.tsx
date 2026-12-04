@@ -100,7 +100,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
   }, [needle, total]);
 
   return (
-    <aside className={styles.panel} aria-label="Library" onKeyDown={moveBetweenTiles}>
+    <aside className={styles.panel} aria-label="Library" data-tour="library" onKeyDown={moveBetweenTiles}>
       <div className={styles.top}>
         <label className={styles.search}>
           <Search size={14} />

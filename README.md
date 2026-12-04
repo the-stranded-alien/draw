@@ -19,6 +19,9 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Auto-layout** (⌘K → "Auto-layout", or Tidy on a selection): left to right, top to bottom, tree, or grid, keeping groups and boundaries together. One undoable step.
 - **Quick connect and the selection toolbar:** select a shape for + handles that add a connected shape, plus convert, note, and number-the-flow actions. Several items get Tidy, Wrap, and Save; a frame gets Present from here, Export, and Rename.
 - **Generate a diagram** (⌘K → "Text to diagram"): type `User -> [ALB] -> [ECS: api] -> [RDS: db]` and get a connected diagram with official icons, or generate a sequence diagram, an ER diagram from SQL, a table from CSV, a mind map from an outline, or a timeline, with a live preview.
+- **Find and replace** (⌘F): rename text across every label and frame name at once.
+- **Frames panel** (More → Frames): thumbnails to jump between frames, rename them, and set the presentation order.
+- **Sticky notes, tags, and callouts** (⌘K): callouts stay attached to the shape they point at.
 - **Numbered steps** (⌘K → "Add numbered step"): badges renumber when one is removed.
 - **Icon toolbar:** select a cloud icon to replace it, show or hide its label, resize it (S/M/L), or switch to its equivalent on another cloud.
 - **Restyle a board** (View → Apply … style to this board): brings existing shapes, text, and arrows in line with the current Precise or Sketch style, in one undoable step.

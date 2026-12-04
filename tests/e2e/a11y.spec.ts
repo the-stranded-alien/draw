@@ -60,6 +60,22 @@ test("dialogs and the command palette are accessible", async ({ page }) => {
   await expectAccessible(page, '[role="dialog"]');
   await page.keyboard.press("Escape");
 
+  await page.keyboard.press("Meta+f");
+  await expect(page.getByRole("region", { name: "Find and replace" })).toBeVisible();
+  await expectAccessible(page, '[aria-label="Find and replace"]');
+  await page.getByRole("button", { name: "Close find and replace" }).click();
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Frames" }).click();
+  await expectAccessible(page, '[aria-label="Frames"]');
+  await page.getByRole("button", { name: "Close frames" }).click();
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("tab", { name: "Behavior" }).click();
+  await page.getByRole("button", { name: "Replay tour" }).click();
+  await expect(page.getByRole("dialog", { name: "Your library" })).toBeVisible();
+  await expectAccessible(page, '[aria-labelledby="tour-title"]');
+  await page.keyboard.press("Escape");
+
   await page.getByRole("button", { name: "Export" }).click();
   await page.getByRole("menuitem", { name: "Frames as PDF or ZIP…" }).click();
   await expect(page.getByRole("dialog", { name: "Export frames" })).toBeVisible();

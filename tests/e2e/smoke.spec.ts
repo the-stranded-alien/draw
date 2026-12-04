@@ -358,3 +358,48 @@ test("platform templates insert with their pack icons", async ({ page }) => {
     return raw ? (JSON.parse(raw).elements as { type: string; isDeleted?: boolean }[]).filter((element) => element.type === "image" && !element.isDeleted).length : 0;
   })).toBe(8);
 });
+
+test("find and replace renames labels everywhere, and frames reorder", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("browse templates");
+  await page.keyboard.press("Enter");
+  const gallery = page.getByRole("dialog", { name: "Templates" });
+  await gallery.getByLabel("Search templates").fill("c4");
+  await gallery.getByRole("button", { name: "Use C4 model on this board" }).click();
+  await expect(gallery).toBeHidden();
+
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Frames" }).click();
+  const frames = page.getByRole("region", { name: "Frames" });
+  await expect(frames.getByRole("listitem")).toHaveCount(3);
+  await frames.getByRole("button", { name: "Move 1 · System context down" }).click();
+  await expect(frames.getByRole("listitem").first()).toContainText("2 · Containers");
+  await frames.getByRole("button", { name: "Close frames" }).click();
+
+  await page.mouse.click(900, 600);
+  await page.keyboard.press("ControlOrMeta+f");
+  const find = page.getByRole("region", { name: "Find and replace" });
+  await find.getByLabel("Find", { exact: true }).fill("API");
+  await expect(find.getByText("1 of 2")).toBeVisible();
+  await find.getByLabel("Replace with").fill("Gateway");
+  await find.getByRole("button", { name: "Replace all" }).click();
+  await expect(find.getByText("No matches")).toBeVisible();
+  await expect(page.getByText(/Replaced 2 occurrences/).first()).toBeVisible();
+});
+
+test("the welcome tour can be replayed from Settings", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("tab", { name: "Behavior" }).click();
+  await page.getByRole("button", { name: "Replay tour" }).click();
+  const tour = page.getByRole("dialog", { name: "Your library" });
+  await expect(tour).toBeVisible();
+  await tour.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByRole("dialog", { name: "Search everything" })).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("dialog", { name: "Share your work" })).toBeHidden();
+});

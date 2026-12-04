@@ -2,6 +2,16 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.18.0 — 2026-12-05
+
+### Added
+- **Find and replace** (⌘F, or More → Find and replace): search every label, text, and frame name, step through matches, and replace one or all in one undoable step. Match case and whole word options. Labels re-wrap to fit their shapes.
+- **Frame navigator** (More → Frames): thumbnails of every frame. Jump to a frame, rename it, present from it, or move it up and down. The order sets presentation and PDF export order.
+- **Sticky notes, tags, and callouts** (⌘K): sticky notes in five colors, tag chips, and a callout whose pointer stays attached to the selected shape when either moves.
+- **Welcome tour:** three short steps (library, command palette, export) on first run. Skip it, or replay it from Settings → Behavior.
+- **Empty board:** "Start from text" and a carousel of featured templates.
+- One-time tips the first time you select a shape, several items, or a frame.
+
 ## 0.17.0 — 2026-12-05
 
 ### Added

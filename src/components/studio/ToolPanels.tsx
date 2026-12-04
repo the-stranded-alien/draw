@@ -14,7 +14,9 @@ import type { ReviewFinding, ReviewScope } from "@/lib/review";
 import { Button, IconButton } from "./ui";
 import styles from "./ToolPanels.module.css";
 
-function FloatingPanel({ title, icon, onClose, children }: { title: string; icon: React.ReactNode; onClose: () => void; children: React.ReactNode }) {
+export type BoardPanel = "review" | "ai" | "frames" | "find";
+
+export function FloatingPanel({ title, icon, onClose, children }: { title: string; icon: React.ReactNode; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && (event.target as HTMLElement | null)?.closest(`.${styles.panel}`)) onClose();

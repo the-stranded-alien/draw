@@ -38,7 +38,9 @@ src/
     TemplateGallery.tsx full template browser; library/templateEntries.ts merges every template source
     ToolPanels.tsx      floating Architecture review and on-device AI panels
     IconActions.tsx     toolbar for a selected cloud icon; SelectionActions.tsx for shapes, multiple items, and frames
-    EmptyState.tsx      non-blocking empty-board card
+    EmptyState.tsx      non-blocking empty-board card with "Start from text" and a template carousel
+    BoardPanels.tsx     floating Frames navigator and Find and replace (FloatingPanel from ToolPanels.tsx)
+    OnboardingTour.tsx  first-run tour (data-tour anchors); tour and tips are skipped under navigator.webdriver
     ui.tsx              Button, IconButton, Menu, Dialog, Segmented (Radix-based)
     *.module.css        component styles; use the --fb-* tokens only
   lib/
@@ -55,6 +57,7 @@ src/
     libraryCatalog.ts   sections and names for bundled shapes
     autoLayout.ts       ELK layouts (lazy import); layoutUnits.ts groups elements into units; connectors.ts arrow geometry
     quickConnect.ts, steps.ts  quick connect, convert, notes; numbered step badges
+    notes.ts, findMatches.ts, findReplace.ts, frameActions.ts  sticky notes and callouts; find and replace; frame order (customData.frameOrder)
     generators/         text to diagram, sequence, ERD, table, mind map, timeline: pure text → skeleton functions (GenerateDialog.tsx)
     iconLookup.ts       names to cloud, generic, and tech icons for generated diagrams and imports
     review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts

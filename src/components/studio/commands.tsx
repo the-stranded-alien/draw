@@ -7,9 +7,11 @@ import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowLeftRight, Boxes, FileStack, History, LayoutGrid, ListChecks, Paintbrush, Presentation, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
-  ListOrdered, Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
+  Frame, ListOrdered, Magnet, MessageSquareQuote, Search, StickyNote, Tag, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
 } from "lucide-react";
 import { LAYOUT_MODES } from "@/lib/autoLayout";
+import { NOTE_COLORS } from "@/lib/notes";
+import type { NoteColor } from "@/lib/notes";
 import { GENERATORS } from "@/lib/generators";
 import type { GeneratorId } from "@/lib/generators";
 import type { LayoutMode } from "@/lib/autoLayout";
@@ -24,6 +26,7 @@ import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { ViewChange, ViewState, ZoomMode } from "./useCanvasView";
 import type { LibraryTab } from "./LibraryPanel";
 import type { SettingsTab } from "./SettingsDialog";
+import type { BoardPanel } from "./ToolPanels";
 
 export type CommandGroup = "Suggested" | "Actions" | "Boards" | "Icons" | "Templates" | "Appearance";
 
@@ -59,7 +62,7 @@ type Options = {
   onViewChange: (change: ViewChange) => void;
   onZoom: (mode: ZoomMode) => void;
   onOpenSettings: (tab?: SettingsTab) => void;
-  onOpenPanel: (panel: "review" | "ai") => void;
+  onOpenPanel: (panel: BoardPanel) => void;
   onOpenLibrary: (tab?: LibraryTab) => void;
   onToggleLibrary: () => void;
   onInsert: (payload: DragPayload) => void;
@@ -74,6 +77,9 @@ type Options = {
   onInsertLegend: () => void;
   onExportFrames: () => void;
   onTidy: (mode: LayoutMode) => void;
+  onSticky: (color: NoteColor) => void;
+  onCallout: () => void;
+  onTag: () => void;
   onAddStep: () => void;
   onRenumberSteps: () => void;
 };
@@ -111,6 +117,9 @@ export function useCommands(options: Options): Command[] {
     onPresent: () => latest.current.onPresent(),
     onInsertLegend: () => latest.current.onInsertLegend(),
     onTidy: (mode) => latest.current.onTidy(mode),
+    onSticky: (color) => latest.current.onSticky(color),
+    onCallout: () => latest.current.onCallout(),
+    onTag: () => latest.current.onTag(),
     onAddStep: () => latest.current.onAddStep(),
     onRenumberSteps: () => latest.current.onRenumberSteps(),
     onExportFrames: () => latest.current.onExportFrames(),
@@ -156,6 +165,11 @@ export function useCommands(options: Options): Command[] {
         hint: "Selection, or the whole board", run: () => o.onSwapProvider(provider.id),
       })),
       { id: "restyle", group: "Actions", label: `Apply ${settings.canvasStyle === "sketch" ? "Sketch" : "Precise"} style to this board`, keywords: "restyle canvas style font roughness arrows existing", icon: <Paintbrush size={16} />, run: o.onRestyleBoard },
+      { id: "find", group: "Actions", label: "Find and replace", keywords: "search rename text labels replace all", shortcut: "⌘F", icon: <Search size={16} />, run: () => o.onOpenPanel("find") },
+      { id: "frames", group: "Actions", label: "Frames", keywords: "frame navigator slides order reorder rename presentation", icon: <Frame size={16} />, run: () => o.onOpenPanel("frames") },
+      ...NOTE_COLORS.map((color) => ({ id: `sticky-${color.id}`, group: "Actions" as const, label: `Add sticky note (${color.label.toLowerCase()})`, keywords: "sticky note post-it comment annotation", icon: <StickyNote size={16} />, run: () => o.onSticky(color.id) })),
+      { id: "callout", group: "Actions", label: "Add callout to selection", keywords: "callout annotation pointer comment explain", icon: <MessageSquareQuote size={16} />, run: o.onCallout },
+      { id: "tag", group: "Actions", label: "Add tag", keywords: "tag chip label pill badge", icon: <Tag size={16} />, run: o.onTag },
       { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
       { id: "ai", group: "Actions", label: "Draft with on-device AI", keywords: "generate", icon: <Sparkles size={16} />, run: () => o.onOpenPanel("ai") },
       { id: "settings", group: "Actions", label: "Open settings", shortcut: `${mod},`, icon: <SettingsIcon size={16} />, run: () => o.onOpenSettings() },

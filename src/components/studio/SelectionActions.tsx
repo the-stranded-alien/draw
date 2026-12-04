@@ -30,6 +30,24 @@ type Kind =
   | { kind: "frame"; frame: ExcalidrawFrameElement };
 type Anchor = Kind & { left: number; top: number; bottom: number; right: number; x: number };
 
+const TIPS: Record<Kind["kind"], string> = {
+  shape: "Tip: click a + handle to add a connected shape on that side.",
+  multiple: "Tip: Tidy lays out the selection, and Wrap draws a boundary around it.",
+  frame: "Tip: frames are slides. Reorder them in More → Frames, or present from this one.",
+};
+const TIPS_KEY = "forgeboard-tips-seen";
+
+/** Shows each tip once per browser (never under automation, so test runs stay deterministic). */
+function tipOnce(kind: Kind["kind"], notify: Notify) {
+  if (typeof navigator !== "undefined" && navigator.webdriver) return;
+  try {
+    const seen: string[] = JSON.parse(localStorage.getItem(TIPS_KEY) ?? "[]");
+    if (seen.includes(kind)) return;
+    localStorage.setItem(TIPS_KEY, JSON.stringify([...seen, kind]));
+    notify(TIPS[kind], { id: `tip-${kind}` });
+  } catch { /* storage blocked: no tips */ }
+}
+
 function classify(elements: readonly ExcalidrawElement[], appState: AppState): Kind | null {
   const selected = elements.filter((element) => appState.selectedElementIds[element.id] && !element.isDeleted);
   if (!selected.length || selectedIcon(elements, appState)) return null;
@@ -52,6 +70,8 @@ export function SelectionActions({ api, insertStyle, notify, undoAction, onPrese
   const [anchor, setAnchor] = useState<Anchor | null>(null);
   const [renaming, setRenaming] = useState(false);
   const key = useRef("");
+  const notifyRef = useRef(notify);
+  useEffect(() => { notifyRef.current = notify; }, [notify]);
 
   useEffect(() => api.onChange((elements, appState) => {
     const busy = appState.selectedElementsAreBeingDragged || appState.isResizing || appState.isRotating
@@ -70,7 +90,7 @@ export function SelectionActions({ api, insertStyle, notify, undoAction, onPrese
     const bottomRight = sceneCoordsToViewportCoords({ sceneX: maxX, sceneY: maxY }, appState);
     const next = `${kind.kind}:${parts.map((part) => `${part.id}.${part.version}`).join(",")}:${Math.round(topLeft.x)}:${Math.round(topLeft.y)}:${Math.round(bottomRight.x)}:${Math.round(bottomRight.y)}`;
     if (next === key.current) return;
-    if (!key.current.startsWith(`${kind.kind}:`)) setRenaming(false);
+    if (!key.current.startsWith(`${kind.kind}:`)) { setRenaming(false); tipOnce(kind.kind, notifyRef.current); }
     key.current = next;
     setAnchor({ ...kind, left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y, x: (topLeft.x + bottomRight.x) / 2 });
   }), [api]);

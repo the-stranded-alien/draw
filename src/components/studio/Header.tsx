@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle, Check, ChevronDown, ClipboardCopy, Copy, Download, FileCode2, FileImage, FileInput, FilePlus2,
-  FileStack, Grid3x3, History, Map as MapIcon, LayoutGrid, ListChecks, Paintbrush, Presentation, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
+  FileStack, Frame, Grid3x3, History, Map as MapIcon, LayoutGrid, ListChecks, Paintbrush, Presentation, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
   ScanSearch, Search, Settings, ShieldCheck, Sparkles, Trash2, ZoomIn,
 } from "lucide-react";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -16,6 +16,7 @@ import { Button, IconButton, Menu, MenuCheckItem, MenuItem, MenuLabel, MenuSepar
 import styles from "./Header.module.css";
 
 import type { ViewChange, ViewState, ZoomMode } from "./useCanvasView";
+import type { BoardPanel } from "./ToolPanels";
 export type { ViewState };
 
 type Props = {
@@ -44,7 +45,7 @@ type Props = {
   onZoom: (mode: ZoomMode) => void;
   onRestyleBoard: () => void;
   onOpenSettings: (tab?: SettingsTab) => void;
-  onOpenPanel: (panel: "review" | "ai") => void;
+  onOpenPanel: (panel: BoardPanel) => void;
   onOpenPalette: () => void;
   onClearBoard: () => void;
 };
@@ -171,7 +172,7 @@ export default function Header(props: Props) {
       </div>
 
       <div className={styles.right}>
-        <button type="button" className={styles.commandTrigger} onClick={props.onOpenPalette} aria-keyshortcuts="Meta+K" title="Search commands, boards, and icons">
+        <button type="button" className={styles.commandTrigger} data-tour="palette" onClick={props.onOpenPalette} aria-keyshortcuts="Meta+K" title="Search commands, boards, and icons">
           <Search size={14} />
           <span className={styles.triggerText}>Search or jump to…</span>
           <kbd className={styles.collapsible} aria-hidden>{mod}K</kbd>
@@ -227,6 +228,8 @@ export default function Header(props: Props) {
           <MenuItem icon={<Presentation size={14} />} onSelect={props.onPresent}>Present</MenuItem>
           <MenuItem icon={<ListChecks size={14} />} onSelect={props.onInsertLegend}>Insert legend</MenuItem>
           <MenuSeparator />
+          <MenuItem icon={<Search size={14} />} onSelect={() => props.onOpenPanel("find")}>Find and replace</MenuItem>
+          <MenuItem icon={<Frame size={14} />} onSelect={() => props.onOpenPanel("frames")}>Frames</MenuItem>
           <MenuItem icon={<ShieldCheck size={14} />} onSelect={() => props.onOpenPanel("review")}>Architecture review</MenuItem>
           <MenuItem icon={<Sparkles size={14} />} onSelect={() => props.onOpenPanel("ai")}>Draft with on-device AI</MenuItem>
           <MenuSeparator />
@@ -279,7 +282,7 @@ export default function Header(props: Props) {
         </Menu>
         <IconButton label="Settings" onClick={() => props.onOpenSettings()}><Settings size={16} /></IconButton>
 
-        <Menu trigger={<Button variant="primary" size="sm" aria-label="Export"><Download size={14} /><span className={styles.collapsible}>Export</span></Button>} width={264}>
+        <Menu trigger={<Button variant="primary" size="sm" aria-label="Export" data-tour="export"><Download size={14} /><span className={styles.collapsible}>Export</span></Button>} width={264}>
           <MenuLabel>Image</MenuLabel>
           <MenuItem icon={<ClipboardCopy size={14} />} onSelect={() => props.onExport("clipboard")} shortcut="⇧⌥C">Copy as PNG</MenuItem>
           <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("png")}>PNG image</MenuItem>

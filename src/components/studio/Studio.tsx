@@ -48,6 +48,10 @@ import SettingsDialog from "./SettingsDialog";
 import type { SettingsTab } from "./SettingsDialog";
 import type { Settings } from "@/lib/preferences";
 import { AIDraftPanel, ReviewPanel } from "./ToolPanels";
+import type { BoardPanel } from "./ToolPanels";
+import { FindPanel, FramesPanel } from "./BoardPanels";
+import { OnboardingTour } from "./OnboardingTour";
+import { addCallout, addSticky, addTag } from "@/lib/notes";
 import { ConfirmDialog } from "./ui";
 import { useBoards } from "./useBoards";
 import { useCanvasView } from "./useCanvasView";
@@ -86,7 +90,7 @@ export default function Studio() {
   const [libraryOpen, setLibraryOpen] = useState(() => settings.openLibraryOnStart && window.innerWidth > NARROW);
   const [isEmpty, setIsEmpty] = useState(false);
   const [sceneVersion, setSceneVersion] = useState(0);
-  const [panel, setPanel] = useState<"review" | "ai" | null>(null);
+  const [panel, setPanel] = useState<BoardPanel | null>(null);
   const [settingsDialog, setSettingsDialog] = useState<{ open: boolean; tab: SettingsTab }>({ open: false, tab: "appearance" });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [manageLibraryOpen, setManageLibraryOpen] = useState(false);
@@ -163,7 +167,7 @@ export default function Studio() {
     if (key === lastKey.current) return;
     lastKey.current = key;
     setIsEmpty(!elements.some((element) => !element.isDeleted));
-    if (panelRef.current === "review") setSceneVersion((version) => version + 1);
+    if (panelRef.current && panelRef.current !== "ai") setSceneVersion((version) => version + 1);
     boards.scheduleSave();
   }, [boards, trackAppState]);
 
@@ -325,6 +329,9 @@ export default function Studio() {
     onPresent: () => present(),
     onInsertLegend: () => void addLegend(),
     onTidy: (mode) => void tidyBoard(mode),
+    onSticky: (color) => { if (apiRef.current) addSticky(apiRef.current, color, insertStyle); },
+    onCallout: () => { if (apiRef.current && !addCallout(apiRef.current, insertStyle)) notify("Select a shape first to attach the callout to it."); },
+    onTag: () => { if (apiRef.current) addTag(apiRef.current, "tag", "blue", insertStyle); },
     onAddStep: () => { if (apiRef.current) addStepBadge(apiRef.current, insertStyle); },
     onRenumberSteps: () => { if (apiRef.current && !renumberSteps(apiRef.current, insertStyle.fontFamily)) notify("Steps are already numbered in order."); },
     onExportFrames: () => setExportFramesOpen(true),
@@ -338,6 +345,7 @@ export default function Studio() {
     onImport: openImport,
     onSaveFile: () => void runExport("forgeboard"),
     onCopyPng: () => void runExport("clipboard"),
+    onFind: () => setPanel("find"),
   });
 
   const initialData = useMemo(() => ({ libraryItems: loadSavedLibrary() }), []);
@@ -417,6 +425,10 @@ export default function Studio() {
               onTemplates={() => setTemplatesOpen(true)}
               onImport={openImport}
               onPalette={() => setPaletteOpen(true)}
+              onStartFromText={() => { setLastGenerator("text"); setGenerator("text"); }}
+              onUseTemplate={(entry) => void applyTemplate(entry, false)}
+              insertStyle={insertStyle}
+              theme={base}
             />
           )}
           {api && <CanvasHud api={api} minimap={settings.showMinimap} onToggleMinimap={() => updateSettings({ showMinimap: !settings.showMinimap })} onFit={() => canvasView.zoom("fit")} />}
@@ -427,6 +439,8 @@ export default function Studio() {
           )}
           {api && panel === "review" && <ReviewPanel api={api} sceneVersion={sceneVersion} onClose={() => setPanel(null)} />}
           {api && panel === "ai" && <AIDraftPanel api={api} onClose={() => setPanel(null)} />}
+          {api && panel === "frames" && <FramesPanel api={api} sceneVersion={sceneVersion} theme={base} onPresent={present} onClose={() => setPanel(null)} />}
+          {api && panel === "find" && <FindPanel api={api} sceneVersion={sceneVersion} notify={notify} undoAction={undoAction} onClose={() => setPanel(null)} />}
         </main>
       </div>
 
@@ -463,6 +477,7 @@ export default function Studio() {
         onUse={(entry) => void applyTemplate(entry, false)} onUseInNewBoard={(entry) => void applyTemplate(entry, true)} />
       <ManageLibraryDialog open={manageLibraryOpen} onOpenChange={setManageLibraryOpen} library={library} insertStyle={insertStyle} base={base} />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} commands={commands} />
+      <OnboardingTour />
 
       <SettingsDialog
         open={settingsDialog.open}

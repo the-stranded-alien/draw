@@ -5,9 +5,22 @@ import type { ExcalidrawElement, ExcalidrawFrameLikeElement } from "@excalidraw/
 export const isFrame = (element: ExcalidrawElement): element is ExcalidrawFrameLikeElement =>
   (element.type === "frame" || element.type === "magicframe") && !element.isDeleted;
 
-/** Frames ordered top-to-bottom in rows, then left-to-right, the way people read a storyboard. */
+const frameOrder = (frame: ExcalidrawElement) => {
+  const value = (frame.customData as { frameOrder?: unknown } | undefined)?.frameOrder;
+  return typeof value === "number" ? value : null;
+};
+
+/**
+ * Frames in presentation order: an order set in the frame navigator first, then the rest
+ * top-to-bottom in rows and left-to-right, the way people read a storyboard.
+ */
 export function orderedFrames(elements: readonly ExcalidrawElement[]): ExcalidrawFrameLikeElement[] {
-  const frames = elements.filter(isFrame);
+  const all = elements.filter(isFrame);
+  const ordered = all.filter((frame) => frameOrder(frame) !== null).sort((a, b) => frameOrder(a)! - frameOrder(b)!);
+  return [...ordered, ...readingOrder(all.filter((frame) => frameOrder(frame) === null))];
+}
+
+function readingOrder(frames: ExcalidrawFrameLikeElement[]): ExcalidrawFrameLikeElement[] {
   if (!frames.length) return [];
   const tolerance = Math.min(...frames.map((frame) => frame.height)) / 2;
   const byTop = [...frames].sort((a, b) => a.y - b.y);

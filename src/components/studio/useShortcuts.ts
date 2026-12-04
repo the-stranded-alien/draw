@@ -10,6 +10,7 @@ export type ShortcutHandlers = {
   onImport: () => void;
   onSaveFile: () => void;
   onCopyPng: () => void;
+  onFind: () => void;
 };
 
 export const isTyping = (target: EventTarget | null) =>
@@ -32,6 +33,7 @@ export function useShortcuts(handlers: ShortcutHandlers) {
       const key = event.key.toLowerCase();
       if (mod && !event.shiftKey && !event.altKey && key === "k") return run(event, h.onPalette);
       if (isTyping(event.target)) return;
+      if (mod && !event.shiftKey && !event.altKey && key === "f") return run(event, h.onFind);
       if (!mod && !event.altKey && event.key === "/") run(event, h.onLibrarySearch);
       else if (mod && key === "\\") run(event, h.onToggleLibrary);
       else if (mod && key === ",") run(event, h.onSettings);
