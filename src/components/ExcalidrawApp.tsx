@@ -5,7 +5,7 @@ import {
   Excalidraw, MainMenu, newElementWith, serializeAsJSON,
   exportToBlob, exportToSvg, exportToClipboard, restore,
 } from "@excalidraw/excalidraw";
-import type { ExcalidrawImperativeAPI, LibraryItems } from "@excalidraw/excalidraw/types";
+import type { ExcalidrawImperativeAPI, LibraryItems, ToolType } from "@excalidraw/excalidraw/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
@@ -19,7 +19,7 @@ import {
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal, Grid3X3, ZoomIn, Magnet,
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal, Grid3X3, ZoomIn, Magnet, MousePointer2, Square, Circle, Diamond, Type, PanelsTopLeft, Hand, ArrowRight, Shapes,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -97,6 +97,17 @@ const Divider = () => (
     background: "var(--color-border-outline-variant, rgba(128,128,128,0.25))",
   }} />
 );
+
+const DRAW_TOOLS: { label: string; type: ToolType; icon: typeof Layers }[] = [
+  { label: "Select", type: "selection", icon: MousePointer2 },
+  { label: "Rectangle", type: "rectangle", icon: Square },
+  { label: "Ellipse", type: "ellipse", icon: Circle },
+  { label: "Diamond", type: "diamond", icon: Diamond },
+  { label: "Arrow connector", type: "arrow", icon: ArrowRight },
+  { label: "Text", type: "text", icon: Type },
+  { label: "Frame", type: "frame", icon: PanelsTopLeft },
+  { label: "Pan", type: "hand", icon: Hand },
+];
 
 // ── Top-right toolbar ─────────────────────────────────────────────────────────
 function TopBar({
@@ -292,6 +303,10 @@ function TopBar({
           </> : <p className="inspector-empty">Select one or more shapes on the canvas to change their appearance.</p>}
         </section>}
       </div>
+      <details className="view-dropdown draw-tools-dropdown">
+        <summary className="toolbar-action" title="Drawing tools"><Shapes size={14} />Draw</summary>
+        <div className="view-dropdown-menu">{DRAW_TOOLS.map(({ label, type, icon: Icon }) => <button key={type} onClick={() => apiRef.current?.setActiveTool({ type })}><Icon size={14} />{label}</button>)}</div>
+      </details>
       <details className="view-dropdown">
         <summary className="toolbar-action" title="Canvas view options"><Grid3X3 size={14} />View</summary>
         <div className="view-dropdown-menu">

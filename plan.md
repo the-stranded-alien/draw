@@ -16,7 +16,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 8 complete:** Merged previously saved Excalidraw library items into the unified searchable component library and kept updates synchronized locally.
 - **Batch 9 complete:** Added a first-run guide with direct entry points to AWS services and architecture starters, plus a blank-canvas option. Dismissal is stored only in local browser storage.
 - **Batch 10 complete:** Added smart object snapping to the View menu alongside grid, backgrounds, zoom, and fit controls.
-- **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and finish keyboard/focus and large-diagram polish.
+- **Batch 11 complete:** Added a grouped Draw menu for select, rectangle, ellipse, diamond, arrow, text, frame, and pan tools.
+- **Next:** Improve AWS boundary grouping and connection points, then finish keyboard/focus and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -38,7 +39,7 @@ Keep the official AWS service pack first in the unified panel and make its 344 b
 
 **Outcome:** AWS diagrams remain the strongest and most visible part of Forgeboard while the broader component library grows around them.
 
-## 4. **Started in batch 3.** Build a more useful drawing toolbar
+## 4. **Delivered in batches 3 and 11.** Build a more useful drawing toolbar
 
 Redesign the canvas toolbar around common engineering work: select, hand/pan, shapes, text, connectors, frames, and diagram-specific tools. Add grouped tool menus with clear labels and keyboard shortcuts. Keep the main toolbar compact, make secondary options easy to discover, and expose the active tool and its options visibly. Include common flowchart, system design, cloud, network, and container shapes without crowding the canvas.
 
@@ -84,7 +85,7 @@ Add a command palette or command search for tools and actions, document shortcut
 
 1. **Delivered in batches 1 and 8.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
-3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
+3. **Delivered in batches 3 and 11.** Add the first contextual properties inspector controls and grouped drawing tools; continue with advanced tool options as needed.
 4. **Partly delivered in batches 7 and 10.** Add a labeled orthogonal connector action and smart object snapping; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. **Partly delivered in batches 6 and 9.** Add the searchable command list, responsive layout, and first-run guide; continue with focus and large-diagram polish.
