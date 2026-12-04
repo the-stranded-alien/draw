@@ -185,7 +185,11 @@ html, body {
 .board-actions button:hover { background: #f0f1f5; }
 .board-actions .danger-action { color: #c92a2a; }
 .review-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.review-list li { display: flex; gap: 11px; padding: 12px; color: #4c5461; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; font-size: 11px; line-height: 1.5; }
+.review-list li { overflow: hidden; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; }
+.review-finding { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 12px; color: #4c5461; text-align: left; background: transparent; border: 0; font: 11px/1.5 system-ui, sans-serif; cursor: pointer; }
+.review-finding:hover { background: #fbfaff; }
+.review-finding > span:nth-child(2) { flex: 1; }
+.review-finding > svg { flex: 0 0 auto; margin-top: 1px; color: #8c83cf; }
 .review-number { color: #6758cc; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
 .arrange-tools { display: grid; gap: 8px; }
 .arrange-tools button { display: flex; align-items: center; gap: 10px; padding: 12px; color: #5d4dc0; text-align: left; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; cursor: pointer; }

@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -48,11 +48,11 @@ Terraform, CloudFormation, and Kubernetes imports now report the recognized reso
 
 **Outcome:** Infrastructure imports explain their recognized scope and limits; richer AWS symbol mapping and previews remain.
 
-## 8. Make architecture review more useful and explainable
+## 8. Make architecture review more useful and explainable — batch 5 delivered
 
-Extend deterministic checks for redundancy, public exposure, trust boundaries, missing labels, and likely single points of failure. Let users jump from each finding to related shapes, dismiss findings, and distinguish rule-based checks from optional AI suggestions. Keep checks local and describe them as review hints rather than guarantees.
+The local review now checks AWS availability-zone labels, public edges without visible controls, stateful services without a backup or failover path, APIs without visible authentication, boundaries, and connector labels. Findings select and zoom to related shapes. Checks use diagram labels only and remain separate from optional AI suggestions. Continue refining rule accuracy and add dismissible findings.
 
-**Outcome:** Teams can catch common diagram gaps during design discussions without a hosted analyzer.
+**Outcome:** Teams can inspect focused, explainable review hints without a hosted analyzer; rules remain heuristic.
 
 ## 9. Improve large-diagram editing and accessibility
 

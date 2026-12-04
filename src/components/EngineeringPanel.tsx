@@ -121,9 +121,49 @@ function insertAwsBoundary(api: ExcalidrawImperativeAPI, preset: AwsBoundaryPres
   api.updateScene({ elements: [boundary, ...scene], captureUpdate: "IMMEDIATELY" });
 }
 
-function sceneText(api: ExcalidrawImperativeAPI): string {
-  return api.getSceneElements().filter((element) => element.type === "text")
-    .map((element) => element.type === "text" ? element.text : "").join(" ").toLowerCase();
+type ArchitectureFinding = { message: string; relatedIds: string[] };
+
+function buildArchitectureReview(elements: readonly ExcalidrawElement[]): ArchitectureFinding[] {
+  const labels = elements.filter((element) => element.type === "text");
+  const textOf = (element: ExcalidrawElement) => element.type === "text" ? element.text : "";
+  const fullText = labels.map(textOf).join(" ").toLowerCase();
+  const related = (pattern: RegExp) => [...new Set(labels.filter((element) => pattern.test(textOf(element))).flatMap((element) =>
+    element.type === "text" && element.containerId ? [element.id, element.containerId] : [element.id]))];
+  const findings: ArchitectureFinding[] = [];
+  const add = (message: string, pattern?: RegExp) => findings.push({
+    message,
+    relatedIds: pattern ? related(pattern) : elements.filter((element) => !element.isDeleted).slice(0, 6).map((element) => element.id),
+  });
+  const aws = /\baws\b|amazon|\bvpc\b|\bsubnet\b|\beks\b|\bec2\b|\blambda\b/.test(fullText);
+  const publicEdge = /public|internet|0\.0\.0\.0|internet gateway/.test(fullText);
+  const hasControl = /waf|firewall|security group|network acl|shield/.test(fullText);
+  const storagePattern = /database|\brds\b|dynamodb|aurora|postgres|mysql|\bs3\b|storage|\befs\b/;
+  const stateful = storagePattern.test(fullText);
+  const hasRecovery = /multi.?az|replica|replication|backup|standby|failover|global table|recovery/.test(fullText);
+  const hasApi = /api gateway|\brest api\b|http api|\balb\b|application load balancer/.test(fullText);
+  const hasAuth = /cognito|identity|\boidc\b|oauth|authentication|authorization|authn|authz/.test(fullText);
+  const boundaries = /trust boundary|security boundary|\baccount\b|\bregion\b|\bvpc\b|subnet/.test(fullText);
+  const arrows = elements.filter((element) => element.type === "arrow" && !element.isDeleted);
+  const arrowLabels = labels.filter((element) => element.type === "text" && element.containerId && arrows.some((arrow) => arrow.id === element.containerId));
+
+  if (elements.filter((element) => !element.isDeleted).length < 3) add("Add a title, scope, and system boundary before reviewing the design.");
+  if (aws && !/(availability zone|\baz\b|multi.?az)/.test(fullText)) add("AWS design: label availability zones and call out components that run in only one zone.", /vpc|subnet|availability zone|application|database|rds|eks|ecs/i);
+  if (publicEdge && !hasControl) add("A public edge is labeled, but no WAF, firewall, security group, or network ACL is apparent.", /public|internet|0\.0\.0\.0|internet gateway/i);
+  if (stateful && !hasRecovery) add("A stateful service is present without a visible backup, replica, standby, or failover path.", storagePattern);
+  if (hasApi && !hasAuth) add("An API or application load balancer is shown without a visible authentication or authorization control.", /api gateway|rest api|http api|alb|load balancer/i);
+  if (!boundaries) add("Mark the AWS account, region, network, or trust boundaries that affect ownership and security.");
+  if (!arrows.length) add("Add connectors to show the main request and data paths.");
+  else if (arrowLabels.length < arrows.length) add(`${arrows.length - arrowLabels.length} of ${arrows.length} connectors have no visible label; note important protocols and trust-boundary crossings.`, /api|database|queue|stream|gateway|service|client|application/i);
+
+  if (!findings.length) add("These label-based checks found no obvious gap. Review the diagram against your workload requirements.");
+  return findings;
+}
+
+function focusFinding(api: ExcalidrawImperativeAPI, finding: ArchitectureFinding) {
+  const related = api.getSceneElements().filter((element) => finding.relatedIds.includes(element.id));
+  if (!related.length) return;
+  api.updateScene({ appState: { selectedElementIds: Object.fromEntries(related.map((element) => [element.id, true])) } });
+  api.scrollToContent(related, { fitToContent: true });
 }
 
 function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" | "top" | "distribute") {
@@ -290,15 +330,7 @@ export default function EngineeringPanel({
   };
 
   const elements = api.getSceneElements();
-  const text = sceneText(api);
-  const arrowCount = elements.filter((element) => element.type === "arrow").length;
-  const reviews = [
-    elements.length < 3 ? "Add a title and identify the system boundary." : "The diagram has content; consider adding a short title and scope.",
-    /aws|amazon|vpc|subnet/.test(text) && !/(az|availability zone|multi-az)/.test(text) ? "AWS architecture: label availability zones and call out single-AZ components." : "AWS availability-zone labels are present or this does not look like an AWS diagram.",
-    /public|internet|0\.0\.0\.0/.test(text) && !/(waf|firewall|security group|network acl)/.test(text) ? "A public or internet-facing component is labeled, but no firewall or WAF is obvious from the diagram." : "No obvious unprotected public edge was detected from labels.",
-    arrowCount > 2 ? `${arrowCount} connectors found. Label important data flows, protocols, and trust-boundary crossings.` : "Add labeled arrows for the main requests and data flows.",
-    !/(private|isolated|trust boundary|account|region)/.test(text) ? "Mark network, account, or trust boundaries where they affect security." : "Boundary or isolation labels are present.",
-  ];
+  const reviews = buildArchitectureReview(elements);
 
   return (
     <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -361,8 +393,8 @@ export default function EngineeringPanel({
         </div>}
 
         {tab === "review" && <div className="engineering-panel-content">
-          <div className="panel-section-heading"><div><h3>Local architecture review</h3><p>Simple label-based checks run in this browser. Findings are prompts for review, not guarantees.</p></div></div>
-          <ul className="review-list">{reviews.map((finding, index) => <li key={index}><span className="review-number">{String(index + 1).padStart(2, "0")}</span><span>{finding}</span></li>)}</ul>
+          <div className="panel-section-heading"><div><h3>Local architecture review</h3><p>Label-based checks run in this browser. Select a finding to jump to its related shapes.</p></div></div>
+          <ul className="review-list">{reviews.map((finding, index) => <li key={`${finding.message}-${index}`}><button className="review-finding" onClick={() => focusFinding(api, finding)}><span className="review-number">{String(index + 1).padStart(2, "0")}</span><span>{finding.message}</span><ArrowRight size={14} /></button></li>)}</ul>
           <div className="review-note">The checks do not parse live cloud configuration and cannot verify that a diagram matches a deployed system.</div>
         </div>}
 
