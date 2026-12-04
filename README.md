@@ -13,6 +13,8 @@ Forgeboard is a browser-only engineering diagram studio built on the Excalidraw 
 
 Open **Tools** to search AWS symbols, switch between all/favorite/recent icons, insert starter architectures, manage local boards, run basic architecture checks, or try the browser's on-device AI when supported. The Excalidraw library panel also contains editable service cards and reusable engineering shapes. AWS symbols are official marks; other cloud cards use editable neutral shapes. The source release and download are recorded in `src/lib/awsIconPack.ts`.
 
+Open Engineering Tools with **⌘K** on macOS or **Ctrl+K** elsewhere. The dialog keeps keyboard focus inside while open and returns focus to the previous control when closed. Selection arrangement includes horizontal and vertical alignment and distribution.
+
 ## Working with diagrams
 
 - Boards autosave to IndexedDB in this browser, with a localStorage fallback and periodic recovery snapshots. Export a workspace JSON backup to move boards and recovery points; importing adds boards as new local copies and merges AWS favorites/recent items.

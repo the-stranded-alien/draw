@@ -254,7 +254,7 @@ function TopBar({
     <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "0 4px 0 2px" }}>
       <span className="workspace-brand" title="Self-hosted engineering diagram workspace">FORGEBOARD</span>
       <Divider />
-      <button className="toolbar-action" onClick={onOpenTools} title="AWS icons, architecture starters, local boards, review, and on-device AI"><Layers size={14} />Tools</button>
+      <button className="toolbar-action" onClick={onOpenTools} title="Engineering tools (⌘K / Ctrl+K)"><Layers size={14} />Tools</button>
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}
@@ -330,6 +330,18 @@ export default function ExcalidrawApp() {
   useEffect(() => {
     // @ts-expect-error — Excalidraw global for font asset resolution
     window.EXCALIDRAW_ASSET_PATH = "/";
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.key.toLowerCase() !== "k") return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      event.preventDefault();
+      setToolsOpen((open) => !open);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   useEffect(() => {

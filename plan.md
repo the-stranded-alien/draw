@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 added portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. Batch 4 retains embedded images in diagrams.net import, explains common conversion limits, and reports recognized infrastructure resources and simplifications. Batch 5 adds targeted, clickable architecture review findings. Batch 6 adds full horizontal/vertical alignment and distribution, a ⌘K/Ctrl+K tools shortcut, and a focus-managed keyboard-operable dialog. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -54,11 +54,11 @@ The local review now checks AWS availability-zone labels, public edges without v
 
 **Outcome:** Teams can inspect focused, explainable review hints without a hosted analyzer; rules remain heuristic.
 
-## 9. Improve large-diagram editing and accessibility
+## 9. Improve large-diagram editing and accessibility — batch 6 delivered
 
-Refine alignment, spacing, grouping, frames, swimlanes, legends, selection, zoom-to-selection, keyboard shortcuts, and command discovery. Make the icon panel and dialogs keyboard accessible, and keep editing responsive with large scenes and many bundled icons.
+The Arrange panel now aligns left/center/right and top/middle/bottom, and distributes selections horizontally or vertically. ⌘K/Ctrl+K opens and closes Engineering Tools. The dialog traps focus, supports Escape, and restores focus when it closes; visible focus styling and native keyboard-operable controls support keyboard use. Continue with zoom-to-selection, command search, legends, and large-scene performance.
 
-**Outcome:** Complex engineering diagrams stay readable and efficient to edit across input methods.
+**Outcome:** Core arrangement and keyboard access are in place; large-scene and command discovery work remain.
 
 ## 10. Expand other engineering libraries after AWS
 
@@ -68,4 +68,4 @@ Once AWS completeness and workflows are strong, add license-reviewed Azure and G
 
 ## Delivery order
 
-Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **6** adds portable backups; **5** and **7** now provide initial conversion feedback and image round trips. Next improve diagram fidelity and infrastructure previews, then continue review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
+Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **5–7** now provide initial conversion feedback, backups, and image round trips; **8–9** have first-pass review and editing/accessibility tools. Next improve diagram fidelity, infrastructure previews, review precision, and large-scene workflows. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.

@@ -101,6 +101,7 @@ html, body {
   box-shadow: -16px 0 48px rgba(20, 24, 33, .18);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+.engineering-panel :focus-visible { outline: 2px solid #7669db; outline-offset: 2px; }
 .engineering-panel-header {
   display: flex;
   align-items: center;
@@ -191,7 +192,7 @@ html, body {
 .review-finding > span:nth-child(2) { flex: 1; }
 .review-finding > svg { flex: 0 0 auto; margin-top: 1px; color: #8c83cf; }
 .review-number { color: #6758cc; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
-.arrange-tools { display: grid; gap: 8px; }
+.arrange-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .arrange-tools button { display: flex; align-items: center; gap: 10px; padding: 12px; color: #5d4dc0; text-align: left; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; cursor: pointer; }
 .arrange-tools button:hover { border-color: #b9b0f5; background: #fbfaff; }
 .arrange-tools strong, .arrange-tools small { display: block; }
@@ -211,4 +212,5 @@ html, body {
   .aws-icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .icon-filters { flex-direction: column; }
   .icon-filters select { height: 35px; max-width: none; }
+  .arrange-tools { grid-template-columns: 1fr; }
 }

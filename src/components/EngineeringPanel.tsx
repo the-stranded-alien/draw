@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { convertToExcalidrawElements, MIME_TYPES, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { AlignStartHorizontal, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
+import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -166,7 +166,7 @@ function focusFinding(api: ExcalidrawImperativeAPI, finding: ArchitectureFinding
   api.scrollToContent(related, { fitToContent: true });
 }
 
-function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" | "top" | "distribute") {
+function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" | "right" | "top" | "middle" | "bottom" | "distribute" | "distribute-vertical") {
   const selectedIds = api.getAppState().selectedElementIds;
   const scene = api.getSceneElements();
   const selected = scene.filter((element) => selectedIds[element.id]);
@@ -181,9 +181,29 @@ function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" 
   } else if (mode === "center") {
     const center = (Math.min(...selected.map((element) => element.x)) + Math.max(...selected.map((element) => element.x + element.width))) / 2;
     selected.forEach((element) => updates.set(element.id, newElementWith(element, { x: center - element.width / 2 }, true)));
+  } else if (mode === "right") {
+    const right = Math.max(...selected.map((element) => element.x + element.width));
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { x: right - element.width }, true)));
   } else if (mode === "top") {
     const top = Math.min(...selected.map((element) => element.y));
     selected.forEach((element) => updates.set(element.id, newElementWith(element, { y: top }, true)));
+  } else if (mode === "middle") {
+    const middle = (Math.min(...selected.map((element) => element.y)) + Math.max(...selected.map((element) => element.y + element.height))) / 2;
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { y: middle - element.height / 2 }, true)));
+  } else if (mode === "bottom") {
+    const bottom = Math.max(...selected.map((element) => element.y + element.height));
+    selected.forEach((element) => updates.set(element.id, newElementWith(element, { y: bottom - element.height }, true)));
+  } else if (mode === "distribute-vertical") {
+    const ordered = [...selected].sort((top, bottom) => top.y - bottom.y);
+    const start = ordered[0].y;
+    const end = ordered[ordered.length - 1].y + ordered[ordered.length - 1].height;
+    const totalHeight = ordered.reduce((sum, element) => sum + element.height, 0);
+    const gap = Math.max(0, (end - start - totalHeight) / (ordered.length - 1));
+    let y = start;
+    ordered.forEach((element) => {
+      updates.set(element.id, newElementWith(element, { y }, true));
+      y += element.height + gap;
+    });
   } else {
     const ordered = [...selected].sort((left, right) => left.x - right.x);
     const start = ordered[0].x;
@@ -204,6 +224,8 @@ export default function EngineeringPanel({
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
   onRestoreSnapshot, onExportWorkspace, onImportWorkspace,
 }: Props) {
+  const panelRef = useRef<HTMLElement>(null);
+  const onCloseRef = useRef(onClose);
   const [tab, setTab] = useState<Tab>("aws");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
@@ -225,6 +247,43 @@ export default function EngineeringPanel({
 
   useEffect(() => {
     void localAIAvailability().then(setAiState).catch(() => setAiState("On-device AI is unavailable."));
+  }, []);
+
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = panelRef.current;
+    const focusable = () => [...(panel?.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex]:not([tabindex='-1'])") ?? [])]
+      .filter((element) => !element.hasAttribute("hidden"));
+    const initial = window.setTimeout(() => (panel?.querySelector<HTMLElement>('input[aria-label^="Search AWS icons"]') ?? focusable()[0] ?? panel)?.focus(), 0);
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) {
+        event.preventDefault();
+        panel?.focus();
+        return;
+      }
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (!event.shiftKey && document.activeElement === items[items.length - 1]) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    };
+    panel?.addEventListener("keydown", trapFocus);
+    return () => {
+      window.clearTimeout(initial);
+      panel?.removeEventListener("keydown", trapFocus);
+      previousFocus?.focus();
+    };
   }, []);
 
   const categories = useMemo(() => ["All categories", ...new Set(awsIconCatalog.map((icon) => icon.category))], []);
@@ -334,9 +393,9 @@ export default function EngineeringPanel({
 
   return (
     <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="engineering-panel" role="dialog" aria-modal="true" aria-label="Engineering workspace">
+        <section ref={panelRef} className="engineering-panel" role="dialog" aria-modal="true" aria-label="Engineering workspace" tabIndex={-1}>
         <header className="engineering-panel-header">
-          <div><div className="engineering-panel-eyebrow">FORGEBOARD WORKSPACE</div><h2>Engineering tools</h2></div>
+          <div><div className="engineering-panel-eyebrow">FORGEBOARD WORKSPACE · ⌘K / CTRL+K</div><h2>Engineering tools</h2></div>
           <button className="panel-close" onClick={onClose} aria-label="Close tools"><X size={18} /></button>
         </header>
         <nav className="engineering-tabs" aria-label="Engineering tools">
@@ -402,9 +461,13 @@ export default function EngineeringPanel({
           <div className="panel-section-heading"><div><h3>Arrange selection</h3><p>Align or evenly space selected canvas elements. Select two or more shapes first.</p></div></div>
           <div className="arrange-tools">
             <button onClick={() => arrangeSelection(api, "left")}><AlignStartHorizontal size={16} /><span><strong>Align left</strong><small>Match the left edges</small></span></button>
-            <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align centers</strong><small>Match horizontal centers</small></span></button>
+            <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align horizontal centers</strong><small>Match horizontal centers</small></span></button>
+            <button onClick={() => arrangeSelection(api, "right")}><AlignStartHorizontal size={16} /><span><strong>Align right</strong><small>Match the right edges</small></span></button>
             <button onClick={() => arrangeSelection(api, "top")}><AlignStartHorizontal size={16} /><span><strong>Align top</strong><small>Match the top edges</small></span></button>
+            <button onClick={() => arrangeSelection(api, "middle")}><AlignStartHorizontal size={16} /><span><strong>Align vertical centers</strong><small>Match vertical centers</small></span></button>
+            <button onClick={() => arrangeSelection(api, "bottom")}><AlignStartHorizontal size={16} /><span><strong>Align bottom</strong><small>Match the bottom edges</small></span></button>
             <button onClick={() => arrangeSelection(api, "distribute")}><ArrowRight size={16} /><span><strong>Distribute horizontally</strong><small>Evenly space the selection</small></span></button>
+            <button onClick={() => arrangeSelection(api, "distribute-vertical")}><ArrowDown size={16} /><span><strong>Distribute vertically</strong><small>Evenly space the selection</small></span></button>
           </div>
           <p className="review-note">Frames and additional alignment guides are available from the Excalidraw canvas tools.</p>
         </div>}
