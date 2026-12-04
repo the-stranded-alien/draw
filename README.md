@@ -5,7 +5,8 @@ Forgeboard is a browser-only engineering diagram studio built on the Excalidraw 
 ## Included libraries
 
 - 305 official AWS service symbols plus AWS service category and boundary icons, searchable by service name, category, and common abbreviations such as S3, EKS, and SQS; available offline
-- AWS reference architecture starters for highly available apps, serverless APIs, event pipelines, data lakes, organizations, private VPCs, EKS, CI/CD, and disaster recovery
+- 12 editable AWS architecture starters for highly available apps, secure APIs, Bedrock knowledge assistants, hybrid transit networks, event pipelines, data lakes, multi-account foundations, EKS, CI/CD, and disaster recovery
+- Reusable AWS account, region, VPC, availability zone, subnet, and security boundary shapes, including wrap-selected-shapes behavior
 - Azure and Google Cloud service cards
 - Kubernetes, infrastructure, networking, security, observability, and CI/CD components
 - System design, data structure, interview, and reusable starter architecture diagrams

@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -18,17 +18,17 @@ AWS search recognizes common abbreviations such as S3, EC2, EKS, SQS, IAM, and B
 
 **Outcome:** Engineers can quickly search and place AWS symbols with locally persisted shortcuts.
 
-## 3. Expand AWS architecture starters
+## 3. Expand AWS architecture starters — batch 2 delivered
 
-Add editable, clearly labeled AWS patterns for multi-account foundations, multi-region recovery, private workloads, event-driven systems, data platforms, AI/ML workloads, and secure internet-facing applications. Use AWS symbols, regions, availability zones, VPCs, subnets, and trust boundaries where appropriate. Include brief assumptions and let each starter open as a separate local board.
+The starter library now includes secure serverless APIs, a Bedrock knowledge assistant pattern, and hybrid networking through a transit gateway alongside the existing app, event, data, multi-account, private VPC, EKS, CI/CD, and recovery examples. Starters can be searched and filtered by category. Continue refining AWS patterns for accuracy and add coverage based on common workload designs.
 
-**Outcome:** The AWS library supports real design reviews and common reference architectures, not only icon placement.
+**Outcome:** The library now has 12 editable AWS patterns for common architecture reviews; continue expanding and validating them.
 
-## 4. Add AWS-specific diagram conventions and reusable patterns
+## 4. Add AWS-specific diagram conventions and reusable patterns — batch 2 delivered
 
-Provide convenient AWS boundary shapes, region and availability-zone containers, account labels, subnet groupings, and connectors with clear flow labels. Add reusable AWS pattern snippets that can be inserted into an existing scene and edited without replacing the current diagram.
+Reusable account, region, VPC, availability-zone, public/private subnet, and security boundary shapes can be inserted into a scene. When shapes are selected, a boundary wraps them and is placed behind the selection. Continue with labeled connectors, route flow conventions, legends, and reusable architecture snippets.
 
-**Outcome:** AWS diagrams communicate ownership, placement, and traffic flow consistently.
+**Outcome:** Core AWS boundaries are reusable and can wrap selected content; connector conventions and more snippets remain future work.
 
 ## 5. Improve format round-tripping and explain conversion limits
 
@@ -68,4 +68,4 @@ Once AWS completeness and workflows are strong, add license-reviewed Azure and G
 
 ## Delivery order
 
-Start with **1–4**: maintain AWS icon completeness, make the AWS catalog easy to use, and deepen AWS diagram patterns. Then improve interoperability and local project safety in **5–7**. Follow with review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
+Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries. Next continue AWS pattern accuracy and move to interoperability and local project safety in **5–7**. Follow with review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.

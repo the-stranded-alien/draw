@@ -4,6 +4,7 @@ export type StarterTemplate = {
   id: string;
   name: string;
   description: string;
+  category?: string;
   shapes: ImportShape[];
 };
 
@@ -151,6 +152,74 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       box("RDS Replica", 700, 365, "#d0ebff"), box("S3 Replica", 930, 365, "#d0ebff"),
       flow(560, 97, 340, 225), flow(560, 97, 930, 225), flow(195, 287, 195, 365),
       flow(820, 287, 820, 365), flow(280, 396, 700, 396), flow(510, 396, 930, 396),
+    ],
+  },
+  {
+    id: "aws-secure-api",
+    name: "AWS • Secure serverless API",
+    category: "Application",
+    description: "Public API protected by WAF and Cognito, with encrypted data and local observability.",
+    shapes: [
+      box("Web / Mobile Client", 35, 220, "#dbeafe", "ellipse"),
+      box("Route 53", 250, 90, "#e9d8fd", "diamond"),
+      box("CloudFront + WAF", 250, 220, "#e9d8fd"),
+      ...boundary("AWS Region", 510, 55, 680, 450),
+      box("API Gateway", 555, 170, "#e9d8fd"),
+      box("Amazon Cognito", 555, 330, "#ffe3e3"),
+      box("Lambda API", 800, 170, "#d0ebff"),
+      box("DynamoDB", 1010, 170, "#d0ebff"),
+      box("KMS", 1010, 315, "#ffe3e3"),
+      box("CloudWatch", 800, 385, "#d3f9d8"),
+      flow(205, 251, 250, 251), flow(335, 152, 335, 220),
+      flow(420, 251, 555, 201), flow(680, 201, 800, 201),
+      flow(680, 361, 800, 231), flow(970, 201, 1010, 201),
+      flow(1095, 232, 1095, 315), flow(880, 232, 850, 385),
+    ],
+  },
+  {
+    id: "aws-bedrock-rag",
+    name: "AWS • Bedrock knowledge assistant",
+    category: "AI / ML",
+    description: "Ingest documents to a Bedrock knowledge base and serve grounded answers through an API.",
+    shapes: [
+      box("Documents", 35, 145, "#dbeafe", "ellipse"),
+      box("Amazon S3\nSource bucket", 245, 115, "#d0ebff"),
+      ...boundary("AWS Region", 500, 45, 700, 510),
+      box("Bedrock Knowledge Base", 555, 115, "#e9d8fd"),
+      box("Amazon S3\nKnowledge source", 555, 265, "#d0ebff"),
+      box("OpenSearch Serverless\nVector store", 815, 265, "#d0ebff"),
+      box("User", 245, 415, "#dbeafe", "ellipse"),
+      box("API Gateway", 500, 405, "#e9d8fd"),
+      box("Lambda\nPrompt orchestration", 730, 405, "#d0ebff"),
+      box("Amazon Bedrock\nFoundation model", 965, 405, "#e9d8fd"),
+      flow(205, 176, 245, 146), flow(415, 146, 555, 146),
+      flow(640, 177, 640, 265), flow(725, 296, 815, 296),
+      flow(415, 446, 500, 436), flow(665, 436, 730, 436),
+      flow(895, 436, 965, 436), flow(900, 405, 895, 327),
+      flow(965, 467, 795, 467), flow(730, 405, 710, 177),
+    ],
+  },
+  {
+    id: "aws-hybrid-network",
+    name: "AWS • Hybrid transit network",
+    category: "Networking",
+    description: "Connect on-premises and workload VPCs through a transit gateway with centralized inspection.",
+    shapes: [
+      ...boundary("AWS Cloud • Network account", 350, 35, 850, 520),
+      ...boundary("Workload account • Production VPC", 390, 100, 360, 360),
+      ...boundary("Inspection VPC", 790, 100, 365, 360),
+      box("On-premises\nData center", 35, 220, "#e5e7eb"),
+      box("Direct Connect\nGateway", 205, 220, "#d0ebff"),
+      box("Transit Gateway", 525, 230, "#e9d8fd", "diamond"),
+      box("Application\nPrivate subnet", 420, 130, "#d0ebff"),
+      box("Amazon Route 53\nResolver", 420, 350, "#d0ebff"),
+      box("AWS Network Firewall", 865, 155, "#ffe3e3"),
+      box("NAT Gateway\nControlled egress", 865, 330, "#e9d8fd"),
+      box("Internet Gateway", 1015, 225, "#e9d8fd"),
+      flow(175, 251, 205, 251), flow(375, 251, 525, 261),
+      flow(610, 230, 550, 192), flow(610, 292, 550, 350),
+      flow(690, 261, 865, 186), flow(950, 186, 1015, 225),
+      flow(910, 217, 910, 330), flow(1015, 256, 1000, 330),
     ],
   },
 ];

@@ -19,6 +19,7 @@ import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 type AwsIcon = (typeof awsIconCatalog)[number];
 type Tab = "aws" | "starters" | "boards" | "review" | "arrange" | "ai";
 type AwsIconView = "all" | "favorites" | "recent";
+type AwsBoundaryPreset = { name: string; width: number; height: number; color: string };
 
 type Props = {
   api: ExcalidrawImperativeAPI;
@@ -41,6 +42,16 @@ const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
   { id: "review", label: "Review", icon: ShieldCheck },
   { id: "arrange", label: "Arrange", icon: AlignStartHorizontal },
   { id: "ai", label: "Local AI", icon: Sparkles },
+];
+
+const AWS_BOUNDARY_PRESETS: AwsBoundaryPreset[] = [
+  { name: "AWS account", width: 760, height: 500, color: "#868e96" },
+  { name: "AWS Region", width: 760, height: 500, color: "#9775fa" },
+  { name: "VPC", width: 650, height: 400, color: "#9775fa" },
+  { name: "Availability Zone", width: 360, height: 280, color: "#748ffc" },
+  { name: "Public subnet", width: 300, height: 210, color: "#4dabf7" },
+  { name: "Private subnet", width: 300, height: 210, color: "#339af0" },
+  { name: "Security boundary", width: 650, height: 400, color: "#fa5252" },
 ];
 
 function makeSvgFile(id: string, dataURL: string) {
@@ -86,6 +97,26 @@ function applyShapes(api: ExcalidrawImperativeAPI, shapes: ImportShape[]) {
   const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
   api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
   api.scrollToContent(elements, { fitToContent: true });
+}
+
+function insertAwsBoundary(api: ExcalidrawImperativeAPI, preset: AwsBoundaryPreset) {
+  const scene = api.getSceneElements();
+  const selectedIds = api.getAppState().selectedElementIds;
+  const selected = scene.filter((element) => selectedIds[element.id]);
+  const source = selected.length ? selected : [];
+  const minX = source.length ? Math.min(...source.map((element) => element.x)) - 32 : getSceneCenter(api).x - preset.width / 2;
+  const minY = source.length ? Math.min(...source.map((element) => element.y)) - 52 : getSceneCenter(api).y - preset.height / 2;
+  const contentWidth = source.length ? Math.max(...source.map((element) => element.x + element.width)) - Math.min(...source.map((element) => element.x)) + 64 : preset.width;
+  const contentHeight = source.length ? Math.max(...source.map((element) => element.y + element.height)) - Math.min(...source.map((element) => element.y)) + 80 : preset.height;
+  const width = Math.max(preset.width, contentWidth);
+  const height = Math.max(preset.height, contentHeight);
+  const [boundary] = convertToExcalidrawElements([{
+    type: "rectangle", x: minX, y: minY, width, height,
+    backgroundColor: "transparent", strokeColor: preset.color, strokeWidth: 2,
+    fillStyle: "solid", roughness: 0,
+    label: { text: preset.name, fontSize: 18, textAlign: "left", verticalAlign: "top" },
+  }] as ExcalidrawElementSkeleton[], { regenerateIds: true });
+  api.updateScene({ elements: [boundary, ...scene], captureUpdate: "IMMEDIATELY" });
 }
 
 function sceneText(api: ExcalidrawImperativeAPI): string {
@@ -135,6 +166,8 @@ export default function EngineeringPanel({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
   const [iconView, setIconView] = useState<AwsIconView>("all");
+  const [starterQuery, setStarterQuery] = useState("");
+  const [starterCategory, setStarterCategory] = useState("All patterns");
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
     catch { return []; }
@@ -173,6 +206,13 @@ export default function EngineeringPanel({
         return left.name.localeCompare(right.name);
       });
   }, [category, favorites, iconView, query, recent]);
+  const starterCategories = useMemo(() => ["All patterns", ...new Set(STARTER_TEMPLATES.map((item) => item.category ?? "Architecture"))], []);
+  const visibleStarters = useMemo(() => STARTER_TEMPLATES.filter((item) => {
+    const itemCategory = item.category ?? "Architecture";
+    const needle = starterQuery.trim().toLowerCase();
+    return (starterCategory === "All patterns" || starterCategory === itemCategory)
+      && (!needle || `${item.name} ${item.description} ${itemCategory}`.toLowerCase().includes(needle));
+  }), [starterCategory, starterQuery]);
 
   const insertAwsIcon = async (icon: AwsIcon) => {
     try {
@@ -295,12 +335,16 @@ export default function EngineeringPanel({
         </div>}
 
         {tab === "starters" && <div className="engineering-panel-content">
-          <div className="panel-section-heading"><div><h3>AWS architecture starters</h3><p>Insert a fresh, editable example into the current canvas.</p></div></div>
-          <div className="starter-list">{STARTER_TEMPLATES.map((template) => <article className="starter-card" key={template.id}>
+          <div className="panel-section-heading"><div><h3>AWS architecture starters</h3><p>Search editable reference patterns and insert one into the current canvas.</p></div></div>
+          <div className="starter-filters"><label><Search size={15} /><input value={starterQuery} onChange={(event) => setStarterQuery(event.target.value)} aria-label="Search AWS architecture patterns" placeholder="Search architecture patterns" /></label><select aria-label="Filter AWS starter category" value={starterCategory} onChange={(event) => setStarterCategory(event.target.value)}>{starterCategories.map((item) => <option key={item}>{item}</option>)}</select></div>
+          <div className="boundary-presets"><div><strong>AWS boundaries</strong><span>Wrap selected shapes, or add an empty boundary at the viewport center.</span></div><div className="boundary-preset-buttons">{AWS_BOUNDARY_PRESETS.map((preset) => <button key={preset.name} onClick={() => insertAwsBoundary(api, preset)}><span style={{ borderColor: preset.color }} />{preset.name}</button>)}</div></div>
+          <div className="starter-result-count">{visibleStarters.length} of {STARTER_TEMPLATES.length} patterns</div>
+          <div className="starter-list">{visibleStarters.map((template) => <article className="starter-card" key={template.id}>
             <div className="starter-card-icon"><Cloud size={18} /></div>
-            <div className="starter-card-copy"><h4>{template.name}</h4><p>{template.description}</p><span>{template.shapes.length} editable components</span></div>
+            <div className="starter-card-copy"><h4>{template.name}</h4><p>{template.description}</p><span>{template.category ?? "Architecture"} · {template.shapes.length} editable components</span></div>
             <button className="starter-add" onClick={() => insertTemplate(template.id)} aria-label={`Add ${template.name}`}><ArrowRight size={17} /></button>
           </article>)}</div>
+          {!visibleStarters.length && <div className="panel-empty">No AWS patterns match those filters.</div>}
           <div className="starter-note">Examples are illustrative starting points. Validate service configuration, security, resilience, and costs for your workload.</div>
         </div>}
 
