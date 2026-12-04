@@ -13,6 +13,7 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 5 complete:** Refreshed AWS starter cards with diagram previews and added Settings/About with package version, theme control, local save and storage details, workspace backup actions, AWS pack source/release, and keyboard shortcuts.
 - **Batch 6 complete:** Added a searchable command list for workspace tools and actions, with keyboard execution and narrow-screen layout support.
 - **Batch 7 complete:** Added an orthogonal connector action for two selected shapes, with an optional editable relationship label and clear validation feedback.
+- **Batch 8 complete:** Merged previously saved Excalidraw library items into the unified searchable component library and kept updates synchronized locally.
 - **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and add first-run guidance before final accessibility and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
@@ -79,7 +80,7 @@ Add a command palette or command search for tools and actions, document shortcut
 
 ## Suggested delivery batches
 
-1. **Delivered in batch 1.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
+1. **Delivered in batches 1 and 8.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
 4. **Partly delivered in batch 7.** Add a labeled orthogonal connector action; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.

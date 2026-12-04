@@ -5,7 +5,7 @@ import {
   Excalidraw, MainMenu, newElementWith, serializeAsJSON,
   exportToBlob, exportToSvg, exportToClipboard, restore,
 } from "@excalidraw/excalidraw";
-import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type { ExcalidrawImperativeAPI, LibraryItems } from "@excalidraw/excalidraw/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
@@ -362,6 +362,7 @@ export default function ExcalidrawApp() {
   const [saveStatus, setSaveStatus] = useState("Loading local workspace…");
   const [toolsOpen, setToolsOpen] = useState(false);
   const [apiInstance, setApiInstance] = useState<ExcalidrawImperativeAPI | null>(null);
+  const [libraryItems, setLibraryItems] = useState<LibraryItems>(() => loadSavedLibrary() as LibraryItems);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const selectedIdsRef = useRef("");
 
@@ -590,6 +591,7 @@ export default function ExcalidrawApp() {
         theme={theme}
         onChange={handleChange}
         onLibraryChange={(items) => {
+          setLibraryItems(items);
           try { localStorage.setItem("forgeboard-library-items", JSON.stringify(items)); }
           catch { /* Library preferences can be re-created if browser storage is full. */ }
         }}
@@ -630,6 +632,7 @@ export default function ExcalidrawApp() {
         boards={boards}
         activeBoardId={activeBoardId}
         saveStatus={saveStatus}
+        libraryItems={libraryItems}
         theme={theme}
         onToggleTheme={toggleTheme}
         onClose={() => setToolsOpen(false)}

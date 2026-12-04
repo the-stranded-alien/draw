@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { convertToExcalidrawElements, MIME_TYPES, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
-import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
+import type { ExcalidrawImperativeAPI, LibraryItems } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
@@ -30,6 +30,7 @@ type Props = {
   activeBoardId: string;
   saveStatus: string;
   theme: "light" | "dark";
+  libraryItems: LibraryItems;
   onClose: () => void;
   onToggleTheme: () => void;
   onCreateBoard: () => void;
@@ -323,7 +324,7 @@ function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
 }
 
 export default function EngineeringPanel({
-  api, boards, activeBoardId, saveStatus, theme, onClose, onToggleTheme, onCreateBoard,
+  api, boards, activeBoardId, saveStatus, theme, libraryItems, onClose, onToggleTheme, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
   onRestoreSnapshot, onExportWorkspace, onImportWorkspace,
 }: Props) {
@@ -423,7 +424,10 @@ export default function EngineeringPanel({
     return (starterCategory === "All patterns" || starterCategory === itemCategory)
       && (!needle || `${item.name} ${item.description} ${itemCategory}`.toLowerCase().includes(needle));
   }), [starterCategory, starterQuery]);
+  const builtInLibraryIds = useMemo(() => new Set(LIBRARY_ITEMS.map((item) => item.id)), []);
+  const customLibraryItems = useMemo(() => libraryItems.filter((item) => !builtInLibraryIds.has(item.id)), [builtInLibraryIds, libraryItems]);
   const visibleLibraryItems = useMemo(() => LIBRARY_ITEMS.filter((item) => item.id.replace(/[-_]/g, " ").toLowerCase().includes(componentQuery.trim().toLowerCase())), [componentQuery]);
+  const visibleCustomLibraryItems = useMemo(() => customLibraryItems.filter((item) => `${item.name ?? ""} ${item.id}`.toLowerCase().includes(componentQuery.trim().toLowerCase())), [componentQuery, customLibraryItems]);
   const commandMatches = useMemo(() => {
     const needle = commandQuery.trim().toLowerCase();
     return needle ? WORKSPACE_COMMANDS.filter((command) => `${command.label} ${command.hint}`.toLowerCase().includes(needle)) : [];
@@ -478,9 +482,9 @@ export default function EngineeringPanel({
     catch (error) { api.setToast({ message: error instanceof Error ? error.message : "Could not insert this AWS starter", duration: 2500 }); }
   };
 
-  const insertLibraryItem = (item: (typeof LIBRARY_ITEMS)[number]) => {
+  const insertLibraryItem = (item: (typeof LIBRARY_ITEMS)[number] | LibraryItems[number]) => {
     if (!item.elements.length) return;
-    const normalized = convertToExcalidrawElements(item.elements as ExcalidrawElementSkeleton[], { regenerateIds: true });
+    const normalized = convertToExcalidrawElements(item.elements as unknown as ExcalidrawElementSkeleton[], { regenerateIds: true });
     const minX = Math.min(...normalized.map((element) => element.x));
     const maxX = Math.max(...normalized.map((element) => element.x + element.width));
     const minY = Math.min(...normalized.map((element) => element.y));
@@ -592,7 +596,7 @@ export default function EngineeringPanel({
         {tab === "components" && <div className="engineering-panel-content">
           <div className="panel-section-heading"><div><h3>Engineering component library</h3><p>Insert reusable system, cloud, network, data, and engineering shapes.</p></div></div>
           <label className="component-search"><Search size={15} /><input value={componentQuery} onChange={(event) => setComponentQuery(event.target.value)} placeholder="Search components" aria-label="Search reusable components" /></label>
-          <div className="component-library-grid">{visibleLibraryItems.map((item) => <button key={item.id} onClick={() => insertLibraryItem(item)}><span className="component-preview"><Shapes size={19} /></span><strong>{item.id.replace(/[-_]/g, " ")}</strong><small>{item.elements.length} elements</small></button>)}{!visibleLibraryItems.length && <div className="panel-empty">No components match that search.</div>}</div>
+          <div className="component-library-grid">{visibleLibraryItems.map((item) => <button key={item.id} onClick={() => insertLibraryItem(item)}><span className="component-preview"><Shapes size={19} /></span><strong>{item.id.replace(/[-_]/g, " ")}</strong><small>{item.elements.length} elements · built in</small></button>)}{visibleCustomLibraryItems.map((item) => <button key={item.id} onClick={() => insertLibraryItem(item)}><span className="component-preview custom-component-preview"><Star size={17} /></span><strong>{item.name || `Custom ${item.id.slice(0, 6)}`}</strong><small>{item.elements.length} elements · saved here</small></button>)}{!visibleLibraryItems.length && !visibleCustomLibraryItems.length && <div className="panel-empty">No components match that search.</div>}</div>
         </div>}
 
         {tab === "boards" && <div className="engineering-panel-content">
