@@ -199,6 +199,47 @@ html, body {
 .shortcut-list div { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .shortcut-list dt { color:#53636b; font-size:10px; }
 .shortcut-list dd { margin:0; color:#74818b; text-align:right; font:9px ui-monospace,SFMono-Regular,Menlo,monospace; }
+.forgeboard-root[data-theme="dark"] {
+  --forgeboard-ink:#e7eef0;
+  --forgeboard-muted:#a3b2b8;
+  --forgeboard-line:#34464e;
+  --forgeboard-paper:#17252b;
+  --forgeboard-panel:#1b2a30;
+  --forgeboard-accent:#64cbbb;
+  --forgeboard-accent-soft:#24443f;
+  color:var(--forgeboard-ink);
+  background:#142127;
+}
+.forgeboard-root[data-theme="dark"] .forgeboard-toolbar { background:rgba(26,41,47,.96); border-color:#354950; box-shadow:0 8px 28px rgba(0,0,0,.28); }
+.forgeboard-root[data-theme="dark"] .workspace-brand { color:#72d7c6; }
+.forgeboard-root[data-theme="dark"] .toolbar-action { color:#c3d0d4; }
+.forgeboard-root[data-theme="dark"] .toolbar-action:hover,.forgeboard-root[data-theme="dark"] .toolbar-action.active { color:#9ae9da; background:#28433f; }
+.forgeboard-root[data-theme="dark"] .engineering-panel { color:var(--forgeboard-ink); background:#1b2a30; }
+.forgeboard-root[data-theme="dark"] .engineering-panel-header { background:linear-gradient(125deg,#1c2b31,#213b3a); border-color:var(--forgeboard-line); }
+.forgeboard-root[data-theme="dark"] .engineering-panel-header h2,.forgeboard-root[data-theme="dark"] .panel-section-heading h3 { color:var(--forgeboard-ink); }
+.forgeboard-root[data-theme="dark"] .engineering-tabs,.forgeboard-root[data-theme="dark"] .view-dropdown-menu,.forgeboard-root[data-theme="dark"] .export-dropdown-menu,.forgeboard-root[data-theme="dark"] .inspector-popover { color:var(--forgeboard-ink); background:#203138; border-color:#3b5158; }
+.forgeboard-root[data-theme="dark"] .engineering-tab { color:#a8b8bd; }
+.forgeboard-root[data-theme="dark"] .engineering-tab.active { color:#a2eee0; background:#294841; box-shadow:inset 0 0 0 1px #3c6c61; }
+.forgeboard-root[data-theme="dark"] .engineering-panel-content { color:var(--forgeboard-ink); }
+.forgeboard-root[data-theme="dark"] .engineering-panel-content p,.forgeboard-root[data-theme="dark"] .review-note,.forgeboard-root[data-theme="dark"] .starter-note { color:#a3b2b8; }
+.forgeboard-root[data-theme="dark"] .aws-icon-card,.forgeboard-root[data-theme="dark"] .starter-card,.forgeboard-root[data-theme="dark"] .board-row,.forgeboard-root[data-theme="dark"] .boundary-presets,.forgeboard-root[data-theme="dark"] .settings-card,.forgeboard-root[data-theme="dark"] .component-library-grid button,.forgeboard-root[data-theme="dark"] .review-list li { color:var(--forgeboard-ink); background:#22343a; border-color:#3b5158; }
+.forgeboard-root[data-theme="dark"] .aws-icon-insert span,.forgeboard-root[data-theme="dark"] .starter-card-copy h4,.forgeboard-root[data-theme="dark"] .board-select strong,.forgeboard-root[data-theme="dark"] .settings-card strong,.forgeboard-root[data-theme="dark"] .component-library-grid strong { color:#e0eaed; }
+.forgeboard-root[data-theme="dark"] .aws-icon-insert small,.forgeboard-root[data-theme="dark"] .starter-card-copy p,.forgeboard-root[data-theme="dark"] .starter-card-copy span,.forgeboard-root[data-theme="dark"] .board-select small,.forgeboard-root[data-theme="dark"] .settings-card span,.forgeboard-root[data-theme="dark"] .component-library-grid small { color:#a3b2b8; }
+.forgeboard-root[data-theme="dark"] .component-search,.forgeboard-root[data-theme="dark"] .starter-filters label,.forgeboard-root[data-theme="dark"] .starter-filters select,.forgeboard-root[data-theme="dark"] .icon-search,.forgeboard-root[data-theme="dark"] .icon-filters select,.forgeboard-root[data-theme="dark"] .workspace-command,.forgeboard-root[data-theme="dark"] .inspector-color input,.forgeboard-root[data-theme="dark"] .inspector-field select { color:#d7e1e4; background:#1a2a30; border-color:#3b5158; }
+.forgeboard-root[data-theme="dark"] .component-search input,.forgeboard-root[data-theme="dark"] .starter-filters input,.forgeboard-root[data-theme="dark"] .icon-search input,.forgeboard-root[data-theme="dark"] .workspace-command input { color:#e7eef0; }
+.forgeboard-root[data-theme="dark"] .workspace-command-results { background:#19282e; border-color:#34464e; }
+.forgeboard-root[data-theme="dark"] .workspace-command-results button { color:#cce0e2; background:#22343a; border-color:#3b5158; }
+.forgeboard-root[data-theme="dark"] .workspace-command-results strong { color:#e7eef0; }
+.forgeboard-root[data-theme="dark"] .view-dropdown-menu > button,.forgeboard-root[data-theme="dark"] .view-zoom-row button,.forgeboard-root[data-theme="dark"] .export-dropdown-menu button { color:#c3d0d4; }
+.forgeboard-root[data-theme="dark"] .view-dropdown-menu > button:hover,.forgeboard-root[data-theme="dark"] .view-zoom-row button:hover,.forgeboard-root[data-theme="dark"] .export-dropdown-menu button:hover { color:#9ae9da; background:#294841; }
+.forgeboard-root[data-theme="dark"] .inspector-color,.forgeboard-root[data-theme="dark"] .inspector-field,.forgeboard-root[data-theme="dark"] .inspector-empty { color:#c3d0d4; border-color:#34464e; background:#1a2a30; }
+.forgeboard-root[data-theme="dark"] .connector-builder,.forgeboard-root[data-theme="dark"] .aws-icon-detail,.forgeboard-root[data-theme="dark"] .welcome-card { color:var(--forgeboard-ink); background:linear-gradient(145deg,#203138,#1b3433); border-color:#3b615b; }
+.forgeboard-root[data-theme="dark"] .connector-builder strong,.forgeboard-root[data-theme="dark"] .aws-icon-detail-heading strong,.forgeboard-root[data-theme="dark"] .aws-icon-detail dd { color:#e1ebed; }
+.forgeboard-root[data-theme="dark"] .connector-builder input,.forgeboard-root[data-theme="dark"] .welcome-card { color:#e7eef0; }
+.forgeboard-root[data-theme="dark"] .welcome-card h1 { color:#e7eef0; }
+.forgeboard-root[data-theme="dark"] .welcome-card > p,.forgeboard-root[data-theme="dark"] .welcome-footer span { color:#aebdc2; }
+.forgeboard-root[data-theme="dark"] .welcome-footer { border-color:#3b5158; }
+.forgeboard-root[data-theme="dark"] .board-actions button,.forgeboard-root[data-theme="dark"] .workspace-backup-actions button,.forgeboard-root[data-theme="dark"] .review-dismiss,.forgeboard-root[data-theme="dark"] .review-reset { color:#c3d0d4; background:transparent; }
 .starter-card-copy { min-width: 0; flex: 1; }
 .starter-card-copy h4 { margin: 0; font-size: 12px; }
 .starter-card-copy p { margin: 4px 0; color: #6e7684; font-size: 10px; line-height: 1.45; }

@@ -614,7 +614,7 @@ export default function ExcalidrawApp() {
   useEffect(() => () => { if (saveTimer.current) clearTimeout(saveTimer.current); }, []);
 
   return (
-    <div style={{ width: "100vw", height: "100vh" }}>
+    <div className="forgeboard-root" data-theme={theme} style={{ width: "100vw", height: "100vh" }}>
       <input ref={workspaceBackupRef} type="file" accept=".json,application/json" hidden onChange={(event) => { void importWorkspace(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
       <Excalidraw
         excalidrawAPI={(api) => { apiRef.current = api; setApiInstance(api); }}
