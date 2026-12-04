@@ -19,7 +19,7 @@ import {
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import {
-  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal,
+  Copy, ImageDown, FileCode2, Expand, Minimize, Sun, Moon, Download, Upload, Layers, SlidersHorizontal, Grid3X3, ZoomIn,
 } from "lucide-react";
 
 // ── Persistence ───────────────────────────────────────────────────────────────
@@ -110,6 +110,7 @@ function TopBar({
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [gridEnabled, setGridEnabled] = useState(() => apiRef.current?.getAppState().gridModeEnabled ?? false);
   const importRef = useRef<HTMLInputElement>(null);
   const selectedElements = apiRef.current?.getSceneElements().filter((element) => selectedIds.includes(element.id)) ?? [];
   const firstSelected = selectedElements[0];
@@ -290,6 +291,17 @@ function TopBar({
           </> : <p className="inspector-empty">Select one or more shapes on the canvas to change their appearance.</p>}
         </section>}
       </div>
+      <details className="view-dropdown">
+        <summary className="toolbar-action" title="Canvas view options"><Grid3X3 size={14} />View</summary>
+        <div className="view-dropdown-menu">
+          <button className={gridEnabled ? "view-menu-active" : ""} onClick={() => { const api = apiRef.current; if (!api) return; const next = !gridEnabled; setGridEnabled(next); api.updateScene({ appState: { gridModeEnabled: next } }); }}><Grid3X3 size={14} />{gridEnabled ? "Hide grid" : "Show grid"}</button>
+          <div className="view-menu-label">Canvas background</div>
+          <div className="canvas-swatches">{[{ name: "White", color: "#ffffff" }, { name: "Paper", color: "#f7f7f2" }, { name: "Mist", color: "#eaf1f2" }, { name: "Dark", color: "#202a36" }].map((swatch) => <button key={swatch.color} className="canvas-swatch" style={{ backgroundColor: swatch.color }} title={swatch.name} aria-label={`${swatch.name} canvas background`} onClick={() => apiRef.current?.updateScene({ appState: { viewBackgroundColor: swatch.color } })} />)}</div>
+          <div className="view-menu-label">Zoom</div>
+          <div className="view-zoom-row">{[0.5, 0.75, 1, 1.25].map((zoom) => <button key={zoom} onClick={() => { const api = apiRef.current; if (!api) return; api.updateScene({ appState: { zoom: { value: zoom as never } } }); }}><ZoomIn size={12} />{Math.round(zoom * 100)}%</button>)}</div>
+          <button onClick={() => { const api = apiRef.current; if (api) api.scrollToContent(api.getSceneElements(), { fitToContent: true }); }}><Expand size={13} />Fit diagram</button>
+        </div>
+      </details>
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}

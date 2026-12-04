@@ -9,7 +9,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 1 complete:** Added the Forgeboard visual shell and unified the tools and reusable component library under one Workspace control. The standalone Excalidraw Library button is hidden, and the bundled components remain searchable and insertable from the new Library tab. Production static export builds successfully.
 - **Batch 2 complete:** Kept the complete offline AWS pack first, and added an on-demand service detail card with category, common search terms, bundled artwork path, pack release, and a direct insert action. Existing category filtering, aliases, favorites, recents, and source links remain available.
 - **Batch 3 complete:** Added a contextual inspector to the canvas action strip. It tracks selection changes and applies fill, stroke, line width, and opacity to one or more selected elements.
-- **Next:** Expand the drawing controls with shape/connector groups, then improve connector routing and canvas view options.
+- **Batch 4 complete:** Added a compact View menu with grid toggle, four canvas backgrounds, zoom presets, and fit-to-diagram. These controls update the local editor state.
+- **Next:** Improve connectors and AWS boundary workflows, then expand the drawing controls with discoverable shape and connector groups.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -49,7 +50,7 @@ Add reliable connection points, orthogonal connector routing, clearer arrow labe
 
 **Outcome:** Complex architecture diagrams communicate flow, grouping, and ownership more clearly.
 
-## 7. Give users more canvas and view options
+## 7. **Delivered in batch 4.** Give users more canvas and view options
 
 Offer background and theme choices, optional grid and snap-to-grid, alignment guides, zoom presets, fit-to-content, zoom-to-selection, and clear controls for panning and resetting the view. Keep these options in a compact view menu and ensure exports follow the selected background and theme when appropriate.
 
@@ -78,7 +79,7 @@ Add a command palette or command search for tools and actions, document shortcut
 1. **Delivered in batch 1.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
-4. Improve connectors, boundaries, diagram structure, and canvas/view options.
+4. Improve connector routing, AWS boundaries, and diagram structure; canvas view options were delivered in batch 4.
 5. Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. Finish the command palette, accessibility, responsive behavior, onboarding, and large-diagram polish.
 
