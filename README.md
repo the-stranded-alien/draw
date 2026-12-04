@@ -18,6 +18,9 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Saved library:** save any selection, then rename, file into folders, reorder, and export or import it as a `.forgeboard-library` file (Shapes → Manage).
 - **Icon toolbar:** select a cloud icon to replace it, show or hide its label, resize it (S/M/L), or switch to its equivalent on another cloud.
 - **Restyle a board** (View → Apply … style to this board): brings existing shapes, text, and arrows in line with the current Precise or Sketch style, in one undoable step.
+- **Present** (More → Present, or ⌘K): steps through frames full screen in reading order. Arrow keys, Space, Home/End navigate, L toggles the laser pointer, and Esc exits.
+- **Frames as PDF or ZIP** (Export menu): one page per frame, with an optional legend panel and title block (board name, page, author, date). Light or dark pages.
+- **Insert legend** (More menu): lists the cloud icons and connector styles used on the board.
 - **Swap provider** (⌘K → "Swap icons to…"): turns AWS icons into their Azure or Google Cloud equivalents (and back) for the selection or the whole board, in one undoable step. Icons with no equivalent stay put and are listed.
 - **More menu:** architecture review with general, AWS, Google Cloud, and Azure checks grouped by provider, and drafting with the browser's on-device AI model where available.
 

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import path from "node:path";
 
 /** Live elements on the active board, read from the board's local copy written on every save. */
 async function elementCount(page: Page) {
@@ -214,5 +215,36 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("button", { name: "Done" }).click();
     await expect(page.getByRole("heading", { name: /Compute/ })).toBeVisible();
     await expect(page.locator('button[title^="Function:"]')).toBeVisible();
+  });
+
+  test("presents frames, exports them, and inserts a legend", async ({ page }) => {
+    await openApp(page);
+    await page.locator('input[type="file"][accept*=".bicep"]').setInputFiles(path.join(__dirname, "fixtures/frames.forgeboard"));
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(10);
+
+    await page.getByRole("button", { name: "More actions" }).click();
+    await page.getByRole("menuitem", { name: "Present" }).click();
+    const hud = page.getByRole("toolbar", { name: "Presentation controls" });
+    await expect(hud).toContainText("1 / 3");
+    await expect(hud).toContainText("Context");
+    await page.keyboard.press("ArrowRight");
+    await expect(hud).toContainText("2 / 3");
+    await page.keyboard.press("End");
+    await expect(hud).toContainText("Deployment");
+    await page.keyboard.press("Escape");
+    await expect(hud).toBeHidden();
+    await expect(page.getByRole("button", { name: "Search and run commands" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Export" }).click();
+    await page.getByRole("menuitem", { name: "Frames as PDF or ZIP…" }).click();
+    await expect(page.getByText("3 frames on this board")).toBeVisible();
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Export PDF" }).click();
+    expect((await download).suggestedFilename()).toBe("my-first-board.pdf");
+
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByRole("combobox", { name: "Search commands" }).fill("insert legend");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("Inserted a legend with 2 entries.")).toBeVisible();
   });
 });

@@ -5,3 +5,7 @@
   content: ""; position: absolute; inset: 6px; z-index: 3; pointer-events: none;
   border: 2px dashed color-mix(in srgb, var(--fb-accent) 60%, transparent); border-radius: var(--fb-radius-md);
 }
+
+/* Presenting: only the canvas remains. */
+.app[data-presenting] > header,
+.app[data-presenting] .body > :not(.canvas) { display: none; }

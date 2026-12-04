@@ -1,0 +1,22 @@
+.hud {
+  position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  background: color-mix(in srgb, #0d0f14 86%, transparent); color: #f2f4f8;
+  border: 1px solid rgba(255, 255, 255, .08); border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(8px); transition: opacity 300ms var(--fb-ease), transform 300ms var(--fb-ease);
+}
+.hud[data-idle] { opacity: 0; transform: translate(-50%, 8px); }
+.hud:focus-within, .hud:hover { opacity: 1; transform: translateX(-50%); }
+.button {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer;
+}
+.button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.button:disabled { opacity: .35; cursor: default; }
+.button[aria-pressed="true"] { background: #e03131; }
+.button:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 1px; }
+.status { display: flex; align-items: baseline; gap: 8px; padding: 0 10px; font-size: 13px; max-width: 46vw; }
+.status strong { font-variant-numeric: tabular-nums; font-weight: 650; }
+.status span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(242, 244, 248, .72); }
+.divider { width: 1px; height: 20px; margin: 0 4px; background: rgba(255, 255, 255, .16); }
+@media (prefers-reduced-motion: reduce) { .hud { transition: none; } }

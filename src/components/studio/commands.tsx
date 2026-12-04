@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
-  ArrowLeftRight, Boxes, History, LayoutGrid, Paintbrush, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
+  ArrowLeftRight, Boxes, FileStack, History, LayoutGrid, ListChecks, Paintbrush, Presentation, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
   Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2,
 } from "lucide-react";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
@@ -64,6 +64,9 @@ type Options = {
   onRestyleBoard: () => void;
   onOpenHistory: () => void;
   onOpenGallery: () => void;
+  onPresent: () => void;
+  onInsertLegend: () => void;
+  onExportFrames: () => void;
 };
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -94,6 +97,9 @@ export function useCommands(options: Options): Command[] {
     onRestyleBoard: () => latest.current.onRestyleBoard(),
     onOpenHistory: () => latest.current.onOpenHistory(),
     onOpenGallery: () => latest.current.onOpenGallery(),
+    onPresent: () => latest.current.onPresent(),
+    onInsertLegend: () => latest.current.onInsertLegend(),
+    onExportFrames: () => latest.current.onExportFrames(),
   }), []);
 
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
@@ -109,6 +115,9 @@ export function useCommands(options: Options): Command[] {
       { id: "browse-styles", group: "Actions", label: "Browse style presets", keywords: "colors palette preset connector", icon: <PenTool size={16} />, run: () => o.onOpenLibrary("styles") },
       { id: "toggle-library", group: "Actions", label: "Show or hide the library", shortcut: `${mod}\\`, icon: <PanelLeft size={16} />, run: o.onToggleLibrary },
       { id: "export-png", group: "Actions", label: "Export as PNG", keywords: "download image", icon: <FileImage size={16} />, run: () => o.onExport("png") },
+      { id: "export-frames", group: "Actions", label: "Export frames as PDF or ZIP", keywords: "pdf zip slides pages frames title block legend", icon: <FileStack size={16} />, run: o.onExportFrames },
+      { id: "present", group: "Actions", label: "Present", keywords: "slides presentation fullscreen frames laser slideshow", icon: <Presentation size={16} />, run: o.onPresent, suggested: true },
+      { id: "legend", group: "Actions", label: "Insert legend", keywords: "key legend icons connectors explain", icon: <ListChecks size={16} />, run: o.onInsertLegend },
       { id: "export-svg", group: "Actions", label: "Export as SVG", keywords: "download vector", icon: <FileImage size={16} />, run: () => o.onExport("svg") },
       { id: "export-copy", group: "Actions", label: "Copy as PNG", keywords: "clipboard", shortcut: "⇧⌥C", icon: <ClipboardCopy size={16} />, run: () => o.onExport("clipboard") },
       { id: "export-html", group: "Actions", label: "Export as read-only HTML", icon: <FileCode2 size={16} />, run: () => o.onExport("html") },

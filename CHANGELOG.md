@@ -2,6 +2,15 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.8.0 — 2026-12-05
+
+Batch 6: presentation and output.
+
+- Present: full-screen slides from the board's frames in reading order, with keyboard navigation (arrows, Space, Page Up/Down, Home/End), a laser pointer (L), and controls that fade while you talk. Boards without frames present as one slide. Exiting restores your view.
+- Export frames as a multi-page PDF or as numbered PNGs in a ZIP. Each page can carry a legend panel for what's on it and a title block with the board name, page, author, and date. Both files are written in the browser with no extra libraries.
+- Insert legend: adds a grouped legend of the board's cloud icons and connector styles beside the diagram.
+- Our "More" menu is now named "More actions", so it no longer shares a name with the drawing toolbar's "More tools".
+
 ## 0.7.0 — 2026-12-05
 
 Batch 5: library, versions, and boards.

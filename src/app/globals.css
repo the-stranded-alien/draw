@@ -241,3 +241,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Small color chip used in menus and the command palette. */
 .cmd-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid transparent; flex: none; }
+
+/* Presenting: hide the engine's footer controls, zen-mode exit, and toasts so only the slide shows. */
+[data-presenting] .excalidraw.excalidraw .layer-ui__wrapper__footer,
+[data-presenting] .excalidraw.excalidraw .disable-zen-mode,
+[data-presenting] .excalidraw.excalidraw .Toast { display: none !important; }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle, Check, ChevronDown, ClipboardCopy, Copy, Download, FileCode2, FileImage, FileInput, FilePlus2,
-  Grid3x3, History, LayoutGrid, Paintbrush, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
+  FileStack, Grid3x3, History, LayoutGrid, ListChecks, Paintbrush, Presentation, Keyboard, Magnet, Maximize, Monitor, MoreHorizontal, Palette, PanelLeft, PanelLeftClose, PenLine,
   ScanSearch, Search, Settings, ShieldCheck, Sparkles, Trash2, ZoomIn,
 } from "lucide-react";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -34,6 +34,9 @@ type Props = {
   onDuplicateBoard: (id: string) => void;
   onOpenHistory: () => void;
   onOpenGallery: () => void;
+  onPresent: () => void;
+  onInsertLegend: () => void;
+  onExportFrames: () => void;
   onDeleteBoard: (id: string) => void;
   onImport: () => void;
   onExport: (format: ExportFormat) => void;
@@ -202,7 +205,10 @@ export default function Header(props: Props) {
           </MenuItem>
         </Menu>
 
-        <Menu trigger={<IconButton label="More tools"><MoreHorizontal size={16} /></IconButton>} width={250}>
+        <Menu trigger={<IconButton label="More actions"><MoreHorizontal size={16} /></IconButton>} width={250}>
+          <MenuItem icon={<Presentation size={14} />} onSelect={props.onPresent}>Present</MenuItem>
+          <MenuItem icon={<ListChecks size={14} />} onSelect={props.onInsertLegend}>Insert legend</MenuItem>
+          <MenuSeparator />
           <MenuItem icon={<ShieldCheck size={14} />} onSelect={() => props.onOpenPanel("review")}>Architecture review</MenuItem>
           <MenuItem icon={<Sparkles size={14} />} onSelect={() => props.onOpenPanel("ai")}>Draft with on-device AI</MenuItem>
           <MenuSeparator />
@@ -248,6 +254,7 @@ export default function Header(props: Props) {
           <MenuLabel>Image</MenuLabel>
           <MenuItem icon={<ClipboardCopy size={14} />} onSelect={() => props.onExport("clipboard")} shortcut="⇧⌥C">Copy as PNG</MenuItem>
           <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("png")}>PNG image</MenuItem>
+          <MenuItem icon={<FileStack size={14} />} onSelect={props.onExportFrames}>Frames as PDF or ZIP…</MenuItem>
           <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("svg")}>SVG image</MenuItem>
           <MenuItem icon={<FileCode2 size={14} />} onSelect={() => props.onExport("html")}>Read-only HTML page</MenuItem>
           <MenuSeparator />

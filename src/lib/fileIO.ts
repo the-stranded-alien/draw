@@ -25,9 +25,9 @@ const TRANSIENT_UI_RESET = {
   editingTextElement: null,
 } as const;
 
-const slug = (name: string) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "diagram";
+export const slug = (name: string) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "diagram";
 
-function downloadBlob(name: string, blob: Blob) {
+export function downloadBlob(name: string, blob: Blob) {
   const url = URL.createObjectURL(blob);
   Object.assign(document.createElement("a"), { href: url, download: name }).click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);

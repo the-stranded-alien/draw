@@ -19,12 +19,15 @@ import type { StylePreset } from "@/lib/stylePresets";
 import { describeSwap, swapProvider } from "@/lib/providerSwap";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import { restyleBoard } from "@/lib/restyle";
+import { insertLegend } from "@/lib/legend";
 import type { Provider } from "@/lib/preferences";
 import CommandPalette from "./CommandPalette";
 import { useCommands } from "./commands";
 import { IconActions } from "./IconActions";
 import { ManageLibraryDialog } from "./ManageLibraryDialog";
 import { BoardGallery } from "./BoardGallery";
+import { ExportFramesDialog } from "./ExportFramesDialog";
+import { Presentation } from "./Presentation";
 import { VersionHistoryDialog } from "./VersionHistoryDialog";
 import EmptyState from "./EmptyState";
 import Header from "./Header";
@@ -76,6 +79,8 @@ export default function Studio() {
   const [manageLibraryOpen, setManageLibraryOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [presenting, setPresenting] = useState(false);
+  const [exportFramesOpen, setExportFramesOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -131,6 +136,26 @@ export default function Studio() {
     try { notify(describeSwap(await swapProvider(editor, provider), provider)); }
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't swap these icons."); }
   }, [notify]);
+
+  const present = useCallback(() => {
+    if (!apiRef.current?.getSceneElements().some((element) => !element.isDeleted)) {
+      notify("This board is empty. Add something before presenting.");
+      return;
+    }
+    setPanel(null);
+    setPresenting(true);
+  }, [notify]);
+
+  const addLegend = useCallback(async () => {
+    const editor = apiRef.current;
+    if (!editor) return;
+    try {
+      const rows = await insertLegend(editor, insertStyle);
+      notify(`Inserted a legend with ${rows} entr${rows === 1 ? "y" : "ies"}.`);
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Couldn't build a legend.");
+    }
+  }, [insertStyle, notify]);
 
   const restyle = useCallback(() => {
     const editor = apiRef.current;
@@ -221,6 +246,9 @@ export default function Studio() {
     onRestyleBoard: restyle,
     onOpenHistory: () => setHistoryOpen(true),
     onOpenGallery: () => setGalleryOpen(true),
+    onPresent: present,
+    onInsertLegend: () => void addLegend(),
+    onExportFrames: () => setExportFramesOpen(true),
   });
 
   useShortcuts({
@@ -236,7 +264,7 @@ export default function Studio() {
   const initialData = useMemo(() => ({ libraryItems: loadSavedLibrary() }), []);
 
   return (
-    <div className={styles.app}>
+    <div className={styles.app} data-presenting={presenting || undefined}>
       <Header
         settings={settings}
         base={base}
@@ -253,6 +281,9 @@ export default function Studio() {
         onDuplicateBoard={(id) => void boards.duplicate(id)}
         onOpenHistory={() => setHistoryOpen(true)}
         onOpenGallery={() => setGalleryOpen(true)}
+        onPresent={present}
+        onInsertLegend={() => void addLegend()}
+        onExportFrames={() => setExportFramesOpen(true)}
         onDeleteBoard={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
         onImport={openImport}
         onExport={(format) => void runExport(format)}
@@ -312,6 +343,8 @@ export default function Studio() {
         </main>
       </div>
 
+      {api && presenting && <Presentation api={api} boardName={activeBoardName} onExit={() => setPresenting(false)} />}
+      <ExportFramesDialog open={exportFramesOpen} onOpenChange={setExportFramesOpen} api={api} boardName={activeBoardName} dark={base === "dark"} notify={notify} />
       <VersionHistoryDialog
         open={historyOpen}
         onOpenChange={setHistoryOpen}
