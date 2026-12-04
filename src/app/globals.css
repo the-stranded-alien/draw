@@ -236,6 +236,11 @@ html, body {
 .review-dismiss:hover, .review-reset:hover { color: #5142bb; background: #f1efff; }
 .review-number { color: #6758cc; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
 .arrange-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.connector-builder { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,1fr) auto; align-items:center; gap:10px; margin-bottom:14px; padding:12px; background:linear-gradient(140deg,#fff,#f0f8f6); border:1px solid #cfe4de; border-radius:11px; }
+.connector-builder strong,.connector-builder span { display:block; }
+.connector-builder strong { color:var(--forgeboard-ink); font-size:11px; }
+.connector-builder span { margin-top:4px; color:var(--forgeboard-muted); font-size:9px; line-height:1.4; }
+.connector-builder input { width:100%; height:34px; padding:0 9px; color:var(--forgeboard-ink); background:#fff; border:1px solid var(--forgeboard-line); border-radius:7px; font:10px system-ui,sans-serif; }
 .arrange-tools button { display: flex; align-items: center; gap: 10px; padding: 12px; color: #5d4dc0; text-align: left; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; cursor: pointer; }
 .arrange-tools button:hover { border-color: #b9b0f5; background: #fbfaff; }
 .arrange-tools strong, .arrange-tools small { display: block; }
@@ -340,4 +345,5 @@ body { background: #edf2f4; color: var(--forgeboard-ink); }
   .icon-filters { flex-direction: column; }
   .icon-filters select { height: 35px; max-width: none; }
   .arrange-tools { grid-template-columns: 1fr; }
+  .connector-builder { grid-template-columns:1fr; }
 }

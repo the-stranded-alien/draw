@@ -288,6 +288,40 @@ function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" 
   api.updateScene({ elements: scene.map((element) => updates.get(element.id) ?? element), captureUpdate: "IMMEDIATELY" });
 }
 
+function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
+  const selectedIds = api.getAppState().selectedElementIds;
+  const selected = api.getSceneElements().filter((element) => selectedIds[element.id] && !["text", "image", "line", "arrow", "freedraw"].includes(element.type));
+  if (selected.length < 2) {
+    api.setToast({ message: "Select two shapes to connect them", duration: 2200 });
+    return;
+  }
+  const [left, right] = [...selected].sort((a, b) => (a.x + a.width / 2) - (b.x + b.width / 2));
+  const startX = left.x + left.width;
+  const endX = right.x;
+  if (endX <= startX + 12) {
+    api.setToast({ message: "Move the selected shapes apart to add a connector", duration: 2400 });
+    return;
+  }
+  const startY = left.y + left.height / 2;
+  const endY = right.y + right.height / 2;
+  const topY = Math.min(startY, endY);
+  const bendX = (startX + endX) / 2;
+  const points: [number, number][] = [
+    [0, startY - topY],
+    [bendX - startX, startY - topY],
+    [bendX - startX, endY - topY],
+    [endX - startX, endY - topY],
+  ];
+  const skeleton: ExcalidrawElementSkeleton[] = [{
+    type: "arrow", x: startX, y: topY, width: endX - startX, height: Math.max(1, Math.abs(endY - startY)),
+    points, endArrowhead: "arrow", startArrowhead: null, strokeWidth: 2, roughness: 0,
+  }];
+  if (label.trim()) skeleton.push({ type: "text", x: bendX - 45, y: topY + Math.abs(endY - startY) / 2 - 18, text: label.trim(), width: 90, fontSize: 14, textAlign: "center" });
+  const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
+  api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+  api.scrollToContent(elements, { fitToContent: true });
+}
+
 export default function EngineeringPanel({
   api, boards, activeBoardId, saveStatus, theme, onClose, onToggleTheme, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
@@ -315,6 +349,7 @@ export default function EngineeringPanel({
   });
   const [aiState, setAiState] = useState("Checking for an on-device model…");
   const [aiPrompt, setAiPrompt] = useState("");
+  const [connectorLabel, setConnectorLabel] = useState("");
   const [mermaidDraft, setMermaidDraft] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
 
@@ -578,6 +613,7 @@ export default function EngineeringPanel({
 
         {tab === "arrange" && <div className="engineering-panel-content">
           <div className="panel-section-heading"><div><h3>Arrange selection</h3><p>Align or evenly space selected canvas elements. Select two or more shapes first.</p></div></div>
+          <section className="connector-builder"><div><strong>Connect two shapes</strong><span>Creates an orthogonal arrow between the two selected shapes.</span></div><label><span className="visually-hidden">Connector label</span><input value={connectorLabel} onChange={(event) => setConnectorLabel(event.target.value)} placeholder="Relationship label (optional)" /></label><button className="primary-action" onClick={() => connectSelectedShapes(api, connectorLabel)}><ArrowRight size={14} />Connect selection</button></section>
           <div className="arrange-tools">
             <button onClick={() => arrangeSelection(api, "left")}><AlignStartHorizontal size={16} /><span><strong>Align left</strong><small>Match the left edges</small></span></button>
             <button onClick={() => arrangeSelection(api, "center")}><AlignStartHorizontal size={16} /><span><strong>Align horizontal centers</strong><small>Match horizontal centers</small></span></button>

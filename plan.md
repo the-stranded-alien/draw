@@ -12,7 +12,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 4 complete:** Added a compact View menu with grid toggle, four canvas backgrounds, zoom presets, and fit-to-diagram. These controls update the local editor state.
 - **Batch 5 complete:** Refreshed AWS starter cards with diagram previews and added Settings/About with package version, theme control, local save and storage details, workspace backup actions, AWS pack source/release, and keyboard shortcuts.
 - **Batch 6 complete:** Added a searchable command list for workspace tools and actions, with keyboard execution and narrow-screen layout support.
-- **Next:** Improve connectors and AWS boundary workflows, expand drawing tool groups, and add first-run guidance before final accessibility and large-diagram polish.
+- **Batch 7 complete:** Added an orthogonal connector action for two selected shapes, with an optional editable relationship label and clear validation feedback.
+- **Next:** Improve AWS boundary grouping and connection points, expand drawing tool groups, and add first-run guidance before final accessibility and large-diagram polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -46,7 +47,7 @@ When one or more elements are selected, offer a focused inspector for fill and s
 
 **Outcome:** Common styling and layout changes are easy to make without hunting through menus.
 
-## 6. Improve connectors and structured diagram editing
+## 6. **Started in batch 7.** Improve connectors and structured diagram editing
 
 Add reliable connection points, orthogonal connector routing, clearer arrow labels, and easy endpoint changes. Improve frames, swimlanes, AWS region/account/VPC boundaries, subnet groupings, and diagram legends. Make it easier to arrange related nodes and connectors together. Draw interaction inspiration from diagrams.net's diagramming controls while keeping Forgeboard's canvas responsive and uncluttered.
 
@@ -81,7 +82,7 @@ Add a command palette or command search for tools and actions, document shortcut
 1. **Delivered in batch 1.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. **Delivered in batch 3.** Add the first contextual properties inspector controls; continue expanding the canvas toolbar with drawing tool groups.
-4. Improve connector routing, AWS boundaries, and diagram structure; canvas view options were delivered in batch 4.
+4. **Partly delivered in batch 7.** Add a labeled orthogonal connector action; continue with AWS boundaries, connection points, and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. **Partly delivered in batch 6.** Add the searchable command list and responsive layout; continue with first-run guidance and large-diagram/accessibility polish.
 
