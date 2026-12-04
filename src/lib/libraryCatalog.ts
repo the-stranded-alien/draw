@@ -1,8 +1,19 @@
 // Organizes the bundled shape library into named sections for the Library panel.
 
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
+import { CORE_SECTIONS, CORE_SHAPES } from "@/lib/shapes";
 
-export type ShapeItem = { id: string; name: string; section: string; elements: readonly unknown[]; custom?: boolean };
+export type ShapeItem = {
+  id: string;
+  name: string;
+  section: string;
+  elements: readonly unknown[];
+  custom?: boolean;
+  /** Extra search terms. */
+  keywords?: string;
+  /** The earlier composite drawings, hidden unless Settings → Library → Classic shapes is on. */
+  classic?: boolean;
+};
 
 const NAMES: Record<string, string> = {
   "shape-server": "Server rack", "sysdesign-lb": "Load balancer", "sysdesign-app-server": "App server",
@@ -38,8 +49,19 @@ function describe(id: string): { name: string; section: string } {
   return { name, section };
 }
 
-export const BUILT_IN_SHAPES: ShapeItem[] = LIBRARY_ITEMS.map((item) => ({ id: item.id, elements: item.elements, ...describe(item.id) }));
+/** The earlier bundled library. Its items stay insertable (and in the engine library) but are listed as "Classic". */
+export const BUILT_IN_SHAPES: ShapeItem[] = LIBRARY_ITEMS.map((item) => ({ id: item.id, elements: item.elements, classic: true, ...describe(item.id) }));
 
 export const BUILT_IN_SHAPE_IDS = new Set(BUILT_IN_SHAPES.map((item) => item.id));
 
-export const SHAPE_SECTIONS = [...new Set(BUILT_IN_SHAPES.map((item) => item.section))].filter((section) => section !== "Whiteboard templates");
+export const CLASSIC_SECTIONS = [...new Set(BUILT_IN_SHAPES.map((item) => item.section))].filter((section) => section !== "Whiteboard templates");
+
+/** The core shape family, built once with default geometry; the canvas style is applied on insert. */
+export const CORE_SHAPE_ITEMS: ShapeItem[] = CORE_SHAPES.map((item) => ({
+  id: `core-${item.id}`, name: item.name, section: item.section, keywords: item.keywords, elements: item.build(),
+}));
+
+export const SHAPE_SECTIONS: string[] = [...CORE_SECTIONS];
+
+/** Every bundled shape, for inserting by id. */
+export const ALL_BUILT_IN_SHAPES: ShapeItem[] = [...CORE_SHAPE_ITEMS, ...BUILT_IN_SHAPES];

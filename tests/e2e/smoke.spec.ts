@@ -44,6 +44,22 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByText("Start your diagram")).toBeHidden();
   });
 
+  test("finds core shapes by keyword and toggles classic shapes", async ({ page }) => {
+    await openApp(page);
+    await page.getByRole("tab", { name: "Shapes" }).click();
+    await page.getByLabel("Search the library").fill("redis");
+    await expect(page.locator('button[title^="Cache:"]')).toBeVisible();
+    await page.locator('button[title^="Cache:"]').click();
+    await expect.poll(() => elementCount(page)).toBeGreaterThan(2);
+    await page.getByLabel("Search the library").fill("");
+    await expect(page.getByRole("heading", { name: /^C4 model/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Classic ·/ })).toHaveCount(0);
+    await page.getByRole("button", { name: "Show classic shapes" }).click();
+    await expect(page.getByRole("heading", { name: /^Classic ·/ }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Hide them" }).click();
+    await expect(page.getByRole("heading", { name: /^Classic ·/ })).toHaveCount(0);
+  });
+
   test("applies a style preset to the selection", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");

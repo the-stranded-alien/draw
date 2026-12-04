@@ -198,3 +198,4 @@
 .folderTitle { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--fb-text-2); }
 .folderTitle::before { content: ""; width: 10px; height: 8px; border-radius: 1px 3px 2px 2px; background: var(--fb-border-strong); }
 .folderTitle span { font-weight: 500; color: var(--fb-text-3); }
+.inlineLink { padding: 0; color: var(--fb-accent-text); background: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }

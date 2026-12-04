@@ -42,7 +42,7 @@ const NAV: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
 const SECTION_KEYS: Partial<Record<SettingsTab, (keyof Settings)[]>> = {
   appearance: ["theme", "accent", "customAccent", "corners", "density", "motion"],
   canvas: ["canvasStyle", "font", "arrowType", "strokeWidth", "canvasBackground", "canvasPattern", "showMinimap", "gridOnNewBoards", "snapOnNewBoards"],
-  library: ["provider", "iconSize", "labelIcons", "showRecents"],
+  library: ["provider", "iconSize", "labelIcons", "showRecents", "showClassicShapes"],
   behavior: ["openLibraryOnStart", "showEmptyGuide", "confirmClear"],
 };
 
@@ -181,6 +181,7 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
           </Row>
           <Row title="Label icons" description="Add the service name under each icon."><Switch label="Label icons" checked={settings.labelIcons} onChange={(labelIcons) => update({ labelIcons })} /></Row>
           <Row title="Show recently used"><Switch label="Show recently used" checked={settings.showRecents} onChange={(showRecents) => update({ showRecents })} /></Row>
+          <Row title="Classic shapes" description="List the earlier shape drawings beside the core shapes. Boards that use them are unaffected either way."><Switch label="Classic shapes" checked={settings.showClassicShapes} onChange={(showClassicShapes) => update({ showClassicShapes })} /></Row>
         </Tabs.Content>
 
         <Tabs.Content value="behavior" className={styles.panel}>

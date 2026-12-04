@@ -5,7 +5,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { BOUNDARIES, LAYOUTS, insertBoundary, insertCloudIcon, insertLayout, insertLibraryElements, insertTemplate } from "@/lib/canvas";
 import type { DragPayload, InsertStyle, ScenePoint } from "@/lib/canvas";
 import { CLOUD_ICONS_BY_ID } from "@/lib/cloudIcons";
-import { BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
+import { ALL_BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
 import type { ShapeItem } from "@/lib/libraryCatalog";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { Notify } from "./Toasts";
@@ -44,7 +44,7 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
         const template = STARTER_TEMPLATES.find((entry) => entry.id === payload.id);
         if (template) { await insertTemplate(editor, template.shapes, insertStyle, at); name = template.name; }
       } else {
-        const item = [...savedShapes, ...BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
+        const item = [...savedShapes, ...ALL_BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
         if (item) { insertLibraryElements(editor, item.elements, insertStyle, at); name = item.name; }
       }
       if (name) announce(`Added ${name} to the board.`);

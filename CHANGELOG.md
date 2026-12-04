@@ -2,6 +2,17 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.11.0 — 2026-12-05
+
+### Added
+- **79 core shapes** in eight sections: Flowchart, System design, UML, C4 model, Network, Data, Wireframe, and Annotations. They form one family: consistent sizes, soft fills, and centered labels that stay put when resized. They follow the canvas style, so the same shape is crisp in Precise and hand-drawn in Sketch.
+- Search finds shapes by what they are for, not only by name. For example, “redis” finds Cache and “cron” finds Scheduled job.
+- Settings → Library → **Classic shapes** lists the earlier shape drawings. They're hidden by default; the Shapes tab also has a link to show them. Boards that already use them are unaffected.
+
+### Changed
+- The library panel is split into one component per tab, with shared tiles and sections, which makes it easier to extend.
+- Unit checks cover every core shape's metadata, unique id, element bounds, and connection points.
+
 ## 0.10.1 — 2026-12-05
 
 - Removed a throwaway local test script that was committed by mistake and failed CI, and ignored that file pattern so it can't recur. v0.10.0 never deployed; this release ships it.

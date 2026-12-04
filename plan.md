@@ -166,7 +166,7 @@ The biggest part of this plan. Every change is tested in all six themes, both de
 Each batch is a minor release with a CHANGELOG entry and a tag, released only when every check passes.
 
 1. **Done in v0.10.0. Design foundations:** E1 visual design pass, E2 canvas presentation, E7 feedback and status, E8 dialogs and menus, F2 visual regression tests. Look and feel first, so later batches build on it.
-2. **v0.11.0, core shapes:** B1–B4 core shape set, metadata, label-aware parts, and the Classic section. F3 shape checks, and F4 split of the library panel.
+2. **Done in v0.11.0. Core shapes:** B1–B4 core shape set, metadata, label-aware parts, and the Classic section. F3 shape checks, and F4 split of the library panel.
 3. **v0.12.0, library and templates UX:** E3 library redesign, D5 template gallery, and D1 diagram starters.
 4. **v0.13.0, icon packs:** F1 pack registry, C1 Kubernetes, C2 generic icons, C3 technology logos, and C6 icon quality of life. C4 and C5 follow if their terms allow.
 5. **v0.14.0, layout and connect:** A1 auto-layout, A4 quick connect, E5 contextual toolbars, and A5 numbered steps.

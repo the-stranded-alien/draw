@@ -1,0 +1,241 @@
+"use client";
+
+// Shared pieces of the library panel: sections, chips, tiles, previews, and keyboard movement.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Star, X } from "lucide-react";
+import { BOUNDARIES, DRAG_MIME } from "@/lib/canvas";
+import type { DragPayload, InsertStyle } from "@/lib/canvas";
+import { categoryLabel, providerInfo } from "@/lib/cloudIcons";
+import type { CloudIcon } from "@/lib/cloudIcons";
+import type { ShapeItem } from "@/lib/libraryCatalog";
+import type { StylePreset } from "@/lib/stylePresets";
+import type { Provider, ThemeBase } from "@/lib/preferences";
+import ItemPreview from "../ItemPreview";
+import { cx } from "../ui";
+import styles from "../LibraryPanel.module.css";
+
+export type PreviewProps = { base: ThemeBase; insertStyle: InsertStyle };
+
+export const matches = (needle: string, ...fields: (string | undefined)[]) => !needle || fields.some((field) => field?.toLowerCase().includes(needle));
+
+export function startDrag(event: React.DragEvent, payload: DragPayload) {
+  event.dataTransfer.setData(DRAG_MIME, JSON.stringify(payload));
+  event.dataTransfer.effectAllowed = "copy";
+}
+
+export function Section({ title, count, action, children, accent }: { title: React.ReactNode; count?: number; action?: React.ReactNode; children: React.ReactNode; accent?: string }) {
+  return (
+    <section className={styles.section}>
+      <header className={styles.sectionHeader}>
+        <h3>{accent && <i className={styles.sectionDot} style={{ background: accent }} />}{title}{count !== undefined && <span>{count}</span>}</h3>
+        {action}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+export function Chips<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string; color?: string }[]; onChange: (value: T) => void; label: string }) {
+  return (
+    <div className={styles.chips} role="radiogroup" aria-label={label}>
+      {options.map((option) => (
+        <button key={option.value} type="button" role="radio" aria-checked={value === option.value} className={styles.chip} onClick={() => onChange(option.value)}>
+          {option.color && <i style={{ background: option.color }} />}
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export const TILE_SELECTOR = '[role="tabpanel"][data-state="active"] :is(button[draggable="true"], button[data-tile])';
+export const tiles = (root: Element | null) => (root ? [...root.querySelectorAll<HTMLButtonElement>(TILE_SELECTOR)] : []);
+
+/** Arrow keys move between tiles in reading order; up and down move by row. Up from the first row returns to search. */
+export function moveBetweenTiles(event: React.KeyboardEvent<HTMLElement>) {
+  const target = event.target as HTMLElement;
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key) || !target.matches(TILE_SELECTOR)) return;
+  const list = tiles(event.currentTarget);
+  const index = list.indexOf(target as HTMLButtonElement);
+  if (index < 0) return;
+  const box = target.getBoundingClientRect();
+  const sameColumn = (step: 1 | -1) => {
+    for (let i = index + step; i >= 0 && i < list.length; i += step) {
+      const other = list[i].getBoundingClientRect();
+      if ((step > 0 ? other.top > box.top + 4 : other.top < box.top - 4) && Math.abs(other.left - box.left) < box.width / 2) return i;
+    }
+    // Rows of different widths: fall back to the nearest tile in the next row.
+    const next = list.findIndex((tile, i) => (step > 0 ? i > index && tile.getBoundingClientRect().top > box.top + 4 : false));
+    if (step > 0) return next;
+    for (let i = index - 1; i >= 0; i -= 1) if (list[i].getBoundingClientRect().top < box.top - 4) return i;
+    return -1;
+  };
+  let to = -1;
+  if (event.key === "ArrowRight") to = Math.min(list.length - 1, index + 1);
+  else if (event.key === "ArrowLeft") to = Math.max(0, index - 1);
+  else if (event.key === "Home") to = 0;
+  else if (event.key === "End") to = list.length - 1;
+  else to = sameColumn(event.key === "ArrowDown" ? 1 : -1);
+  event.preventDefault();
+  if (to >= 0) list[to].focus();
+  else if (event.key === "ArrowUp") event.currentTarget.querySelector<HTMLInputElement>('input[aria-label="Search the library"]')?.focus();
+}
+
+export const CHUNK = 16; // four rows of four
+
+/**
+ * Long icon lists render in chunks of four rows. A chunk mounts its tiles (and starts loading
+ * their images) only when it scrolls near the viewport, so a provider with hundreds of icons
+ * costs a few dozen tiles up front.
+ */
+export function IconGrid({ icons, render }: { icons: CloudIcon[]; render: (icon: CloudIcon) => React.ReactNode }) {
+  const chunks: CloudIcon[][] = [];
+  for (let i = 0; i < icons.length; i += CHUNK) chunks.push(icons.slice(i, i + CHUNK));
+  return <>{chunks.map((chunk) => <IconChunk key={chunk[0].id} rows={Math.ceil(chunk.length / 4)}>{chunk.map(render)}</IconChunk>)}</>;
+}
+
+export function IconChunk({ rows, children }: { rows: number; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (shown || !node) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { setShown(true); observer.disconnect(); }
+    }, { rootMargin: "320px 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shown]);
+  return (
+    <div ref={ref} className={styles.iconGrid} style={shown ? undefined : { height: `calc(${rows} * (var(--fb-tile-h) + 2px))` }}>
+      {shown ? children : null}
+    </div>
+  );
+}
+
+export function IconTile({ icon, favorite, showProvider, onInsert, onToggleFavorite }: { icon: CloudIcon; favorite: boolean; showProvider: boolean; onInsert: () => void; onToggleFavorite: () => void }) {
+  const provider = providerInfo(icon.provider);
+  return (
+    <div className={styles.iconTile}>
+      <button
+        className={styles.iconButton}
+        draggable
+        onDragStart={(event) => startDrag(event, { kind: "icon", id: icon.id })}
+        onClick={onInsert}
+        title={`${icon.name}\n${provider.label} · ${categoryLabel(icon.category)} · click or drag to add`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={icon.src} alt="" width={36} height={36} loading="lazy" draggable={false} />
+        <span>{icon.name.replace(/^(Amazon|AWS|Azure) /, "")}</span>
+        {showProvider && <i className={styles.providerBadge} style={{ background: provider.color }} title={provider.label} />}
+      </button>
+      <button
+        className={styles.star}
+        data-on={favorite || undefined}
+        aria-pressed={favorite}
+        aria-label={favorite ? `Remove ${icon.name} from favorites` : `Add ${icon.name} to favorites`}
+        onClick={onToggleFavorite}
+      >
+        <Star size={12} fill={favorite ? "currentColor" : "none"} />
+      </button>
+    </div>
+  );
+}
+
+export function Empty({ children }: { children: React.ReactNode }) {
+  return <p className={styles.empty}>{children}</p>;
+}
+
+export function BoundarySection({ presets, onInsert, showProvider }: { presets: typeof BOUNDARIES; onInsert: (payload: DragPayload) => void; showProvider?: boolean }) {
+  if (!presets.length) return null;
+  return (
+    <Section title="Boundaries" count={presets.length} action={<span className={styles.hint}>Wraps the selection</span>}>
+      <div className={styles.boundaryGrid}>
+        {presets.map((preset) => (
+          <button
+            key={preset.id}
+            className={styles.boundary}
+            draggable
+            onDragStart={(event) => startDrag(event, { kind: "boundary", id: preset.id })}
+            onClick={() => onInsert({ kind: "boundary", id: preset.id })}
+            title={`${preset.name}: wraps selected shapes, or adds an empty boundary`}
+          >
+            <span style={{ borderColor: preset.color, borderStyle: preset.dashed ? "dashed" : "solid" }} />
+            {preset.name}
+            {showProvider && <em>{providerInfo(preset.provider).short}</em>}
+          </button>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: () => void }) {
+  const dash = preset.strokeStyle === "dashed" ? "6 4" : preset.strokeStyle === "dotted" ? "1.5 4" : undefined;
+  const width = Math.min(preset.strokeWidth ?? 2, 4);
+  return (
+    <button className={styles.styleTile} data-tile onClick={onApply} title={`${preset.name}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
+      <svg viewBox={preset.group === "connector" ? "0 0 96 24" : "0 0 64 40"} aria-hidden="true">
+        {preset.group === "connector" ? (
+          <>
+            <line x1="8" y1="12" x2="88" y2="12" stroke={preset.stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" className={styles.styleStroke} />
+            {preset.end === "arrow" && <path d="M80 6 L88 12 L80 18" fill="none" stroke={preset.stroke} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" className={styles.styleStroke} />}
+            {preset.end === "triangle" && <path d="M78 5 L90 12 L78 19 Z" fill={preset.stroke} className={styles.styleFill} />}
+            {preset.end === "bar" && <line x1="88" y1="5" x2="88" y2="19" stroke={preset.stroke} strokeWidth={width} className={styles.styleStroke} />}
+            {preset.start === "arrow" && <path d="M16 6 L8 12 L16 18" fill="none" stroke={preset.stroke} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" className={styles.styleStroke} />}
+          </>
+        ) : (
+          <rect x="5" y="5" width="54" height="30" rx="4" fill={preset.fill === "transparent" ? "none" : preset.fill} stroke={preset.stroke}
+            strokeWidth={width} strokeDasharray={dash} className={styles.styleShape} />
+        )}
+      </svg>
+      <span>{preset.name}</span>
+    </button>
+  );
+}
+
+export function ShapeTile({ item, base, insertStyle, onInsert, onRemoveSaved }: { item: ShapeItem; onInsert: (payload: DragPayload) => void; onRemoveSaved: (id: string) => void } & PreviewProps) {
+  const build = useCallback(() => item.elements, [item.elements]);
+  const tile = (
+    <button
+      className={styles.shapeTile}
+      draggable
+      onDragStart={(event) => startDrag(event, { kind: "shape", id: item.id })}
+      onClick={() => onInsert({ kind: "shape", id: item.id })}
+      title={`${item.name}: click or drag to add`}
+    >
+      <ItemPreview id={`shape-${item.id}-${item.elements.length}`} build={build} style={insertStyle} theme={base} />
+      <span>{item.name}</span>
+    </button>
+  );
+  if (!item.custom) return tile;
+  return (
+    <div className={styles.savedTile}>
+      {tile}
+      <button className={styles.removeSaved} onClick={() => onRemoveSaved(item.id)} aria-label={`Remove ${item.name} from your library`} title="Remove from library"><X size={12} /></button>
+    </div>
+  );
+}
+
+export function TemplateCard({ id, name, description, provider, build, payload, base, insertStyle, onInsert }: {
+  id: string; name: string; description?: string; provider?: Provider; build: () => readonly unknown[]; payload: DragPayload; onInsert: (payload: DragPayload) => void;
+} & PreviewProps) {
+  const info = provider ? providerInfo(provider) : null;
+  return (
+    <button
+      className={cx(styles.templateCard)}
+      draggable
+      onDragStart={(event) => startDrag(event, payload)}
+      onClick={() => onInsert(payload)}
+      title="Click to add beside your diagram, or drag onto the canvas"
+    >
+      <ItemPreview id={id} build={build} style={insertStyle} theme={base} />
+      <span className={styles.templateText}>
+        <strong>{name}</strong>
+        {description && <small>{description}</small>}
+        <em style={info ? { color: info.color } : undefined}>{info?.label ?? "Generic"}</em>
+      </span>
+    </button>
+  );
+}

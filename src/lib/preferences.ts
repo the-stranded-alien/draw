@@ -34,6 +34,7 @@ export type Settings = {
   iconSize: 48 | 64 | 96;
   labelIcons: boolean;
   showRecents: boolean;
+  showClassicShapes: boolean;
   // Behavior
   openLibraryOnStart: boolean;
   showEmptyGuide: boolean;
@@ -61,6 +62,7 @@ export const DEFAULT_SETTINGS: Settings = {
   iconSize: 64,
   labelIcons: true,
   showRecents: true,
+  showClassicShapes: false,
   openLibraryOnStart: true,
   showEmptyGuide: true,
   confirmClear: true,
