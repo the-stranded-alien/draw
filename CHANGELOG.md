@@ -2,6 +2,19 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.16.0 — 2026-12-05
+
+### Added
+- **Generate a diagram** (⌘K → "Text to diagram", or "Generate …"): write or paste text, see a live preview, then insert editable shapes and connectors in one undoable step. Drafts are kept per type.
+  - **Text to diagram:** one chain per line, such as `User -> [ALB] -> [ECS: api] -> [RDS: orders db]`. `[Type: name]` shows the service's icon, `-->` is dashed, `<->` is two-way, and `: label` names the last arrow. Layout is left to right or top to bottom.
+  - **Sequence diagram:** participants, calls, dashed replies, activation bars, notes, and self-calls.
+  - **Entity relationship:** paste SQL `CREATE TABLE` statements (inline and table-level keys) or write a short form. Tables show PK and FK markers and types, joined by crow's-foot connectors.
+  - **Table:** paste CSV, TSV (for example, from a spreadsheet), or a Markdown table.
+  - **Mind map:** an indented outline, balanced or right-hand.
+  - **Timeline:** lanes with dated bars, milestones, and quarters.
+- Names in text diagrams resolve to cloud icons, generic icons (user, browser, phone…), and tech logos.
+- **Match tech logos** (Settings → Library, on by default): text diagrams and infrastructure imports show brand logos for names like Kafka or Postgres.
+
 ## 0.15.0 — 2026-12-05
 
 ### Added

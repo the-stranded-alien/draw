@@ -35,6 +35,8 @@ export type Settings = {
   labelIcons: boolean;
   showRecents: boolean;
   showClassicShapes: boolean;
+  /** Generated diagrams and imports show brand logos for names like “Kafka” or “Postgres”. */
+  matchTechLogos: boolean;
   // Behavior
   openLibraryOnStart: boolean;
   showEmptyGuide: boolean;
@@ -63,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   labelIcons: true,
   showRecents: true,
   showClassicShapes: false,
+  matchTechLogos: true,
   openLibraryOnStart: true,
   showEmptyGuide: true,
   confirmClear: true,

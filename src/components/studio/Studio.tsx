@@ -31,6 +31,8 @@ import { autoLayout, LAYOUT_MODES } from "@/lib/autoLayout";
 import type { LayoutMode } from "@/lib/autoLayout";
 import { addStepBadge, badges, renumberSteps } from "@/lib/steps";
 import { TemplateGallery } from "./TemplateGallery";
+import { GenerateDialog } from "./GenerateDialog";
+import type { GeneratorId } from "@/lib/generators";
 import { templateBoardName } from "./library/templateEntries";
 import type { TemplateEntry } from "./library/templateEntries";
 import { ExportFramesDialog } from "./ExportFramesDialog";
@@ -91,6 +93,8 @@ export default function Studio() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [generator, setGenerator] = useState<GeneratorId | null>(null);
+  const [lastGenerator, setLastGenerator] = useState<GeneratorId>("text");
   const [presenting, setPresenting] = useState(false);
   const [exportFramesOpen, setExportFramesOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
@@ -268,9 +272,9 @@ export default function Studio() {
     const id = notify(`Importing ${file.name}…`, { tone: "busy" });
     // Opening a saved board replaces it outright; diagram imports add to it and can be undone.
     const opensBoard = /\.(forgeboard|excalidraw)$/i.test(file.name);
-    try { notify(await importIntoBoard(editor, file), { id, tone: "success", action: opensBoard ? undefined : undoAction }); }
+    try { notify(await importIntoBoard(editor, file, { techLogos: settings.matchTechLogos }), { id, tone: "success", action: opensBoard ? undefined : undoAction }); }
     catch (error) { notify(error instanceof Error ? error.message : "Couldn't import this file.", { id, tone: "error" }); }
-  }, [notify, undoAction]);
+  }, [notify, undoAction, settings.matchTechLogos]);
 
   const createBoard = useCallback(async (name?: string) => {
     await boards.create(name);
@@ -317,6 +321,7 @@ export default function Studio() {
     onOpenHistory: () => setHistoryOpen(true),
     onOpenGallery: () => setGalleryOpen(true),
     onOpenTemplates: () => setTemplatesOpen(true),
+    onGenerate: (id) => { setLastGenerator(id); setGenerator(id); },
     onPresent: () => present(),
     onInsertLegend: () => void addLegend(),
     onTidy: (mode) => void tidyBoard(mode),
@@ -450,6 +455,10 @@ export default function Studio() {
         onDelete={(id) => setConfirm({ kind: "delete-board", id, name: boards.boards.find((board) => board.id === id)?.name ?? "this board" })}
         onSetTags={(id, tags) => void boards.setTags(id, tags)}
       />
+      {api && (
+        <GenerateDialog open={generator !== null} onOpenChange={(open) => !open && setGenerator(null)} initial={generator ?? lastGenerator}
+          api={api} style={insertStyle} theme={base} techLogos={settings.matchTechLogos} notify={notify} undoAction={undoAction} />
+      )}
       <TemplateGallery open={templatesOpen} onOpenChange={setTemplatesOpen} base={base} insertStyle={insertStyle}
         onUse={(entry) => void applyTemplate(entry, false)} onUseInNewBoard={(entry) => void applyTemplate(entry, true)} />
       <ManageLibraryDialog open={manageLibraryOpen} onOpenChange={setManageLibraryOpen} library={library} insertStyle={insertStyle} base={base} />

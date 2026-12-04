@@ -327,3 +327,17 @@ test("quick connect adds a connected shape and tidy lays out the selection", asy
   await page.getByRole("menuitem", { name: "Top to bottom" }).click();
   await expect(page.getByText(/Tidied 3 items/).first()).toBeVisible();
 });
+
+test("generate inserts an editable diagram from text", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByRole("combobox").fill("generate table");
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Generate a diagram" });
+  await dialog.getByRole("textbox", { name: "Table source" }).fill("Name,Role\nAda,Engineer\nGrace,Admiral");
+  await expect(dialog.getByRole("status")).toHaveText("2 rows × 2 columns.");
+  await dialog.getByRole("button", { name: "Insert" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText(/Inserted table/).first()).toBeVisible();
+});

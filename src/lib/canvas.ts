@@ -196,6 +196,34 @@ export async function insertIconImage(api: ExcalidrawImperativeAPI, icon: { name
   placeElements(api, [image, centeredLabel], { at, style, group: true, files });
 }
 
+// ── Generated diagrams ───────────────────────────────────────────────────────
+
+/** Embeds icons named by `iconSrc` on generated image skeletons. Returns the skeleton and its files. */
+export async function resolveIconSources(items: Skeleton[]) {
+  const sources = [...new Set(items.flatMap((item) => (typeof item.iconSrc === "string" ? [item.iconSrc] : [])))];
+  const loaded = await Promise.all(sources.map(async (src) => [src, await loadSvgDataUrl(src).catch(() => null)] as const));
+  const ids = new Map<string, string>();
+  const files = loaded.flatMap(([src, dataURL]) => {
+    if (!dataURL) return [];
+    const id = nanoid();
+    ids.set(src, id);
+    return [svgFile(id, dataURL)];
+  });
+  const resolved = items.flatMap((item) => {
+    if (typeof item.iconSrc !== "string") return [item];
+    const { iconSrc, ...rest } = item;
+    const fileId = ids.get(iconSrc as string);
+    return fileId ? [{ ...rest, fileId }] : [];
+  });
+  return { items: resolved as Skeleton[], files };
+}
+
+/** Inserts a generated diagram at the center of the view (or `at`), selected, in one undoable step. */
+export async function insertGenerated(api: ExcalidrawImperativeAPI, items: Skeleton[], style: InsertStyle, at?: ScenePoint) {
+  const { items: resolved, files } = await resolveIconSources(items);
+  return placeSkeleton(api, resolved, { at, style, files, reveal: true });
+}
+
 // ── Library items ────────────────────────────────────────────────────────────
 
 export function insertLibraryElements(api: ExcalidrawImperativeAPI, elements: readonly unknown[], style: InsertStyle, at?: ScenePoint) {

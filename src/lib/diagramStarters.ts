@@ -15,10 +15,10 @@ export type DiagramStarter = {
   build: () => Skeleton[];
 };
 
-type Box = { id: string; x: number; y: number; w: number; h: number };
+export type Box = { id: string; x: number; y: number; w: number; h: number };
 
 /** Collects elements and remembers node boxes so connectors can be bound to them. */
-class Sketch {
+export class Sketch {
   items: Skeleton[] = [];
   private boxes = new Map<string, Box>();
   private count = 0;

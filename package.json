@@ -1,6 +1,6 @@
 {
   "name": "forgeboard",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "scripts": {
     "predev": "cp THIRD_PARTY_NOTICES.md public/third-party-notices.txt",

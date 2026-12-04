@@ -54,6 +54,8 @@ src/
     libraryCatalog.ts   sections and names for bundled shapes
     autoLayout.ts       ELK layouts (lazy import); layoutUnits.ts groups elements into units; connectors.ts arrow geometry
     quickConnect.ts, steps.ts  quick connect, convert, notes; numbered step badges
+    generators/         text to diagram, sequence, ERD, table, mind map, timeline: pure text → skeleton functions (GenerateDialog.tsx)
+    iconLookup.ts       names to cloud, generic, and tech icons for generated diagrams and imports
     review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts
 ```
 

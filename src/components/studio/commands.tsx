@@ -10,6 +10,8 @@ import {
   ListOrdered, Magnet, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
 } from "lucide-react";
 import { LAYOUT_MODES } from "@/lib/autoLayout";
+import { GENERATORS } from "@/lib/generators";
+import type { GeneratorId } from "@/lib/generators";
 import type { LayoutMode } from "@/lib/autoLayout";
 import { BOUNDARIES, LAYOUTS } from "@/lib/canvas";
 import type { DragPayload } from "@/lib/canvas";
@@ -67,6 +69,7 @@ type Options = {
   onOpenHistory: () => void;
   onOpenGallery: () => void;
   onOpenTemplates: () => void;
+  onGenerate: (id: GeneratorId) => void;
   onPresent: () => void;
   onInsertLegend: () => void;
   onExportFrames: () => void;
@@ -104,6 +107,7 @@ export function useCommands(options: Options): Command[] {
     onOpenHistory: () => latest.current.onOpenHistory(),
     onOpenGallery: () => latest.current.onOpenGallery(),
     onOpenTemplates: () => latest.current.onOpenTemplates(),
+    onGenerate: (id) => latest.current.onGenerate(id),
     onPresent: () => latest.current.onPresent(),
     onInsertLegend: () => latest.current.onInsertLegend(),
     onTidy: (mode) => latest.current.onTidy(mode),
@@ -121,6 +125,10 @@ export function useCommands(options: Options): Command[] {
       { id: "history", group: "Actions", label: "Version history", keywords: "versions snapshots restore undo checkpoint save version", icon: <History size={16} />, run: o.onOpenHistory },
       { id: "import", group: "Actions", label: "Import a file…", keywords: "open drawio mermaid terraform plantuml cloudformation", shortcut: `${mod}O`, icon: <FileInput size={16} />, run: o.onImport, suggested: true },
       { id: "browse-icons", group: "Actions", label: "Browse cloud icons", keywords: "library aws azure gcp", shortcut: "/", icon: <Library size={16} />, run: () => o.onOpenLibrary("cloud"), suggested: true },
+      ...GENERATORS.map((generator) => ({
+        id: `generate-${generator.id}`, group: "Actions" as const, label: generator.id === "text" ? "Text to diagram" : `Generate ${generator.label.toLowerCase()}`,
+        keywords: `generate create ${generator.keywords}`, icon: <Sparkles size={16} />, run: () => o.onGenerate(generator.id), ...(generator.id === "text" ? { suggested: true } : {}),
+      })),
       { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout diagram gallery flowchart sequence erd c4", icon: <LayoutTemplate size={16} />, run: o.onOpenTemplates },
       { id: "browse-styles", group: "Actions", label: "Browse style presets", keywords: "colors palette preset connector", icon: <PenTool size={16} />, run: () => o.onOpenLibrary("styles") },
       { id: "toggle-library", group: "Actions", label: "Show or hide the library", shortcut: `${mod}\\`, icon: <PanelLeft size={16} />, run: o.onToggleLibrary },
