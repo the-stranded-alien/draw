@@ -292,7 +292,7 @@ function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" 
 
 function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
   const selectedIds = api.getAppState().selectedElementIds;
-  const selected = api.getSceneElements().filter((element) => selectedIds[element.id] && !["text", "image", "line", "arrow", "freedraw"].includes(element.type));
+  const selected = api.getSceneElements().filter((element) => selectedIds[element.id] && ["rectangle", "ellipse", "diamond"].includes(element.type));
   if (selected.length < 2) {
     api.setToast({ message: "Select two shapes to connect them", duration: 2200 });
     return;
@@ -317,8 +317,10 @@ function connectSelectedShapes(api: ExcalidrawImperativeAPI, label: string) {
   const skeleton: ExcalidrawElementSkeleton[] = [{
     type: "arrow", x: startX, y: topY, width: endX - startX, height: Math.max(1, Math.abs(endY - startY)),
     points, endArrowhead: "arrow", startArrowhead: null, strokeWidth: 2, roughness: 0,
+    start: { id: left.id, type: left.type as "rectangle" | "ellipse" | "diamond" },
+    end: { id: right.id, type: right.type as "rectangle" | "ellipse" | "diamond" },
+    ...(label.trim() ? { label: { text: label.trim(), fontSize: 14, textAlign: "center" as const } } : {}),
   }];
-  if (label.trim()) skeleton.push({ type: "text", x: bendX - 45, y: topY + Math.abs(endY - startY) / 2 - 18, text: label.trim(), width: 90, fontSize: 14, textAlign: "center" });
   const elements = convertToExcalidrawElements(skeleton, { regenerateIds: true });
   api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
   api.scrollToContent(elements, { fitToContent: true });
