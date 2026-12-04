@@ -168,6 +168,11 @@ html, body {
 .primary-action:hover { background: #5142bb; }
 .primary-action:disabled { opacity: .45; cursor: not-allowed; }
 .board-list { display: grid; gap: 7px; }
+.workspace-backup-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.workspace-backup-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; color: #596170; background: #fff; border: 1px solid #e1e4eb; border-radius: 7px; font-size: 10px; font-weight: 650; cursor: pointer; }
+.workspace-backup-actions button:hover { border-color: #b9b0f5; background: #fbfaff; }
+.workspace-backup-actions .primary-action { color: #fff; background: #5f51ca; border-color: #5f51ca; }
+.workspace-backup-note { margin-top: 7px; }
 .board-row { padding: 10px; background: #fff; border: 1px solid #e7e9ef; border-radius: 9px; }
 .board-row.selected { border-color: #9a8df1; box-shadow: 0 0 0 2px #efedff; }
 .board-select { width: 100%; display: flex; align-items: center; gap: 9px; text-align: left; color: #313744; background: transparent; border: 0; cursor: pointer; }

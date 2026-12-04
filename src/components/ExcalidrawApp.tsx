@@ -14,7 +14,7 @@ import {
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 import EngineeringPanel from "@/components/EngineeringPanel";
 import {
-  createBoardId, loadLocalWorkspace, removeLocalBoard, saveLocalBoard, setActiveLocalBoard,
+  createBoardId, exportLocalWorkspaceBackup, importLocalWorkspaceBackup, loadLocalWorkspace, removeLocalBoard, saveLocalBoard, setActiveLocalBoard,
 } from "@/lib/localWorkspace";
 import type { LocalBoard } from "@/lib/localWorkspace";
 import {
@@ -33,6 +33,10 @@ function loadSavedLibrary() {
     const parsed = saved ? JSON.parse(saved) : null;
     return Array.isArray(parsed) && parsed.length ? parsed : LIBRARY_ITEMS;
   } catch { return LIBRARY_ITEMS; }
+}
+function loadSavedTheme(): "light" | "dark" {
+  try { return localStorage.getItem("forgeboard-theme") === "dark" ? "dark" : "light"; }
+  catch { return "light"; }
 }
 
 // ── Shared icon button ────────────────────────────────────────────────────────
@@ -288,9 +292,10 @@ function TopBar({
 // ── Main component ────────────────────────────────────────────────────────────
 export default function ExcalidrawApp() {
   const apiRef    = useRef<ExcalidrawImperativeAPI | null>(null);
+  const workspaceBackupRef = useRef<HTMLInputElement>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const workspaceReady = useRef(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(loadSavedTheme);
   const [boards, setBoards] = useState<LocalBoard[]>([]);
   const boardsRef = useRef<LocalBoard[]>([]);
   const [activeBoardId, setActiveBoardId] = useState("board-default");
@@ -376,6 +381,52 @@ export default function ExcalidrawApp() {
     await persistActiveBoard();
   }, [persistActiveBoard]);
 
+  const exportWorkspace = useCallback(async () => {
+    try {
+      await flushCurrentBoard();
+      const backup = await exportLocalWorkspaceBackup();
+      downloadTextFile("forgeboard-workspace.backup.json", JSON.stringify(backup, null, 2), "application/json");
+      apiRef.current?.setToast({ message: `Workspace backup exported (${backup.boards.length} boards)`, duration: 2500 });
+    } catch {
+      apiRef.current?.setToast({ message: "Could not export the local workspace backup", duration: 2500 });
+    }
+  }, [flushCurrentBoard]);
+
+  const importWorkspace = useCallback(async (file?: File) => {
+    if (!file) return;
+    try {
+      await flushCurrentBoard();
+      const imported = await importLocalWorkspaceBackup(await file.text());
+      updateBoards(imported.boards);
+      activeBoardIdRef.current = imported.activeBoardId;
+      setActiveBoardId(imported.activeBoardId);
+      setActiveLocalBoard(imported.activeBoardId);
+      const board = imported.boards.find((entry) => entry.id === imported.activeBoardId);
+      const api = apiRef.current;
+      if (api && board?.scene) {
+        const restored = restore(JSON.parse(board.scene), api.getAppState(), api.getSceneElements());
+        api.updateScene({ elements: restored.elements, appState: restored.appState, captureUpdate: "IMMEDIATELY" });
+        api.addFiles(Object.values(restored.files));
+        api.scrollToContent(restored.elements, { fitToContent: true });
+      } else {
+        api?.resetScene();
+      }
+      setTheme(loadSavedTheme());
+      setSaveStatus("Imported workspace saved on this device");
+      api?.setToast({ message: `Imported ${imported.addedCount} boards as new local copies`, duration: 3000 });
+    } catch (error) {
+      apiRef.current?.setToast({ message: error instanceof Error ? error.message : "Could not import this workspace backup", duration: 3500 });
+    }
+  }, [flushCurrentBoard, updateBoards]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => {
+      const next = current === "light" ? "dark" : "light";
+      try { localStorage.setItem("forgeboard-theme", next); } catch { /* Theme still changes for this session. */ }
+      return next;
+    });
+  }, []);
+
   const switchBoard = useCallback(async (boardId: string) => {
     if (boardId === activeBoardIdRef.current) return;
     await flushCurrentBoard();
@@ -453,6 +504,7 @@ export default function ExcalidrawApp() {
 
   return (
     <div style={{ width: "100vw", height: "100vh" }}>
+      <input ref={workspaceBackupRef} type="file" accept=".json,application/json" hidden onChange={(event) => { void importWorkspace(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
       <Excalidraw
         excalidrawAPI={(api) => { apiRef.current = api; setApiInstance(api); }}
         initialData={initialData}
@@ -468,7 +520,7 @@ export default function ExcalidrawApp() {
           <TopBar
             apiRef={apiRef}
             theme={theme}
-            onToggleTheme={() => setTheme(t => t === "light" ? "dark" : "light")}
+            onToggleTheme={toggleTheme}
             onOpenTools={() => setToolsOpen(true)}
           />
         )}
@@ -505,6 +557,8 @@ export default function ExcalidrawApp() {
         onDuplicateBoard={(id) => void duplicateBoard(id)}
         onDeleteBoard={(id) => void deleteBoard(id)}
         onRestoreSnapshot={(id) => void restoreBoardSnapshot(id)}
+        onExportWorkspace={() => void exportWorkspace()}
+        onImportWorkspace={() => workspaceBackupRef.current?.click()}
       />}
     </div>
   );

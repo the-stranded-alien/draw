@@ -12,12 +12,26 @@ type WorkspaceDatabase = {
   activeBoardId: string;
 };
 
+export type LocalWorkspaceBackup = {
+  format: "forgeboard-workspace";
+  version: 1;
+  exportedAt: number;
+  activeBoardId: string;
+  boards: LocalBoard[];
+  preferences: Record<string, string>;
+};
+
 const DB_NAME = "forgeboard-workspace";
 const DB_VERSION = 1;
 const STORE_NAME = "boards";
 const ACTIVE_KEY = "forgeboard-active-board";
 const LEGACY_KEY = "draw-excalidraw-scene";
 const DEFAULT_BOARD_ID = "board-default";
+const BACKUP_PREFERENCE_KEYS = [
+  "forgeboard-favorite-aws-icons",
+  "forgeboard-recent-aws-icons",
+  "forgeboard-theme",
+];
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -128,6 +142,100 @@ export async function listLocalBoards(): Promise<LocalBoard[]> {
   const boards = await getAllBoards(database);
   database.close();
   return boards;
+}
+
+export async function exportLocalWorkspaceBackup(): Promise<LocalWorkspaceBackup> {
+  const boards = await listLocalBoards();
+  const preferences: Record<string, string> = {};
+  BACKUP_PREFERENCE_KEYS.forEach((key) => {
+    const value = localStorage.getItem(key);
+    if (value !== null) preferences[key] = value;
+  });
+  return {
+    format: "forgeboard-workspace",
+    version: 1,
+    exportedAt: Date.now(),
+    activeBoardId: localStorage.getItem(ACTIVE_KEY) ?? boards[0]?.id ?? DEFAULT_BOARD_ID,
+    boards,
+    preferences,
+  };
+}
+
+export async function importLocalWorkspaceBackup(source: string): Promise<{ boards: LocalBoard[]; activeBoardId: string; addedCount: number }> {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(source);
+  } catch {
+    throw new Error("This file is not valid workspace backup JSON.");
+  }
+  if (!payload || typeof payload !== "object") throw new Error("This file is not a Forgeboard workspace backup.");
+  const backup = payload as Partial<LocalWorkspaceBackup>;
+  if (backup.format !== "forgeboard-workspace" || backup.version !== 1 || !Array.isArray(backup.boards) || !backup.boards.length) {
+    throw new Error("This workspace backup is missing its format marker, version, or boards.");
+  }
+
+  const incoming = backup.boards.map((candidate, index): LocalBoard => {
+    if (!candidate || typeof candidate !== "object" || typeof candidate.name !== "string" || typeof candidate.scene !== "string") {
+      throw new Error(`Workspace backup contains an invalid board at position ${index + 1}.`);
+    }
+    if (candidate.scene) {
+      let scene: unknown;
+      try { scene = JSON.parse(candidate.scene); }
+      catch { throw new Error(`Workspace backup contains invalid scene data for “${candidate.name}”.`); }
+      if (!scene || typeof scene !== "object" || !Array.isArray((scene as { elements?: unknown }).elements)) {
+        throw new Error(`Workspace backup contains unsupported scene data for “${candidate.name}”.`);
+      }
+    }
+    const snapshots: NonNullable<LocalBoard["snapshots"]> = [];
+    if (Array.isArray(candidate.snapshots)) {
+      candidate.snapshots.forEach((snapshot) => {
+        if (!snapshot || typeof snapshot.scene !== "string" || typeof snapshot.updatedAt !== "number") return;
+        try {
+          const parsed = JSON.parse(snapshot.scene) as { elements?: unknown };
+          if (Array.isArray(parsed.elements)) snapshots.push(snapshot);
+        } catch { /* Skip invalid recovery points while retaining the valid board. */ }
+      });
+    }
+    return {
+      id: createBoardId(),
+      name: candidate.name.trim() ? `Imported · ${candidate.name.trim()}` : `Imported board ${index + 1}`,
+      scene: candidate.scene,
+      updatedAt: Date.now(),
+      snapshots,
+      snapshotAt: Date.now(),
+    };
+  });
+
+  const database = await openDatabase();
+  const currentBoards = await getAllBoards(database);
+  const boards = [...incoming, ...currentBoards].sort((left, right) => right.updatedAt - left.updatedAt);
+  await writeBoards(database, boards);
+  database.close();
+
+  const oldActive = backup.boards.findIndex((board) => board.id === backup.activeBoardId);
+  const activeBoardId = incoming[oldActive >= 0 ? oldActive : 0].id;
+  setActiveLocalBoard(activeBoardId);
+
+  if (backup.preferences && typeof backup.preferences === "object") {
+    BACKUP_PREFERENCE_KEYS.forEach((key) => {
+      const value = backup.preferences?.[key];
+      if (typeof value !== "string") return;
+      if (key === "forgeboard-favorite-aws-icons" || key === "forgeboard-recent-aws-icons") {
+        try {
+          const incomingIds: unknown = JSON.parse(value);
+          const currentIds: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+          if (Array.isArray(incomingIds) && Array.isArray(currentIds)) {
+            const merged = [...new Set([...incomingIds, ...currentIds].filter((id): id is string => typeof id === "string"))];
+            localStorage.setItem(key, JSON.stringify(key === "forgeboard-recent-aws-icons" ? merged.slice(0, 24) : merged));
+            return;
+          }
+        } catch { /* Keep malformed preference values out of local storage. */ }
+        return;
+      }
+      localStorage.setItem(key, value);
+    });
+  }
+  return { boards, activeBoardId, addedCount: incoming.length };
 }
 
 export function setActiveLocalBoard(id: string): void {

@@ -4,7 +4,7 @@ Forgeboard is a static, browser-only engineering diagram application. Keep diagr
 
 The current baseline includes a bundled AWS icon library, AWS starter templates, local boards, browser-local architecture review and layout helpers, and initial import/export for diagrams.net, Excalidraw, Mermaid, PlantUML, and infrastructure files. The next work should deepen those capabilities while keeping AWS the most complete and polished library.
 
-**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
+**Progress:** Batch 1 completed the AWS pack inventory/source metadata and improved icon discovery with common abbreviations, category labels, and local favorite/recent filters. Batch 2 added three AWS starter patterns and reusable labeled boundaries that can wrap selected elements. Batch 3 adds portable workspace backup/restore for boards, recovery snapshots, and local AWS icon preferences. The icon catalog integrity check reports 344 catalog entries matching 344 bundled SVG files. Continue through the remaining items in order, verifying the static production build and pushing each focused batch.
 
 ## 1. Keep AWS service coverage current and complete — batch 1 complete
 
@@ -36,11 +36,11 @@ Strengthen diagrams.net, Excalidraw, Mermaid, and PlantUML import/export so comm
 
 **Outcome:** Engineers can exchange editable diagrams with fewer surprises and understand what may change.
 
-## 6. Make local projects and backups more dependable
+## 6. Make local projects and backups more dependable — batch 3 delivered
 
-Improve autosave feedback, restore points, board organization, and recovery after browser storage limits or interrupted edits. Add explicit local backup and restore for boards and preferences, with clear controls to export or delete stored data. Keep imported files and embedded assets in IndexedDB where appropriate.
+Boards and recovery snapshots can now be exported into a portable workspace JSON file with the active board and local AWS icon favorites/recent preferences. Import validates the backup, restores its preferences, and adds board copies under new local IDs without replacing existing boards. The app persists the current theme locally. Keep improving storage error feedback and add a clear local-data removal control.
 
-**Outcome:** Users can safely manage larger bodies of work on one device without accounts or remote storage.
+**Outcome:** Users can back up, move, and restore local boards without accounts or remote storage.
 
 ## 7. Strengthen local infrastructure-file views
 
@@ -68,4 +68,4 @@ Once AWS completeness and workflows are strong, add license-reviewed Azure and G
 
 ## Delivery order
 
-Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries. Next continue AWS pattern accuracy and move to interoperability and local project safety in **5–7**. Follow with review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.
+Complete in batches: **1–2** establish AWS icon inventory and discoverability; the first delivery of **3–4** adds AWS patterns and reusable boundaries; **6** now includes portable backups. Next improve format interoperability in **5** and infrastructure-file views in **7**, then continue review and editing quality in **8–9**. Begin broader non-AWS libraries in **10** after the AWS workflows are polished. Keep optional local AI within the browser-only constraint throughout.

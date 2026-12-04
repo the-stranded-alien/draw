@@ -7,7 +7,7 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { AlignStartHorizontal, ArrowRight, BookOpen, Cloud, FolderPlus, Search, ShieldCheck, Sparkles, Star, X } from "lucide-react";
+import { AlignStartHorizontal, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -33,6 +33,8 @@ type Props = {
   onDuplicateBoard: (id: string) => void;
   onDeleteBoard: (id: string) => void;
   onRestoreSnapshot: (id: string) => void;
+  onExportWorkspace: () => void;
+  onImportWorkspace: () => void;
 };
 
 const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
@@ -160,7 +162,7 @@ function arrangeSelection(api: ExcalidrawImperativeAPI, mode: "left" | "center" 
 export default function EngineeringPanel({
   api, boards, activeBoardId, saveStatus, onClose, onCreateBoard,
   onSwitchBoard, onRenameBoard, onDuplicateBoard, onDeleteBoard,
-  onRestoreSnapshot,
+  onRestoreSnapshot, onExportWorkspace, onImportWorkspace,
 }: Props) {
   const [tab, setTab] = useState<Tab>("aws");
   const [query, setQuery] = useState("");
@@ -349,7 +351,9 @@ export default function EngineeringPanel({
         </div>}
 
         {tab === "boards" && <div className="engineering-panel-content">
-          <div className="panel-section-heading"><div><h3>Boards on this device</h3><p>Stored locally in this browser. Export a scene file to move it elsewhere.</p></div><button className="primary-action" onClick={onCreateBoard}><FolderPlus size={15} />New board</button></div>
+          <div className="panel-section-heading"><div><h3>Boards on this device</h3><p>Stored locally in this browser. Export a workspace backup to move boards and local preferences.</p></div><button className="primary-action" onClick={onCreateBoard}><FolderPlus size={15} />New board</button></div>
+          <div className="workspace-backup-actions"><button className="primary-action" onClick={onExportWorkspace}><Download size={14} />Export workspace backup</button><button onClick={onImportWorkspace}><Upload size={14} />Import backup</button></div>
+          <p className="review-note workspace-backup-note">Import adds copies of backed-up boards and merges local AWS favorites and recent icons. It does not replace existing boards.</p>
           <div className="board-list">{boards.map((board) => <article key={board.id} className={board.id === activeBoardId ? "board-row selected" : "board-row"}>
             <button className="board-select" onClick={() => onSwitchBoard(board.id)}><span className="board-mark"><AlignStartHorizontal size={16} /></span><span><strong>{board.name}</strong><small>{board.id === activeBoardId ? saveStatus : `Edited ${new Date(board.updatedAt).toLocaleString()}`}</small></span></button>
             <div className="board-actions"><button onClick={() => { const name = window.prompt("Rename board", board.name); if (name?.trim()) onRenameBoard(board.id, name.trim()); }}>Rename</button><button onClick={() => onDuplicateBoard(board.id)}>Duplicate</button>{board.snapshots?.length ? <button onClick={() => onRestoreSnapshot(board.id)}>Restore snapshot</button> : null}{boards.length > 1 && <button className="danger-action" onClick={() => { if (window.confirm(`Delete “${board.name}” from this browser?`)) onDeleteBoard(board.id); }}>Delete</button>}</div>
