@@ -36,8 +36,8 @@ export type IconPack = {
 export const ICON_PACKS: IconPack[] = [
   {
     id: "tech", label: "Tech logos", description: "Databases, AI labs and APIs, data, observability, DevOps, languages, and SaaS.",
-    source: "Simple Icons 16.39.0 (simpleicons.org); labeled placeholders for brands it doesn't publish",
-    license: "CC0-1.0 for the icon data",
+    source: "Merged from the CNCF artwork repository, devicon, tech-stack-icons, developer-icons, and Simple Icons, one logo per brand; labeled placeholders where no logo can be bundled",
+    license: "Per logo (MIT, CC0, CC-BY, Apache-2.0, or the Linux Foundation trademark guidelines), listed in the third-party notices",
     terms: "All logos are trademarks of their respective owners. Their use here identifies the product and implies no endorsement. Some owners publish brand guidelines; follow them when you share diagrams.",
     categories: [
       { value: "ai", label: "AI & ML" }, { value: "databases", label: "Databases" }, { value: "data", label: "Data & streaming" },

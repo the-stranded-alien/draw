@@ -1,7 +1,50 @@
 // What scripts/import-icon-packs.mjs imports. Slugs are Simple Icons slugs; names are
 // Lucide icon names; Kubernetes names are the community icon file names.
 
-export const VERSIONS = { simpleIcons: "16.39.0", lucideStatic: "1.87.0", kubernetesCommit: "master" };
+export const VERSIONS = {
+  simpleIcons: "16.39.0", lucideStatic: "1.87.0", devicon: "2.18.0", techStackIcons: "3.7.10",
+  developerIconsCommit: "94559559231f54780bc6f1fbd0306ef595cdeff1", cncfArtworkCommit: "64e9b173afa1ce482702ffa85d3f6cf60b49835a", kubernetesCommit: "master",
+};
+
+/** Display names where no source has a proper title (keys as in brandKey: lowercase letters and digits). */
+export const NAME_OVERRIDES = {
+  openai: "OpenAI", deepseek: "DeepSeek", deepmind: "Google DeepMind", aistudio: "Google AI Studio", vertexai: "Vertex AI", azureai: "Azure AI",
+  huggingface: "Hugging Face", llamaindex: "LlamaIndex", langchain: "LangChain", langgraph: "LangGraph", langfuse: "Langfuse", openrouter: "OpenRouter",
+  togetherai: "Together AI", together: "Together AI", fireworks: "Fireworks AI", fireworksai: "Fireworks AI", stability: "Stability AI", fluxai: "FLUX",
+  geminicli: "Gemini CLI", githubcopilot: "GitHub Copilot", siliconcloud: "SiliconCloud", titaniumsdk: "Titanium SDK", argocd: "Argo CD",
+  apacheignite: "Apache Ignite", azuresqldatabase: "Azure SQL Database", microsoftsqlserver: "Microsoft SQL Server", dynamodb: "Amazon DynamoDB",
+  cosmosdb: "Azure Cosmos DB", elasticsearch: "Elasticsearch", opensearch: "OpenSearch", entityframeworkcore: "Entity Framework Core", dgraph: "Dgraph",
+  amazonwebservices: "AWS", azuredevops: "Azure DevOps", azurefunctions: "Azure Functions", googlecloud: "Google Cloud", githubactions: "GitHub Actions",
+  githubcodespaces: "GitHub Codespaces", gitlab: "GitLab", bitbucket: "Bitbucket", circleci: "CircleCI", travisci: "Travis CI", teamcity: "TeamCity",
+  rabbitmq: "RabbitMQ", nginx: "NGINX", graphql: "GraphQL", grpc: "gRPC", openapi: "OpenAPI", vscode: "VS Code", intellij: "IntelliJ IDEA",
+  powershell: "PowerShell", javascript: "JavaScript", typescript: "TypeScript", csharp: "C#", cplusplus: "C++", dotnetcore: ".NET Core", dotnet: ".NET",
+  fastapi: "FastAPI", nestjs: "NestJS", nextjs: "Next.js", next: "Next.js", node: "Node.js", nuxt: "Nuxt", mongodb: "MongoDB", mysql: "MySQL",
+  postgresql: "PostgreSQL", sqlite: "SQLite", redis: "Redis", neo4j: "Neo4j", influxdb: "InfluxDB", clickhouse: "ClickHouse", cockroachdb: "CockroachDB",
+  chatgpt: "ChatGPT", qwen: "Qwen", sambanova: "SambaNova", zhipu: "Zhipu AI", soraai: "Sora", dalle: "DALL·E", copilotms: "Microsoft Copilot", workersai: "Workers AI",
+  msbuild: "MSBuild", jslint: "JSLint", vertx: "Vert.x", datatables: "DataTables", coderabbit: "CodeRabbit", aws: "AWS", gcp: "Google Cloud",
+};
+
+/** Keys that name the same brand (from → to). */
+export const KEY_ALIASES = {
+  googlegemini: "gemini", claudeai: "claude", ai21labsai: "ai21labs", grafanaloki: "loki", argocd: "argo", gcp: "googlecloud", googlecolab: "colab",
+  amazonwebservices: "aws", cassandradb: "apachecassandra", cassandra: "apachecassandra", faunadb: "fauna", couchdb: "apachecouchdb", hbase: "apachehbase", microsoftazure: "azure", azureai: "azure", nodejs: "node", postgres: "postgresql", mongo: "mongodb", k8s: "kubernetes",
+};
+
+/** Brands to leave out entirely, by name (for example at an owner's request). */
+// The source packages' own marks, and aliases of brands already listed.
+export const EXCLUDED_BRANDS = ["techstackicons", "developericons", "devicon", "copilotgithub", "simpleicons"];
+
+/** Domains for brands that only the merged packages carry (keys are matched loosely: "apache-kafka" = "apachekafka"). */
+export const EXTRA_DOMAINS = {
+  ai: ["openai", "chatgpt", "grok", "xai", "stability", "groq", "together", "fireworks", "cerebras", "langfuse", "llamaindex", "deepmind", "gemini", "gemini-cli",
+    "vertexai", "bedrock", "azureai", "fluxai", "copilot", "codex", "perplexity", "mistral", "anthropic", "claude", "huggingface", "cohere", "replicate", "openrouter",
+    "pinecone", "weaviate", "qdrant", "milvus", "chroma", "ollama", "vllm", "deepseek", "qwen", "kimi", "midjourney", "runway", "elevenlabs", "suno", "sora", "dalle"],
+  databases: ["oracle", "dynamodb", "microsoftsqlserver", "sqlserver", "cosmosdb", "memcached", "couchdb", "rethinkdb", "realm", "firebird", "sqldeveloper", "azuresqldatabase", "redshift"],
+  data: ["apache-kafka", "apache-camel", "apachekafka", "kafka", "spark", "flink", "airflow", "hadoop", "tableau", "powerbi", "dbt", "fivetran", "snowflake", "databricks", "looker"],
+  observability: ["datadog", "newrelic", "splunk", "grafana", "prometheus", "sentry", "zabbix", "nagios", "dynatrace", "appdynamics", "elastic", "kibana", "logstash"],
+  devops: ["aws", "azure", "googlecloud", "gcp", "heroku", "oracle-cloud", "ibmcloud", "digitalocean", "openstack", "ansible", "terraform", "vagrant", "jenkins"],
+  saas: ["slack", "salesforce", "twilio", "microsoftteams", "teams", "zoom", "trello", "jira", "notion", "figma", "sketch", "miro", "stripe", "shopify"],
+};
 
 /** Technology logos by domain. Missing slugs are reported and skipped. */
 export const TECH_DOMAINS = {

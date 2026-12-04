@@ -66,59 +66,1320 @@ Some Lucide icons derive from Feather, MIT License, Copyright (c) 2013-present C
 
 ## Technology logos
 
-The logos in `public/icon-packs/tech/` come from Simple Icons ([simpleicons.org](https://simpleicons.org)), whose icon data is released under CC0-1.0. Paths are unmodified and filled with each brand's published color. **All logos are trademarks of their respective owners.** Their use in Forgeboard identifies the product and implies no affiliation or endorsement. Where an owner publishes brand guidelines, follow them when sharing diagrams.
+The logos in `public/icon-packs/tech/` are merged, one per brand, from these sources (preferred first). Each source's artwork is used unmodified, except that Simple Icons paths are filled with the brand's published color.
 
-Brands that Simple Icons doesn't publish, and logos whose license forbids commercial use or derivatives, appear as neutral labeled placeholders (`placeholder-*.svg`) that contain no logo artwork.
+- **CNCF artwork** ([github.com/cncf/artwork](https://github.com/cncf/artwork)): official project icons, used under the Linux Foundation trademark usage guidelines.
+- **devicon** ([devicon.dev](https://devicon.dev)): MIT License, Copyright (c) 2015 konpa.
+- **tech-stack-icons** ([tech-stack-icons.com](https://tech-stack-icons.com)): MIT License.
+- **developer-icons** ([github.com/xandemon/developer-icons](https://github.com/xandemon/developer-icons)): MIT License, Copyright (c) 2024 Sandesh Katwal.
+- **Simple Icons** ([simpleicons.org](https://simpleicons.org)): CC0-1.0 icon data; some logos carry their own license, listed below.
+
+**All logos are trademarks of their respective owners.** The packages' licenses cover their files, not the marks. Forgeboard uses the logos only to identify products in diagrams; this implies no affiliation or endorsement. Where an owner publishes brand guidelines, follow them when you share diagrams. To leave a brand out, add it to `EXCLUDED_BRANDS` in `scripts/icon-packs.config.mjs` and re-run `npm run import:icon-packs`.
+
+Brands with no usable logo, and logos whose own license forbids commercial use or derivatives (Vue.js, Tauri, Sass, Let's Encrypt), appear as neutral labeled placeholders (`placeholder-*.svg`) that contain no logo artwork.
 
 <!-- tech-logos:start -->
-Logos with their own license, as recorded by Simple Icons (name: license, source):
+Each logo's source and license (logos remain trademarks of their owners):
 
-- .NET: CC0-1.0, https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg
-- Android: CC-BY-3.0, https://partnermarketinghub.withgoogle.com/brands/android/visual-identity/visual-identity/logo-lock-ups
-- Angular: CC-BY-4.0, https://angular.dev/press-kit
-- Apache: Apache-2.0, https://www.apache.org/foundation/press/kit
-- Apache Airflow: Apache-2.0, https://apache.org/logos
+- .NET: MIT (devicon)
+- .NET Core: MIT (devicon)
+- 11ty: MIT (tech-stack-icons)
+- 1Password: CC0-1.0 (Simple Icons), https://1password.com/press
+- A-Frame: MIT (devicon)
+- Aarch64: MIT (devicon)
+- Adobe: MIT (tech-stack-icons)
+- Adobefirefly: MIT (tech-stack-icons)
+- Adobeicon: MIT (tech-stack-icons)
+- Adobeillustrator: MIT (tech-stack-icons)
+- AdonisJS: MIT (devicon)
+- Adyen: CC0-1.0 (Simple Icons), https://www.adyen.com/press-and-media/presskit
+- Ae: MIT (tech-stack-icons)
+- Aerakimesh: Linux Foundation trademark usage guidelines
+- Aerospike: MIT (devicon)
+- Affinity: MIT (tech-stack-icons)
+- Affinitydesigner: MIT (tech-stack-icons)
+- Affinityphoto: MIT (tech-stack-icons)
+- Affinitypublisher: MIT (tech-stack-icons)
+- Aftereffects: MIT (devicon)
+- Agones: Linux Foundation trademark usage guidelines
+- Ai2 AI: MIT (tech-stack-icons)
+- Ai21labs AI: MIT (tech-stack-icons)
+- Ai360: MIT (tech-stack-icons)
+- Aiassistant: MIT (devicon)
+- Aihubmix: MIT (tech-stack-icons)
+- Aimass: MIT (tech-stack-icons)
+- Aionlabs: MIT (tech-stack-icons)
+- Airbyte: CC0-1.0 (Simple Icons), https://airbyte.com
+- Airtable: MIT (tech-stack-icons)
+- Akamai: CC0-1.0 (Simple Icons), https://www.akamai.com
+- Akka: MIT (devicon)
+- Akri: Linux Foundation trademark usage guidelines
+- Alacritty: MIT (tech-stack-icons)
+- Algolia: MIT (devicon)
+- Algorand: MIT (tech-stack-icons)
+- Alibaba Cloud: MIT (tech-stack-icons)
+- AlmaLinux: MIT (devicon)
+- Alpine Linux: CC0-1.0 (Simple Icons), https://alpinelinux.org
+- Alpine.js: MIT (devicon)
+- Amazon DynamoDB: MIT (devicon)
+- AMP: MIT (tech-stack-icons)
+- Amplitude: MIT (tech-stack-icons)
+- Amznwebserv: MIT (tech-stack-icons)
+- Anaconda: MIT (devicon)
+- Analytics: MIT (tech-stack-icons)
+- Android: MIT (devicon)
+- Android Studio: MIT (devicon)
+- Angular: MIT (devicon)
+- Angularmaterial: MIT (devicon)
+- Animaapp: MIT (tech-stack-icons)
+- Ansible: MIT (devicon)
+- Ansys: MIT (devicon)
+- Ant Design: MIT (devicon)
+- Antd: MIT (tech-stack-icons)
+- Antgroup: MIT (tech-stack-icons)
+- Anthropic: MIT (tech-stack-icons)
+- Antigravity: MIT (devicon)
+- Antrea: Linux Foundation trademark usage guidelines
+- Anyscale: MIT (tech-stack-icons)
+- Apache: MIT (devicon)
+- Apache Airflow: MIT (devicon)
 - Apache Arrow: Apache-2.0, https://arrow.apache.org/visual_identity
-- Apache Cassandra: Apache-2.0, https://www.apache.org/logos
-- Apache CouchDB: Apache-2.0, https://apache.org/logos
+- Apache Camel: MIT (tech-stack-icons)
+- Apache Cassandra: MIT (devicon)
+- Apache Cocoon: MIT (tech-stack-icons)
+- Apache CouchDB: MIT (devicon)
 - Apache Doris: Apache-2.0, https://apache.org/logos
 - Apache Druid: Apache-2.0, https://apache.org/logos
 - Apache ECharts: Apache-2.0, https://apache.org/logos
 - Apache Flink: Apache-2.0, https://apache.org/logos
-- Apache Hadoop: Apache-2.0, https://apache.org/logos
+- Apache Grails: MIT (devicon)
+- Apache Hadoop: MIT (devicon)
 - Apache HBase: Apache-2.0, https://apache.org/logos
 - Apache Hive: Apache-2.0, https://apache.org/logos
-- Apache Kafka: Apache-2.0, https://apache.org/logos
+- Apache Ignite: MIT (devicon)
+- Apache Kafka: MIT (devicon)
 - Apache Kylin: Apache-2.0, https://apache.org/logos
 - Apache Lucene: Apache-2.0, https://apache.org/logos
-- Apache Maven: Apache-2.0, https://apache.org/logos
+- Apache Maven: MIT (devicon)
 - Apache NiFi: Apache-2.0, https://apache.org/logos
 - Apache Parquet: Apache-2.0, https://apache.org/logos
-- Apache Pulsar: Apache-2.0, https://apache.org/logos
+- Apache Pulsar: MIT (devicon)
 - Apache RocketMQ: Apache-2.0, https://apache.org/logos
-- Apache Solr: Apache-2.0, https://apache.org/logos
-- Apache Spark: Apache-2.0, https://apache.org/logos
+- Apache Solr: MIT (tech-stack-icons)
+- Apache Spark: MIT (devicon)
 - Apache Storm: Apache-2.0, https://apache.org/logos
+- Apache Struts: MIT (tech-stack-icons)
 - Apache Superset: Apache-2.0, https://apache.org/logos
-- Apache Tomcat: Apache-2.0, https://apache.org/logos
-- Debian: CC-BY-SA-3.0, https://www.debian.org/logos
-- Deno: MIT, https://github.com/denoland/docs/blob/5dee713844c7447f80acd4093caa9d350d80bf36/static/img/logo.svg
-- Fluentd: Apache-2.0, https://docs.fluentd.org/quickstart/logo
-- Flux: https://www.linuxfoundation.org/legal/trademark-usage, https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/flux/icon/black/flux-icon-black.svg
-- Git: CC-BY-3.0, https://git-scm.com/community/logos
-- GitHub Copilot: MIT, https://primer.style/foundations/icons/copilot-24
-- Harbor: https://www.linuxfoundation.org/legal/trademark-usage, https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/projects/harbor/icon/black/harbor-icon-black.svg
-- JavaScript: MIT, https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg
-- Jenkins: CC-BY-SA-3.0, https://get.jenkins.io/art/
-- Keycloak: https://www.linuxfoundation.org/legal/trademark-usage, https://github.com/keycloak/keycloak-misc/blob/dee033f2d6d6b5c3a6ce8eb84e285f7e5626dbf6/logo/icon-black.svg
+- Apache Tapestry: MIT (tech-stack-icons)
+- Apache Tomcat: MIT (devicon)
+- Apex: MIT (devicon)
+- Apicurio Registry: Linux Foundation trademark usage guidelines
+- Apify: MIT (devicon)
+- Apl: MIT (devicon)
+- Apollo GraphQL: MIT (devicon)
+- Appcelerator: MIT (devicon)
+- Apple: MIT (devicon)
+- Appwrite: MIT (devicon)
+- ArangoDB: CC0-1.0 (Simple Icons), https://www.arangodb.com/resources/logos
+- Arc: MIT (tech-stack-icons)
+- Arcee AI: MIT (tech-stack-icons)
+- Arch Linux: MIT (devicon)
+- Arduino: MIT (devicon)
+- Argo: Linux Foundation trademark usage guidelines
+- Armada: Linux Foundation trademark usage guidelines
+- Artifact Hub: Linux Foundation trademark usage guidelines
+- Artix Linux: MIT (devicon)
+- Asana: MIT (tech-stack-icons)
+- Aspire: MIT (devicon)
+- Assembly AI: MIT (tech-stack-icons)
+- Astro: MIT (devicon)
+- Athenz: Linux Foundation trademark usage guidelines
+- Atlassian: MIT (tech-stack-icons)
+- Atom: MIT (devicon)
+- Augment: MIT (tech-stack-icons)
+- Auth0: MIT (tech-stack-icons)
+- Automatic: MIT (tech-stack-icons)
+- avajs: MIT (tech-stack-icons)
+- Awk: MIT (devicon)
+- AWS: MIT (devicon)
+- Axiom: MIT (tech-stack-icons)
+- Axios: MIT (devicon)
+- Axm: MIT (tech-stack-icons)
+- Axure: MIT (tech-stack-icons)
+- Aya: MIT (tech-stack-icons)
+- Azure: MIT (devicon)
+- Azure Cosmos DB: MIT (devicon)
+- Azure DevOps: MIT (devicon)
+- Azure SQL Database: MIT (devicon)
+- Azuredatafactory: MIT (devicon)
+- Baai AI: MIT (tech-stack-icons)
+- Babel: MIT (devicon)
+- Babylon.js: MIT (devicon)
+- Backbone.js: MIT (devicon)
+- Backstage: Linux Foundation trademark usage guidelines
+- Baichuan: MIT (tech-stack-icons)
+- Baidu: MIT (tech-stack-icons)
+- Ballerina: MIT (devicon)
+- Bamboo: MIT (devicon)
+- Bank Vaults: Linux Foundation trademark usage guidelines
+- Bard: MIT (developer-icons)
+- Base UI: MIT (tech-stack-icons)
+- Bash: MIT (devicon)
+- Bazel: MIT (devicon)
+- Beats: MIT (devicon)
+- Bedrock: MIT (tech-stack-icons)
+- Behance: MIT (devicon)
+- Better Stack: CC0-1.0 (Simple Icons), https://betterstack.com
+- Bevyengine: MIT (devicon)
+- Bfe: Linux Foundation trademark usage guidelines
+- Bilibili AI: MIT (tech-stack-icons)
+- Bing: MIT (tech-stack-icons)
+- Biome: MIT (devicon)
+- Bitbucket: MIT (devicon)
+- Bitnami: MIT (tech-stack-icons)
+- Bitwarden: CC0-1.0 (Simple Icons), https://bitwarden.com/brand
+- Blazor: MIT (devicon)
+- Blender: MIT (devicon)
+- Blitz: MIT (tech-stack-icons)
+- Blueprint: MIT (tech-stack-icons)
+- Bluesky: MIT (developer-icons)
+- Bolt: MIT (tech-stack-icons)
+- Bootc: Linux Foundation trademark usage guidelines
+- Bootstrap: MIT (devicon)
+- Bower: MIT (devicon)
+- Box: CC0-1.0 (Simple Icons), https://www.box.com/en-gb/about-us/press
+- Bpfman: Linux Foundation trademark usage guidelines
+- Brave: MIT (tech-stack-icons)
+- Browserstack: MIT (devicon)
+- Brunch: MIT (tech-stack-icons)
+- Bruno: MIT (devicon)
+- Builder: MIT (tech-stack-icons)
+- Buildkite: CC0-1.0 (Simple Icons), https://buildkite.com/brand-assets
+- Buildpacks: Linux Foundation trademark usage guidelines
+- Buildship: MIT (tech-stack-icons)
+- Bulma: MIT (devicon)
+- Bulmaui: MIT (tech-stack-icons)
+- Bun: MIT (devicon)
+- Burp Suite: MIT (devicon)
+- ByteDance: MIT (tech-stack-icons)
+- C: MIT (devicon)
+- C#: MIT (devicon)
+- C++: MIT (devicon)
+- CachyOS: MIT (devicon)
+- Cadence: Linux Foundation trademark usage guidelines
+- Cairo: MIT (devicon)
+- Cake: MIT (devicon)
+- CakePHP: MIT (devicon)
+- Canva: MIT (devicon)
+- Capacitor: MIT (devicon)
+- Capsule: Linux Foundation trademark usage guidelines
+- Carbon: MIT (devicon)
+- Carina: Linux Foundation trademark usage guidelines
+- Carvel: Linux Foundation trademark usage guidelines
+- Cdk8s: Linux Foundation trademark usage guidelines
+- Cedar: Linux Foundation trademark usage guidelines
+- Centml: MIT (tech-stack-icons)
+- CentOS: MIT (devicon)
+- Ceph: MIT (devicon)
+- Cerebras: MIT (tech-stack-icons)
+- Cert Manager: Linux Foundation trademark usage guidelines
+- Ceylon: MIT (devicon)
+- Chakra UI: MIT (devicon)
+- Chaosblade: Linux Foundation trademark usage guidelines
+- Chaosmesh: Linux Foundation trademark usage guidelines
+- Chart.js: MIT (devicon)
+- Chatglm: MIT (tech-stack-icons)
+- ChatGPT: MIT (developer-icons)
+- Checkmk: CC0-1.0 (Simple Icons), https://checkmk.com
+- Chef: CC0-1.0 (Simple Icons), https://www.chef.io
+- Chrome: MIT (devicon)
+- Chromium: MIT (tech-stack-icons)
+- Chubaofs: Linux Foundation trademark usage guidelines
+- Cilium: Linux Foundation trademark usage guidelines
+- CircleCI: MIT (devicon)
+- Cisco: CC0-1.0 (Simple Icons), https://www.cisco.com
+- Civit AI: MIT (tech-stack-icons)
+- Clarity: MIT (devicon)
+- Claude: MIT (devicon)
+- Claude Code: MIT (devicon)
+- Clerk: MIT (tech-stack-icons)
+- ClickHouse: MIT (devicon)
+- ClickUp: MIT (tech-stack-icons)
+- Cline: MIT (tech-stack-icons)
+- CLion: MIT (devicon)
+- Clojure: MIT (devicon)
+- Clojurescript: MIT (devicon)
+- Cloudcustodian: Linux Foundation trademark usage guidelines
+- Cloudevents: Linux Foundation trademark usage guidelines
+- Cloudflare: MIT (devicon)
+- Cloudflare Workers: MIT (devicon)
+- Cloudinary: MIT (tech-stack-icons)
+- Cloudnativepg: Linux Foundation trademark usage guidelines
+- Cloudrun: MIT (devicon)
+- Clusternet: Linux Foundation trademark usage guidelines
+- Clusterpedia: Linux Foundation trademark usage guidelines
+- CMake: MIT (devicon)
+- CNCF: CC0-1.0 (Simple Icons), https://github.com/cncf/artwork/blob/d2ed716cc0769e6c65d2e58f9a503fca02b60a56/examples/other.md#cncf-logos
+- Cni: Linux Foundation trademark usage guidelines
+- Cobol: MIT (devicon)
+- Cockroach Labs: CC0-1.0 (Simple Icons), https://www.cockroachlabs.com
+- Codeac: MIT (devicon)
+- Codeberg: MIT (devicon)
+- Codecov: MIT (devicon)
+- Codefresh: MIT (tech-stack-icons)
+- Codegeex: MIT (tech-stack-icons)
+- CodeIgniter: MIT (devicon)
+- Codepen: MIT (devicon)
+- CodeRabbit: MIT (tech-stack-icons)
+- Codex: MIT (devicon)
+- CoffeeScript: MIT (devicon)
+- Cogvideo: MIT (tech-stack-icons)
+- Cogview: MIT (tech-stack-icons)
+- Cohdi: Linux Foundation trademark usage guidelines
+- Cometd: MIT (tech-stack-icons)
+- Comfyui: MIT (tech-stack-icons)
+- Command AI: MIT (tech-stack-icons)
+- Commanda: MIT (tech-stack-icons)
+- Composer: MIT (devicon)
+- Confidential Containers: Linux Foundation trademark usage guidelines
+- Confluence: MIT (devicon)
+- Connect Rpc: Linux Foundation trademark usage guidelines
+- Consul: MIT (devicon)
+- Container2wasm: Linux Foundation trademark usage guidelines
+- containerd: Linux Foundation trademark usage guidelines
+- Contao: MIT (devicon)
+- Contentful: CC0-1.0 (Simple Icons), https://press.contentful.com/media_kits
+- Contour: Linux Foundation trademark usage guidelines
+- Convex: MIT (tech-stack-icons)
+- Copa: Linux Foundation trademark usage guidelines
+- Copilot: MIT (developer-icons)
+- Coqui: MIT (tech-stack-icons)
+- Cordova: MIT (devicon)
+- Coredns: Linux Foundation trademark usage guidelines
+- Corejs: MIT (devicon)
+- Cortex: Linux Foundation trademark usage guidelines
+- Couchbase: MIT (devicon)
+- Cozystack: Linux Foundation trademark usage guidelines
+- cPanel: MIT (devicon)
+- CrewAI: MIT (tech-stack-icons)
+- Crio: Linux Foundation trademark usage guidelines
+- Crossplane: Linux Foundation trademark usage guidelines
+- Crusoe: MIT (tech-stack-icons)
+- Crystal: MIT (devicon)
+- CSS: MIT (devicon)
+- Css3: MIT (devicon)
+- Cubefs: Linux Foundation trademark usage guidelines
+- Cucumber: MIT (devicon)
+- Cursor: MIT (devicon)
+- Cypress: MIT (devicon)
+- D3js: MIT (devicon)
+- Dalec: Linux Foundation trademark usage guidelines
+- DALL·E: MIT (tech-stack-icons)
+- Dapr: Linux Foundation trademark usage guidelines
+- Dart: MIT (devicon)
+- Databricks: CC0-1.0 (Simple Icons), https://www.databricks.com
+- Datadog: MIT (devicon)
+- DataGrip: MIT (devicon)
+- Dataspell: MIT (devicon)
+- DataTables: MIT (devicon)
+- DBeaver: MIT (devicon)
+- Dbrx: MIT (tech-stack-icons)
+- Debian: MIT (devicon)
+- Deepcogito AI: MIT (tech-stack-icons)
+- Deepinfra: MIT (tech-stack-icons)
+- DeepSeek: MIT (tech-stack-icons)
+- Delphi: MIT (devicon)
+- Deno: MIT (devicon)
+- Deno Fresh: MIT (developer-icons)
+- Dependabot: CC0-1.0 (Simple Icons), https://dependabot.com
+- Detaspace: MIT (devicon)
+- Devfile: Linux Foundation trademark usage guidelines
+- Devspace: Linux Foundation trademark usage guidelines
+- Dex: Linux Foundation trademark usage guidelines
+- Dgraph: CC0-1.0 (Simple Icons), https://dgraph.io
+- DigitalOcean: MIT (devicon)
+- Discloud: MIT (devicon)
+- Discord: MIT (devicon)
+- Distribution: Linux Foundation trademark usage guidelines
+- Django: MIT (devicon)
+- Djangorest: MIT (devicon)
+- Dlang: MIT (tech-stack-icons)
+- Doc2x: MIT (tech-stack-icons)
+- Docker: MIT (devicon)
+- Docsearch: MIT (tech-stack-icons)
+- Doctrine: MIT (devicon)
+- Docusaurus: MIT (tech-stack-icons)
+- Dojo: MIT (tech-stack-icons)
+- Doubao: MIT (tech-stack-icons)
+- Dovecot: MIT (devicon)
+- Dovetail: MIT (tech-stack-icons)
+- dphnAI AI: MIT (tech-stack-icons)
+- Dragonfly: Linux Foundation trademark usage guidelines
+- Drasi: Linux Foundation trademark usage guidelines
+- Dreamweaver: MIT (devicon)
+- Drizzle: MIT (tech-stack-icons)
+- Dropbox: CC0-1.0 (Simple Icons), https://www.dropbox.com/branding
+- Dropwizard: MIT (devicon)
+- Drupal: MIT (devicon)
+- DuckDB: MIT (devicon)
+- Dyalog: MIT (devicon)
+- Dynatrace: MIT (devicon)
+- Easegress: Linux Foundation trademark usage guidelines
+- Ec2: MIT (tech-stack-icons)
+- Eclipse: MIT (devicon)
+- Ecto: MIT (devicon)
+- Edge: MIT (tech-stack-icons)
+- Elastic: MIT (tech-stack-icons)
+- Elasticsearch: MIT (devicon)
+- Electron: MIT (devicon)
+- Elementui: MIT (tech-stack-icons)
+- ElevenLabs: MIT (tech-stack-icons)
+- Eleventy: MIT (devicon)
+- Elixir: MIT (devicon)
+- Elm: MIT (devicon)
+- Emacs: MIT (devicon)
+- Emailjs: MIT (devicon)
+- Embeddedc: MIT (devicon)
+- Ember.js: MIT (devicon)
+- Emissary Ingress: Linux Foundation trademark usage guidelines
+- Entity Framework Core: MIT (devicon)
+- Envoy: Linux Foundation trademark usage guidelines
+- Envoy Proxy: CC0-1.0 (Simple Icons), https://d33wubrfki0l68.cloudfront.net/6f16455dae972425b77c7e31642269b375ec250e/3bd11/img/envoy-logo.svg
+- Eraser: Linux Foundation trademark usage guidelines
+- Erlang: MIT (devicon)
+- esbuild: MIT (tech-stack-icons)
+- ESLint: MIT (devicon)
+- Essentialai AI: MIT (tech-stack-icons)
+- etcd: Linux Foundation trademark usage guidelines
+- eve: MIT (tech-stack-icons)
+- Exa: MIT (tech-stack-icons)
+- Expo: MIT (devicon)
+- Express: MIT (devicon)
+- External Secrets Operator: Linux Foundation trademark usage guidelines
+- F#: MIT (devicon)
+- F5: CC0-1.0 (Simple Icons), https://www.f5.com/company/news/press-kit
+- Fabricjs: MIT (tech-stack-icons)
+- Facebook: MIT (devicon)
+- Falco: Linux Foundation trademark usage guidelines
+- FastAPI: MIT (devicon)
+- Fastgpt: MIT (tech-stack-icons)
+- Fastify: MIT (devicon)
+- Fastly: CC0-1.0 (Simple Icons), https://assets.fastly.com/style-guide/docs/
+- Fauna: MIT (devicon)
+- Featherless: MIT (tech-stack-icons)
+- Feathersjs: MIT (devicon)
+- Fedora: MIT (devicon)
+- Fiber: MIT (devicon)
+- Figma: MIT (devicon)
+- Filamentphp: MIT (devicon)
+- FileZilla: MIT (devicon)
+- Firebase: MIT (devicon)
+- Firebase Studio: MIT (developer-icons)
+- Firebird: MIT (devicon)
+- Firefly: MIT (tech-stack-icons)
+- Firefox: MIT (devicon)
+- Fireworks AI: MIT (tech-stack-icons)
+- Fish: MIT (devicon)
+- Fishaudio AI: MIT (tech-stack-icons)
+- Flask: MIT (devicon)
+- Flatcar: Linux Foundation trademark usage guidelines
+- Fluent Bit: CC0-1.0 (Simple Icons), https://github.com/fluent/fluent-bit/blob/cdb35721d06242d66a729656282831ccd1589ca2/snap/fluent-bit.svg
+- Fluentd: Linux Foundation trademark usage guidelines
+- Fluid: Linux Foundation trademark usage guidelines
+- Flutter: MIT (devicon)
+- Flutterflow: MIT (tech-stack-icons)
+- Flux: Linux Foundation trademark usage guidelines
+- Fly.io: CC0-1.0 (Simple Icons), https://fly.io/docs/about/brand
+- Flyio: MIT (tech-stack-icons)
+- Flyway: MIT (devicon)
+- Forgejo: MIT (devicon)
+- Fortinet: CC0-1.0 (Simple Icons), https://www.fortinet.com
+- Fortran: MIT (devicon)
+- Foundation: MIT (devicon)
+- Framer: MIT (tech-stack-icons)
+- Framework7: MIT (devicon)
+- Frankenphp: MIT (devicon)
+- Fusion: MIT (devicon)
+- Gardener: MIT (devicon)
+- Gatling: MIT (devicon)
+- Gatsby: MIT (devicon)
+- Gazebo: MIT (devicon)
+- Gcc: MIT (devicon)
+- Gcloud: MIT (tech-stack-icons)
+- Gemini CLI: MIT (tech-stack-icons)
+- Gemma: MIT (tech-stack-icons)
+- Gentoo: MIT (devicon)
+- Ghidra: MIT (devicon)
+- Ghost: MIT (devicon)
+- Ghostty: MIT (developer-icons)
+- GIMP: MIT (devicon)
+- Git: MIT (devicon)
+- GitBook: MIT (devicon)
+- Gitea: MIT (devicon)
+- GitHub: MIT (devicon)
+- GitHub Actions: MIT (devicon)
+- GitHub Codespaces: MIT (devicon)
+- GitHub Copilot: MIT (devicon)
+- GitKraken: MIT (devicon)
+- GitLab: MIT (devicon)
+- Gitpod: MIT (devicon)
+- Gitter: MIT (devicon)
+- Gleam: MIT (devicon)
+- Glitch: MIT (devicon)
+- Glmv AI: MIT (tech-stack-icons)
+- Gmail: MIT (developer-icons)
+- Gnuradio: MIT (devicon)
+- Go: MIT (devicon)
+- Godot: MIT (devicon)
+- GoLand: MIT (devicon)
+- Google AI Studio: MIT (tech-stack-icons)
+- Google BigQuery: CC0-1.0 (Simple Icons), https://cloud.google.com/icons
+- Google Cloud: MIT (devicon)
+- Google Colab: MIT (devicon)
+- Google DeepMind: MIT (tech-stack-icons)
+- Google Gemini: MIT (tech-stack-icons)
+- Google Maps: CC0-1.0 (Simple Icons), https://commons.wikimedia.org/wiki/File:Google_Maps_icon.svg
+- Googleappscript: MIT (devicon)
+- Gradio: MIT (tech-stack-icons)
+- Gradle: MIT (devicon)
+- Grafana: MIT (devicon)
+- Grafanaloki: MIT (devicon)
+- Grafbase: MIT (tech-stack-icons)
+- Graphite: MIT (tech-stack-icons)
+- GraphQL: MIT (devicon)
+- Graylog: CC0-1.0 (Simple Icons), https://www.graylog.org
+- Greptile: MIT (tech-stack-icons)
+- Gridsome: MIT (tech-stack-icons)
+- Grok: MIT (tech-stack-icons)
+- Groovy: MIT (devicon)
+- Groq: MIT (tech-stack-icons)
+- gRPC: Linux Foundation trademark usage guidelines
+- Grunt: MIT (devicon)
+- GSAP: MIT (tech-stack-icons)
+- gulp: MIT (devicon)
+- Hailuo: MIT (tech-stack-icons)
+- Hami: Linux Foundation trademark usage guidelines
+- Handlebars.js: MIT (devicon)
+- HAProxy: MIT (devicon)
+- Harbor: Linux Foundation trademark usage guidelines
+- Hardhat: MIT (devicon)
+- Harvester: MIT (devicon)
+- HashiCorp: CC0-1.0 (Simple Icons), https://www.hashicorp.com
+- Hashnode: MIT (developer-icons)
+- Haskell: MIT (devicon)
+- Haxe: MIT (devicon)
+- Headlamp: Linux Foundation trademark usage guidelines
+- Headless UI: MIT (tech-stack-icons)
+- Helix: MIT (devicon)
+- Helm: Linux Foundation trademark usage guidelines
+- Heroku: MIT (devicon)
+- Hetzner: CC0-1.0 (Simple Icons), https://www.hetzner.com
+- Hexo: MIT (tech-stack-icons)
+- Hhvm: MIT (tech-stack-icons)
+- Hibernate: MIT (devicon)
+- Higress: Linux Foundation trademark usage guidelines
+- Holmesgpt: Linux Foundation trademark usage guidelines
+- Homebrew: MIT (devicon)
+- Hono: MIT (tech-stack-icons)
+- Hoppscotch: MIT (devicon)
+- Hotjar: MIT (tech-stack-icons)
+- HTML5: MIT (devicon)
+- htmx: MIT (devicon)
+- HubSpot: CC0-1.0 (Simple Icons), https://www.hubspot.com/style-guide
+- Hugging Face: MIT (devicon)
+- Hugo: MIT (devicon)
+- Hunyuan: MIT (tech-stack-icons)
+- Hwameistor: Linux Foundation trademark usage guidelines
+- Hyper: MIT (tech-stack-icons)
+- Hyperbolic: MIT (tech-stack-icons)
+- Hyperlight: Linux Foundation trademark usage guidelines
+- Hyperv: MIT (devicon)
+- Hyprland: MIT (devicon)
+- i18next: MIT (tech-stack-icons)
+- Icinga: MIT (devicon)
+- ICON: Linux Foundation trademark usage guidelines
+- Id: MIT (tech-stack-icons)
+- Idris: MIT (devicon)
+- Ie: MIT (tech-stack-icons)
+- Ie10: MIT (devicon)
+- Iflytekcloud: MIT (tech-stack-icons)
+- IFTTT: MIT (devicon)
+- Illustrator: MIT (devicon)
+- In Toto: Linux Foundation trademark usage guidelines
+- Inception AI: MIT (tech-stack-icons)
+- Inclavare: Linux Foundation trademark usage guidelines
+- Indesign: MIT (developer-icons)
+- Inertia: MIT (devicon)
+- Infermatic: MIT (tech-stack-icons)
+- Infinigence: MIT (tech-stack-icons)
+- Inflection AI: MIT (tech-stack-icons)
+- InfluxDB: MIT (devicon)
+- Ingress Nginx: MIT (tech-stack-icons)
+- Inkscape: MIT (devicon)
+- Inkspace: MIT (tech-stack-icons)
+- Insomnia: MIT (devicon)
+- Inspektor Gadget: Linux Foundation trademark usage guidelines
+- Instagram: MIT (developer-icons)
+- IntelliJ IDEA: MIT (devicon)
+- Intercom: CC0-1.0 (Simple Icons), https://www.intercom.com/press
+- Interlink: Linux Foundation trademark usage guidelines
+- Internet Explorer: MIT (developer-icons)
+- Internlm: MIT (tech-stack-icons)
+- Invision: MIT (tech-stack-icons)
+- Ionic: MIT (devicon)
+- iOS: CC0-1.0 (Simple Icons), https://en.wikipedia.org/wiki/IOS
+- Istio: Linux Foundation trademark usage guidelines
+- Jaeger: Linux Foundation trademark usage guidelines
+- Jamstack: MIT (devicon)
+- Jasmine: MIT (devicon)
+- Java: MIT (devicon)
+- JavaScript: MIT (devicon)
+- Jeet: MIT (devicon)
+- Jekyll: MIT (devicon)
+- Jenkins: MIT (devicon)
+- Jest: MIT (devicon)
+- JetBrains: MIT (devicon)
+- Jetpack Compose: MIT (devicon)
+- Jetty: MIT (tech-stack-icons)
+- JFrog: CC0-1.0 (Simple Icons), https://jfrog.com/brand-guidelines
+- JHipster: MIT (devicon)
+- Jimeng: MIT (tech-stack-icons)
+- Jina: MIT (tech-stack-icons)
+- Jira: MIT (devicon)
+- Jiraalign: MIT (devicon)
+- jQuery: MIT (devicon)
+- JS: MIT (tech-stack-icons)
+- JSLint: MIT (tech-stack-icons)
+- JSON: MIT (devicon)
+- Jule: MIT (devicon)
+- Julia: MIT (devicon)
+- Junie: MIT (devicon)
+- Juniper Networks: CC0-1.0 (Simple Icons), https://www.juniper.net/us/en/company/press-center/images/image-library/logos/
+- Junit: MIT (devicon)
+- Jupyter: MIT (devicon)
+- Jwt: MIT (devicon)
+- K0s: Linux Foundation trademark usage guidelines
+- K3os: MIT (devicon)
+- K3s: Linux Foundation trademark usage guidelines
+- k6: MIT (devicon)
+- K8gb: Linux Foundation trademark usage guidelines
+- K8sgpt: Linux Foundation trademark usage guidelines
+- Kagent: Linux Foundation trademark usage guidelines
+- Kaggle: MIT (devicon)
+- Kai Scheduler: Linux Foundation trademark usage guidelines
+- Kairos: Linux Foundation trademark usage guidelines
+- Kaito: Linux Foundation trademark usage guidelines
+- Kaldi: MIT (devicon)
+- Kali Linux: MIT (devicon)
+- Karatelabs: MIT (devicon)
+- Karma: MIT (devicon)
+- Karmada: Linux Foundation trademark usage guidelines
+- Kbind: Linux Foundation trademark usage guidelines
+- Kcl: Linux Foundation trademark usage guidelines
+- Kcp: Linux Foundation trademark usage guidelines
+- KDE neon: MIT (devicon)
+- Keda: Linux Foundation trademark usage guidelines
+- Kepler: Linux Foundation trademark usage guidelines
+- Keras: MIT (devicon)
+- Keycloak: Linux Foundation trademark usage guidelines
+- Keylime: Linux Foundation trademark usage guidelines
+- Kgateway: Linux Foundation trademark usage guidelines
+- Kibana: MIT (devicon)
+- Kilo: MIT (tech-stack-icons)
+- Kimi: MIT (tech-stack-icons)
+- Kitops: Linux Foundation trademark usage guidelines
+- Kling: MIT (tech-stack-icons)
+- Kluster: MIT (tech-stack-icons)
+- Kmesh: Linux Foundation trademark usage guidelines
+- Knative: Linux Foundation trademark usage guidelines
+- Knex.js: MIT (devicon)
+- Knockoutjs: MIT (tech-stack-icons)
+- Ko: Linux Foundation trademark usage guidelines
+- Kolors AI: MIT (tech-stack-icons)
+- Kong: CC0-1.0 (Simple Icons), https://konghq.com/brand-assets/
+- Konveyor: Linux Foundation trademark usage guidelines
+- Koordinator: Linux Foundation trademark usage guidelines
+- Kotlin: MIT (devicon)
+- Kpt: Linux Foundation trademark usage guidelines
+- Krakenjs: MIT (devicon)
+- Krkn: Linux Foundation trademark usage guidelines
+- Kserve: Linux Foundation trademark usage guidelines
+- Ktor: MIT (devicon)
+- Kuadrant: Linux Foundation trademark usage guidelines
+- Kuasar: Linux Foundation trademark usage guidelines
+- Kube Burner: Linux Foundation trademark usage guidelines
+- Kube Ovn: Linux Foundation trademark usage guidelines
+- Kubean: Linux Foundation trademark usage guidelines
+- Kubearmor: Linux Foundation trademark usage guidelines
+- Kubeedge: Linux Foundation trademark usage guidelines
+- Kubeelasti: Linux Foundation trademark usage guidelines
+- Kubefleet: Linux Foundation trademark usage guidelines
+- Kubeflow: Linux Foundation trademark usage guidelines
+- Kubeflow Pipelines: Linux Foundation trademark usage guidelines
+- Kubeflow Trainer: Linux Foundation trademark usage guidelines
+- Kuberay: Linux Foundation trademark usage guidelines
+- Kuberhealthy: Linux Foundation trademark usage guidelines
+- Kubernetes: Linux Foundation trademark usage guidelines
+- Kubescape: Linux Foundation trademark usage guidelines
+- Kubeslice: Linux Foundation trademark usage guidelines
+- Kubevela: Linux Foundation trademark usage guidelines
+- Kubevirt: Linux Foundation trademark usage guidelines
+- Kubewarden: Linux Foundation trademark usage guidelines
+- Kudo: Linux Foundation trademark usage guidelines
+- Kuma: Linux Foundation trademark usage guidelines
+- Kured: Linux Foundation trademark usage guidelines
+- Kusionstack: Linux Foundation trademark usage guidelines
+- Kwaikat AI: MIT (tech-stack-icons)
+- Kwaipilot AI: MIT (tech-stack-icons)
+- Kyverno: Linux Foundation trademark usage guidelines
+- LabVIEW: MIT (devicon)
+- Laminas: MIT (devicon)
+- LangChain: MIT (tech-stack-icons)
+- Langfuse: MIT (tech-stack-icons)
+- LangGraph: MIT (tech-stack-icons)
+- Langsmith: MIT (tech-stack-icons)
+- Laravel: MIT (devicon)
+- Laraveljetstream: MIT (devicon)
+- LaTeX: MIT (devicon)
+- LeetCode: MIT (devicon)
+- Lepton AI: MIT (tech-stack-icons)
+- Less: MIT (tech-stack-icons)
+- Libgdx: MIT (devicon)
+- Lightroom: MIT (tech-stack-icons)
+- Linear: MIT (devicon)
+- Linkedin: MIT (devicon)
+- Linkerd: Linux Foundation trademark usage guidelines
+- Linux: MIT (developer-icons)
+- Linux Foundation: CC0-1.0 (Simple Icons), https://www.linuxfoundation.org/brand-guidelines
+- Linux Mint: MIT (devicon)
+- Liquibase: MIT (devicon)
+- Liquidai AI: MIT (tech-stack-icons)
+- Lit: MIT (tech-stack-icons)
+- Litmus: Linux Foundation trademark usage guidelines
+- Liveblocks: MIT (tech-stack-icons)
+- LiveKit: MIT (tech-stack-icons)
+- Livewire: MIT (devicon)
+- LlamaIndex: MIT (tech-stack-icons)
+- Llava: MIT (tech-stack-icons)
+- LLM D: Linux Foundation trademark usage guidelines
+- LM Studio: CC0-1.0 (Simple Icons), https://files.lmstudio.ai/lmstudio_icon2.svg
+- Lodash: MIT (devicon)
+- Logging Operator: Linux Foundation trademark usage guidelines
+- Logrocket: MIT (tech-stack-icons)
+- Logstash: MIT (devicon)
+- Lokalise: MIT (tech-stack-icons)
+- Longcat AI: MIT (tech-stack-icons)
+- Longhorn: Linux Foundation trademark usage guidelines
+- Looker: MIT (tech-stack-icons)
+- Lovable: MIT (devicon)
+- Love2d: MIT (devicon)
+- Loxilb: Linux Foundation trademark usage guidelines
+- Lua: MIT (devicon)
+- Luau: MIT (devicon)
+- Luma: MIT (tech-stack-icons)
+- Lumen: MIT (devicon)
+- Lunacy: MIT (tech-stack-icons)
+- Magento: MIT (devicon)
+- Magic AI: MIT (tech-stack-icons)
+- Mailgun: CC0-1.0 (Simple Icons), https://mailgun.com
+- Make: MIT (tech-stack-icons)
+- Mapbox: MIT (devicon)
+- MariaDB: MIT (devicon)
+- Marionette: MIT (tech-stack-icons)
+- Markdown: MIT (devicon)
+- Mastodon: MIT (developer-icons)
+- Materializecss: MIT (devicon)
+- Materialui: MIT (devicon)
+- Matlab: MIT (devicon)
+- Matplotlib: MIT (devicon)
+- Matrixhub: Linux Foundation trademark usage guidelines
+- Mattermost: MIT (devicon)
+- Maya: MIT (devicon)
+- Mcp: MIT (tech-stack-icons)
+- Meilisearch: CC0-1.0 (Simple Icons), https://www.meilisearch.com
+- Memcached: MIT (devicon)
+- Mercurial: MIT (devicon)
+- Mermaid: MIT (tech-stack-icons)
+- Messenger: MIT (developer-icons)
+- Meta: MIT (tech-stack-icons)
+- Metabase: MIT (devicon)
+- Metal3 IO: Linux Foundation trademark usage guidelines
+- Metallb: Linux Foundation trademark usage guidelines
+- Meteor: MIT (devicon)
+- Microcks: Linux Foundation trademark usage guidelines
+- Microsoft: MIT (tech-stack-icons)
+- Microsoft Copilot: MIT (tech-stack-icons)
+- Microsoft SQL Server: MIT (devicon)
+- Milvus: CC0-1.0 (Simple Icons), https://github.com/milvus-io/artwork/blob/e30bffa2b0632b0d4cefcdd4e1a2c09fee5b0d28/icon/black/milvus-icon-black.svg
+- MiniMax: MIT (tech-stack-icons)
+- Minitab: MIT (devicon)
+- Miro: MIT (tech-stack-icons)
+- Mistral AI: MIT (tech-stack-icons)
+- Mithril: MIT (devicon)
+- Mixpanel: CC0-1.0 (Simple Icons), https://mixpanel.com
+- MLflow: CC0-1.0 (Simple Icons), https://github.com/mlflow/mlflow/blob/855881f93703b15ffe643003fb4d7c84f0ec2502/assets/icon.svg
+- MobX: MIT (devicon)
+- Mocha: MIT (devicon)
+- Modal: CC0-1.0 (Simple Icons), https://modal.com
+- Modelpack: Linux Foundation trademark usage guidelines
+- ModelScope: MIT (tech-stack-icons)
+- MODX: MIT (devicon)
+- Moleculer: MIT (devicon)
+- Mongock: MIT (devicon)
+- MongoDB: MIT (devicon)
+- Mongoose: MIT (devicon)
+- Monica: MIT (tech-stack-icons)
+- MonoGame: MIT (devicon)
+- Moodle: MIT (devicon)
+- Moonshot AI: CC0-1.0 (Simple Icons), https://www.moonshot.cn
+- Morph AI: MIT (tech-stack-icons)
+- Motion: MIT (devicon)
+- Mozilla: MIT (tech-stack-icons)
+- MSBuild: MIT (devicon)
+- Msdos: MIT (devicon)
+- Myshell: MIT (tech-stack-icons)
+- MySQL: MIT (devicon)
+- n8n: MIT (devicon)
+- Nano: MIT (tech-stack-icons)
+- Nasm: MIT (devicon)
+- Nats: Linux Foundation trademark usage guidelines
+- NATS.io: CC0-1.0 (Simple Icons), https://github.com/cncf/artwork/blob/88bc5e7a0cc7f3770ba6edddc92e1ab8a6006171/projects/nats/icon/black/nats-icon-black.svg
+- Neo4j: MIT (devicon)
+- Neon: MIT (tech-stack-icons)
+- Neovim: MIT (devicon)
+- NestJS: MIT (devicon)
+- Net: MIT (tech-stack-icons)
+- Netbeans: MIT (devicon)
+- Netbox: MIT (devicon)
+- Netcore: MIT (tech-stack-icons)
+- Netlify: MIT (devicon)
+- Networkx: MIT (devicon)
+- New Relic: MIT (devicon)
+- Next.js: MIT (devicon)
+- NGINX: MIT (devicon)
+- ngrok: MIT (devicon)
+- NgRx: MIT (devicon)
+- Nhibernate: MIT (devicon)
+- Nim: MIT (devicon)
+- Nimble: MIT (devicon)
+- Nitro: MIT (tech-stack-icons)
+- NixOS: MIT (devicon)
+- Nmstate: Linux Foundation trademark usage guidelines
+- Node-RED: MIT (devicon)
+- Node.js: MIT (devicon)
+- Nodemon: MIT (devicon)
+- Nodewebkit: MIT (devicon)
+- Nomad: MIT (devicon)
+- Norg: MIT (devicon)
+- Notary: Linux Foundation trademark usage guidelines
+- Notion: MIT (devicon)
+- Nova: MIT (tech-stack-icons)
+- Novamodel AI: MIT (tech-stack-icons)
+- Novelwriter: MIT (devicon)
+- Novita: MIT (tech-stack-icons)
+- Nplcloud: MIT (tech-stack-icons)
+- npm: MIT (devicon)
+- Npss: MIT (devicon)
+- NuGet: MIT (devicon)
+- NumPy: MIT (devicon)
+- Nuxt: MIT (devicon)
+- NVIDIA: MIT (tech-stack-icons)
+- Nx: MIT (developer-icons)
+- Oauth: MIT (devicon)
+- Oauth2 Proxy: Linux Foundation trademark usage guidelines
+- Objectivec: MIT (devicon)
+- OCaml: MIT (devicon)
+- Odin: MIT (devicon)
+- Ohmyzsh: MIT (devicon)
+- Okta: MIT (devicon)
+- Ollama: MIT (devicon)
+- Onedrive: MIT (tech-stack-icons)
+- ONNX: CC0-1.0 (Simple Icons), https://github.com/onnx/onnx.github.io/blob/382e7036b616ce1555499ac41730245a2478513c/images/ONNX-ICON.svg
+- Opcr: Linux Foundation trademark usage guidelines
+- Open Cluster Management: Linux Foundation trademark usage guidelines
+- Open Policy Agent: Linux Foundation trademark usage guidelines
+- Open Workflow Specification: Linux Foundation trademark usage guidelines
+- OpenAI: MIT (tech-stack-icons)
+- Openal: MIT (devicon)
+- OpenAPI: MIT (devicon)
+- OpenAPI Initiative: CC0-1.0 (Simple Icons), https://www.openapis.org/faq/style-guide
+- Openchat: MIT (tech-stack-icons)
+- Openchoreo: Linux Foundation trademark usage guidelines
+- Opencl: MIT (devicon)
+- Openclaw: MIT (tech-stack-icons)
+- OpenCode: MIT (tech-stack-icons)
+- Opencost: Linux Foundation trademark usage guidelines
+- OpenCV: MIT (devicon)
+- Openebs: Linux Foundation trademark usage guidelines
+- Openfga: Linux Foundation trademark usage guidelines
+- Openfunction: Linux Foundation trademark usage guidelines
+- openGemini: Linux Foundation trademark usage guidelines
+- Opengitops: Linux Foundation trademark usage guidelines
+- OpenGL: MIT (devicon)
+- OpenID: CC0-1.0 (Simple Icons), https://openid.net/add-openid/logos/
 - OpenJDK: BSD-3-Clause, https://hg.openjdk.java.net/duke/duke/file/ca00f100dafc/vector/Agent.svg
-- OpenTelemetry: CC-BY-4.0, https://cncf-branding.netlify.app/projects/opentelemetry/
-- PHP: CC-BY-SA-4.0, https://php.net/download-logos.php
-- R: CC-BY-SA-4.0, https://www.r-project.org/logo/
-- Ruby: CC-BY-SA-2.5, https://www.ruby-lang.org/en/about/logo/
-- Rust: CC-BY-SA-4.0, https://www.rust-lang.org
-- Sanity: MIT, https://github.com/sanity-io/logos/blob/e298a1ac2757c83910fe08b496a115bc9aef06bd/src/sanityMonogram.tsx
-- Webpack: https://js.foundation/about/governance/trademark-policy, https://webpack.js.org/branding
-- Yarn: CC-BY-4.0, https://github.com/yarnpkg/assets/blob/76d30ca2aebed5b73ea8131d972218fb860bd32d/yarn-kitten-circle.svg
-- Zig: CC-BY-SA-4.0, https://github.com/ziglang/logo/blob/6446ba8e37a0651da720d8869e1ce9264fa0c0b9/zig-mark.svg
+- Openkruise: Linux Foundation trademark usage guidelines
+- OpenRouter: MIT (tech-stack-icons)
+- OpenSearch: CC0-1.0 (Simple Icons), https://opensearch.org/trademark-brand-policy.html
+- OpenStack: MIT (devicon)
+- OpenStreetMap: CC0-1.0 (Simple Icons), https://www.openstreetmap.org
+- openSUSE: MIT (devicon)
+- OpenTelemetry: Linux Foundation trademark usage guidelines
+- OpenTofu: Linux Foundation trademark usage guidelines
+- OpenVPN: CC0-1.0 (Simple Icons), https://openvpn.net
+- Openyurt: Linux Foundation trademark usage guidelines
+- Opera: MIT (devicon)
+- Operatorframework: Linux Foundation trademark usage guidelines
+- OPNsense: MIT (devicon)
+- Opsgenie: CC0-1.0 (Simple Icons), https://www.atlassian.com/company/news/press-kit
+- Oracle: MIT (devicon)
+- Ory: MIT (devicon)
+- Oscal Compass: Linux Foundation trademark usage guidelines
+- Outlook: MIT (developer-icons)
+- Ovn Kubernetes: Linux Foundation trademark usage guidelines
+- OWASP: CC0-1.0 (Simple Icons), https://github.com/OWASP/www-event-2020-07-virtual/blob/eefbef6c1afdd1dee2af11e7f44ad005b25ad48c/assets/images/logo.svg
+- p5.js: MIT (devicon)
+- Packer: MIT (devicon)
+- PagerDuty: CC0-1.0 (Simple Icons), https://www.pagerduty.com/brand/
+- Palm AI: MIT (tech-stack-icons)
+- Palo Alto Networks: CC0-1.0 (Simple Icons), https://www.paloaltonetworks.com
+- Pandacss: MIT (tech-stack-icons)
+- pandas: MIT (devicon)
+- Parsec: Linux Foundation trademark usage guidelines
+- Passport: MIT (devicon)
+- Payload: MIT (tech-stack-icons)
+- Payload CMS: MIT (devicon)
+- PayPal: CC0-1.0 (Simple Icons), https://www.paypal.com/us
+- Perl: MIT (devicon)
+- Perplexity: MIT (tech-stack-icons)
+- Perses: Linux Foundation trademark usage guidelines
+- pfSense: MIT (devicon)
+- Phalcon: MIT (devicon)
+- Phidata: MIT (tech-stack-icons)
+- Phind AI: MIT (tech-stack-icons)
+- Phoenix: MIT (devicon)
+- Phoenix Framework: CC0-1.0 (Simple Icons), https://github.com/phoenixframework/phoenix/blob/e9f1975d5aa15bee22bab6a4acae8f543886b17a/installer/templates/phx_assets/logo.svg
+- Photonengine: MIT (devicon)
+- Photoshop: MIT (devicon)
+- PHP: MIT (devicon)
+- PhpStorm: MIT (devicon)
+- Pinia: MIT (tech-stack-icons)
+- Pinterest: MIT (developer-icons)
+- Pipecd: Linux Foundation trademark usage guidelines
+- Piraeus Datastore: Linux Foundation trademark usage guidelines
+- Pixie: Linux Foundation trademark usage guidelines
+- Pixijs: MIT (devicon)
+- Pixverse: MIT (tech-stack-icons)
+- PlanetScale: MIT (tech-stack-icons)
+- Playwright: MIT (devicon)
+- Plotly: MIT (devicon)
+- PM2: MIT (devicon)
+- pnpm: MIT (devicon)
+- Pnpm Dark Wordmark: MIT (developer-icons)
+- Pnpm Light Wordmark: MIT (developer-icons)
+- Podman: Linux Foundation trademark usage guidelines
+- Podman Desktop: Linux Foundation trademark usage guidelines
+- Poe: MIT (tech-stack-icons)
+- Poetry: MIT (devicon)
+- Polars: CC0-1.0 (Simple Icons), https://pola.rs
+- Polygon: MIT (devicon)
+- Pomerium: CC0-1.0 (Simple Icons), https://www.pomerium.com/static-img/logo-light-icon.svg
+- Portainer: MIT (devicon)
+- Porter: Linux Foundation trademark usage guidelines
+- Positron: MIT (devicon)
+- PostCSS: MIT (devicon)
+- PostgreSQL: MIT (devicon)
+- PostHog: MIT (tech-stack-icons)
+- Postman: MIT (devicon)
+- PowerShell: MIT (devicon)
+- Ppio: MIT (tech-stack-icons)
+- Praxis: Linux Foundation trademark usage guidelines
+- Preact: MIT (tech-stack-icons)
+- Prefect: CC0-1.0 (Simple Icons), https://www.prefect.io
+- Premierepro: MIT (devicon)
+- PrestaShop: MIT (devicon)
+- Presto: MIT (tech-stack-icons)
+- Prettier: MIT (tech-stack-icons)
+- PrimeNG: MIT (devicon)
+- Prisma: MIT (devicon)
+- Processing: MIT (devicon)
+- ProcessWire: MIT (devicon)
+- Prolog: MIT (devicon)
+- Prometheus: Linux Foundation trademark usage guidelines
+- Protractor: MIT (devicon)
+- Proxmox: MIT (devicon)
+- Ps: MIT (tech-stack-icons)
+- Pug: MIT (devicon)
+- Pulumi: MIT (devicon)
+- Pulumi Dark Wordmark: MIT (developer-icons)
+- Pulumi Light Wordmark: MIT (developer-icons)
+- Puppet: CC0-1.0 (Simple Icons), https://puppet.com/company/press-room/
+- Puppeteer: MIT (devicon)
+- PureScript: MIT (devicon)
+- Pusher: CC0-1.0 (Simple Icons), https://pusher.com
+- Putty: MIT (devicon)
+- PWA: MIT (tech-stack-icons)
+- PyCharm: MIT (devicon)
+- Pydantic AI: MIT (tech-stack-icons)
+- PyPI: MIT (devicon)
+- Pytest: MIT (devicon)
+- Python: MIT (devicon)
+- PyTorch: MIT (devicon)
+- Pytorch3d: MIT (tech-stack-icons)
+- Qdrant: CC0-1.0 (Simple Icons), https://qdrant.tech/img/brand-resources-logos/qdrant-brandmark-white.svg
+- Qingyan: MIT (tech-stack-icons)
+- Qiniu: MIT (tech-stack-icons)
+- Qiskit: MIT (devicon)
+- Qodana: MIT (devicon)
+- Qt: MIT (devicon)
+- Qtest: MIT (devicon)
+- Quarkus: MIT (devicon)
+- Quasar: MIT (devicon)
+- Qwen: MIT (tech-stack-icons)
+- Qwik: MIT (devicon)
+- R: MIT (devicon)
+- RabbitMQ: MIT (devicon)
+- Racket: MIT (devicon)
+- RAD Studio: MIT (devicon)
+- Radius: Linux Foundation trademark usage guidelines
+- Radix UI: MIT (tech-stack-icons)
+- Rails: MIT (devicon)
+- Railway: MIT (devicon)
+- Rancher: MIT (devicon)
+- Raspberry Pi: MIT (devicon)
+- Ratify: Linux Foundation trademark usage guidelines
+- Ravendb: MIT (devicon)
+- Ray: CC0-1.0 (Simple Icons), https://github.com/ray-project/ray/blob/6522935291caa120e83697c6c9b3a450617c9283/dashboard/client/src/logo.svg
+- Reach: MIT (devicon)
+- React: MIT (devicon)
+- React Bootstrap: MIT (devicon)
+- React Query: MIT (tech-stack-icons)
+- React Router: MIT (devicon)
+- Reactnative: MIT (devicon)
+- Reactnavigation: MIT (devicon)
+- Read the Docs: MIT (devicon)
+- Realm: MIT (devicon)
+- Rect: MIT (devicon)
+- Red Hat: MIT (devicon)
+- Red Hat Open Shift: CC0-1.0 (Simple Icons), https://www.openshift.com
+- Reddit: MIT (developer-icons)
+- Redis: MIT (devicon)
+- Redux: MIT (devicon)
+- Redux-Saga: MIT (tech-stack-icons)
+- RedwoodJS: MIT (tech-stack-icons)
+- Reflex: MIT (devicon)
+- Relace AI: MIT (tech-stack-icons)
+- Remix: MIT (devicon)
+- Remix Dark Wordmark: MIT (developer-icons)
+- Remix Light Wordmark: MIT (developer-icons)
+- Ren'Py: MIT (devicon)
+- Render: MIT (tech-stack-icons)
+- Renovate: CC0-1.0 (Simple Icons), https://github.com/user-attachments/assets/8533178e-b2c4-4e15-bb3d-8df9e19e3760
+- Replicate: CC0-1.0 (Simple Icons), https://replicate.com
+- Replit: MIT (devicon)
+- Resend: MIT (tech-stack-icons)
+- Rexx: MIT (devicon)
+- Rider: MIT (devicon)
+- RocksDB: MIT (devicon)
+- Rocky Linux: MIT (devicon)
+- rollup.js: MIT (devicon)
+- Roocode: MIT (tech-stack-icons)
+- Rook: Linux Foundation trademark usage guidelines
+- ROS: MIT (devicon)
+- Rovo AI: MIT (tech-stack-icons)
+- Rspec: MIT (devicon)
+- Rsshub: MIT (tech-stack-icons)
+- Rstudio: MIT (devicon)
+- Ruby: MIT (devicon)
+- Ruby on Rails: CC0-1.0 (Simple Icons), https://github.com/simple-icons/simple-icons/issues/9619#issuecomment-1735150580
+- RubyMine: MIT (devicon)
+- Runme Notebooks: Linux Foundation trademark usage guidelines
+- Rust: MIT (devicon)
+- Rwkv: MIT (tech-stack-icons)
+- Rxjs: MIT (devicon)
+- Safari: MIT (devicon)
+- Salesforce: MIT (devicon)
+- SambaNova: MIT (tech-stack-icons)
+- Sanity: MIT (devicon)
+- SAP: CC0-1.0 (Simple Icons), https://www.sap.com
+- Scala: MIT (devicon)
+- Scaleway: MIT (devicon)
+- Scalingo: MIT (devicon)
+- Schema Driven Configuration: Linux Foundation trademark usage guidelines
+- Schemahero: Linux Foundation trademark usage guidelines
+- scikit-learn: MIT (devicon)
+- Score: Linux Foundation trademark usage guidelines
+- ScyllaDB: CC0-1.0 (Simple Icons), https://www.scylladb.com/media-kit
+- Sdl: MIT (devicon)
+- Seaborn: MIT (devicon)
+- Search1api: MIT (tech-stack-icons)
+- Segment: MIT (tech-stack-icons)
+- Selenium: MIT (devicon)
+- Sema: MIT (devicon)
+- Semantic UI: MIT (tech-stack-icons)
+- Sensenova: MIT (tech-stack-icons)
+- Sentry: MIT (devicon)
+- Sequelize: MIT (devicon)
+- Sermant: Linux Foundation trademark usage guidelines
+- Serverless: MIT (tech-stack-icons)
+- Serverless Devs: Linux Foundation trademark usage guidelines
+- SFML: MIT (devicon)
+- Shadcn: MIT (devicon)
+- shadcn/ui: MIT (tech-stack-icons)
+- Shipwright: Linux Foundation trademark usage guidelines
+- Shopify: CC0-1.0 (Simple Icons), https://www.shopify.com/brand-assets
+- Shopware: MIT (devicon)
+- Shotgrid: MIT (devicon)
+- SiliconCloud: MIT (tech-stack-icons)
+- SingleStore: CC0-1.0 (Simple Icons), https://www.singlestore.com/brand/
+- Sketch: MIT (devicon)
+- Skype: MIT (developer-icons)
+- Skywork AI: MIT (tech-stack-icons)
+- Slack: MIT (devicon)
+- Slimfaas: Linux Foundation trademark usage guidelines
+- Slimtoolkit: Linux Foundation trademark usage guidelines
+- Snowflake: MIT (tech-stack-icons)
+- Snyk: MIT (tech-stack-icons)
+- Socketio: MIT (devicon)
+- Solid: MIT (devicon)
+- Solidity: MIT (devicon)
+- Sonarqube: MIT (devicon)
+- SonarQube Server: CC0-1.0 (Simple Icons), https://www.sonarsource.com/company/press-kit
+- Sonatype: CC0-1.0 (Simple Icons), https://www.sonatype.com/company/press-kit
+- Sops: Linux Foundation trademark usage guidelines
+- Sora: MIT (tech-stack-icons)
+- Source Engine: MIT (devicon)
+- Sourcetree: MIT (devicon)
+- Spack: MIT (devicon)
+- Spicedb: MIT (devicon)
+- Spiderpool: Linux Foundation trademark usage guidelines
+- Spiffe: Linux Foundation trademark usage guidelines
+- Spin: Linux Foundation trademark usage guidelines
+- Spinkube: Linux Foundation trademark usage guidelines
+- Spinnaker: CC0-1.0 (Simple Icons), https://github.com/spinnaker/spinnaker.github.io/tree/0cdd37af7541293a810494a1bb4d7df9ef553d60/assets/images
+- Spire: Linux Foundation trademark usage guidelines
+- Splunk: CC0-1.0 (Simple Icons), https://www.splunk.com
+- Spring: MIT (devicon)
+- Spring Boot: CC0-1.0 (Simple Icons), https://spring.io/projects
+- Spss: MIT (devicon)
+- Spyder: MIT (devicon)
+- SQLAlchemy: MIT (devicon)
+- Sqldeveloper: MIT (devicon)
+- SQLite: MIT (devicon)
+- Square: CC0-1.0 (Simple Icons), https://squareup.com
+- Ssh: MIT (devicon)
+- Stability AI: MIT (tech-stack-icons)
+- Stack Overflow: MIT (devicon)
+- StackBlitz: MIT (devicon)
+- Stacker: Linux Foundation trademark usage guidelines
+- Starship: MIT (devicon)
+- Statecloud: MIT (tech-stack-icons)
+- Statuspage: CC0-1.0 (Simple Icons), https://www.atlassian.com/company/news/press-kit
+- Stencil: MIT (devicon)
+- Stepfun: MIT (tech-stack-icons)
+- Stimulus: MIT (devicon)
+- Storyblok: MIT (tech-stack-icons)
+- Storybook: MIT (devicon)
+- Strada: MIT (tech-stack-icons)
+- Strapi: CC0-1.0 (Simple Icons), https://handbook.strapi.io/strapi-brand-book-2022/strapi-logo
+- Stream: MIT (tech-stack-icons)
+- Streamlit: MIT (devicon)
+- Strimzi: Linux Foundation trademark usage guidelines
+- Stripe: MIT (tech-stack-icons)
+- styled-components: MIT (devicon)
+- stylelint: MIT (tech-stack-icons)
+- Stylus: MIT (devicon)
+- Sublime: MIT (tech-stack-icons)
+- Submariner: Linux Foundation trademark usage guidelines
+- Subversion: MIT (devicon)
+- Sulu: MIT (devicon)
+- Supabase: MIT (devicon)
+- SurrealDB: MIT (devicon)
+- Svelte: MIT (devicon)
+- SVGO: MIT (devicon)
+- Swagger: MIT (devicon)
+- Swift: MIT (devicon)
+- Swiper: MIT (devicon)
+- Symfony: MIT (devicon)
+- Systemverilog: MIT (devicon)
+- Tailscale: CC0-1.0 (Simple Icons), https://tailscale.com/press
+- Tailwind CSS: MIT (devicon)
+- Talos: MIT (devicon)
+- TanStack: MIT (developer-icons)
+- Targon: MIT (tech-stack-icons)
+- TeamCity: MIT (devicon)
+- Tekton: Linux Foundation trademark usage guidelines
+- Telegram: MIT (developer-icons)
+- Teleport: MIT (devicon)
+- Telepresence: Linux Foundation trademark usage guidelines
+- Temporal: CC0-1.0 (Simple Icons), https://github.com/temporalio/temporaldotio/blob/b6b5f3ed1fda818d5d6c07e27ec15d51a61f2267/public/images/icons/temporal-no-text.svg
+- Tencent: MIT (tech-stack-icons)
+- TensorFlow: MIT (devicon)
+- Tenzir: MIT (devicon)
+- Terraform: MIT (devicon)
+- Terramate: MIT (devicon)
+- TestRail: MIT (devicon)
+- Tex: MIT (devicon)
+- Thanos: Linux Foundation trademark usage guidelines
+- The Algorithms: MIT (devicon)
+- Threads: MIT (developer-icons)
+- Three.js: MIT (devicon)
+- Threedsmax: MIT (devicon)
+- Thymeleaf: MIT (devicon)
+- Tiangong: MIT (tech-stack-icons)
+- TiDB: CC0-1.0 (Simple Icons), https://www.pingcap.com/tidb-brand-guidelines/
+- Tigerbeetle: MIT (devicon)
+- Tii: MIT (tech-stack-icons)
+- TikTok: MIT (developer-icons)
+- Tikv: Linux Foundation trademark usage guidelines
+- Timescale: CC0-1.0 (Simple Icons), https://www.timescale.com
+- Tinygo: MIT (devicon)
+- Tinyhttp: MIT (tech-stack-icons)
+- Titanium SDK: MIT (devicon)
+- tmux: MIT (devicon)
+- Together AI: MIT (tech-stack-icons)
+- Tokenetes: Linux Foundation trademark usage guidelines
+- TOML: MIT (devicon)
+- Tor: MIT (developer-icons)
+- Tortoisegit: MIT (devicon)
+- Towergit: MIT (devicon)
+- Traefik Mesh: MIT (devicon)
+- Traefik Proxy: MIT (devicon)
+- Travis: MIT (devicon)
+- Travis CI: CC0-1.0 (Simple Icons), https://travis-ci.com/logo
+- Trello: MIT (devicon)
+- Tremor: Linux Foundation trademark usage guidelines
+- Trickster: Linux Foundation trademark usage guidelines
+- Trino: CC0-1.0 (Simple Icons), https://github.com/trinodb/docs.trino.io/blob/653a46f6bdc64b5f67302dc9ab8a0c432ca25e70/352/_static/trino.svg
+- Tripo: MIT (tech-stack-icons)
+- Trivy: CC0-1.0 (Simple Icons), https://www.aquasec.com/brand
+- tRPC: MIT (devicon)
+- Tuf: Linux Foundation trademark usage guidelines
+- Turbo: MIT (devicon)
+- Turborepo: MIT (tech-stack-icons)
+- Turso: MIT (tech-stack-icons)
+- Twilio: MIT (devicon)
+- Twitter: MIT (devicon)
+- Typelevel: MIT (tech-stack-icons)
+- TypeORM: MIT (devicon)
+- Typer: MIT (devicon)
+- TypeScript: MIT (devicon)
+- TYPO3: MIT (devicon)
+- Ubuntu: MIT (devicon)
+- Udio: MIT (tech-stack-icons)
+- Unifiedmodelinglanguage: MIT (devicon)
+- Unity: MIT (devicon)
+- Unix: MIT (devicon)
+- UnJS: MIT (tech-stack-icons)
+- Unreal Engine: MIT (devicon)
+- Unsplash: MIT (tech-stack-icons)
+- Unstructured: MIT (tech-stack-icons)
+- Upstage: MIT (tech-stack-icons)
+- Uptime Kuma: CC0-1.0 (Simple Icons), https://uptime.kuma.pet
+- Upwork: MIT (developer-icons)
+- Ur: MIT (tech-stack-icons)
+- Urunc: Linux Foundation trademark usage guidelines
+- uv: MIT (devicon)
+- Uwsgi: MIT (devicon)
+- V: MIT (tech-stack-icons)
+- V8: MIT (devicon)
+- Vaadin: MIT (devicon)
+- Vagrant: MIT (devicon)
+- Vala: MIT (devicon)
+- Vapor: MIT (devicon)
+- Vault: MIT (devicon)
+- Veevalidate: MIT (devicon)
+- Velero: Linux Foundation trademark usage guidelines
+- Vercel: MIT (devicon)
+- Vercel Dark Wordmark: MIT (developer-icons)
+- Vercel Light Wordmark: MIT (developer-icons)
+- Verilog: MIT (devicon)
+- Vert.x: MIT (devicon)
+- Vertex AI: MIT (tech-stack-icons)
+- VictoriaMetrics: CC0-1.0 (Simple Icons), https://github.com/VictoriaMetrics/VictoriaMetrics/blob/24d61bf19374b42ef9839c13c7d35ce8888170e0/docs/assets/images/vm_logo.svg
+- Vidu: MIT (tech-stack-icons)
+- Vim: MIT (devicon)
+- Virtualkubelet: Linux Foundation trademark usage guidelines
+- Visualbasic: MIT (devicon)
+- Visualstudio: MIT (devicon)
+- Vite: MIT (devicon)
+- Vitess: Linux Foundation trademark usage guidelines
+- Vitest: MIT (devicon)
+- Vivaldi: MIT (developer-icons)
+- VK: MIT (developer-icons)
+- Vlang: MIT (devicon)
+- vLLM: MIT (tech-stack-icons)
+- Vm API: Linux Foundation trademark usage guidelines
+- VMware: CC0-1.0 (Simple Icons), https://myvmware.workspaceair.com
+- Volcano: Linux Foundation trademark usage guidelines
+- Volcengine: MIT (tech-stack-icons)
+- Voyage: MIT (tech-stack-icons)
+- VS Code: MIT (devicon)
+- Vs Code Kubernetes Tools: Linux Foundation trademark usage guidelines
+- VSCodium: MIT (devicon)
+- Vsphere: MIT (devicon)
+- Vuestorefront: MIT (devicon)
+- Vuetify: MIT (devicon)
+- Vulkan: MIT (devicon)
+- Vyper: MIT (devicon)
+- Waku: MIT (devicon)
+- Wasm: MIT (devicon)
+- Wasm Edge Runtime: Linux Foundation trademark usage guidelines
+- Wasmcloud: Linux Foundation trademark usage guidelines
+- Wasp: MIT (devicon)
+- Web2py: MIT (devicon)
+- Web3.js: MIT (devicon)
+- WebAssembly: MIT (tech-stack-icons)
+- Webflow: MIT (devicon)
+- WebGL: MIT (devicon)
+- WebGPU: MIT (devicon)
+- Weblate: MIT (devicon)
+- Webpack: MIT (devicon)
+- WebRTC: MIT (developer-icons)
+- WebStorm: MIT (devicon)
+- Weights & Biases: CC0-1.0 (Simple Icons), https://wandb.ai
+- Wenxin: MIT (tech-stack-icons)
+- Werf: Linux Foundation trademark usage guidelines
+- WhatsApp: MIT (developer-icons)
+- Windows11: MIT (devicon)
+- Windows8: MIT (devicon)
+- Windsurf: MIT (tech-stack-icons)
+- WireGuard: MIT (devicon)
+- Wolfram: MIT (devicon)
+- WooCommerce: MIT (devicon)
+- WordPress: MIT (devicon)
+- Workers AI: MIT (tech-stack-icons)
+- X: MIT (developer-icons)
+- Xamarin: MIT (devicon)
+- Xcode: MIT (devicon)
+- XD: MIT (devicon)
+- Xinference: MIT (tech-stack-icons)
+- XML: MIT (devicon)
+- Xregistry: Linux Foundation trademark usage guidelines
+- Xuanyuan: MIT (tech-stack-icons)
+- YAML: MIT (devicon)
+- Yarn: MIT (devicon)
+- Yi: MIT (tech-stack-icons)
+- Yii: MIT (devicon)
+- Yoga: MIT (tech-stack-icons)
+- Youki: Linux Foundation trademark usage guidelines
+- Youtrack: MIT (devicon)
+- YouTube: MIT (developer-icons)
+- Yuanbao: MIT (tech-stack-icons)
+- Yugabytedb: MIT (devicon)
+- YunoHost: MIT (devicon)
+- Zapier: MIT (tech-stack-icons)
+- Zeabur: MIT (tech-stack-icons)
+- Zed: MIT (devicon)
+- Zen: MIT (developer-icons)
+- Zen Browser: MIT (developer-icons)
+- Zend: MIT (devicon)
+- Zendesk: CC0-1.0 (Simple Icons), https://brandland.zendesk.com
+- Zhipu AI: MIT (tech-stack-icons)
+- Zig: MIT (devicon)
+- Zod: MIT (tech-stack-icons)
+- Zola: MIT (tech-stack-icons)
+- Zoom: CC0-1.0 (Simple Icons), https://brand.zoom.us/media-library/
+- Zot: Linux Foundation trademark usage guidelines
+- Zsh: MIT (devicon)
 <!-- tech-logos:end -->

@@ -22,7 +22,10 @@ describe("icon packs", () => {
     const tech = await loadPack("tech");
     const names = (category: string) => filterPackIcons(tech, category, "").map((icon) => icon.name);
     expect(names("ai")).toEqual(expect.arrayContaining(["Anthropic", "Claude", "Google Gemini", "Hugging Face", "OpenAI", "Claude API", "Mistral AI"]));
-    expect(tech.find((icon) => icon.name === "OpenAI")?.placeholder).toBe(true);
+    expect(tech.find((icon) => icon.name === "xAI")?.placeholder).toBe(true);
+    expect(tech.find((icon) => icon.name === "OpenAI")?.placeholder).toBeUndefined();
+    expect(tech.length).toBeGreaterThan(1200);
+    for (const name of ["Apache Kafka", "Apache Spark", "Apache Airflow", "PostgreSQL", "Prometheus", "Datadog", "Kubernetes", "Argo"]) expect(tech.map((icon) => icon.name), name).toContain(name);
     expect(tech.find((icon) => icon.name === "Anthropic")?.placeholder).toBeUndefined();
   });
 

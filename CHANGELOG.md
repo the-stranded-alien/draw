@@ -2,6 +2,23 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.14.0 — 2026-12-05
+
+### Added
+- **The tech logo pack grows from 370 to 1,327 logos**, one per brand, merged from five sources: CNCF's official project artwork, devicon, tech-stack-icons, developer-icons, and Simple Icons. Where several sources have a brand, the preferred one wins.
+- Coverage:
+  - Apache projects: Kafka, Spark, Flink, Airflow, Cassandra, Hadoop, Hive, Pulsar, NiFi, Druid, Superset, Camel, Ignite, Tomcat, and more.
+  - All CNCF projects that publish an icon.
+  - Databases of every kind: relational, document, key-value, graph, time-series, search, vector, and warehouse.
+  - Observability, messaging, CI/CD, languages and frameworks, security, and SaaS.
+  - A much larger AI set: OpenAI, ChatGPT, Grok, Stability AI, Groq, Together AI, Fireworks AI, Cerebras, Vertex AI, Bedrock, DeepSeek, Qwen, Kimi, and many more.
+- Real logos replace the placeholders for most AI brands. Placeholders remain only where no source has a usable logo.
+
+### Licensing
+- Every logo records its source and license. The third-party notices list each source and every logo that carries its own license.
+- Logos whose own license forbids commercial use or derivatives stay placeholders, whichever package redistributes them.
+- Any brand can be left out through `EXCLUDED_BRANDS` in the import config.
+
 ## 0.13.0 — 2026-12-05
 
 ### Added

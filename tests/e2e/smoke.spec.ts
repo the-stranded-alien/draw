@@ -54,8 +54,8 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("radio", { name: "Kubernetes" }).click();
     await page.locator('button[title^="Deployment"]').click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
-    await page.getByLabel("Search the library").fill("openai");
-    await expect(page.locator('button[title^="OpenAI"][data-placeholder]').first()).toBeVisible();
+    await page.getByLabel("Search the library").fill("xai");
+    await expect(page.locator('button[title^="xAI"][data-placeholder]').first()).toBeVisible();
   });
 
   test("finds core shapes by keyword and toggles classic shapes", async ({ page }) => {

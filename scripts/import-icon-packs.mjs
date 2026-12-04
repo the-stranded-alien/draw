@@ -2,23 +2,25 @@
 //
 //   Kubernetes: community icon set (Apache-2.0 or CC-BY-4.0), copied byte for byte.
 //   Generic: Lucide outline icons (ISC), with the stroke color fixed so they render as images.
-//   Tech: Simple Icons brand logos (CC0 data; logos are trademarks of their owners), unmodified
-//         paths filled with each brand's published color. Brands that Simple Icons doesn't publish
-//         get a neutral, labeled placeholder with no logo artwork.
+//   Tech: one logo per brand, merged from the CNCF artwork repository, devicon (MIT), tech-stack-icons
+//         (MIT), developer-icons (MIT), and curated Simple Icons (CC0 data). All logos are trademarks of
+//         their owners. Brands with no usable logo get a neutral, labeled placeholder.
 //
 // Usage (each source is an unpacked package or checkout):
-//   node scripts/import-icon-packs.mjs --simple-icons <simple-icons pkg> --lucide <lucide-static pkg> --kubernetes <kubernetes/community>
+//   node scripts/import-icon-packs.mjs --simple-icons <pkg> --lucide <lucide-static pkg> --kubernetes <kubernetes/community> \
+//     --devicon <pkg> --tech-stack-icons <pkg> --developer-icons <xandemon/developer-icons> --cncf <cncf/artwork>
 //
-// Get them with: npm pack simple-icons@<v> lucide-static@<v>, and a sparse clone of kubernetes/community (icons/svg).
+// Get them with npm pack (simple-icons, lucide-static, devicon, tech-stack-icons) and shallow clones of
+// kubernetes/community (icons/svg), xandemon/developer-icons, and cncf/artwork (projects/*/icon/color). Versions: icon-packs.config.mjs.
 
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
+import { EXCLUDED_BRANDS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (value.startsWith("--") ? [...pairs, [value.slice(2), all[index + 1]]] : pairs), []));
-for (const key of ["simple-icons", "lucide", "kubernetes"]) if (!args[key]) throw new Error(`Missing --${key}`);
+for (const key of ["simple-icons", "lucide", "kubernetes", "devicon", "tech-stack-icons", "developer-icons", "cncf"]) if (!args[key]) throw new Error(`Missing --${key}`);
 
 const publicDir = (pack) => path.join(root, "public/icon-packs", pack);
 const catalogFile = (pack) => path.join(root, "src/lib/iconPacks", `${pack}.json`);
@@ -64,49 +66,161 @@ function placeholderSvg(name) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="12" fill="#f1f3f5" stroke="#868e96" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#495057">${escapeXml(initials)}</text></svg>\n`;
 }
 
+// ── Tech logos: several sources merged into one logo per brand ─────────────────
+
+/** One key per brand across sources: "nodedotjs", "node-js", and "nodejs" all become "node". */
+const brandKey = (value) => value.toLowerCase()
+  .replace(/[-_ ](basic|wordmark|text|logo|icon|light|color|colored|original|plain|mark)$/g, "")
+  .replace(/\.js\b/g, "js").replace(/dotjs/g, "js").replace(/[^a-z0-9]/g, "").replace(/(?<=.{3})js$/, "");
+const MAX_SVG_BYTES = 120_000;
+
+const ACRONYMS = { aws: "AWS", gcp: "GCP", ai: "AI", api: "API", db: "DB", sql: "SQL", css: "CSS", html: "HTML", ui: "UI", ci: "CI", ml: "ML", io: "IO", js: "JS", ios: "iOS", xd: "XD", ide: "IDE", cli: "CLI", sdk: "SDK", llm: "LLM", cdn: "CDN", vpn: "VPN", os: "OS", ibm: "IBM", aws2: "AWS" };
+const prettify = (value) => /^[a-z0-9]{3,}ai$/i.test(value) && !/^(open|mist|chat)/i.test(value) ? `${prettifyWords(value.slice(0, -2))} AI` : prettifyWords(value);
+const prettifyWords = (value) => value.replace(/[-_]+/g, " ").replace(/\b([a-z0-9]+)\b/g, (word) => ACRONYMS[word] ?? word.charAt(0).toUpperCase() + word.slice(1));
+
+/** Fallback domains from source tags and keywords, in priority order. */
+const RULES = [
+  ["ai", /\b(llm|llms|machine[ -]?learning|deep[ -]?learning|neural|gpt|inference|chatbot|ai (agents?|models?|assistant|platform|api|lab)|artificial intelligence|embeddings?|vector (database|store|search)|genai|generative|nlp|computer vision|large language)\b/],
+  ["databases", /\b(database|databases|db|sql|nosql|cache|key[ -]value|orm)\b/],
+  ["observability", /\b(monitor|monitoring|observability|logging|logs|tracing|metrics|apm|alerting|incident|uptime)\b/],
+  ["security", /\b(security|auth|authentication|authorization|identity|iam|sso|vpn|firewall|secrets?|encryption|password)\b/],
+  ["languages", /\b(language|framework|library|programming|runtime|compiler|frontend|backend|css|javascript|typescript|python)\b/],
+  ["cicd", /\b(ci|cd|continuous|build|bundler|testing|test|version control|git|package manager|editor|ide|code)\b/],
+  ["data", /\b(stream|streaming|etl|elt|analytics|warehouse|messaging|message|queue|pipeline|bi|big data|data)\b/],
+  ["devops", /\b(cloud|hosting|deploy|deployment|containers?|kubernetes|infrastructure|devops|server|os|linux|virtualization|network|cdn|proxy|serverless|platform)\b/],
+];
+const classify = (text) => RULES.find(([, pattern]) => pattern.test(text))?.[0];
+
+const SOURCE_ORDER = ["cncf", "devicon", "tech-stack-icons", "developer-icons", "simple-icons"];
+const SOURCE_LICENSE = {
+  cncf: "Linux Foundation trademark usage guidelines", devicon: "MIT (devicon)", "tech-stack-icons": "MIT (tech-stack-icons)", "developer-icons": "MIT (developer-icons)",
+};
+
+async function readMaybe(file) { try { return await readFile(file, "utf8"); } catch { return null; } }
+
+async function collectTechCandidates() {
+  const candidates = [];
+  const add = (key, entry) => candidates.push({ key: brandKey(key), ...entry });
+
+  // Simple Icons: the curated slugs only (the full set includes many non-software brands).
+  const simple = JSON.parse(await readFile(path.join(args["simple-icons"], "data/simple-icons.json"), "utf8"));
+  const simpleByKey = new Map(simple.map((entry) => [brandKey(entry.slug), entry]));
+  for (const { slugs } of Object.values(TECH_DOMAINS)) {
+    for (const slug of slugs) {
+      const entry = simple.find((item) => item.slug === slug);
+      if (!entry) continue;
+      const svg = (await readFile(path.join(args["simple-icons"], "icons", `${slug}.svg`), "utf8")).replace("<svg ", `<svg fill="#${entry.hex}" `);
+      add(slug, { source: "simple-icons", svg, name: entry.title, words: [entry.slug, ...(entry.aliases?.aka ?? [])].join(" "),
+        license: entry.license ? (entry.license.type === "custom" ? entry.license.url : entry.license.type) : "CC0-1.0 (Simple Icons)", origin: entry.source, guidelines: entry.guidelines });
+    }
+  }
+
+  // devicon: every technology, preferring the full-color variant.
+  const devicon = JSON.parse(await readFile(path.join(args.devicon, "devicon.json"), "utf8"));
+  for (const entry of devicon) {
+    const variant = ["original", "plain", "line"].find((name) => entry.versions?.svg?.includes(name));
+    const svg = variant && await readMaybe(path.join(args.devicon, "icons", entry.name, `${entry.name}-${variant}.svg`));
+    if (svg) add(entry.name, { source: "devicon", svg, tags: (entry.tags ?? []).join(" "), words: [entry.name, ...(entry.altnames ?? []), ...(entry.tags ?? [])].join(" ") });
+  }
+
+  // tech-stack-icons: the light variant of every icon.
+  const stack = JSON.parse(await readFile(path.join(args["tech-stack-icons"], "catalog.json"), "utf8"));
+  for (const [name, entry] of Object.entries(stack)) {
+    if (/\d$/.test(name) && stack[name.replace(/\d+$/, "")]) continue;
+    if (entry.svg?.light) add(name.replace(/(?<=[a-z])\d$/, ""), { source: "tech-stack-icons", svg: entry.svg.light, words: [name, ...(entry.keywords ?? [])].join(" ") });
+  }
+
+  // developer-icons: raw SVGs from the repository, skipping dark and numbered alternates.
+  for (const file of await readdir(path.join(args["developer-icons"], "icons"))) {
+    if (!file.endsWith(".svg") || /(-dark|dark|\d)\.svg$/i.test(file) && !/^\w+\d\w*\.svg$/.test(file.replace(/\d\.svg$/, ""))) continue;
+    if (/dark\.svg$/i.test(file) || /\d\.svg$/.test(file)) continue;
+    const name = file.replace(/\.svg$/, "").replace(/-light$/i, "");
+    add(name, { source: "developer-icons", svg: await readFile(path.join(args["developer-icons"], "icons", file), "utf8"), words: name });
+  }
+
+  // CNCF: each project's official color icon.
+  for (const project of await readdir(path.join(args.cncf, "projects"))) {
+    const dir = path.join(args.cncf, "projects", project, "icon/color");
+    const files = (await readdir(dir).catch(() => [])).filter((file) => file.endsWith(".svg"));
+    const file = files.find((entry) => entry === `${project}-icon-color.svg`) ?? files[0];
+    if (file) add(file.replace(/-icon-color\.svg$/, "").replace(/\.svg$/, ""), { source: "cncf", svg: await readFile(path.join(dir, file), "utf8"), words: `${project} cncf cloud native kubernetes` });
+  }
+  return { candidates, simpleByKey };
+}
+
 async function tech() {
   const out = publicDir("tech");
   await fresh(out);
-  const data = JSON.parse(await readFile(path.join(args["simple-icons"], "data/simple-icons.json"), "utf8"));
-  const bySlug = new Map(data.map((entry) => [entry.slug, entry]));
-  const icons = new Map();
-  const missing = [];
-  const restricted = [];
-  for (const [domain, { slugs }] of Object.entries(TECH_DOMAINS)) {
-    for (const slug of slugs) {
-      const existing = icons.get(slug);
-      if (existing) { if (!existing.categories.includes(domain)) existing.categories.push(domain); continue; }
-      const entry = bySlug.get(slug);
-      if (!entry) { missing.push(`${domain}/${slug}`); continue; }
-      // Non-commercial or no-derivatives artwork can't be offered for any diagram: use a labeled placeholder.
-      if (/-(NC|ND)\b|NC-|ND-/.test(entry.license?.type ?? "")) {
-        restricted.push(`${entry.title} (${entry.license.type})`);
-        await writeFile(path.join(out, `placeholder-${slug}.svg`), placeholderSvg(entry.title));
-        icons.set(slug, { id: `tech:placeholder-${slug}`, name: entry.title, category: domain, categories: [domain], src: `/icon-packs/tech/placeholder-${slug}.svg`, keywords: `${entry.title} ${slug}`.toLowerCase(), placeholder: true });
-        continue;
-      }
-      const svg = (await readFile(path.join(args["simple-icons"], "icons", `${slug}.svg`), "utf8")).replace("<svg ", `<svg fill="#${entry.hex}" `);
-      await writeFile(path.join(out, `${slug}.svg`), svg);
-      const aliases = [...(entry.aliases?.aka ?? []), ...(entry.aliases?.dup?.map((dup) => dup.title) ?? [])];
-      icons.set(slug, {
-        id: `tech:${slug}`, name: entry.title, category: domain, categories: [domain], src: `/icon-packs/tech/${slug}.svg`, color: `#${entry.hex}`,
-        keywords: `${entry.title} ${slug} ${aliases.join(" ")}`.toLowerCase(), ...(entry.guidelines ? { guidelines: entry.guidelines } : {}),
-        ...(entry.license ? { license: entry.license.type === "custom" ? entry.license.url : entry.license.type } : {}), source: entry.source,
-      });
-    }
+  const { candidates, simpleByKey } = await collectTechCandidates();
+
+  const curated = new Map();
+  for (const [domain, { slugs }] of Object.entries(TECH_DOMAINS)) for (const slug of slugs) {
+    const key = brandKey(slug);
+    curated.set(key, [...(curated.get(key) ?? []), domain]);
   }
-  for (const item of PLACEHOLDERS) {
-    if (icons.has(item.id) || bySlug.has(item.id)) continue;
-    await writeFile(path.join(out, `placeholder-${item.id}.svg`), placeholderSvg(item.name));
-    icons.set(item.id, {
-      id: `tech:placeholder-${item.id}`, name: item.name, category: item.domain, categories: [item.domain], src: `/icon-packs/tech/placeholder-${item.id}.svg`,
-      keywords: `${item.name} ${item.keywords}`.toLowerCase(), placeholder: true,
+  for (const [domain, keys] of Object.entries(EXTRA_DOMAINS)) for (const name of keys) {
+    const key = brandKey(name);
+    curated.set(key, [...(curated.get(key) ?? []), domain]);
+  }
+  const excluded = new Set(EXCLUDED_BRANDS.map(brandKey));
+  // A logo's own license travels with the brand, whichever package redistributes it.
+  const restrictedKeys = new Map([...simpleByKey].filter(([, entry]) => /-(NC|ND)\b|NC-|ND-/.test(entry.license?.type ?? "")).map(([key, entry]) => [key, `${entry.title} (${entry.license.type})`]));
+
+  const byKey = new Map();
+  for (const candidate of candidates) byKey.set(candidate.key, [...(byKey.get(candidate.key) ?? []), candidate]);
+  // Fold variants into the brand they name: "kafka" into "apachekafka", "elevenlabsai" into "elevenlabs",
+  // "jaegertracing" into "jaeger", plus the explicit aliases in the config.
+  const fold = (from, to) => { if (from === to || !byKey.has(from) || !byKey.has(to)) return; byKey.set(to, [...byKey.get(to), ...byKey.get(from).map((entry) => ({ ...entry, key: to }))]); byKey.delete(from); };
+  for (const key of [...byKey.keys()]) {
+    if (byKey.has(`apache${key}`)) fold(key, `apache${key}`);
+    for (const suffix of ["ai", "tracing", "io", "hq", "dev", "app", "cloud"]) if (key.length > suffix.length + 2 && key.endsWith(suffix)) fold(key, key.slice(0, -suffix.length));
+  }
+  for (const [from, to] of Object.entries(KEY_ALIASES)) fold(from, to);
+
+  const icons = [];
+  const restricted = [];
+  const oversized = [];
+  const seenNames = new Set();
+  const bestRank = (group) => Math.min(...group.map((entry) => SOURCE_ORDER.indexOf(entry.source)));
+  for (const [key, group] of [...byKey].sort((a, b) => bestRank(a[1]) - bestRank(b[1]))) {
+    if (excluded.has(key)) continue;
+    const simpleEntry = simpleByKey.get(key);
+    const name = NAME_OVERRIDES[key] ?? group.find((entry) => entry.name)?.name ?? simpleEntry?.title ?? prettify(group[0].words.split(" ")[0]);
+    if (seenNames.has(name.toLowerCase())) continue;
+    seenNames.add(name.toLowerCase());
+    const words = [...new Set(group.flatMap((entry) => entry.words.toLowerCase().split(/\s+/)))].slice(0, 24).join(" ");
+    // devicon's tags are the most reliable signal; then everything we know.
+    const categories = curated.get(key) ?? (group.some((entry) => /ai$/.test(brandKey(entry.words.split(" ")[0])) && entry.source === "tech-stack-icons") ? ["ai"] : null) ?? [classify(group.find((entry) => entry.tags)?.tags ?? "") ?? classify(words) ?? "saas"];
+    const id = key.replace(/[^a-z0-9]/g, "");
+    if (restrictedKeys.has(key)) {
+      restricted.push(restrictedKeys.get(key));
+      await writeFile(path.join(out, `placeholder-${id}.svg`), placeholderSvg(name));
+      icons.push({ id: `tech:placeholder-${id}`, name, category: categories[0], categories, src: `/icon-packs/tech/placeholder-${id}.svg`, keywords: `${name.toLowerCase()} ${words}`, placeholder: true });
+      continue;
+    }
+    const chosen = [...group].filter((entry) => entry.svg.length <= MAX_SVG_BYTES)
+      .sort((a, b) => SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source))[0];
+    if (!chosen) { oversized.push(name); continue; }
+    await writeFile(path.join(out, `${id}.svg`), chosen.svg);
+    icons.push({
+      id: `tech:${id}`, name, category: categories[0], categories, src: `/icon-packs/tech/${id}.svg`, keywords: `${name.toLowerCase()} ${words}`,
+      ...(simpleEntry ? { color: `#${simpleEntry.hex}` } : {}), source: chosen.source,
+      license: chosen.license ?? SOURCE_LICENSE[chosen.source], ...(chosen.origin ? { origin: chosen.origin } : {}), ...(chosen.guidelines ? { guidelines: chosen.guidelines } : {}),
     });
   }
-  if (missing.length) console.log(`Not in Simple Icons (skipped): ${missing.join(", ")}`);
+  const have = new Set(icons.map((icon) => brandKey(icon.name)).concat([...byKey.keys()]));
+  for (const item of PLACEHOLDERS) {
+    if (have.has(brandKey(item.id)) || have.has(brandKey(item.name))) continue;
+    await writeFile(path.join(out, `placeholder-${item.id}.svg`), placeholderSvg(item.name));
+    icons.push({ id: `tech:placeholder-${item.id}`, name: item.name, category: item.domain, categories: [item.domain], src: `/icon-packs/tech/placeholder-${item.id}.svg`,
+      keywords: `${item.name} ${item.keywords}`.toLowerCase(), placeholder: true });
+  }
   if (restricted.length) console.log(`Placeholders for restrictive licenses: ${restricted.join(", ")}`);
-  await writeNotices([...icons.values()]);
-  return [...icons.values()];
+  if (oversized.length) console.log(`Skipped (every source over ${MAX_SVG_BYTES / 1000} KB): ${oversized.join(", ")}`);
+  const bySource = icons.reduce((counts, icon) => ({ ...counts, [icon.source ?? "placeholder"]: (counts[icon.source ?? "placeholder"] ?? 0) + 1 }), {});
+  console.log("tech sources:", JSON.stringify(bySource));
+  await writeNotices(icons);
+  return icons.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** Rewrites the generated tech logo section of THIRD_PARTY_NOTICES.md. */
@@ -117,9 +231,9 @@ async function writeNotices(icons) {
   const licensed = icons.filter((icon) => icon.license).sort((a, b) => a.name.localeCompare(b.name));
   const section = [
     start,
-    "Logos with their own license, as recorded by Simple Icons (name: license, source):",
+    "Each logo's source and license (logos remain trademarks of their owners):",
     "",
-    ...licensed.map((icon) => `- ${icon.name}: ${icon.license}, ${icon.source}`),
+    ...licensed.map((icon) => `- ${icon.name}: ${icon.license}${icon.origin ? `, ${icon.origin}` : ""}`),
     end,
   ].join("\n");
   const text = await readFile(file, "utf8");
