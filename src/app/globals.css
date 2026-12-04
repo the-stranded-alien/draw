@@ -209,6 +209,51 @@ html, body {
 .ai-draft-title { margin-bottom: 7px; font-size: 11px; font-weight: 700; }
 .ai-draft-preview pre { max-height: 210px; overflow: auto; padding: 9px; color: #434a56; background: #f6f7f9; border-radius: 6px; white-space: pre-wrap; font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 
+/* Forgeboard visual system: a warm, precise workspace around the sketch canvas. */
+:root {
+  --forgeboard-ink: #202a36;
+  --forgeboard-muted: #6f7c8c;
+  --forgeboard-line: #dce3e8;
+  --forgeboard-paper: #fbfcfd;
+  --forgeboard-panel: #f3f6f8;
+  --forgeboard-accent: #176b66;
+  --forgeboard-accent-soft: #dff2ed;
+  --forgeboard-shadow: 0 18px 60px rgba(25, 42, 54, .16);
+}
+body { background: #edf2f4; color: var(--forgeboard-ink); }
+.excalidraw { --color-primary: #176b66; --color-primary-darker: #125952; --color-primary-light: #dff2ed; --focus-highlight-color: #2b827a; --ui-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.forgeboard-toolbar { min-height: 38px; display: flex; align-items: center; gap: 5px; padding: 4px 8px; background: rgba(255,255,255,.94); border: 1px solid rgba(205,216,222,.9); border-radius: 12px; box-shadow: 0 5px 20px rgba(24,46,58,.12); backdrop-filter: blur(12px); }
+.workspace-brand { padding: 0 10px 0 6px; color: #176b66; font-size: 10px; font-weight: 850; letter-spacing: .14em; }
+.toolbar-action { height: 30px; padding: 0 10px; color: #3f5962; border-radius: 8px; font-size: 11px; font-weight: 700; }
+.toolbar-action:hover { color: #125952; background: #e8f4f1; }
+.export-dropdown-menu { border-color: #dce3e8; border-radius: 12px; box-shadow: var(--forgeboard-shadow); }
+.engineering-panel-backdrop { background: rgba(17, 31, 40, .36); backdrop-filter: blur(5px); }
+.engineering-panel { width: min(720px, 100vw); background: var(--forgeboard-panel); color: var(--forgeboard-ink); box-shadow: var(--forgeboard-shadow); }
+.engineering-panel-header { padding: 22px 26px 18px; background: linear-gradient(125deg,#fff 0%,#f4faf9 100%); border-bottom-color: var(--forgeboard-line); }
+.engineering-panel-eyebrow { color: var(--forgeboard-accent); letter-spacing: .13em; }
+.engineering-panel-header h2 { color: var(--forgeboard-ink); font-size: 22px; letter-spacing: -.025em; }
+.engineering-tabs { gap: 7px; padding: 10px 20px; background: #fff; border-bottom-color: var(--forgeboard-line); }
+.engineering-tab { padding: 9px 12px; color: #65727d; border-radius: 9px; font-size: 11px; }
+.engineering-tab.active { color: #125952; background: var(--forgeboard-accent-soft); box-shadow: inset 0 0 0 1px #c5e5dd; }
+.engineering-panel-content { padding: 22px 26px 28px; }
+.panel-section-heading h3 { color: var(--forgeboard-ink); font-size: 17px; letter-spacing: -.015em; }
+.panel-section-heading p { color: var(--forgeboard-muted); font-size: 12px; }
+.aws-icon-card,.starter-card,.board-row,.boundary-presets,.review-list li { border-color: var(--forgeboard-line); box-shadow: 0 2px 8px rgba(33,58,68,.035); }
+.aws-icon-card { border-radius: 12px; }
+.aws-icon-card:hover,.starter-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(36,72,75,.11); }
+.primary-action { background: var(--forgeboard-accent); border-radius: 8px; }
+.primary-action:hover { background: #125952; }
+.component-search { display:flex; align-items:center; gap:9px; margin:0 0 14px; padding:0 12px; color:#74818b; background:#fff; border:1px solid var(--forgeboard-line); border-radius:10px; }
+.component-search input { width:100%; height:40px; border:0; outline:0; background:transparent; color:var(--forgeboard-ink); font:12px system-ui,sans-serif; }
+.component-library-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.component-library-grid button { min-width:0; min-height:100px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:12px; text-align:left; color:var(--forgeboard-ink); background:#fff; border:1px solid var(--forgeboard-line); border-radius:12px; cursor:pointer; transition:transform .14s,box-shadow .14s,border-color .14s; }
+.component-library-grid button:hover { transform:translateY(-2px); border-color:#9accc2; box-shadow:0 9px 24px rgba(36,72,75,.12); }
+.component-preview { width:30px; height:30px; display:grid; place-items:center; color:var(--forgeboard-accent); background:var(--forgeboard-accent-soft); border-radius:9px; }
+.component-library-grid strong { max-width:100%; overflow:hidden; text-overflow:ellipsis; text-transform:capitalize; font-size:11px; }
+.component-library-grid small { color:var(--forgeboard-muted); font-size:9px; }
+.excalidraw button[aria-label*="library" i],.excalidraw button[title*="library" i] { display:none !important; }
+@media (max-width:620px) { .component-library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .engineering-panel-content { padding:16px; } .engineering-panel-header { padding:17px 18px 14px; } }
+
 @media (max-width: 620px) {
   .workspace-brand { display: none; }
   .toolbar-action { width: 28px; justify-content: center; overflow: hidden; padding: 0; font-size: 0; }

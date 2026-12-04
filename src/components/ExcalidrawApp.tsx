@@ -262,10 +262,10 @@ function TopBar({
   }, [apiRef]);
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "0 4px 0 2px" }}>
+    <div className="forgeboard-toolbar">
       <span className="workspace-brand" title="Self-hosted engineering diagram workspace">FORGEBOARD</span>
       <Divider />
-      <button className="toolbar-action" onClick={onOpenTools} title="Engineering tools (⌘K / Ctrl+K)"><Layers size={14} />Tools</button>
+      <button className="toolbar-action" onClick={onOpenTools} title="Workspace tools and component library (⌘K / Ctrl+K)"><Layers size={14} />Workspace</button>
       <IconBtn
         title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         onClick={toggleFullscreen}

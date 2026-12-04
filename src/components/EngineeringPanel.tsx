@@ -7,8 +7,9 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
 import { nanoid } from "nanoid";
-import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
+import { AlignStartHorizontal, ArrowDown, ArrowRight, BookOpen, Cloud, Download, FolderPlus, Search, Shapes, ShieldCheck, Sparkles, Star, Upload, X } from "lucide-react";
 import awsIconCatalog from "@/lib/awsIconCatalog.json";
+import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import { AWS_ICON_ALIASES, AWS_ICON_PACK } from "@/lib/awsIconPack";
 import { getAwsServiceIconsForLabel } from "@/lib/awsServiceIcons";
 import type { LocalBoard } from "@/lib/localWorkspace";
@@ -18,7 +19,7 @@ import { generateMermaidLocally, localAIAvailability } from "@/lib/localAI";
 import { parseMermaidToExcalidraw } from "@excalidraw/mermaid-to-excalidraw";
 
 type AwsIcon = (typeof awsIconCatalog)[number];
-type Tab = "aws" | "starters" | "boards" | "review" | "arrange" | "ai";
+type Tab = "aws" | "components" | "starters" | "boards" | "review" | "arrange" | "ai";
 type AwsIconView = "all" | "favorites" | "recent";
 type AwsBoundaryPreset = { name: string; width: number; height: number; color: string };
 
@@ -40,6 +41,7 @@ type Props = {
 
 const TABS: { id: Tab; label: string; icon: typeof Cloud }[] = [
   { id: "aws", label: "AWS icons", icon: Cloud },
+  { id: "components", label: "Library", icon: Shapes },
   { id: "starters", label: "Starters", icon: BookOpen },
   { id: "boards", label: "Boards", icon: FolderPlus },
   { id: "review", label: "Review", icon: ShieldCheck },
@@ -281,6 +283,7 @@ export default function EngineeringPanel({
   const [iconView, setIconView] = useState<AwsIconView>("all");
   const [starterQuery, setStarterQuery] = useState("");
   const [starterCategory, setStarterCategory] = useState("All patterns");
+  const [componentQuery, setComponentQuery] = useState("");
   const [dismissedFindings, setDismissedFindings] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { const saved = JSON.parse(localStorage.getItem("forgeboard-favorite-aws-icons") ?? "[]"); return Array.isArray(saved) ? saved : []; }
@@ -364,6 +367,7 @@ export default function EngineeringPanel({
     return (starterCategory === "All patterns" || starterCategory === itemCategory)
       && (!needle || `${item.name} ${item.description} ${itemCategory}`.toLowerCase().includes(needle));
   }), [starterCategory, starterQuery]);
+  const visibleLibraryItems = useMemo(() => LIBRARY_ITEMS.filter((item) => item.id.replace(/[-_]/g, " ").toLowerCase().includes(componentQuery.trim().toLowerCase())), [componentQuery]);
 
   const insertAwsIcon = async (icon: AwsIcon) => {
     try {
@@ -403,6 +407,21 @@ export default function EngineeringPanel({
     if (!template) return;
     try { await applyShapes(api, template.shapes); }
     catch (error) { api.setToast({ message: error instanceof Error ? error.message : "Could not insert this AWS starter", duration: 2500 }); }
+  };
+
+  const insertLibraryItem = (item: (typeof LIBRARY_ITEMS)[number]) => {
+    if (!item.elements.length) return;
+    const normalized = convertToExcalidrawElements(item.elements as ExcalidrawElementSkeleton[], { regenerateIds: true });
+    const minX = Math.min(...normalized.map((element) => element.x));
+    const maxX = Math.max(...normalized.map((element) => element.x + element.width));
+    const minY = Math.min(...normalized.map((element) => element.y));
+    const maxY = Math.max(...normalized.map((element) => element.y + element.height));
+    const center = getSceneCenter(api);
+    const dx = center.x - (minX + maxX) / 2;
+    const dy = center.y - (minY + maxY) / 2;
+    const elements = normalized.map((element) => newElementWith(element, { x: element.x + dx, y: element.y + dy }));
+    api.updateScene({ elements: [...api.getSceneElements(), ...elements], captureUpdate: "IMMEDIATELY" });
+    api.scrollToContent(elements, { fitToContent: true });
   };
 
   const createAIDraft = async () => {
@@ -448,7 +467,7 @@ export default function EngineeringPanel({
     <div className="engineering-panel-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
         <section ref={panelRef} className="engineering-panel" role="dialog" aria-modal="true" aria-label="Engineering workspace" tabIndex={-1}>
         <header className="engineering-panel-header">
-          <div><div className="engineering-panel-eyebrow">FORGEBOARD WORKSPACE · ⌘K / CTRL+K</div><h2>Engineering tools</h2></div>
+          <div><div className="engineering-panel-eyebrow">WORKSPACE · ⌘K / CTRL+K</div><h2>Tools &amp; Library</h2></div>
           <button className="panel-close" onClick={onClose} aria-label="Close tools"><X size={18} /></button>
         </header>
         <nav className="engineering-tabs" aria-label="Engineering tools">
@@ -492,6 +511,12 @@ export default function EngineeringPanel({
           </article>)}</div>
           {!visibleStarters.length && <div className="panel-empty">No AWS patterns match those filters.</div>}
           <div className="starter-note">Examples are illustrative starting points. Validate service configuration, security, resilience, and costs for your workload.</div>
+        </div>}
+
+        {tab === "components" && <div className="engineering-panel-content">
+          <div className="panel-section-heading"><div><h3>Engineering component library</h3><p>Insert reusable system, cloud, network, data, and engineering shapes.</p></div></div>
+          <label className="component-search"><Search size={15} /><input value={componentQuery} onChange={(event) => setComponentQuery(event.target.value)} placeholder="Search components" aria-label="Search reusable components" /></label>
+          <div className="component-library-grid">{visibleLibraryItems.map((item) => <button key={item.id} onClick={() => insertLibraryItem(item)}><span className="component-preview"><Shapes size={19} /></span><strong>{item.id.replace(/[-_]/g, " ")}</strong><small>{item.elements.length} elements</small></button>)}{!visibleLibraryItems.length && <div className="panel-empty">No components match that search.</div>}</div>
         </div>}
 
         {tab === "boards" && <div className="engineering-panel-content">

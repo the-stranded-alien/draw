@@ -4,6 +4,11 @@
 
 Forgeboard stays a static, browser-only application. Diagrams, libraries, preferences, settings, and optional AI stay on the user's device. Do not introduce accounts, hosted storage, telemetry, server APIs, or tools that require a backend.
 
+## Delivery progress
+
+- **Batch 1 complete:** Added the Forgeboard visual shell and unified the tools and reusable component library under one Workspace control. The standalone Excalidraw Library button is hidden, and the bundled components remain searchable and insertable from the new Library tab. Production static export builds successfully.
+- **Next:** Polish the AWS-first library, then redesign the canvas toolbar and add the contextual properties inspector.
+
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
 ## 1. Redesign the visual system and app shell
@@ -68,7 +73,7 @@ Add a command palette or command search for tools and actions, document shortcut
 
 ## Suggested delivery batches
 
-1. Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
+1. **Delivered in batch 1.** Build the new visual system and app shell, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control.
 2. Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
 3. Redesign the canvas toolbar and add the contextual properties inspector.
 4. Improve connectors, boundaries, diagram structure, and canvas/view options.
