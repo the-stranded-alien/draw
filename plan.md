@@ -22,7 +22,8 @@ Forgeboard stays a static, browser-only application. Diagrams, libraries, prefer
 - **Batch 14 complete:** Added Escape dismissal and contained Tab/Shift+Tab navigation to the first-run guide.
 - **Batch 15 complete:** Added a coordinated dark palette for the toolbar, panels, menus, cards, inspector, settings, and onboarding.
 - **Batch 16 complete:** Added reusable Multi-AZ VPC boundary and presentation/application/data swimlane layouts.
-- **Next:** Add endpoint adjustment affordances and profile responsiveness on very large diagrams.
+- **Batch 17 complete:** Added start/end arrowhead controls for selected connectors in the contextual inspector.
+- **Next:** Profile responsiveness on very large diagrams and finish final accessibility polish.
 
 The first 10 implementation batches established the AWS icon pack and starters, local boards and backups, format import/export, local review, and basic layout tools. The next phase should make the whole workspace feel polished and configurable while keeping AWS architecture diagrams a first-class use case. Take interaction cues from Excalidraw and diagrams.net, but give Forgeboard its own visual identity and workflows.
 
@@ -50,7 +51,7 @@ Redesign the canvas toolbar around common engineering work: select, hand/pan, sh
 
 **Outcome:** Users can build and edit engineering diagrams directly from a clear, efficient tool strip.
 
-## 5. **Delivered in batch 3.** Add a contextual properties inspector
+## 5. **Delivered in batches 3 and 17.** Add a contextual properties inspector
 
 When one or more elements are selected, offer a focused inspector for fill and stroke color, line width and style, opacity, text, font size, alignment, arrowheads, dimensions, position, grouping, locking, and ordering. Show only relevant controls for the selected element type. Include useful presets for AWS boundaries and engineering diagrams, and keep all settings editable on the canvas.
 
@@ -90,13 +91,13 @@ Add a command palette or command search for tools and actions, document shortcut
 
 1. **Delivered in batches 1, 8, and 15.** Build the new visual system and app shell, add the coordinated dark palette, then combine Tools and Library into one panel and remove the standalone Excalidraw Library control while preserving saved library items.
 2. **Delivered in batch 2.** Polish the AWS-first library inside the unified panel, preserving all bundled AWS icons, search, favorites, recents, and source details.
-3. **Delivered in batches 3 and 11.** Add the first contextual properties inspector controls and grouped drawing tools; continue with advanced tool options as needed.
+3. **Delivered in batches 3, 11, and 17.** Add contextual style and arrowhead controls, plus grouped drawing tools; continue with advanced tool options as needed.
 4. **Partly delivered in batches 7, 10, 12, 13, and 16.** Add labeled, bound orthogonal connectors, smart object snapping, named frames, Multi-AZ VPC boundaries, and swimlanes; continue with endpoint adjustment and diagram structure. Canvas view options were delivered in batch 4.
 5. **Delivered in batch 5.** Refresh the starter gallery and add Settings/About with application version and local-data details.
 6. **Partly delivered in batches 6, 9, and 14.** Add the searchable command list, responsive layout, first-run guide, and modal focus handling; continue with large-diagram profiling and final accessibility polish.
 
 ## Remaining work
 
-The core overhaul is implemented and pushed in focused batches. The next engineering-focused increments should deepen AWS boundary nesting and swimlanes, add endpoint adjustment for bound connectors, and profile rendering with very large diagrams before considering this roadmap complete.
+The core overhaul is implemented and pushed in focused batches. Profile rendering with very large diagrams and complete final accessibility polish before considering this roadmap complete.
 
 Verify and push each focused batch. Keep every feature compatible with a static, client-side deployment.

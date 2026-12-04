@@ -6,6 +6,7 @@ import {
   exportToBlob, exportToSvg, exportToClipboard, restore,
 } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI, LibraryItems, ToolType } from "@excalidraw/excalidraw/types";
+import type { Arrowhead } from "@excalidraw/excalidraw/element/types";
 import "@excalidraw/excalidraw/index.css";
 import { LIBRARY_ITEMS } from "@/lib/libraryItems";
 import {
@@ -128,11 +129,12 @@ function TopBar({
   const firstSelected = selectedElements[0];
   const fillColor = firstSelected?.backgroundColor && /^#[0-9a-f]{6}$/i.test(firstSelected.backgroundColor) ? firstSelected.backgroundColor : "#ffffff";
   const strokeColor = firstSelected?.strokeColor && /^#[0-9a-f]{6}$/i.test(firstSelected.strokeColor) ? firstSelected.strokeColor : "#202a36";
-  const setSelectedProperty = (property: "backgroundColor" | "strokeColor" | "strokeWidth" | "opacity", value: string | number) => {
+  const setSelectedProperty = (property: "backgroundColor" | "strokeColor" | "strokeWidth" | "opacity" | "startArrowhead" | "endArrowhead", value: string | number | Arrowhead | null) => {
     const api = apiRef.current;
     if (!api || !selectedIds.length) return;
     const selected = new Set(selectedIds);
-    api.updateScene({ elements: api.getSceneElements().map((element) => selected.has(element.id) ? newElementWith(element, { [property]: value }) : element), captureUpdate: "IMMEDIATELY" });
+    const arrowheadProperty = property === "startArrowhead" || property === "endArrowhead";
+    api.updateScene({ elements: api.getSceneElements().map((element) => selected.has(element.id) && (!arrowheadProperty || element.type === "arrow" || element.type === "line") ? newElementWith(element, { [property]: value } as never) : element), captureUpdate: "IMMEDIATELY" });
   };
 
   useEffect(() => {
@@ -300,6 +302,10 @@ function TopBar({
             <label className="inspector-color"><span>Stroke</span><input type="color" value={strokeColor} onChange={(event) => setSelectedProperty("strokeColor", event.target.value)} /></label>
             <label className="inspector-field"><span>Line width</span><select value={firstSelected?.strokeWidth ?? 1} onChange={(event) => setSelectedProperty("strokeWidth", Number(event.target.value))}>{[1, 2, 4, 6].map((width) => <option key={width} value={width}>{width}px</option>)}</select></label>
             <label className="inspector-field"><span>Opacity</span><input type="range" min="20" max="100" step="10" value={firstSelected?.opacity ?? 100} onChange={(event) => setSelectedProperty("opacity", Number(event.target.value))} /></label>
+            {firstSelected && (firstSelected.type === "arrow" || firstSelected.type === "line") && <>
+              <label className="inspector-field"><span>Start endpoint</span><select value={firstSelected.startArrowhead ?? "none"} onChange={(event) => setSelectedProperty("startArrowhead", event.target.value === "none" ? null : event.target.value as Arrowhead)}><option value="none">None</option>{["arrow", "triangle", "bar", "dot", "circle", "diamond", "crowfoot_one", "crowfoot_many"].map((head) => <option key={head} value={head}>{head.replaceAll("_", " ")}</option>)}</select></label>
+              <label className="inspector-field"><span>End endpoint</span><select value={firstSelected.endArrowhead ?? "none"} onChange={(event) => setSelectedProperty("endArrowhead", event.target.value === "none" ? null : event.target.value as Arrowhead)}><option value="none">None</option>{["arrow", "triangle", "bar", "dot", "circle", "diamond", "crowfoot_one", "crowfoot_many"].map((head) => <option key={head} value={head}>{head.replaceAll("_", " ")}</option>)}</select></label>
+            </>}
           </> : <p className="inspector-empty">Select one or more shapes on the canvas to change their appearance.</p>}
         </section>}
       </div>
