@@ -6,16 +6,24 @@ import type { Skeleton } from "@/lib/shapes/kit";
 import { Sketch } from "@/lib/shapes/sketch";
 import { PLANNING_STARTERS } from "@/lib/starters/planning";
 import { PLATFORM_STARTERS } from "@/lib/starters/platform";
+import { AI_STARTERS } from "@/lib/starters/ai";
+import { BUSINESS_STARTERS } from "@/lib/starters/business";
+import { CLOUD_STARTERS } from "@/lib/starters/cloud";
+import { INTERVIEW_STARTERS, SECURITY_STARTERS } from "@/lib/starters/security";
+import { SOFTWARE_STARTERS } from "@/lib/starters/software";
+import type { Provider } from "@/lib/preferences";
 
 export { Sketch };
 
-export type DiagramKind = "Process" | "Software" | "Data" | "Structure" | "Network" | "Planning" | "Platform";
+export type DiagramKind = "Process" | "Software" | "Data" | "Structure" | "Network" | "Planning" | "Platform" | "AI" | "Architecture" | "Security" | "Interview";
 
 export type DiagramStarter = {
   id: string;
   name: string;
   description: string;
   kind: DiagramKind;
+  /** Set for templates drawn with one cloud's icons. */
+  provider?: Provider;
   keywords: string;
   build: () => Skeleton[];
 };
@@ -226,6 +234,12 @@ export const DIAGRAM_STARTERS: DiagramStarter[] = [
   { id: "dg-network", name: "Network topology", kind: "Network", keywords: "network lan firewall router switch dmz", description: "Internet edge, firewall, DMZ, core, and access switches.", build: network },
   ...PLANNING_STARTERS,
   ...PLATFORM_STARTERS,
+  ...AI_STARTERS,
+  ...CLOUD_STARTERS,
+  ...SOFTWARE_STARTERS,
+  ...BUSINESS_STARTERS,
+  ...SECURITY_STARTERS,
+  ...INTERVIEW_STARTERS,
 ];
 
 export const DIAGRAM_STARTERS_BY_ID = new Map(DIAGRAM_STARTERS.map((item) => [item.id, item]));

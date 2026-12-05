@@ -5,7 +5,7 @@ type El = { id?: string; type: string; start?: { id: string }; end?: { id: strin
 
 describe("diagram starters", () => {
   it("covers the planned diagram types with unique ids", () => {
-    expect(DIAGRAM_STARTERS.filter((item) => item.kind !== "Planning" && item.kind !== "Platform").map((item) => item.name)).toEqual([
+    expect(DIAGRAM_STARTERS.slice(0, 10).map((item) => item.name)).toEqual([
       "Flowchart", "Swimlane process", "Sequence diagram", "Entity relationship", "Class diagram",
       "State machine", "C4 model", "Mind map", "Org chart", "Network topology",
     ]);
@@ -41,7 +41,24 @@ describe("planning and platform starters", () => {
   });
   it("include the planning boards and platform templates", async () => {
     const { DIAGRAM_STARTERS } = await import("@/lib/diagramStarters");
-    expect(DIAGRAM_STARTERS.filter((starter) => starter.kind === "Planning")).toHaveLength(7);
+    expect(DIAGRAM_STARTERS.filter((starter) => starter.id.startsWith("pl-"))).toHaveLength(7);
     expect(DIAGRAM_STARTERS.filter((starter) => starter.kind === "Platform")).toHaveLength(4);
+  });
+});
+
+describe("template library", () => {
+  it("has about a hundred templates, each new one with a fill-in hint and real icons", async () => {
+    // Diagram and architecture starters alone; layouts and whiteboards add more in the gallery.
+    const { STARTER_TEMPLATES } = await import("@/lib/starterTemplates");
+    expect(DIAGRAM_STARTERS.length + STARTER_TEMPLATES.length).toBeGreaterThanOrEqual(95);
+    const fresh = DIAGRAM_STARTERS.filter((starter) => /^(ai|ar|sw|bp|sec|iv)-/.test(starter.id));
+    expect(fresh.length).toBeGreaterThanOrEqual(45);
+    for (const starter of fresh) {
+      const items = starter.build() as { text?: string; type: string; customData?: { cloudIcon?: string } }[];
+      expect(items.some((item) => item.type === "text" && item.text?.startsWith("Fill in:")), starter.id).toBe(true);
+      // Provider templates use only that provider's cloud icons.
+      const clouds = items.flatMap((item) => (item.customData?.cloudIcon ? [item.customData.cloudIcon] : []));
+      if (starter.provider) expect(clouds.every((id) => id.startsWith(starter.provider!)), starter.id).toBe(true);
+    }
   });
 });

@@ -9,12 +9,14 @@ import type { InsertStyle } from "@/lib/canvas";
 import { PROVIDERS, providerInfo } from "@/lib/cloudIcons";
 import type { Provider, ThemeBase } from "@/lib/preferences";
 import ItemPreview from "./ItemPreview";
-import { TEMPLATE_ENTRIES, TEMPLATE_GROUPS, frameNames, matchesTemplate } from "./library/templateEntries";
+import { POPULAR, START_HERE, TEMPLATE_ENTRIES, TEMPLATE_GROUPS, frameNames, matchesTemplate } from "./library/templateEntries";
 import type { TemplateEntry, TemplateGroup } from "./library/templateEntries";
 import { Button, Dialog } from "./ui";
 import styles from "./TemplateGallery.module.css";
 
-type Filter = "all" | TemplateGroup;
+type Filter = "all" | "start" | "popular" | TemplateGroup;
+const byIds = (ids: string[]) => ids.map((id) => TEMPLATE_ENTRIES.find((entry) => entry.id === id)).filter((entry): entry is TemplateEntry => Boolean(entry));
+const inFilter = (entry: TemplateEntry, filter: Filter) => filter === "all" || (filter === "start" ? START_HERE.includes(entry.id) : filter === "popular" ? POPULAR.includes(entry.id) : entry.group === filter);
 
 export function TemplateGallery({ open, onOpenChange, base, insertStyle, onUse, onUseInNewBoard }: {
   open: boolean;
@@ -28,22 +30,25 @@ export function TemplateGallery({ open, onOpenChange, base, insertStyle, onUse, 
   const [filter, setFilter] = useState<Filter>("all");
   const [cloud, setCloud] = useState<Provider | "any">("any");
   const needle = query.trim().toLowerCase();
-  const shown = useMemo(() => TEMPLATE_ENTRIES.filter((entry) =>
-    (filter === "all" || entry.group === filter)
-    && (cloud === "any" || entry.provider === cloud)
-    && matchesTemplate(entry, needle)), [cloud, filter, needle]);
+  const shown = useMemo(() => (filter === "start" ? byIds(START_HERE) : filter === "popular" ? byIds(POPULAR) : TEMPLATE_ENTRIES).filter((entry) =>
+    inFilter(entry, filter) && (cloud === "any" || entry.provider === cloud) && matchesTemplate(entry, needle)), [cloud, filter, needle]);
+  // Browsing everything: start here, popular, then each use case under its own heading.
+  const sections = useMemo(() => (filter === "all" && !needle && cloud === "any"
+    ? [{ title: "Start here", items: byIds(START_HERE) }, { title: "Popular", items: byIds(POPULAR) },
+      ...TEMPLATE_GROUPS.map((group) => ({ title: group.label, items: shown.filter((entry) => entry.group === group.value) }))]
+    : [{ title: "", items: shown }]), [cloud, filter, needle, shown]);
   // Each visit starts with a fresh search; the type and cloud filters are kept.
   const close = (next: boolean) => { if (!next) setQuery(""); onOpenChange(next); };
   const use = (entry: TemplateEntry) => { setQuery(""); onUse(entry); };
   const useInNewBoard = (entry: TemplateEntry) => { setQuery(""); onUseInNewBoard(entry); };
-  const count = (group: Filter) => TEMPLATE_ENTRIES.filter((entry) => group === "all" || entry.group === group).length;
+  const count = (group: Filter) => TEMPLATE_ENTRIES.filter((entry) => inFilter(entry, group)).length;
 
   return (
     <Dialog open={open} onOpenChange={close} icon={<LayoutTemplate size={16} />} title="Templates"
-      description="Start from a diagram, a cloud architecture, or a layout. Everything is editable." width={1120}>
+      description="Start from an architecture, an AI app, a process, or a plan. Everything is editable." width={1120}>
       <div className={styles.layout}>
         <nav className={styles.rail} aria-label="Template types">
-          {([{ value: "all", label: "All templates" }, ...TEMPLATE_GROUPS] as { value: Filter; label: string }[]).map((option) => (
+          {([{ value: "all", label: "All templates" }, { value: "start", label: "Start here" }, { value: "popular", label: "Popular" }, ...TEMPLATE_GROUPS] as { value: Filter; label: string }[]).map((option) => (
             <button key={option.value} type="button" className={styles.railItem} aria-pressed={filter === option.value} onClick={() => setFilter(option.value)}>
               {option.label}<span>{count(option.value)}</span>
             </button>
@@ -61,10 +66,17 @@ export function TemplateGallery({ open, onOpenChange, base, insertStyle, onUse, 
             <Search size={14} aria-hidden />
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search templates: “sequence”, “kubernetes”, “rag”…" aria-label="Search templates" />
           </label>
-          <ul className={styles.grid} aria-label="Templates">
-            {shown.map((entry) => <Card key={entry.id} entry={entry} base={base} insertStyle={insertStyle} onUse={use} onUseInNewBoard={useInNewBoard} />)}
-          </ul>
+          <div className={styles.results}>
+          {sections.filter((section) => section.items.length).map((section) => (
+            <section key={section.title || "results"} aria-label={section.title || "Templates"}>
+              {section.title && <h3 className={styles.sectionTitle}>{section.title}<span>{section.items.length}</span></h3>}
+              <ul className={styles.grid} aria-label={section.title || "Templates"}>
+                {section.items.map((entry) => <Card key={entry.id} entry={entry} base={base} insertStyle={insertStyle} onUse={use} onUseInNewBoard={useInNewBoard} />)}
+              </ul>
+            </section>
+          ))}
           {!shown.length && <p className={styles.empty}>No templates match{query ? ` “${query}”` : ""}. Try another type or cloud.</p>}
+          </div>
         </div>
       </div>
     </Dialog>
@@ -73,7 +85,7 @@ export function TemplateGallery({ open, onOpenChange, base, insertStyle, onUse, 
 
 function Card({ entry, base, insertStyle, onUse, onUseInNewBoard }: { entry: TemplateEntry; base: ThemeBase; insertStyle: InsertStyle; onUse: (entry: TemplateEntry) => void; onUseInNewBoard: (entry: TemplateEntry) => void }) {
   const info = entry.provider ? providerInfo(entry.provider) : null;
-  const frames = useMemo(() => (entry.group === "diagram" ? frameNames(entry) : []), [entry]);
+  const frames = useMemo(() => (entry.payload.kind === "diagram" ? frameNames(entry) : []), [entry]);
   const label = TEMPLATE_GROUPS.find((group) => group.value === entry.group)?.label;
   return (
     <li className={styles.card}>
@@ -84,7 +96,7 @@ function Card({ entry, base, insertStyle, onUse, onUseInNewBoard }: { entry: Tem
       <div className={styles.meta}>
         <strong>{entry.name}</strong>
         <span className={styles.tags}>
-          {info ? <em style={{ color: info.color }}>{info.label}</em> : <em>{label}</em>}
+          {info ? <em><i className={styles.dot} style={{ background: info.color }} aria-hidden />{info.label}</em> : <em>{label}</em>}
           {entry.kind && <em>{entry.kind}</em>}
         </span>
         {entry.description && <p>{entry.description}</p>}

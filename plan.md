@@ -222,6 +222,28 @@ Animation is opt-in per connector or per board, honors reduced motion, and costs
    - A short guide site (static, in `public/`).
    - A CHANGELOG summary of 0.x.
 
+## Status (2026-12-05)
+
+Paused for review after v0.24.0.
+
+| Batch | Parts | Status |
+| --- | --- | --- |
+| v0.20.0 | Library, search, and ordering (L1–L8) | ✅ Done |
+| v0.21.0 | Icon coverage, part 1 (I1, I2, I8, L9) | ✅ Done |
+| v0.22.0 | Icon coverage, part 2 (I3–I7) | ✅ Done, with deviations for I5 and I6 |
+| v0.23.0 | Shapes and styles (S1–S6) | ✅ Done |
+| v0.24.0 | Templates (T1–T3) | ✅ Done |
+| v0.25.0 | Animated diagrams (M1–M6) | ⏳ Pending. Groundwork exists: template connectors already carry `customData.meaning` (for example async), which flow animation can read. |
+| v0.26.0 | 1.0 readiness (Q1–Q6) | ⏳ Pending |
+| 1.0.0-rc.1, then 1.0.0 | Release (Q7) | ⏳ Pending |
+
+Open follow-ups from the finished batches:
+
+- My icons are not included in the workspace backup (I7). Q2, data safety, should add them.
+- Arize and IBM watsonx are still labeled placeholders.
+- Simple Icons records removal requests for some brands (OpenAI, Microsoft, Slack, Salesforce, and others). Their logos are still bundled from MIT-licensed packages. `EXCLUDED_BRANDS` can drop any of them.
+- ELK, used for auto-layout, is licensed EPL-2.0.
+
 ## Delivery batches
 
 Each batch is a minor release with a CHANGELOG entry and a tag, released only when every check passes. The library batches come first, because every later addition depends on them for ordering and search.
@@ -248,10 +270,14 @@ Each batch is a minor release with a CHANGELOG entry and a tag, released only wh
    - **S4:** five text styles.
    - **S5:** "Save style from selection" and "Save board as kit", stored in localStorage `forgeboard-custom-styles`, with export and import as `forgeboard-styles.json`.
    - **S6:** the Styles tab orders its sections by the selection: connector, shape, text, or nothing.
-5. **v0.24.0, templates:** T1 about 50 new templates, T2 gallery by intent, and T3 template quality.
-6. **v0.25.0, animated diagrams:** M1 flow on connectors, M2 step-by-step builds, M3 animated presentation, M4 animated export (SVG, GIF, WebM), M5 play toggle, and M6 limits.
-7. **v0.26.0, 1.0 readiness:** Q1 performance, Q2 data safety, Q3 errors, Q4 help, Q5 consistency pass, and Q6 platform.
-8. **1.0.0-rc.1, then 1.0.0:** Q7. Fixes only during the release candidate.
+5. **Done in v0.24.0. Templates:**
+   - **T1:** 46 new templates, 128 in all, across AI (8), cloud architecture (16, with three-tier, event-driven, streaming, and static site drawn for each cloud), software design (7), process and planning (7), security (3), and interviews (5). They are written with `lib/starters/dsl.ts`, a grid of icon and card nodes, links, zones, and stages that become frames. Sequence, timeline, mind map, and table templates reuse the text generators.
+   - **T2:** the gallery opens with Start here and Popular, then Architecture, AI & data, Software design, Process, Planning, Security, Interviews, and Layouts. Search also matches the names of the icons a template uses.
+   - **T3:** every new template ends with a "Fill in:" hint, and template icons resolve by name from the bundled catalogs, so none is a placeholder.
+   - Deviations: no landing-zone template was added for AWS, which already has the organization foundation, nor for GCP and Azure, which have their landing zones. Hybrid VPN is drawn for Azure only.
+6. **⏳ Pending. v0.25.0, animated diagrams:** M1 flow on connectors, M2 step-by-step builds, M3 animated presentation, M4 animated export (SVG, GIF, WebM), M5 play toggle, and M6 limits.
+7. **⏳ Pending. v0.26.0, 1.0 readiness:** Q1 performance, Q2 data safety, Q3 errors, Q4 help, Q5 consistency pass, and Q6 platform.
+8. **⏳ Pending. 1.0.0-rc.1, then 1.0.0:** Q7. Fixes only during the release candidate.
 
 ## Risks and decisions to make
 

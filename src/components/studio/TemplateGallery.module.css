@@ -20,7 +20,11 @@
 .search:focus-within { border-color: var(--fb-accent); box-shadow: var(--fb-focus); }
 .search input { flex: 1; min-width: 0; color: var(--fb-text); background: none; border: 0; outline: none; font: inherit; }
 
-.grid { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-content: start; gap: var(--fb-space-4); margin: 0; padding: 2px 4px 8px 2px; list-style: none; }
+.results { flex: 1; min-height: 0; overflow: auto; padding: 2px 4px 8px 2px; }
+.sectionTitle { display: flex; align-items: baseline; gap: 8px; margin: var(--fb-space-4) 0 var(--fb-space-3); color: var(--fb-text); font-size: var(--fb-fs-md); font-weight: 650; }
+.results > section:first-child .sectionTitle { margin-top: 0; }
+.sectionTitle span { color: var(--fb-text-3); font-size: var(--fb-fs-xs); font-weight: 500; font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-content: start; gap: var(--fb-space-4); margin: 0; padding: 0; list-style: none; }
 .card {
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--fb-surface); border: 1px solid var(--fb-border); border-radius: var(--fb-radius-lg);
@@ -32,7 +36,7 @@
 .meta strong { font-size: var(--fb-fs-lg); font-weight: 650; letter-spacing: -.01em; }
 .meta p { margin: 2px 0 0; color: var(--fb-text-2); font-size: var(--fb-fs-sm); line-height: 1.45; }
 .tags { display: flex; gap: 8px; }
-.tags em { color: var(--fb-text-3); font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.tags em { display: inline-flex; align-items: center; gap: 5px; color: var(--fb-text-3); font-size: 10.5px; font-style: normal; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .frames { display: flex; align-items: center; gap: 6px; color: var(--fb-text-3) !important; }
 .actions { display: flex; gap: 6px; padding: 8px 14px 14px; }
 .empty { color: var(--fb-text-3); text-align: center; padding: var(--fb-space-6); }

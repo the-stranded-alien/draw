@@ -2,6 +2,22 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.24.0 — 2026-12-05
+
+### Added
+- **46 new templates, 128 in all:**
+  - **AI:** RAG chatbot, agent with tools, multi-agent workflow, LLM gateway and evals, fine-tuning pipeline, and an AI app on each cloud (Bedrock, Vertex AI, AI Foundry).
+  - **Cloud architecture:** three-tier web app, event-driven microservices, streaming analytics, and static site and CDN, each for AWS, Google Cloud, and Azure; a data lakehouse; multi-region active-active; and a hybrid VPN.
+  - **Software design:** microservices map, API design (REST and events), OAuth 2.0 and OIDC sign-in, CI/CD pipeline, release train, branching strategy, and bounded contexts.
+  - **Process and planning:** customer journey map, service blueprint, BPMN order process, RACI matrix, OKR tree, product roadmap, and a Gantt plan.
+  - **Security:** a threat model with trust boundaries, zero-trust access, and an incident response runbook.
+  - **Interviews:** URL shortener, chat app, news feed, rate limiter, and video streaming.
+- Each new template ends with a short "Fill in" hint saying what to replace.
+
+### Changed
+- Templates are grouped by what they're for: Start here and Popular first, then Architecture, AI & data, Software design, Process, Planning, Security, Interviews, and Layouts.
+- Template search also matches the icons a template uses, so "redis" finds every template with Redis.
+
 ## 0.23.0 — 2026-12-05
 
 ### Added

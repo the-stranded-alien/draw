@@ -90,7 +90,7 @@ test.describe("Forgeboard smoke", () => {
     await page.keyboard.press("Meta+k");
     await page.getByRole("combobox", { name: "Search commands" }).fill("browse templates");
     await page.keyboard.press("Enter");
-    await gallery.getByRole("button", { name: /^Diagrams/ }).click();
+    await gallery.getByRole("button", { name: /^Software design/ }).click();
     await gallery.getByRole("button", { name: "Use Sequence diagram in a new board" }).click();
     await expect(page.getByRole("button", { name: /Sequence diagram/ }).first()).toBeVisible();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(10);

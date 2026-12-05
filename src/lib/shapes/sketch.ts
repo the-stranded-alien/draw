@@ -22,7 +22,7 @@ export class Sketch {
   add(...elements: Skeleton[]) { this.items.push(...elements); return this; }
 
   /** A bound arrow between two nodes, leaving from the facing sides. */
-  link(from: string, to: string, options: { label?: string; dashed?: boolean; end?: string | null; start?: string | null; side?: "h" | "v" } = {}) {
+  link(from: string, to: string, options: { label?: string; dashed?: boolean; end?: string | null; start?: string | null; side?: "h" | "v"; meaning?: string } = {}) {
     const a = this.boxes.get(from)!;
     const b = this.boxes.get(to)!;
     const dx = b.x + b.w / 2 - (a.x + a.w / 2);
@@ -37,6 +37,8 @@ export class Sketch {
       startArrowhead: options.start ?? null, endArrowhead: options.end === undefined ? "arrow" : options.end, roundness: null,
       start: { id: from }, end: { id: to },
       ...(options.label ? { label: { text: options.label, fontSize: 14 } } : {}),
+      // A connector meaning (see stylePresets) names the line in legends and drives flow animation.
+      ...(options.meaning ? { customData: { meaning: options.meaning } } : {}),
     });
     return this;
   }
