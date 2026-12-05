@@ -15,6 +15,9 @@ import type { DragPayload } from "@/lib/canvas";
 import { exportBoard, importIntoBoard, IMPORT_ACCEPT } from "@/lib/fileIO";
 import type { ExportFormat } from "@/lib/fileIO";
 import { applyStylePreset } from "@/lib/stylePresets";
+import { applyKit, applyTextStyle, previewKit, restoreSnapshot, snapshotBoard, usedMeanings } from "@/lib/styleKits";
+import type { BoardKit, KitSnapshot, TextStyle } from "@/lib/styleKits";
+import { kitFromBoard, presetFromSelection } from "@/lib/customStyles";
 import type { StylePreset } from "@/lib/stylePresets";
 import { describeSwap, swapProvider } from "@/lib/providerSwap";
 import { restyleBoard } from "@/lib/restyle";
@@ -248,6 +251,52 @@ export default function Studio() {
     if (apiRef.current) notify(applyStylePreset(apiRef.current, preset));
   }, [notify]);
 
+  // Board kits preview on hover without touching undo history; the snapshot is the board before the preview.
+  const kitSnapshot = useRef<KitSnapshot | null>(null);
+  const styleActions = useMemo(() => {
+    const selectedIds = (editor: ExcalidrawImperativeAPI) => {
+      const ids = Object.keys(editor.getAppState().selectedElementIds).filter((id) => editor.getAppState().selectedElementIds[id]);
+      return ids.length ? new Set(ids) : undefined;
+    };
+    return {
+      onPreviewKit: (kit: BoardKit | null) => {
+        const editor = apiRef.current;
+        if (!editor) return;
+        if (!kit) { if (kitSnapshot.current) restoreSnapshot(editor, kitSnapshot.current); kitSnapshot.current = null; return; }
+        kitSnapshot.current ??= snapshotBoard(editor);
+        previewKit(editor, kitSnapshot.current, kit, selectedIds(editor));
+      },
+      onApplyKit: (kit: BoardKit) => {
+        const editor = apiRef.current;
+        if (!editor) return;
+        notify(applyKit(editor, kit, kitSnapshot.current ?? undefined), { tone: "success", action: undoAction });
+        kitSnapshot.current = null;
+      },
+      onApplyText: (style: TextStyle) => { if (apiRef.current) notify(applyTextStyle(apiRef.current, style)); },
+      onAddLegend: () => {
+        const editor = apiRef.current;
+        if (editor && !usedMeanings(editor.getSceneElements()).length) {
+          notify("Tip: give arrows a meaning (select them, then pick Sync request, Async event…) and the legend names it.");
+        }
+        void addLegend();
+      },
+      onCaptureStyle: (name: string) => {
+        const editor = apiRef.current;
+        if (!editor) return null;
+        const ids = selectedIds(editor);
+        const preset = ids ? presetFromSelection(editor.getSceneElements().filter((element) => ids.has(element.id)), name) : null;
+        if (!preset) notify("Select a shape or an arrow to save its style.");
+        return preset;
+      },
+      onCaptureKit: (name: string) => {
+        const editor = apiRef.current;
+        if (!editor) return null;
+        if (!editor.getSceneElements().some((element) => !element.isDeleted)) { notify("Draw something first: a kit is taken from the board's colors and fonts."); return null; }
+        return kitFromBoard(editor.getSceneElements(), editor.getAppState().viewBackgroundColor, name);
+      },
+    };
+  }, [addLegend, notify, undoAction]);
+
   const onDragOverCapture = (event: React.DragEvent) => {
     if (!event.dataTransfer.types.includes(DRAG_MIME)) return;
     event.preventDefault();
@@ -426,7 +475,8 @@ export default function Studio() {
             onToggleFavorite={iconPrefs.toggleFavorite}
             onInsert={(payload) => void insert(payload)}
             onApplyStyle={applyStyle}
-            hasSelection={view.hasSelection}
+            selectionKind={view.selectionKind}
+            styleActions={styleActions}
             onSaveSelection={library.saveSelection}
             onRemoveSaved={library.removeSaved}
             onManageLibrary={() => setManageLibraryOpen(true)}

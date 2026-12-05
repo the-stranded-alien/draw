@@ -20,7 +20,7 @@ function bounds(elements: El[]) {
 
 describe("core shapes", () => {
   it("has a large, unique, well-described set", () => {
-    expect(CORE_SHAPES.length).toBeGreaterThanOrEqual(75);
+    expect(CORE_SHAPES.length).toBeGreaterThanOrEqual(130);
     expect(new Set(CORE_SHAPES.map((item) => item.id)).size).toBe(CORE_SHAPES.length);
     expect(new Set(ALL_BUILT_IN_SHAPES.map((item) => item.id)).size).toBe(ALL_BUILT_IN_SHAPES.length);
     for (const item of CORE_SHAPES) {

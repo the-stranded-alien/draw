@@ -19,6 +19,8 @@ export type StylePreset = {
   strokeStyle?: "solid" | "dashed" | "dotted";
   start?: Arrowhead;
   end?: Arrowhead;
+  /** For connectors: what the line means, as written in a board legend. */
+  legend?: string;
 };
 
 const shape = (id: string, name: string, stroke: string, fill: string, extra: Partial<StylePreset> = {}): StylePreset =>
@@ -50,12 +52,15 @@ export const STYLE_PRESETS: StylePreset[] = [
   brand("gcp-red", "Google red", "#ea4335", "#fce8e6"),
   brand("gcp-yellow", "Google yellow", "#e37400", "#fef7e0"),
   brand("gcp-green", "Google green", "#34a853", "#e6f4ea"),
-  connector("request", "Request", {}),
-  connector("async", "Async / event", { strokeStyle: "dashed", stroke: "#7c3aed" }),
-  connector("bidirectional", "Bidirectional", { start: "arrow" }),
-  connector("dependency", "Dependency", { strokeStyle: "dotted", end: null, stroke: "#64748b" }),
-  connector("stream", "Data stream", { strokeWidth: 4, end: "triangle", stroke: "#0f766e" }),
-  connector("failure", "Failure path", { strokeStyle: "dashed", stroke: "#dc2626", end: "bar" }),
+  connector("request", "Sync request", { legend: "Synchronous request (waits for a response)" }),
+  connector("async", "Async event", { strokeStyle: "dashed", stroke: "#7c3aed", legend: "Asynchronous message or event" }),
+  connector("dataflow", "Data flow", { stroke: "#1c7ed6", end: "triangle", legend: "Data flow" }),
+  connector("stream", "Data stream", { strokeWidth: 4, end: "triangle", stroke: "#0f766e", legend: "Continuous data stream" }),
+  connector("replication", "Replication", { strokeStyle: "dashed", stroke: "#0ca678", start: "dot", end: "dot", legend: "Replication or sync" }),
+  connector("bidirectional", "Bidirectional", { start: "arrow", legend: "Two-way communication" }),
+  connector("dependency", "Dependency", { strokeStyle: "dotted", end: null, stroke: "#64748b", legend: "Depends on" }),
+  connector("optional", "Optional", { strokeStyle: "dashed", stroke: "#868e96", strokeWidth: 1, legend: "Optional or conditional" }),
+  connector("failure", "Failure path", { strokeStyle: "dashed", stroke: "#dc2626", end: "bar", legend: "Failure or fallback path" }),
 ];
 
 const isConnector = (element: ExcalidrawElement) => element.type === "arrow" || element.type === "line";
@@ -91,7 +96,8 @@ export function applyStylePreset(api: ExcalidrawImperativeAPI, preset: StylePres
     if (!targets.has(element.id)) return element;
     if (element.type === "text") return newElementWith(element, { strokeColor: preset.stroke });
     const common = { strokeColor: preset.stroke, strokeWidth: preset.strokeWidth ?? element.strokeWidth, strokeStyle: preset.strokeStyle ?? element.strokeStyle };
-    if (element.type === "arrow") return newElementWith(element, { ...common, startArrowhead: preset.start ?? null, endArrowhead: preset.end ?? null });
+    // Arrows remember what they mean, so "Add legend" can describe the board.
+    if (element.type === "arrow") return newElementWith(element, { ...common, startArrowhead: preset.start ?? null, endArrowhead: preset.end ?? null, customData: { ...element.customData, meaning: preset.id } });
     if (preset.group === "connector") return newElementWith(element, common);
     return newElementWith(element, { ...common, backgroundColor: preset.fill, fillStyle: preset.fillStyle ?? element.fillStyle });
   });

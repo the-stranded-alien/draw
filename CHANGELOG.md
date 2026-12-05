@@ -2,6 +2,18 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.23.0 — 2026-12-05
+
+### Added
+- **Board kits:** Clean, Blueprint, Whiteboard, Midnight, Pastel workshop, Executive, and High contrast. Hover a kit to preview it on the canvas; click to restyle the selection or the whole board (colors, fills, text, connectors, line style, font, background) in one undoable step.
+- **About 60 new shapes in five new sections:** AI (model, prompt, vector store, agent, tool, eval, guardrail, memory, retriever), BPMN (events, tasks, gateways, pool with lanes, data objects), Threat model (process, data store, external entity, trust boundary, threat and mitigation markers), Planning (Gantt bar, milestone, progress, KPI, task card, charts), and Arrows (block, chevron process, cycle, braces, split). Network gains a server rack, DMZ, VLAN, access point, and load balancer pair; Wireframe gains a list, form, toggle, slider, avatar, toast, and checkbox.
+- **Connector meanings:** sync request, async event, data flow, data stream, replication, two-way, dependency, optional, and failure path. "Add legend" names each meaning used on the board.
+- **Text styles:** title, heading, body, caption, and code.
+- **Your styles:** save a style from the selection or a kit from the board, then export or import them as a small file to share a house style.
+
+### Changed
+- The Styles tab leads with what the selection can use: connector styles for an arrow, shape styles for a shape, text styles for text, and kits when nothing is selected.
+
 ## 0.22.0 — 2026-12-05
 
 ### Added

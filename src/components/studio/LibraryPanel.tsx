@@ -21,6 +21,8 @@ import type { Usage } from "@/lib/ranking";
 import type { PreviewProps } from "./library/parts";
 import { ShapesTab, useShapeMatches } from "./library/ShapesTab";
 import { StylesTab, useStyleMatches } from "./library/StylesTab";
+import type { StyleActions } from "./library/StylesTab";
+import type { SelectionKind } from "./useCanvasView";
 import { TemplatesTab, useTemplateMatches } from "./library/TemplatesTab";
 import type { TemplateFilter } from "./library/TemplatesTab";
 import { Button, IconButton } from "./ui";
@@ -37,7 +39,8 @@ type Props = {
   favorites: string[];
   recents: string[];
   usage: Usage;
-  hasSelection: boolean;
+  selectionKind: SelectionKind;
+  styleActions: Omit<StyleActions, "onApplyStyle">;
   onToggleFavorite: (id: string) => void;
   onInsert: (payload: DragPayload) => void;
   onApplyStyle: (preset: StylePreset) => void;
@@ -203,7 +206,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
         </Tabs.Content>
         <Tabs.Content value="styles" className={styles.content}>
           {pinned("styles")}
-          <StylesTab query={query} hasSelection={props.hasSelection} styleMatches={styleMatches} onApplyStyle={props.onApplyStyle} />
+          <StylesTab query={query} needle={needle} selectionKind={props.selectionKind} styleMatches={styleMatches} actions={{ ...props.styleActions, onApplyStyle: props.onApplyStyle }} />
         </Tabs.Content>
       </Tabs.Root>
       </NeedleContext.Provider>

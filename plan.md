@@ -241,7 +241,13 @@ Each batch is a minor release with a CHANGELOG entry and a tag, released only wh
    - **I6, deviation:** Cisco's topology icons allow use in diagrams but not redistribution in a tool. Network devices come from the generic set (router, server, Wi-Fi, firewall, satellite) and the drawn shapes in S1.
    - **I7:** "My icons" in the Icons tab takes SVG, PNG, JPEG, WebP, and GIF files up to 512 KB. They are stored in IndexedDB (`forgeboard-my-icons`), keep their proportions on insert, and are searchable and favoritable. They are not yet in the workspace backup.
    - **Corpus:** 610 queries, all passing. The generic set grew to 1,433, with everyday symbols taken from Lucide categories that are otherwise skipped (trophy, clipboard, undo, regex, headset).
-4. **v0.23.0, shapes and styles:** S1 new shape sections, S2 connector presets by meaning, S3 board style kits, S4 text styles, S5 your own styles, and S6 ordering.
+4. **Done in v0.23.0. Shapes and styles:**
+   - **S1:** 137 core shapes in 13 sections. Five sections are new: AI, Arrows, BPMN, Threat model, and Planning. Network and Wireframe gained shapes. Sections are ordered by importance.
+   - **S2:** connector presets carry a meaning (`customData.meaning`) and a legend line. The existing legend now names meanings ("Asynchronous message or event") instead of describing line styles.
+   - **S3:** seven board kits. Each previews live on hover without touching history, and applies as one undoable step to the selection or the board. Deviation: Executive uses the sans font, because the engine bundles no serif.
+   - **S4:** five text styles.
+   - **S5:** "Save style from selection" and "Save board as kit", stored in localStorage `forgeboard-custom-styles`, with export and import as `forgeboard-styles.json`.
+   - **S6:** the Styles tab orders its sections by the selection: connector, shape, text, or nothing.
 5. **v0.24.0, templates:** T1 about 50 new templates, T2 gallery by intent, and T3 template quality.
 6. **v0.25.0, animated diagrams:** M1 flow on connectors, M2 step-by-step builds, M3 animated presentation, M4 animated export (SVG, GIF, WebM), M5 play toggle, and M6 limits.
 7. **v0.26.0, 1.0 readiness:** Q1 performance, Q2 data safety, Q3 errors, Q4 help, Q5 consistency pass, and Q6 platform.

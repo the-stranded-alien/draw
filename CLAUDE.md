@@ -59,7 +59,8 @@ src/
     ranking.ts          importance tiers (cloud Essentials, TECH_POPULAR, generic Essentials), matchScore, usage boost; lists are never A–Z
     librarySearch.ts    one ranked search over every icon catalog; tests/unit/searchCorpus.test.ts holds it to 95% top-3
     cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching
-    stylePresets.ts     shape, provider, and connector style presets
+    stylePresets.ts     shape, provider, and connector style presets (connectors carry a meaning and legend text)
+    styleKits.ts        board kits (hover preview with captureUpdate NEVER, apply as one step), text styles; customStyles.ts saves, exports, imports your own
     libraryCatalog.ts   sections and names for bundled shapes
     autoLayout.ts       ELK layouts (lazy import); layoutUnits.ts groups elements into units; connectors.ts arrow geometry
     quickConnect.ts, steps.ts  quick connect, convert, notes; numbered step badges

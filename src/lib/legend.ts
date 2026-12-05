@@ -9,6 +9,7 @@ import type { CloudIcon } from "@/lib/cloudIcons";
 import { iconTag, loadSvgDataUrl, placeElements, skeletonToElements } from "@/lib/canvas";
 import type { InsertStyle } from "@/lib/canvas";
 import { identifyIcon } from "@/lib/providerSwap";
+import { STYLE_PRESETS } from "@/lib/stylePresets";
 
 export type LegendConnector = {
   key: string;
@@ -47,11 +48,13 @@ export function legendEntries(elements: readonly ExcalidrawElement[]): Legend {
   for (const element of live) {
     if (element.type !== "arrow" && element.type !== "line") continue;
     const linear = element as ExcalidrawLinearElement;
-    const key = [linear.type, linear.strokeStyle, linear.startArrowhead, linear.endArrowhead, linear.strokeColor.toLowerCase()].join("|");
+    // Arrows styled with a connector preset say what they mean ("Asynchronous message or event").
+    const meaning = STYLE_PRESETS.find((preset) => preset.id === (linear.customData as { meaning?: string } | undefined)?.meaning);
+    const key = meaning ? `meaning|${meaning.id}` : [linear.type, linear.strokeStyle, linear.startArrowhead, linear.endArrowhead, linear.strokeColor.toLowerCase()].join("|");
     const existing = connectors.get(key);
     if (existing) existing.count += 1;
     else connectors.set(key, {
-      key, label: describe(linear), type: linear.type as "arrow" | "line", strokeColor: linear.strokeColor, strokeStyle: linear.strokeStyle,
+      key, label: meaning?.legend ?? describe(linear), type: linear.type as "arrow" | "line", strokeColor: linear.strokeColor, strokeStyle: linear.strokeStyle,
       startArrowhead: linear.startArrowhead, endArrowhead: linear.endArrowhead, count: 1,
     });
   }

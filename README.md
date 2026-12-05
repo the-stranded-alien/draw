@@ -20,6 +20,7 @@ Forgeboard is a browser-only studio for cloud and system architecture diagrams. 
 - **Quick connect and the selection toolbar:** select a shape for + handles that add a connected shape, plus convert, note, and number-the-flow actions. Several items get Tidy, Wrap, and Save; a frame gets Present from here, Export, and Rename.
 - **Generate a diagram** (⌘K → "Text to diagram"): type `User -> [ALB] -> [ECS: api] -> [RDS: db]` and get a connected diagram with official icons, or generate a sequence diagram, an ER diagram from SQL, a table from CSV, a mind map from an outline, or a timeline, with a live preview.
 - **Thousands of icons:** every AWS service, resource, and general icon; Azure and Google Cloud; about 1,800 tech logos; about 1,400 generic concepts; Kubernetes; and your own SVG or PNG files. Hover any icon for a large preview.
+- **Board kits and your own styles:** restyle a whole board in one click, with a live preview; save and share a house style.
 - **One search for everything:** results from every cloud, icon pack, shape, template, and style, with the most-used items first.
 - **Favorites and recents** pinned at the top of each library tab.
 - **Image export:** whole board, selection, or one frame; PNG at 1×/2×/4× or SVG with embedded fonts; transparent or dark.

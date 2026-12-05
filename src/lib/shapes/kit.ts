@@ -16,7 +16,8 @@ export type CoreShape = {
   build: () => Skeleton[];
 };
 
-export const CORE_SECTIONS = ["Flowchart", "System design", "UML", "C4 model", "Network", "Data", "Wireframe", "Annotations"] as const;
+// Ordered by how often people reach for them; the Shapes tab lists sections in this order.
+export const CORE_SECTIONS = ["Flowchart", "System design", "Network", "Data", "AI", "Arrows", "UML", "C4 model", "BPMN", "Threat model", "Planning", "Wireframe", "Annotations"] as const;
 export type CoreSection = (typeof CORE_SECTIONS)[number];
 
 export const INK = "#1e1e1e";

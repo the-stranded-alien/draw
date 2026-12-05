@@ -227,7 +227,7 @@ export function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: (
   const width = Math.min(preset.strokeWidth ?? 2, 4);
   return (
     <div className={styles.favoritable}>
-    <button className={styles.styleTile} data-tile onClick={onApply} title={`${preset.name}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
+    <button className={styles.styleTile} data-tile onClick={onApply} title={`${preset.name}${preset.legend ? ` — ${preset.legend}` : ""}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
       <svg viewBox={preset.group === "connector" ? "0 0 96 24" : "0 0 64 40"} aria-hidden="true">
         {preset.group === "connector" ? (
           <>
@@ -236,6 +236,8 @@ export function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: (
             {preset.end === "triangle" && <path d="M78 5 L90 12 L78 19 Z" fill={preset.stroke} className={styles.styleFill} />}
             {preset.end === "bar" && <line x1="88" y1="5" x2="88" y2="19" stroke={preset.stroke} strokeWidth={width} className={styles.styleStroke} />}
             {preset.start === "arrow" && <path d="M16 6 L8 12 L16 18" fill="none" stroke={preset.stroke} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" className={styles.styleStroke} />}
+            {preset.end === "dot" && <circle cx="86" cy="12" r="4" fill={preset.stroke} className={styles.styleFill} />}
+            {preset.start === "dot" && <circle cx="10" cy="12" r="4" fill={preset.stroke} className={styles.styleFill} />}
           </>
         ) : (
           <rect x="5" y="5" width="54" height="30" rx="4" fill={preset.fill === "transparent" ? "none" : preset.fill} stroke={preset.stroke}

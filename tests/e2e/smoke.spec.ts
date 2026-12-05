@@ -102,9 +102,11 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByRole("tab", { name: /^All/ })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("heading", { name: /^Templates/ })).toBeVisible();
     await page.getByRole("tab", { name: /^Cloud/ }).click();
-    await page.getByRole("button", { name: "Show 2 in Templates" }).click();
-    await expect(page.getByRole("tab", { name: /^Templates/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByText("Swimlane process").first()).toBeVisible();
+    const suggestion = page.getByRole("button", { name: /^Show \d+ in (Templates|Shapes)$/ });
+    const target = (await suggestion.textContent())!.endsWith("Templates") ? /^Templates/ : /^Shapes/;
+    await suggestion.click();
+    await expect(page.getByRole("tab", { name: target })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText(/Swimlane process|Pool with lanes/).first()).toBeVisible();
   });
 
   test("applies a style preset to the selection", async ({ page }) => {
@@ -115,7 +117,7 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("tab", { name: "Styles" }).click();
     await page.getByLabel("Search the library").fill("");
     await expect(page.getByText("Click a style to apply it to the selection.")).toBeVisible();
-    await page.locator('button[title^="Blueprint"]').click();
+    await page.locator('button[title^="Blueprint: apply"]').click();
     await expect(page.getByRole("status").getByText(/Applied “Blueprint”/)).toBeVisible();
   });
 
@@ -324,7 +326,7 @@ test("quick connect adds a connected shape and tidy lays out the selection", asy
   await page.goto("/");
   await expect(page.locator(".excalidraw")).toBeVisible();
   await page.getByRole("tab", { name: "Shapes" }).click();
-  await page.locator('button[title^="Process:"]').click();
+  await page.locator('button[title^="Process:"]').first().click();
   await page.getByRole("button", { name: "Add a connected shape to the right" }).click();
   await page.getByRole("button", { name: "Convert to diamond" }).click();
   await page.getByRole("button", { name: "Add a connected shape below" }).click();
@@ -529,4 +531,26 @@ test("adds your own icons, finds them by search, and removes them", async ({ pag
   await page.locator('button[data-title^="Acme billing"]').hover();
   await page.getByRole("button", { name: "Remove Acme billing" }).click();
   await expect(page.locator('button[data-title^="Acme billing"]')).toHaveCount(0);
+});
+
+test("board kits preview on hover and apply, the legend names connectors, and a kit saves from the board", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.getByRole("tab", { name: "Shapes" }).click();
+  await page.locator('button[title^="Process:"]').first().click();
+  await page.getByRole("button", { name: "Add a connected shape to the right" }).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("tab", { name: "Styles" }).click();
+  await expect(page.getByRole("heading", { name: /^Board kits/ })).toBeVisible();
+  const midnight = page.locator('button[title^="Midnight:"]');
+  await midnight.hover();
+  await page.mouse.move(900, 600);
+  await midnight.click();
+  // With a selection the kit restyles it; with none, the whole board.
+  await expect(page.getByRole("status").getByText(/Applied (the )?“Midnight”/)).toBeVisible();
+  await page.getByRole("button", { name: "Add legend" }).click();
+  await expect(page.getByRole("status").getByText(/Inserted a legend/)).toBeVisible();
+  await page.getByRole("button", { name: "Save board as kit" }).click();
+  await expect(page.getByText("Saved “My kit 1” from this board.")).toBeVisible();
+  await expect(page.locator('button[title^="My kit 1:"]')).toBeVisible();
 });
