@@ -6,6 +6,34 @@ export const VERSIONS = {
   developerIconsCommit: "94559559231f54780bc6f1fbd0306ef595cdeff1", cncfArtworkCommit: "64e9b173afa1ce482702ffa85d3f6cf60b49835a", kubernetesCommit: "master",
 };
 
+/** Readable names for logos whose sources only give a run-together file name (plan 5, L8). */
+export const CLEAN_NAMES = {
+  aarch64: "AArch64", adobefirefly: "Adobe Firefly", adobeicon: "Adobe", adobeillustrator: "Adobe Illustrator", aerakimesh: "Aeraki Mesh",
+  affinitydesigner: "Affinity Designer", affinityphoto: "Affinity Photo", affinitypublisher: "Affinity Publisher", aftereffects: "After Effects",
+  ai360: "360 AI", aiassistant: "AI Assistant", aihubmix: "AIHubMix", aionlabs: "Aion Labs", amznwebserv: "AWS", angularmaterial: "Angular Material",
+  animaapp: "Anima", antgroup: "Ant Group", azuredatafactory: "Azure Data Factory", bevyengine: "Bevy Engine", browserstack: "BrowserStack",
+  chaosblade: "ChaosBlade", chaosmesh: "Chaos Mesh", chubaofs: "ChubaoFS", clojurescript: "ClojureScript", cloudcustodian: "Cloud Custodian",
+  cloudevents: "CloudEvents", cloudnativepg: "CloudNativePG", cloudrun: "Cloud Run", codegeex: "CodeGeeX", cogvideo: "CogVideo",
+  container2wasm: "container2wasm", css3: "CSS3", dataspell: "DataSpell", deepinfra: "DeepInfra", detaspace: "Deta Space", devspace: "DevSpace",
+  djangorest: "Django REST", docsearch: "DocSearch", ec: "Amazon EC2", elementui: "Element UI", embeddedc: "Embedded C", fabric: "Fabric.js",
+  feathers: "Feathers", filamentphp: "Filament", flutterflow: "FlutterFlow", frankenphp: "FrankenPHP", gnuradio: "GNU Radio",
+  googleappscript: "Google Apps Script", holmesgpt: "HolmesGPT", hwameistor: "HwameiStor", ie10: "Internet Explorer", iflytekcloud: "iFlytek Cloud",
+  internlm: "InternLM", invision: "InVision", jiraalign: "Jira Align", karatelabs: "Karate Labs", kgateway: "kgateway", knockout: "Knockout",
+  kraken: "Kraken.js", kubearmor: "KubeArmor", kubeedge: "KubeEdge", kubeelasti: "KubeElasti", kubefleet: "KubeFleet", kubeslice: "KubeSlice",
+  kubevela: "KubeVela", kubevirt: "KubeVirt", kusionstack: "KusionStack", laraveljetstream: "Laravel Jetstream", linkedin: "LinkedIn",
+  logrocket: "LogRocket", materializecss: "Materialize CSS", materialui: "Material UI", matrixhub: "MatrixHub", modelpacklogoicon: "ModelPack",
+  networkx: "NetworkX", nhibernate: "NHibernate", nodewebkit: "NW.js", novelwriter: "novelWriter", nplcloud: "NPL Cloud", objectivec: "Objective-C",
+  onedrive: "OneDrive", openchat: "OpenChat", openchoreo: "OpenChoreo", openclaw: "OpenClaw", opencosticon: "OpenCost", openfunction: "OpenFunction",
+  opengitops: "OpenGitOps", openkruise: "OpenKruise", openyurt: "OpenYurt", operatorframework: "Operator Framework", pandacss: "Panda CSS",
+  photonengine: "Photon Engine", pixverse: "PixVerse", premierepro: "Premiere Pro", pytorch3d: "PyTorch3D", reactnative: "React Native",
+  reactnavigation: "React Navigation", schemahero: "SchemaHero", search1api: "Search1API", sensenova: "SenseNova", slimfaas: "SlimFaaS",
+  slimtoolkit: "SlimToolkit", socketio: "Socket.IO", sonarqube: "SonarQube", spinkube: "SpinKube", sqldeveloper: "SQL Developer",
+  statecloud: "StateCloud", systemverilog: "SystemVerilog", threedsmax: "3ds Max", tigerbeetle: "TigerBeetle", tinyhttp: "tinyhttp",
+  tortoisegit: "TortoiseGit", towergit: "Tower", unifiedmodelinglanguage: "UML", veevalidate: "VeeValidate", virtualkubelet: "Virtual Kubelet",
+  visualbasic: "Visual Basic", visualstudio: "Visual Studio", vuestorefront: "Vue Storefront", wasmcloudicongreen: "wasmCloud",
+  windows11: "Windows 11", windows8: "Windows 8", xregistry: "xRegistry", youtrack: "YouTrack", yugabytedb: "YugabyteDB",
+};
+
 /** Display names where no source has a proper title (keys as in brandKey: lowercase letters and digits). */
 export const NAME_OVERRIDES = {
   openai: "OpenAI", loki: "Grafana Loki", grafanaloki: "Grafana Loki", deepseek: "DeepSeek", deepmind: "Google DeepMind", aistudio: "Google AI Studio", vertexai: "Vertex AI", azureai: "Azure AI",
@@ -187,6 +215,38 @@ export const GENERIC = {
   System: ["settings", "cog", "wrench", "terminal", "code", "bug", "git-branch", "git-merge", "workflow", "zap", "cloud", "cloud-upload", "cloud-download", "globe", "network", "link", "layers", "puzzle", "plug", "power"],
   Status: ["circle-alert", "triangle-alert", "circle-check", "circle-x", "info", "clock", "timer", "calendar", "hourglass", "activity", "gauge", "flag", "star", "heart", "thumbs-up"],
   Commerce: ["shopping-cart", "credit-card", "wallet", "receipt", "banknote", "tag", "truck", "map-pin", "map", "navigation"],
+};
+
+/** Friendlier display names for generic icons whose Lucide names describe the drawing, not the idea. */
+export const GENERIC_NAMES = {
+  "file-text": "Document", "message-square": "Chat", "message-circle": "Message", "chart-bar": "Bar chart", "chart-line": "Line chart", "chart-pie": "Pie chart",
+  "triangle-alert": "Warning", "circle-alert": "Alert", "circle-check": "Success", "circle-x": "Error", "shield-check": "Security", "smartphone": "Mobile phone",
+  "map-pin": "Location", "user-round": "Person", "building-2": "Office", "landmark": "Bank", "banknote": "Money", "receipt": "Invoice", "sheet": "Spreadsheet",
+  "gauge": "Dashboard", "scan-face": "Face ID", "key-round": "Access key", "hard-drive": "Disk", "memory-stick": "Memory", "cpu": "CPU", "tv": "TV", "rss": "Feed",
+  "share-2": "Share", "at-sign": "Email address", "gamepad-2": "Game controller", "zap": "Event", "bot": "Bot", "cog": "Gear", "sigma": "Sum", "file-json": "JSON file",
+  "file-code": "Code file", "folder-open": "Open folder", "book-open": "Docs", "thumbs-up": "Like", "eye-off": "Hidden", "send": "Send", "megaphone": "Announcement",
+};
+
+/** Words people search for, per generic icon (added to its keywords alongside Lucide's own tags). */
+export const GENERIC_SYNONYMS = {
+  user: "customer person account profile member client end user admin actor", users: "team group people customers members audience org",
+  smartphone: "mobile phone app ios android device", laptop: "computer pc developer workstation client", monitor: "desktop screen display browser web client",
+  globe: "internet web world public www network region", "file-text": "document doc report page text pdf", folder: "directory files", mail: "email e-mail envelope inbox message smtp",
+  "message-square": "chat conversation message comment slack support", bell: "notification alert alarm reminder", bot: "robot ai assistant agent llm chatbot automation",
+  "triangle-alert": "warning caution risk danger", "circle-alert": "alert error issue problem", "circle-x": "error failure fail cancel", "circle-check": "success ok done approved check",
+  "credit-card": "payment pay card billing checkout", banknote: "money cash payment price cost", receipt: "invoice bill billing order", wallet: "wallet payment money",
+  "shopping-cart": "cart checkout ecommerce shop basket", store: "shop retail storefront ecommerce", truck: "delivery shipping logistics transport fleet",
+  package: "box parcel shipment artifact release", sheet: "spreadsheet excel csv table", gauge: "dashboard metrics kpi performance speed", "chart-bar": "chart analytics report metrics graph",
+  "chart-line": "chart trend analytics metrics graph", "chart-pie": "chart share analytics", workflow: "flow pipeline process orchestration", zap: "event trigger lambda serverless function fast",
+  "shield-check": "security protection secure compliance", lock: "secure private encryption locked", key: "secret credential password api key token", fingerprint: "identity biometric authentication",
+  server: "host machine backend vm instance compute", database: "db storage sql data store", "hard-drive": "disk storage volume", cloud: "cloud hosting saas", network: "network topology vpc subnet",
+  router: "router gateway network switch", wifi: "wireless network connectivity", link: "url connection webhook", plug: "integration connector plugin webhook api",
+  terminal: "cli console shell command line", code: "source code developer programming api", bug: "bug defect issue error", "git-branch": "branch git version control",
+  calendar: "schedule date event booking cron", clock: "time schedule cron latency", timer: "timeout timer countdown", "map-pin": "location place address geo",
+  building: "company organization enterprise office headquarters", "building-2": "office company branch", landmark: "bank government institution finance", factory: "manufacturing plant industry",
+  settings: "config configuration preferences", cog: "gear settings config", phone: "call telephone support contact", send: "send submit publish", megaphone: "marketing announcement broadcast",
+  image: "picture photo media", video: "video media stream camera", book: "documentation docs manual guide", archive: "backup archive storage cold", activity: "monitoring health heartbeat pulse",
+  filter: "filter funnel", table: "table grid rows", tag: "label tag price", flag: "flag milestone goal", list: "list todo tasks checklist",
 };
 
 /** Kubernetes community icons: short file name → display name. */

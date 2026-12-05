@@ -32,7 +32,9 @@ src/
     Studio.tsx          app shell: composes the hooks below with header, library, canvas, and panels
     use*.ts             useSettings, useBoards, useCanvasView, useIconPrefs, useSavedLibrary, useInsert, useShortcuts
     Header.tsx          board menu, palette trigger, canvas style, View, More, theme/accent menu, Export
-    LibraryPanel.tsx    search and tabs; each tab is in library/ (CloudTab, ShapesTab, TemplatesTab, StylesTab, shared parts.tsx)
+    LibraryPanel.tsx    search and tabs; each tab is in library/ (CloudTab, IconsTab, ShapesTab, TemplatesTab, StylesTab, shared parts.tsx)
+                        SearchResults.tsx is the "All" view while searching; PinnedStrip.tsx shows favorites and recents per tab
+    useIconPrefs.ts     favorites, recents, and usage counts for every item kind, keyed by itemKey()
     CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
     SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
     TemplateGallery.tsx full template browser; library/templateEntries.ts merges every template source
@@ -54,6 +56,8 @@ src/
     shapes/             core shapes: kit.ts builders (rect, polygon, cylinder, labelBox…) and one module per section; each shape has id, keywords, size, ports, build()
     iconPacks.ts        extra icon packs (tech logos, Kubernetes, generic), lazy-loaded JSON catalogs in iconPacks/
     cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms
+    ranking.ts          importance tiers (cloud Essentials, TECH_POPULAR, generic Essentials), matchScore, usage boost; lists are never A–Z
+    librarySearch.ts    one ranked search over every icon catalog; tests/unit/searchCorpus.test.ts holds it to 95% top-3
     cloudIcons/         provider catalogs (aws.json, gcp.json, azure.json), AWS pack info, label matching
     stylePresets.ts     shape, provider, and connector style presets
     libraryCatalog.ts   sections and names for bundled shapes
@@ -74,6 +78,7 @@ src/
 - **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
 - **Extra icon packs** come from `npm run import:icon-packs` (sources and version pins in `scripts/icon-packs.config.mjs`; tech logos merge CNCF, devicon, tech-stack-icons, developer-icons, and Simple Icons, one per brand). Logos stay unmodified and labeled as trademarks. Brands without an allowed logo get labeled placeholders, never redrawn logos.
 - **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
+- **Order by importance.** New catalog items get a place in `lib/ranking.ts` if they're essential or popular; new searchable items need corpus queries in `tests/unit/fixtures/searchCorpus.ts`.
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
 - **Accessibility is tested.** `tests/e2e/a11y.spec.ts` runs axe on every theme and the main dialogs; new UI must pass it. Text tokens and accents are checked for AA contrast in `tests/unit/contrast.test.ts`.
 - **Offline:** `public/sw.js` caches same-origin GETs only (shell network-first, `/_next/static` cache-first, everything else stale-while-revalidate). Bump its cache names if the caching scheme changes.

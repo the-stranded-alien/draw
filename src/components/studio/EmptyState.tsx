@@ -8,13 +8,13 @@ import { ALL_CLOUD_ICONS, PROVIDERS } from "@/lib/cloudIcons";
 import type { InsertStyle } from "@/lib/canvas";
 import type { ThemeBase } from "@/lib/preferences";
 import ItemPreview from "./ItemPreview";
-import { TEMPLATE_ENTRIES } from "./library/templateEntries";
+import { START_HERE, TEMPLATE_ENTRIES } from "./library/templateEntries";
 import type { TemplateEntry } from "./library/templateEntries";
 import styles from "./EmptyState.module.css";
 
 const mod = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
 const iconCount = Math.floor(ALL_CLOUD_ICONS.length / 100) * 100;
-const FEATURED = ["dg-flowchart", "aws-serverless-api", "dg-sequence", "pf-gitops", "pl-kanban", "dg-c4"];
+const FEATURED = START_HERE;
 const featured = FEATURED.map((id) => TEMPLATE_ENTRIES.find((entry) => entry.id === id)).filter((entry): entry is TemplateEntry => Boolean(entry));
 
 export default function EmptyState({ onBrowseIcons, onTemplates, onImport, onPalette, onStartFromText, onUseTemplate, insertStyle, theme }: {

@@ -52,6 +52,30 @@
   "guidelines": "https://1password.com/press"
  },
  {
+  "id": "tech:ai360",
+  "name": "360 AI",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/ai360.svg",
+  "keywords": "360 ai ai360 ai tool tech software platform innovation application prediction data analysis predictive analytics machine learning artificial intelligence 360",
+  "source": "tech-stack-icons",
+  "license": "MIT (tech-stack-icons)"
+ },
+ {
+  "id": "tech:threedsmax",
+  "name": "3ds Max",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/threedsmax.svg",
+  "keywords": "3ds max threedsmax autodesk 3ds max 3dsmax 3d programming vfx graphic graphics game animation v-ray design plugin cad software tool program modeling architecture rendering visualization",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:aframe",
   "name": "A-Frame",
   "category": "languages",
@@ -66,7 +90,7 @@
  },
  {
   "id": "tech:aarch64",
-  "name": "Aarch64",
+  "name": "AArch64",
   "category": "languages",
   "categories": [
    "languages"
@@ -90,37 +114,25 @@
  },
  {
   "id": "tech:adobefirefly",
-  "name": "Adobefirefly",
+  "name": "Adobe Firefly",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/adobefirefly.svg",
-  "keywords": "adobefirefly adobefirefly adf ui/ux design adobe ux tool. web development graphic editing firefly software mobile app tool suite user interface ui",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
- },
- {
-  "id": "tech:adobeicon",
-  "name": "Adobeicon",
-  "category": "cicd",
-  "categories": [
-   "cicd"
-  ],
-  "src": "/icon-packs/tech/adobeicon.svg",
-  "keywords": "adobeicon adobeicon ai ux/ui adobe cs icon design tool editor digital vector graphics graphic software logo maker illustrator creative suite",
+  "keywords": "adobe firefly adobefirefly adf ui/ux design adobe ux tool. web development graphic editing firefly software mobile app tool suite user interface ui",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:adobeillustrator",
-  "name": "Adobeillustrator",
+  "name": "Adobe Illustrator",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/adobeillustrator.svg",
-  "keywords": "adobeillustrator adobeillustrator ai design adobe suite illustrator cc draw creative cloud logo software vector graphics editor graphic artwork creation digital illustration tool",
+  "keywords": "adobe illustrator adobeillustrator ai design adobe suite illustrator cc draw creative cloud logo software vector graphics editor graphic artwork creation digital illustration tool",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -166,13 +178,13 @@
  },
  {
   "id": "tech:aerakimesh",
-  "name": "Aerakimesh",
+  "name": "Aeraki Mesh",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/aerakimesh.svg",
-  "keywords": "aerakimesh aerakimesh cncf cloud native kubernetes",
+  "keywords": "aeraki mesh aerakimesh cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
  },
@@ -202,49 +214,49 @@
  },
  {
   "id": "tech:affinitydesigner",
-  "name": "Affinitydesigner",
+  "name": "Affinity Designer",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/affinitydesigner.svg",
-  "keywords": "affinitydesigner affinitydesigner ad software ui design serif affinity vector logo tool. editing tool digital illustration art creation graphic user interface ui/ux designer app suite professional",
+  "keywords": "affinity designer affinitydesigner ad software ui design serif affinity vector logo tool. editing tool digital illustration art creation graphic user interface ui/ux designer app suite professional",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:affinityphoto",
-  "name": "Affinityphoto",
+  "name": "Affinity Photo",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/affinityphoto.svg",
-  "keywords": "affinityphoto affinityphoto ap ipad software image editing graphic design affinity suite raw processing. photo retouching digital art tool creative photography serif raster graphics editor non-destructive",
+  "keywords": "affinity photo affinityphoto ap ipad software image editing graphic design affinity suite raw processing. photo retouching digital art tool creative photography serif raster graphics editor non-destructive",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:affinitypublisher",
-  "name": "Affinitypublisher",
+  "name": "Affinity Publisher",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/affinitypublisher.svg",
-  "keywords": "affinitypublisher affinitypublisher apub layout design vector affinity suite print production digital publishing desktop tool dtp software page software. graphic serif publisher brochure for professional",
+  "keywords": "affinity publisher affinitypublisher apub layout design vector affinity suite print production digital publishing desktop tool dtp software page software. graphic serif publisher brochure for professional",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:aftereffects",
-  "name": "Aftereffects",
+  "name": "After Effects",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/aftereffects.svg",
-  "keywords": "aftereffects aftereffects adobeaftereffects ae video editor",
+  "keywords": "after effects aftereffects adobeaftereffects ae video editor",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -270,6 +282,18 @@
   "src": "/icon-packs/tech/placeholder-ai-agent.svg",
   "keywords": "ai agent agent tool use llm automation",
   "placeholder": true
+ },
+ {
+  "id": "tech:aiassistant",
+  "name": "AI Assistant",
+  "category": "ai",
+  "categories": [
+   "ai"
+  ],
+  "src": "/icon-packs/tech/aiassistant.svg",
+  "keywords": "ai assistant aiassistant ai assistant",
+  "source": "devicon",
+  "license": "MIT (devicon)"
  },
  {
   "id": "tech:ai2ai",
@@ -307,32 +331,8 @@
   "license": "MIT (tech-stack-icons)"
  },
  {
-  "id": "tech:ai360",
-  "name": "Ai360",
-  "category": "ai",
-  "categories": [
-   "ai"
-  ],
-  "src": "/icon-packs/tech/ai360.svg",
-  "keywords": "ai360 ai360 ai tool tech software platform innovation application prediction data analysis predictive analytics machine learning artificial intelligence 360",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
- },
- {
-  "id": "tech:aiassistant",
-  "name": "Aiassistant",
-  "category": "ai",
-  "categories": [
-   "ai"
-  ],
-  "src": "/icon-packs/tech/aiassistant.svg",
-  "keywords": "aiassistant aiassistant ai assistant",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
   "id": "tech:aihubmix",
-  "name": "Aihubmix",
+  "name": "AIHubMix",
   "category": "ai",
   "categories": [
    "ai"
@@ -356,13 +356,13 @@
  },
  {
   "id": "tech:aionlabs",
-  "name": "Aionlabs",
+  "name": "Aion Labs",
   "category": "ai",
   "categories": [
    "ai"
   ],
   "src": "/icon-packs/tech/aionlabs.svg",
-  "keywords": "aionlabs aionlabs ai labs tools tech research innovation development ml design data science product machine learning artificial intelligence software engineering",
+  "keywords": "aion labs aionlabs ai labs tools tech research innovation development ml design data science product machine learning artificial intelligence software engineering",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -537,6 +537,18 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:ec",
+  "name": "Amazon EC2",
+  "category": "security",
+  "categories": [
+   "security"
+  ],
+  "src": "/icon-packs/tech/ec.svg",
+  "keywords": "amazon ec2 ec2 aws cloud setup server hosting pricing storage security instances migration management computing virtual servers scalable amazon web services elastic compute infrastructure as a",
+  "source": "tech-stack-icons",
+  "license": "MIT (tech-stack-icons)"
+ },
+ {
   "id": "tech:amp",
   "name": "AMP",
   "category": "databases",
@@ -558,18 +570,6 @@
   ],
   "src": "/icon-packs/tech/amplitude.svg",
   "keywords": "amplitude amplitude ab testing sdk product analytics data tracking tool dashboard behavioral digital optimization user journey analysis science event software customer retention",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
- },
- {
-  "id": "tech:amznwebserv",
-  "name": "Amznwebserv",
-  "category": "data",
-  "categories": [
-   "data"
-  ],
-  "src": "/icon-packs/tech/amznwebserv.svg",
-  "keywords": "amznwebserv amznwebserv aws cloud web server hosting devops tools computing services infrastructure amazon cloud-based data management development",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -639,25 +639,25 @@
  },
  {
   "id": "tech:angularmaterial",
-  "name": "Angularmaterial",
+  "name": "Angular Material",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/angularmaterial.svg",
-  "keywords": "angularmaterial angularmaterial framework javascript",
+  "keywords": "angular material angularmaterial framework javascript",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
  {
   "id": "tech:animaapp",
-  "name": "Animaapp",
+  "name": "Anima",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/animaapp.svg",
-  "keywords": "animaapp animaapp ui/ux design design-to-code web development prototyping tool ui animation anima software interactive ux code generation tool. high-fidelity",
+  "keywords": "anima animaapp ui/ux design design-to-code web development prototyping tool ui animation anima software interactive ux code generation tool. high-fidelity",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -702,6 +702,18 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:antgroup",
+  "name": "Ant Group",
+  "category": "saas",
+  "categories": [
+   "saas"
+  ],
+  "src": "/icon-packs/tech/antgroup.svg",
+  "keywords": "ant group antgroup alipay antchain ant group e-commerce financial digital wallet mobile payment chinese fintech finance online banking. tech giant china technology blockchain solutions",
+  "source": "tech-stack-icons",
+  "license": "MIT (tech-stack-icons)"
+ },
+ {
   "id": "tech:antd",
   "name": "Antd",
   "category": "languages",
@@ -710,18 +722,6 @@
   ],
   "src": "/icon-packs/tech/antd.svg",
   "keywords": "antd antd pro web design ant ui toolkit icons mobile react library components responsive development javascript enterprise-class framework frontend component-based",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
- },
- {
-  "id": "tech:antgroup",
-  "name": "Antgroup",
-  "category": "saas",
-  "categories": [
-   "saas"
-  ],
-  "src": "/icon-packs/tech/antgroup.svg",
-  "keywords": "antgroup antgroup alipay antchain ant group e-commerce financial digital wallet mobile payment chinese fintech finance online banking. tech giant china technology blockchain solutions",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -1677,6 +1677,18 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:azuredatafactory",
+  "name": "Azure Data Factory",
+  "category": "data",
+  "categories": [
+   "data"
+  ],
+  "src": "/icon-packs/tech/azuredatafactory.svg",
+  "keywords": "azure data factory azuredatafactory azure data factory etl cloud big data-processing science data-transfer",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:azuredevops",
   "name": "Azure DevOps",
   "category": "cicd",
@@ -1697,18 +1709,6 @@
   ],
   "src": "/icon-packs/tech/azuresqldatabase.svg",
   "keywords": "azure sql database azuresqldatabase azure-sql-database azure database tool sql",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
-  "id": "tech:azuredatafactory",
-  "name": "Azuredatafactory",
-  "category": "data",
-  "categories": [
-   "data"
-  ],
-  "src": "/icon-packs/tech/azuredatafactory.svg",
-  "keywords": "azuredatafactory azuredatafactory azure data factory etl cloud big data-processing science data-transfer",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -1953,13 +1953,13 @@
  },
  {
   "id": "tech:bevyengine",
-  "name": "Bevyengine",
+  "name": "Bevy Engine",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/bevyengine.svg",
-  "keywords": "bevyengine bevyengine bevy engine game-engine game rust open-source",
+  "keywords": "bevy engine bevyengine bevy engine game-engine game rust open-source",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -2219,7 +2219,7 @@
  },
  {
   "id": "tech:browserstack",
-  "name": "Browserstack",
+  "name": "BrowserStack",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -2654,26 +2654,26 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:chaosmesh",
+  "name": "Chaos Mesh",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/chaosmesh.svg",
+  "keywords": "chaos mesh chaosmesh cncf cloud native kubernetes",
+  "source": "cncf",
+  "license": "Linux Foundation trademark usage guidelines"
+ },
+ {
   "id": "tech:chaosblade",
-  "name": "Chaosblade",
+  "name": "ChaosBlade",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/chaosblade.svg",
   "keywords": "chaosblade chaosblade cncf cloud native kubernetes",
-  "source": "cncf",
-  "license": "Linux Foundation trademark usage guidelines"
- },
- {
-  "id": "tech:chaosmesh",
-  "name": "Chaosmesh",
-  "category": "devops",
-  "categories": [
-   "devops"
-  ],
-  "src": "/icon-packs/tech/chaosmesh.svg",
-  "keywords": "chaosmesh chaosmesh cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
  },
@@ -2779,7 +2779,7 @@
  },
  {
   "id": "tech:chubaofs",
-  "name": "Chubaofs",
+  "name": "ChubaoFS",
   "category": "devops",
   "categories": [
    "devops"
@@ -2970,7 +2970,7 @@
  },
  {
   "id": "tech:clojurescript",
-  "name": "Clojurescript",
+  "name": "ClojureScript",
   "category": "languages",
   "categories": [
    "languages"
@@ -2982,19 +2982,31 @@
  },
  {
   "id": "tech:cloudcustodian",
-  "name": "Cloudcustodian",
+  "name": "Cloud Custodian",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/cloudcustodian.svg",
-  "keywords": "cloudcustodian cloudcustodian cncf cloud native kubernetes",
+  "keywords": "cloud custodian cloudcustodian cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
  },
  {
+  "id": "tech:cloudrun",
+  "name": "Cloud Run",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/cloudrun.svg",
+  "keywords": "cloud run cloudrun cloud run platform serverless deploy cloud-computing-platform cloud-run google gcp containers jobs",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:cloudevents",
-  "name": "Cloudevents",
+  "name": "CloudEvents",
   "category": "devops",
   "categories": [
    "devops"
@@ -3046,7 +3058,7 @@
  },
  {
   "id": "tech:cloudnativepg",
-  "name": "Cloudnativepg",
+  "name": "CloudNativePG",
   "category": "devops",
   "categories": [
    "devops"
@@ -3055,18 +3067,6 @@
   "keywords": "cloudnativepg cloudnativepg cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
- },
- {
-  "id": "tech:cloudrun",
-  "name": "Cloudrun",
-  "category": "devops",
-  "categories": [
-   "devops"
-  ],
-  "src": "/icon-packs/tech/cloudrun.svg",
-  "keywords": "cloudrun cloudrun cloud run platform serverless deploy cloud-computing-platform cloud-run google gcp containers jobs",
-  "source": "devicon",
-  "license": "MIT (devicon)"
  },
  {
   "id": "tech:clusternet",
@@ -3211,7 +3211,7 @@
  },
  {
   "id": "tech:codegeex",
-  "name": "Codegeex",
+  "name": "CodeGeeX",
   "category": "languages",
   "categories": [
    "languages"
@@ -3286,7 +3286,7 @@
  },
  {
   "id": "tech:cogvideo",
-  "name": "Cogvideo",
+  "name": "CogVideo",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -3444,7 +3444,7 @@
  },
  {
   "id": "tech:container2wasm",
-  "name": "Container2wasm",
+  "name": "container2wasm",
   "category": "devops",
   "categories": [
    "devops"
@@ -3718,7 +3718,7 @@
  },
  {
   "id": "tech:css3",
-  "name": "Css3",
+  "name": "CSS3",
   "category": "languages",
   "categories": [
    "languages"
@@ -3886,7 +3886,7 @@
  },
  {
   "id": "tech:dataspell",
-  "name": "Dataspell",
+  "name": "DataSpell",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -3960,7 +3960,7 @@
  },
  {
   "id": "tech:deepinfra",
-  "name": "Deepinfra",
+  "name": "DeepInfra",
   "category": "ai",
   "categories": [
    "ai"
@@ -4038,13 +4038,13 @@
  },
  {
   "id": "tech:detaspace",
-  "name": "Detaspace",
+  "name": "Deta Space",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/detaspace.svg",
-  "keywords": "detaspace detaspace deta space cloud hosting server",
+  "keywords": "deta space detaspace deta space cloud hosting server",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -4062,7 +4062,7 @@
  },
  {
   "id": "tech:devspace",
-  "name": "Devspace",
+  "name": "DevSpace",
   "category": "devops",
   "categories": [
    "devops"
@@ -4164,13 +4164,13 @@
  },
  {
   "id": "tech:djangorest",
-  "name": "Djangorest",
+  "name": "Django REST",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/djangorest.svg",
-  "keywords": "djangorest djangorest django rest framework api python web",
+  "keywords": "django rest djangorest django rest framework api python web",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -4213,7 +4213,7 @@
  },
  {
   "id": "tech:docsearch",
-  "name": "Docsearch",
+  "name": "DocSearch",
   "category": "data",
   "categories": [
    "data"
@@ -4451,18 +4451,6 @@
   "license": "Linux Foundation trademark usage guidelines"
  },
  {
-  "id": "tech:ec",
-  "name": "Ec2",
-  "category": "security",
-  "categories": [
-   "security"
-  ],
-  "src": "/icon-packs/tech/ec.svg",
-  "keywords": "ec2 ec2 aws cloud setup server hosting pricing storage security instances migration management computing virtual servers scalable amazon web services elastic compute infrastructure as a",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
- },
- {
   "id": "tech:eclipse",
   "name": "Eclipse",
   "category": "cicd",
@@ -4540,13 +4528,13 @@
  },
  {
   "id": "tech:elementui",
-  "name": "Elementui",
+  "name": "Element UI",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/elementui.svg",
-  "keywords": "elementui elementui js ui library vue web development vue.js framework toolkit design element vue.js. app javascript component frontend user interface components",
+  "keywords": "element ui elementui js ui library vue web development vue.js framework toolkit design element vue.js. app javascript component frontend user interface components",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -4629,13 +4617,13 @@
  },
  {
   "id": "tech:embeddedc",
-  "name": "Embeddedc",
+  "name": "Embedded C",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/embeddedc.svg",
-  "keywords": "embeddedc embeddedc language programming",
+  "keywords": "embedded c embeddedc language programming",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -4882,13 +4870,13 @@
  },
  {
   "id": "tech:fabric",
-  "name": "Fabricjs",
+  "name": "Fabric.js",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/fabric.svg",
-  "keywords": "fabricjs fabricjs html5 canvas design tool ui scripting svg-to-canvas parser interactive object model web development javascript library",
+  "keywords": "fabric.js fabricjs html5 canvas design tool ui scripting svg-to-canvas parser interactive object model web development javascript library",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -4997,13 +4985,13 @@
  },
  {
   "id": "tech:feathers",
-  "name": "Feathersjs",
+  "name": "Feathers",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/feathers.svg",
-  "keywords": "feathersjs feathersjs framework rest",
+  "keywords": "feathers feathersjs framework rest",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -5048,13 +5036,13 @@
  },
  {
   "id": "tech:filamentphp",
-  "name": "Filamentphp",
+  "name": "Filament",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/filamentphp.svg",
-  "keywords": "filamentphp filamentphp framework laravel",
+  "keywords": "filament filamentphp framework laravel",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -5248,7 +5236,7 @@
  },
  {
   "id": "tech:flutterflow",
-  "name": "Flutterflow",
+  "name": "FlutterFlow",
   "category": "languages",
   "categories": [
    "languages"
@@ -5391,7 +5379,7 @@
  },
  {
   "id": "tech:frankenphp",
-  "name": "Frankenphp",
+  "name": "FrankenPHP",
   "category": "languages",
   "categories": [
    "languages"
@@ -5781,13 +5769,13 @@
  },
  {
   "id": "tech:gnuradio",
-  "name": "Gnuradio",
+  "name": "GNU Radio",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/gnuradio.svg",
-  "keywords": "gnuradio gnuradio gnu radio open-source software-radio signal-processing",
+  "keywords": "gnu radio gnuradio gnu radio open-source software-radio signal-processing",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -5840,6 +5828,18 @@
   "keywords": "google ai studio aistudio ml tool ds platform ai/ml studio dl environment ai modeling research data science software model development coding analytics machine learning deep artificial intelligence",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
+ },
+ {
+  "id": "tech:googleappscript",
+  "name": "Google Apps Script",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/googleappscript.svg",
+  "keywords": "google apps script googleappscript apps script google javascript automation cloud",
+  "source": "devicon",
+  "license": "MIT (devicon)"
  },
  {
   "id": "tech:googlebigquery",
@@ -5919,18 +5919,6 @@
   "source": "simple-icons",
   "license": "CC0-1.0 (Simple Icons)",
   "origin": "https://commons.wikimedia.org/wiki/File:Google_Maps_icon.svg"
- },
- {
-  "id": "tech:googleappscript",
-  "name": "Googleappscript",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/googleappscript.svg",
-  "keywords": "googleappscript googleappscript apps script google javascript automation cloud",
-  "source": "devicon",
-  "license": "MIT (devicon)"
  },
  {
   "id": "tech:gradio",
@@ -6430,7 +6418,7 @@
  },
  {
   "id": "tech:holmesgpt",
-  "name": "Holmesgpt",
+  "name": "HolmesGPT",
   "category": "devops",
   "categories": [
    "devops"
@@ -6574,7 +6562,7 @@
  },
  {
   "id": "tech:hwameistor",
-  "name": "Hwameistor",
+  "name": "HwameiStor",
   "category": "devops",
   "categories": [
    "devops"
@@ -6733,26 +6721,14 @@
   "license": "MIT (tech-stack-icons)"
  },
  {
-  "id": "tech:ie10",
-  "name": "Ie10",
-  "category": "saas",
-  "categories": [
-   "saas"
-  ],
-  "src": "/icon-packs/tech/ie10.svg",
-  "keywords": "ie10 ie10 internetexplorer10 browser",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
   "id": "tech:iflytekcloud",
-  "name": "Iflytekcloud",
+  "name": "iFlytek Cloud",
   "category": "ai",
   "categories": [
    "ai"
   ],
   "src": "/icon-packs/tech/iflytekcloud.svg",
-  "keywords": "iflytekcloud iflytekcloud voice ai iflytek sdk api tts technology speech recognition chinese company tech industry cloud services speech-to-text service artificial intelligence cloud-based text-to-speech intelligent solutions",
+  "keywords": "iflytek cloud iflytekcloud voice ai iflytek sdk api tts technology speech recognition chinese company tech industry cloud services speech-to-text service artificial intelligence cloud-based text-to-speech intelligent solutions",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -7006,20 +6982,20 @@
   "license": "Linux Foundation trademark usage guidelines"
  },
  {
-  "id": "tech:internetexplorer",
+  "id": "tech:ie10",
   "name": "Internet Explorer",
   "category": "saas",
   "categories": [
    "saas"
   ],
-  "src": "/icon-packs/tech/internetexplorer.svg",
-  "keywords": "internet explorer internet-explorer",
-  "source": "developer-icons",
-  "license": "MIT (developer-icons)"
+  "src": "/icon-packs/tech/ie10.svg",
+  "keywords": "internet explorer ie10 internetexplorer10 browser",
+  "source": "devicon",
+  "license": "MIT (devicon)"
  },
  {
   "id": "tech:internlm",
-  "name": "Internlm",
+  "name": "InternLM",
   "category": "devops",
   "categories": [
    "devops"
@@ -7031,7 +7007,7 @@
  },
  {
   "id": "tech:invision",
-  "name": "Invision",
+  "name": "InVision",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -7315,13 +7291,13 @@
  },
  {
   "id": "tech:jiraalign",
-  "name": "Jiraalign",
+  "name": "Jira Align",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/jiraalign.svg",
-  "keywords": "jiraalign jiraalign jira align development integration software",
+  "keywords": "jira align jiraalign jira align development integration software",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -7626,13 +7602,13 @@
  },
  {
   "id": "tech:karatelabs",
-  "name": "Karatelabs",
+  "name": "Karate Labs",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/karatelabs.svg",
-  "keywords": "karatelabs karatelabs karate framework testing",
+  "keywords": "karate labs karatelabs karate framework testing",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -7773,7 +7749,7 @@
  },
  {
   "id": "tech:kgateway",
-  "name": "Kgateway",
+  "name": "kgateway",
   "category": "devops",
   "categories": [
    "devops"
@@ -7898,13 +7874,13 @@
  },
  {
   "id": "tech:knockout",
-  "name": "Knockoutjs",
+  "name": "Knockout",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/knockout.svg",
-  "keywords": "knockoutjs knockoutjs mvvm knockout.js data binding ui framework frontend observable bindings javascript",
+  "keywords": "knockout knockoutjs mvvm knockout.js data binding ui framework frontend observable bindings javascript",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -7998,13 +7974,13 @@
  },
  {
   "id": "tech:kraken",
-  "name": "Krakenjs",
+  "name": "Kraken.js",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/kraken.svg",
-  "keywords": "krakenjs krakenjs kraken nodejs framework",
+  "keywords": "kraken.js krakenjs kraken nodejs framework",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -8107,7 +8083,7 @@
  },
  {
   "id": "tech:kubearmor",
-  "name": "Kubearmor",
+  "name": "KubeArmor",
   "category": "devops",
   "categories": [
    "devops"
@@ -8119,7 +8095,7 @@
  },
  {
   "id": "tech:kubeedge",
-  "name": "Kubeedge",
+  "name": "KubeEdge",
   "category": "devops",
   "categories": [
    "devops"
@@ -8131,7 +8107,7 @@
  },
  {
   "id": "tech:kubeelasti",
-  "name": "Kubeelasti",
+  "name": "KubeElasti",
   "category": "devops",
   "categories": [
    "devops"
@@ -8143,7 +8119,7 @@
  },
  {
   "id": "tech:kubefleet",
-  "name": "Kubefleet",
+  "name": "KubeFleet",
   "category": "devops",
   "categories": [
    "devops"
@@ -8240,7 +8216,7 @@
  },
  {
   "id": "tech:kubeslice",
-  "name": "Kubeslice",
+  "name": "KubeSlice",
   "category": "devops",
   "categories": [
    "devops"
@@ -8252,7 +8228,7 @@
  },
  {
   "id": "tech:kubevela",
-  "name": "Kubevela",
+  "name": "KubeVela",
   "category": "devops",
   "categories": [
    "devops"
@@ -8264,7 +8240,7 @@
  },
  {
   "id": "tech:kubevirt",
-  "name": "Kubevirt",
+  "name": "KubeVirt",
   "category": "devops",
   "categories": [
    "devops"
@@ -8325,7 +8301,7 @@
  },
  {
   "id": "tech:kusionstack",
-  "name": "Kusionstack",
+  "name": "KusionStack",
   "category": "devops",
   "categories": [
    "devops"
@@ -8461,13 +8437,13 @@
  },
  {
   "id": "tech:laraveljetstream",
-  "name": "Laraveljetstream",
+  "name": "Laravel Jetstream",
   "category": "saas",
   "categories": [
    "saas"
   ],
   "src": "/icon-packs/tech/laraveljetstream.svg",
-  "keywords": "laraveljetstream laraveljetstream jetstream laravel php tailwind scaffolding",
+  "keywords": "laravel jetstream laraveljetstream jetstream laravel php tailwind scaffolding",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -8572,7 +8548,7 @@
  },
  {
   "id": "tech:linkedin",
-  "name": "Linkedin",
+  "name": "LinkedIn",
   "category": "security",
   "categories": [
    "security"
@@ -8812,7 +8788,7 @@
  },
  {
   "id": "tech:logrocket",
-  "name": "Logrocket",
+  "name": "LogRocket",
   "category": "observability",
   "categories": [
    "observability"
@@ -9103,26 +9079,26 @@
   "license": "MIT (developer-icons)"
  },
  {
-  "id": "tech:materializecss",
-  "name": "Materializecss",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/materializecss.svg",
-  "keywords": "materializecss materializecss materialize materialize-css css framework design material-design",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
   "id": "tech:materialui",
-  "name": "Materialui",
+  "name": "Material UI",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/materialui.svg",
-  "keywords": "materialui materialui mui framework design ui kit css-in-js library material system react toolkit components web tools component frontend development user interface",
+  "keywords": "material ui materialui mui framework design ui kit css-in-js library material system react toolkit components web tools component frontend development user interface",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
+  "id": "tech:materializecss",
+  "name": "Materialize CSS",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/materializecss.svg",
+  "keywords": "materialize css materializecss materialize materialize-css css framework design material-design",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -9152,7 +9128,7 @@
  },
  {
   "id": "tech:matrixhub",
-  "name": "Matrixhub",
+  "name": "MatrixHub",
   "category": "devops",
   "categories": [
    "devops"
@@ -9535,7 +9511,7 @@
  },
  {
   "id": "tech:modelpacklogoicon",
-  "name": "Modelpack",
+  "name": "ModelPack",
   "category": "devops",
   "categories": [
    "devops"
@@ -9940,7 +9916,7 @@
  },
  {
   "id": "tech:networkx",
-  "name": "Networkx",
+  "name": "NetworkX",
   "category": "languages",
   "categories": [
    "languages"
@@ -10018,7 +9994,7 @@
  },
  {
   "id": "tech:nhibernate",
-  "name": "Nhibernate",
+  "name": "NHibernate",
   "category": "databases",
   "categories": [
    "databases"
@@ -10130,18 +10106,6 @@
   "license": "MIT (devicon)"
  },
  {
-  "id": "tech:nodewebkit",
-  "name": "Nodewebkit",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/nodewebkit.svg",
-  "keywords": "nodewebkit nodewebkit nwjs nw.js app runtime webkit engine open source tool javascript html5 applications node.js integration cross-platform development chromium-based web technologies for desktop application",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
   "id": "tech:nomad",
   "name": "Nomad",
   "category": "devops",
@@ -10219,7 +10183,7 @@
  },
  {
   "id": "tech:novelwriter",
-  "name": "Novelwriter",
+  "name": "novelWriter",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -10243,13 +10207,13 @@
  },
  {
   "id": "tech:nplcloud",
-  "name": "Nplcloud",
+  "name": "NPL Cloud",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/nplcloud.svg",
-  "keywords": "nplcloud nplcloud npl cloud devops tool computing serverless tech deployment management it infrastructure engineering optimization software cloud-based stack architecture",
+  "keywords": "npl cloud nplcloud npl cloud devops tool computing serverless tech deployment management it infrastructure engineering optimization software cloud-based stack architecture",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -10342,6 +10306,18 @@
   "placeholder": true
  },
  {
+  "id": "tech:nodewebkit",
+  "name": "NW.js",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/nodewebkit.svg",
+  "keywords": "nw.js nodewebkit nwjs nw.js app runtime webkit engine open source tool javascript html5 applications node.js integration cross-platform development chromium-based web technologies for desktop application",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:nx",
   "name": "Nx",
   "category": "cicd",
@@ -10380,13 +10356,13 @@
  },
  {
   "id": "tech:objectivec",
-  "name": "Objectivec",
+  "name": "Objective-C",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/objectivec.svg",
-  "keywords": "objectivec objectivec programming language",
+  "keywords": "objective-c objectivec programming language",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -10457,7 +10433,7 @@
  },
  {
   "id": "tech:onedrive",
-  "name": "Onedrive",
+  "name": "OneDrive",
   "category": "data",
   "categories": [
    "data"
@@ -10593,7 +10569,7 @@
  },
  {
   "id": "tech:openchat",
-  "name": "Openchat",
+  "name": "OpenChat",
   "category": "data",
   "categories": [
    "data"
@@ -10605,7 +10581,7 @@
  },
  {
   "id": "tech:openchoreo",
-  "name": "Openchoreo",
+  "name": "OpenChoreo",
   "category": "devops",
   "categories": [
    "devops"
@@ -10629,7 +10605,7 @@
  },
  {
   "id": "tech:openclaw",
-  "name": "Openclaw",
+  "name": "OpenClaw",
   "category": "ai",
   "categories": [
    "ai"
@@ -10654,7 +10630,7 @@
  },
  {
   "id": "tech:opencosticon",
-  "name": "Opencost",
+  "name": "OpenCost",
   "category": "devops",
   "categories": [
    "devops"
@@ -10703,7 +10679,7 @@
  },
  {
   "id": "tech:openfunction",
-  "name": "Openfunction",
+  "name": "OpenFunction",
   "category": "devops",
   "categories": [
    "devops"
@@ -10727,7 +10703,7 @@
  },
  {
   "id": "tech:opengitops",
-  "name": "Opengitops",
+  "name": "OpenGitOps",
   "category": "devops",
   "categories": [
    "devops"
@@ -10780,7 +10756,7 @@
  },
  {
   "id": "tech:openkruise",
-  "name": "Openkruise",
+  "name": "OpenKruise",
   "category": "devops",
   "categories": [
    "devops"
@@ -10903,7 +10879,7 @@
  },
  {
   "id": "tech:openyurt",
-  "name": "Openyurt",
+  "name": "OpenYurt",
   "category": "devops",
   "categories": [
    "devops"
@@ -10928,13 +10904,13 @@
  },
  {
   "id": "tech:operatorframework",
-  "name": "Operatorframework",
+  "name": "Operator Framework",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/operatorframework.svg",
-  "keywords": "operatorframework operatorframework cncf cloud native kubernetes",
+  "keywords": "operator framework operatorframework cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
  },
@@ -11110,13 +11086,13 @@
  },
  {
   "id": "tech:pandacss",
-  "name": "Pandacss",
+  "name": "Panda CSS",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/pandacss.svg",
-  "keywords": "pandacss pandacss css library ui framework grid system responsive design front-end toolkit web mobile-first development modern development. technology",
+  "keywords": "panda css pandacss css library ui framework grid system responsive design front-end toolkit web mobile-first development modern development. technology",
   "source": "tech-stack-icons",
   "license": "MIT (tech-stack-icons)"
  },
@@ -11314,13 +11290,13 @@
  },
  {
   "id": "tech:photonengine",
-  "name": "Photonengine",
+  "name": "Photon Engine",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/photonengine.svg",
-  "keywords": "photonengine photonengine photon game game-engine pun cloud mmo development networking server api software scalable backend real-time applications unity cross-platform service multiplayer",
+  "keywords": "photon engine photonengine photon game game-engine pun cloud mmo development networking server api software scalable backend real-time applications unity cross-platform service multiplayer",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -11449,7 +11425,7 @@
  },
  {
   "id": "tech:pixverse",
-  "name": "Pixverse",
+  "name": "PixVerse",
   "category": "saas",
   "categories": [
    "saas"
@@ -11793,13 +11769,13 @@
  },
  {
   "id": "tech:premierepro",
-  "name": "Premierepro",
+  "name": "Premiere Pro",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/premierepro.svg",
-  "keywords": "premierepro premierepro adobepremierepro editor video pp cc adobe premiere pro multimedia editing suite software post-production professional tool",
+  "keywords": "premiere pro premierepro adobepremierepro editor video pp cc adobe premiere pro multimedia editing suite software post-production professional tool",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -12165,7 +12141,7 @@
  },
  {
   "id": "tech:pytorch3d",
-  "name": "Pytorch3d",
+  "name": "PyTorch3D",
   "category": "ai",
   "categories": [
    "ai"
@@ -12523,6 +12499,30 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:reactnative",
+  "name": "React Native",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/reactnative.svg",
+  "keywords": "react native reactnative react-native framework rn reactjs mobile react native ui react-native-cli code javascript library app development facebook's application cross-platform",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
+  "id": "tech:reactnavigation",
+  "name": "React Navigation",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/reactnavigation.svg",
+  "keywords": "react navigation reactnavigation routing navigation react native app open-source rn react-router stack navigator screen transitions solution api mobile javascript and react-native-navigation library",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:reactquery",
   "name": "React Query",
   "category": "languages",
@@ -12545,30 +12545,6 @@
   "src": "/icon-packs/tech/reactrouter.svg",
   "keywords": "react router reactrouter framework react rr spa routing reactrouter.js reactjs router library web development dynamic navigation react-router-dom management javascript react-router-native client-side single page application",
   "color": "#CA4245",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
-  "id": "tech:reactnative",
-  "name": "Reactnative",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/reactnative.svg",
-  "keywords": "reactnative reactnative react-native framework rn reactjs mobile react native ui react-native-cli code javascript library app development facebook's application cross-platform",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
-  "id": "tech:reactnavigation",
-  "name": "Reactnavigation",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/reactnavigation.svg",
-  "keywords": "reactnavigation reactnavigation routing navigation react native app open-source rn react-router stack navigator screen transitions solution api mobile javascript and react-native-navigation library",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -13223,7 +13199,7 @@
  },
  {
   "id": "tech:schemahero",
-  "name": "Schemahero",
+  "name": "SchemaHero",
   "category": "devops",
   "categories": [
    "devops"
@@ -13299,7 +13275,7 @@
  },
  {
   "id": "tech:search1api",
-  "name": "Search1api",
+  "name": "Search1API",
   "category": "data",
   "categories": [
    "data"
@@ -13361,7 +13337,7 @@
  },
  {
   "id": "tech:sensenova",
-  "name": "Sensenova",
+  "name": "SenseNova",
   "category": "observability",
   "categories": [
    "observability"
@@ -13603,7 +13579,7 @@
  },
  {
   "id": "tech:slimfaas",
-  "name": "Slimfaas",
+  "name": "SlimFaaS",
   "category": "devops",
   "categories": [
    "devops"
@@ -13615,7 +13591,7 @@
  },
  {
   "id": "tech:slimtoolkit",
-  "name": "Slimtoolkit",
+  "name": "SlimToolkit",
   "category": "devops",
   "categories": [
    "devops"
@@ -13655,13 +13631,13 @@
  },
  {
   "id": "tech:socketio",
-  "name": "Socketio",
+  "name": "Socket.IO",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/socketio.svg",
-  "keywords": "socketio socketio library networking websockets node.js tool socket.io api client websocket socket programming javascript server-side events real-time application event-driven bidirectional communication",
+  "keywords": "socket.io socketio library networking websockets node.js tool socket.io api client websocket socket programming javascript server-side events real-time application event-driven bidirectional communication",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -13693,7 +13669,7 @@
  },
  {
   "id": "tech:sonarqube",
-  "name": "Sonarqube",
+  "name": "SonarQube",
   "category": "security",
   "categories": [
    "security"
@@ -13844,7 +13820,7 @@
  },
  {
   "id": "tech:spinkube",
-  "name": "Spinkube",
+  "name": "SpinKube",
   "category": "devops",
   "categories": [
    "devops"
@@ -13947,6 +13923,18 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:sqldeveloper",
+  "name": "SQL Developer",
+  "category": "databases",
+  "categories": [
+   "databases"
+  ],
+  "src": "/icon-packs/tech/sqldeveloper.svg",
+  "keywords": "sql developer sqldeveloper tool database jdbc pl/sql sql ide sql*plus formatter development query builder data modeling oracle developer management",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:sqlalchemy",
   "name": "SQLAlchemy",
   "category": "databases",
@@ -13956,18 +13944,6 @@
   "src": "/icon-packs/tech/sqlalchemy.svg",
   "keywords": "sqlalchemy sqlalchemy python orm sql toolkit database access core abstraction library migration tool object-relational mapper",
   "color": "#D71F00",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
-  "id": "tech:sqldeveloper",
-  "name": "Sqldeveloper",
-  "category": "databases",
-  "categories": [
-   "databases"
-  ],
-  "src": "/icon-packs/tech/sqldeveloper.svg",
-  "keywords": "sqldeveloper sqldeveloper tool database jdbc pl/sql sql ide sql*plus formatter development query builder data modeling oracle developer management",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -14075,7 +14051,7 @@
  },
  {
   "id": "tech:statecloud",
-  "name": "Statecloud",
+  "name": "StateCloud",
   "category": "data",
   "categories": [
    "data"
@@ -14435,7 +14411,7 @@
  },
  {
   "id": "tech:systemverilog",
-  "name": "Systemverilog",
+  "name": "SystemVerilog",
   "category": "languages",
   "categories": [
    "languages"
@@ -14739,18 +14715,6 @@
   "license": "MIT (devicon)"
  },
  {
-  "id": "tech:threedsmax",
-  "name": "Threedsmax",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/threedsmax.svg",
-  "keywords": "threedsmax threedsmax autodesk 3ds max 3dsmax 3d programming vfx graphic graphics game animation v-ray design plugin cad software tool program modeling architecture rendering visualization",
-  "source": "devicon",
-  "license": "MIT (devicon)"
- },
- {
   "id": "tech:thymeleaf",
   "name": "Thymeleaf",
   "category": "devops",
@@ -14792,7 +14756,7 @@
  },
  {
   "id": "tech:tigerbeetle",
-  "name": "Tigerbeetle",
+  "name": "TigerBeetle",
   "category": "databases",
   "categories": [
    "databases"
@@ -14867,7 +14831,7 @@
  },
  {
   "id": "tech:tinyhttp",
-  "name": "Tinyhttp",
+  "name": "tinyhttp",
   "category": "languages",
   "categories": [
    "languages"
@@ -14953,7 +14917,7 @@
  },
  {
   "id": "tech:tortoisegit",
-  "name": "Tortoisegit",
+  "name": "TortoiseGit",
   "category": "cicd",
   "categories": [
    "cicd"
@@ -14965,13 +14929,13 @@
  },
  {
   "id": "tech:towergit",
-  "name": "Towergit",
+  "name": "Tower",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/towergit.svg",
-  "keywords": "towergit towergit towergitclient git gui scm tool tower client desktop app devops software version control repository manager source code management collaboration",
+  "keywords": "tower towergit towergitclient git gui scm tool tower client desktop app devops software version control repository manager source code management collaboration",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -15284,13 +15248,13 @@
  },
  {
   "id": "tech:unifiedmodelinglanguage",
-  "name": "Unifiedmodelinglanguage",
+  "name": "UML",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/unifiedmodelinglanguage.svg",
-  "keywords": "unifiedmodelinglanguage unifiedmodelinglanguage uml unified modeling language design oop diagrams software system visual use case diagram sequence architecture engineering tool object-oriented programming",
+  "keywords": "uml unifiedmodelinglanguage uml unified modeling language design oop diagrams software system visual use case diagram sequence architecture engineering tool object-oriented programming",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -15563,7 +15527,7 @@
  },
  {
   "id": "tech:veevalidate",
-  "name": "Veevalidate",
+  "name": "VeeValidate",
   "category": "languages",
   "categories": [
    "languages"
@@ -15700,37 +15664,37 @@
  },
  {
   "id": "tech:virtualkubelet",
-  "name": "Virtualkubelet",
+  "name": "Virtual Kubelet",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/virtualkubelet.svg",
-  "keywords": "virtualkubelet virtualkubelet cncf cloud native kubernetes",
+  "keywords": "virtual kubelet virtualkubelet cncf cloud native kubernetes",
   "source": "cncf",
   "license": "Linux Foundation trademark usage guidelines"
  },
  {
   "id": "tech:visualbasic",
-  "name": "Visualbasic",
+  "name": "Visual Basic",
   "category": "languages",
   "categories": [
    "languages"
   ],
   "src": "/icon-packs/tech/visualbasic.svg",
-  "keywords": "visualbasic visualbasic vb programming language ide vba vb6 vb.net visual basic scripting .net framework windows development application software gui-based applications microsoft studio event-driven object-oriented rapid",
+  "keywords": "visual basic visualbasic vb programming language ide vba vb6 vb.net visual basic scripting .net framework windows development application software gui-based applications microsoft studio event-driven object-oriented rapid",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
  {
   "id": "tech:visualstudio",
-  "name": "Visualstudio",
+  "name": "Visual Studio",
   "category": "cicd",
   "categories": [
    "cicd"
   ],
   "src": "/icon-packs/tech/visualstudio.svg",
-  "keywords": "visualstudio visualstudio vs editor ide code azure devops .net framework c# development web software engineering tool microsoft integrated environment",
+  "keywords": "visual studio visualstudio vs editor ide code azure devops .net framework c# development web software engineering tool microsoft integrated environment",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
@@ -15937,6 +15901,18 @@
   "license": "MIT (devicon)"
  },
  {
+  "id": "tech:vuestorefront",
+  "name": "Vue Storefront",
+  "category": "languages",
+  "categories": [
+   "languages"
+  ],
+  "src": "/icon-packs/tech/vuestorefront.svg",
+  "keywords": "vue storefront vuestorefront framework vs pwa storefront vue.js ecommerce vuestorefront.io headless commerce api vue frontend platform",
+  "source": "devicon",
+  "license": "MIT (devicon)"
+ },
+ {
   "id": "tech:placeholder-vue",
   "name": "Vue.js",
   "category": "languages",
@@ -15946,18 +15922,6 @@
   "src": "/icon-packs/tech/placeholder-vue.svg",
   "keywords": "vue.js vuedotjs vuejs framework vuex vue-cli spa vue-router vue devtools components javascript library reactive programming web development single-page applications frontend user interface progressive",
   "placeholder": true
- },
- {
-  "id": "tech:vuestorefront",
-  "name": "Vuestorefront",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/vuestorefront.svg",
-  "keywords": "vuestorefront vuestorefront framework vs pwa storefront vue.js ecommerce vuestorefront.io headless commerce api vue frontend platform",
-  "source": "devicon",
-  "license": "MIT (devicon)"
  },
  {
   "id": "tech:vuetify",
@@ -16035,7 +15999,7 @@
  },
  {
   "id": "tech:wasmcloudicongreen",
-  "name": "Wasmcloud",
+  "name": "wasmCloud",
   "category": "devops",
   "categories": [
    "devops"
@@ -16250,27 +16214,39 @@
  },
  {
   "id": "tech:windows11",
-  "name": "Windows11",
+  "name": "Windows 11",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/windows11.svg",
-  "keywords": "windows11 windows11 os microsoft win11 update windows 11 ui ux dev tools features software design operating system",
+  "keywords": "windows 11 windows11 os microsoft win11 update windows 11 ui ux dev tools features software design operating system",
   "source": "devicon",
   "license": "MIT (devicon)"
  },
  {
   "id": "tech:windows8",
-  "name": "Windows8",
+  "name": "Windows 8",
   "category": "devops",
   "categories": [
    "devops"
   ],
   "src": "/icon-packs/tech/windows8.svg",
-  "keywords": "windows8 windows8 os",
+  "keywords": "windows 8 windows8 os",
   "source": "devicon",
   "license": "MIT (devicon)"
+ },
+ {
+  "id": "tech:windows",
+  "name": "Windows8",
+  "category": "devops",
+  "categories": [
+   "devops"
+  ],
+  "src": "/icon-packs/tech/windows.svg",
+  "keywords": "windows8 windows8 win8 windows os 8.0 for pcs 8 support software microsoft ui design development system update operating",
+  "source": "tech-stack-icons",
+  "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:windsurf",
@@ -16437,7 +16413,7 @@
  },
  {
   "id": "tech:xregistry",
-  "name": "Xregistry",
+  "name": "xRegistry",
   "category": "devops",
   "categories": [
    "devops"
@@ -16536,7 +16512,7 @@
  },
  {
   "id": "tech:youtrack",
-  "name": "Youtrack",
+  "name": "YouTrack",
   "category": "devops",
   "categories": [
    "devops"
@@ -16573,7 +16549,7 @@
  },
  {
   "id": "tech:yugabytedb",
-  "name": "Yugabytedb",
+  "name": "YugabyteDB",
   "category": "databases",
   "categories": [
    "databases"

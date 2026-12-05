@@ -16,7 +16,7 @@
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { EXCLUDED_BRANDS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
+import { CLEAN_NAMES, EXCLUDED_BRANDS, GENERIC_NAMES, GENERIC_SYNONYMS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (value.startsWith("--") ? [...pairs, [value.slice(2), all[index + 1]]] : pairs), []));
@@ -54,8 +54,10 @@ async function generic() {
     for (const name of names) {
       const svg = (await readFile(path.join(args.lucide, "icons", `${name}.svg`), "utf8")).replace(/stroke="currentColor"/g, 'stroke="#343a40"');
       await writeFile(path.join(out, `${name}.svg`), svg);
-      const label = name.replace(/-\d$/, "").replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
-      icons.push({ id: `generic:${name}`, name: label, category, src: `/icon-packs/generic/${name}.svg`, keywords: `${label.toLowerCase()} ${category.toLowerCase()}` });
+      const plain = name.replace(/-\d$/, "").replace(/-/g, " ");
+      const label = GENERIC_NAMES[name] ?? plain.replace(/^./, (letter) => letter.toUpperCase());
+      const words = [label.toLowerCase(), plain, GENERIC_SYNONYMS[name] ?? "", category.toLowerCase()].join(" ");
+      icons.push({ id: `generic:${name}`, name: label, category, src: `/icon-packs/generic/${name}.svg`, keywords: [...new Set(words.split(/\s+/).filter(Boolean))].join(" ") });
     }
   }
   return icons;
@@ -185,7 +187,7 @@ async function tech() {
   for (const [key, group] of [...byKey].sort((a, b) => bestRank(a[1]) - bestRank(b[1]))) {
     if (excluded.has(key)) continue;
     const simpleEntry = simpleByKey.get(key);
-    const name = NAME_OVERRIDES[key] ?? group.find((entry) => entry.name)?.name ?? simpleEntry?.title ?? prettify(group[0].words.split(" ")[0]);
+    const name = NAME_OVERRIDES[key] ?? CLEAN_NAMES[key] ?? group.find((entry) => entry.name)?.name ?? simpleEntry?.title ?? prettify(group[0].words.split(" ")[0]);
     if (seenNames.has(name.toLowerCase())) continue;
     seenNames.add(name.toLowerCase());
     const words = [...new Set(group.flatMap((entry) => entry.words.toLowerCase().split(/\s+/)))].slice(0, 24).join(" ");

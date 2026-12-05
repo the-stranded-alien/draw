@@ -422,6 +422,7 @@ export default function Studio() {
             savedShapes={library.savedShapes}
             favorites={iconPrefs.favorites}
             recents={iconPrefs.recents}
+            usage={iconPrefs.usage}
             onToggleFavorite={iconPrefs.toggleFavorite}
             onInsert={(payload) => void insert(payload)}
             onApplyStyle={applyStyle}

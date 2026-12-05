@@ -2,6 +2,20 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.20.0 — 2026-12-05
+
+### Added
+- **Search across the whole library:** typing shows an "All" view with top results from every cloud and icon pack, then shapes, templates, and styles, best match first, each with "Show all". Clearing the search returns to the tab you were on.
+- **Importance ranking:** every list leads with what people use most. Cloud opens on Essentials (about 30 services per provider), Icons opens on common concepts and popular tech, and Templates opens on "Start here". Lists inside categories are ordered by importance, not A–Z, and items you use often rise (counted only on this device).
+- **Favorites for everything:** star any icon, shape, template, or style. Each tab opens with a strip of your favorites and recent items.
+
+### Changed
+- The search field has one clean focus ring, a clear button inside it, and the same short placeholder everywhere.
+- Library tabs fit their row and scroll with edge fades instead of clipping.
+- Templates in the panel use compact two-column tiles; the description shows on hover.
+- About 125 logo names are fixed ("Adobe Firefly", "React Native", "Vue Storefront"), and duplicates are merged.
+- Generic icons have plain names ("Document", "Warning", "Bar chart") and synonyms, so "email", "payment", and "robot" find them.
+
 ## 0.19.0 — 2026-12-05
 
 ### Added

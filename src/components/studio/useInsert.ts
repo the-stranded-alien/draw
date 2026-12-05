@@ -11,12 +11,14 @@ import { ALL_BUILT_IN_SHAPES } from "@/lib/libraryCatalog";
 import type { ShapeItem } from "@/lib/libraryCatalog";
 import { STARTER_TEMPLATES } from "@/lib/starterTemplates";
 import type { Notify } from "./Toasts";
+import { itemKey } from "./useIconPrefs";
 
 type Options = {
   apiRef: React.RefObject<ExcalidrawImperativeAPI | null>;
   insertStyle: InsertStyle;
   savedShapes: ShapeItem[];
-  onIconUsed: (id: string) => void;
+  /** Called with the item key of everything added, for recents and ranking. */
+  onIconUsed: (key: string) => void;
   onInserted: () => void;
   notify: Notify;
   /** Tells screen reader users what was added; no visible toast. */
@@ -35,7 +37,6 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
         if (!icon) return;
         await insertCloudIcon(editor, icon, insertStyle, at);
         name = icon.name;
-        onIconUsed(icon.id);
       } else if (payload.kind === "boundary") {
         const preset = BOUNDARIES.find((entry) => entry.id === payload.id);
         if (preset) { insertBoundary(editor, preset, insertStyle, at); name = preset.name; }
@@ -56,7 +57,7 @@ export function useInsert({ apiRef, insertStyle, savedShapes, onIconUsed, onInse
         const item = [...savedShapes, ...ALL_BUILT_IN_SHAPES].find((entry) => entry.id === payload.id);
         if (item) { insertLibraryElements(editor, item.elements, insertStyle, at); name = item.name; }
       }
-      if (name) announce(`Added ${name} to the board.`);
+      if (name) { announce(`Added ${name} to the board.`); onIconUsed(itemKey(payload)); }
       onInserted();
     } catch (error) {
       notify(error instanceof Error ? error.message : "Couldn't add this item.", { tone: "error" });

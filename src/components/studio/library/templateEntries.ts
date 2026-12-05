@@ -53,6 +53,12 @@ export const TEMPLATE_ENTRIES: TemplateEntry[] = [
   })),
 ];
 
+/** The templates most people start from, shown first in the panel, the gallery, and the empty board. */
+export const START_HERE = ["dg-flowchart", "aws-serverless-api", "dg-sequence", "dg-c4", "pf-gitops", "pl-kanban"];
+
+/** The small tag under a template's name: its diagram kind, or its group when that says more. */
+export const templateTag = (entry: TemplateEntry) => entry.kind ?? TEMPLATE_GROUPS.find((group) => group.value === entry.group)?.label;
+
 /** A readable board name for a new board made from a template. */
 export const templateBoardName = (entry: TemplateEntry) => entry.group === "architecture" && entry.provider
   ? `${({ aws: "AWS", gcp: "Google Cloud", azure: "Azure" } as const)[entry.provider]}: ${entry.name}` : entry.name;

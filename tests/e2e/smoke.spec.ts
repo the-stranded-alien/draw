@@ -34,7 +34,6 @@ test.describe("Forgeboard smoke", () => {
     await openApp(page);
     for (const [provider, query] of [["AWS", "lambda"], ["Google Cloud", "bigquery"], ["Azure", "cosmos"]] as const) {
       await page.getByRole("radio", { name: provider, exact: true }).click();
-      await page.getByRole("radio", { name: "All", exact: true }).first().click();
       const before = await elementCount(page);
       await page.getByLabel("Search the library").fill(query);
       await page.locator(`button[title*="${provider === "AWS" ? "AWS ·" : provider + " ·"}"]`).first().click();
@@ -47,6 +46,8 @@ test.describe("Forgeboard smoke", () => {
   test("inserts tech logos and Kubernetes icons from the Icons tab", async ({ page }) => {
     await openApp(page);
     await page.getByRole("tab", { name: "Icons" }).click();
+    await expect(page.getByRole("heading", { name: /^Common concepts/ })).toBeVisible();
+    await page.getByRole("radio", { name: "Tech logos" }).click();
     await page.getByRole("radio", { name: "AI & ML" }).click();
     await page.locator('button[title^="Anthropic"]').click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
@@ -93,9 +94,12 @@ test.describe("Forgeboard smoke", () => {
     await expect.poll(() => elementCount(page)).toBeGreaterThan(10);
   });
 
-  test("suggests another library tab when a search finds nothing here", async ({ page }) => {
+  test("searches every tab at once, and suggests another tab when one has nothing", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("swimlane");
+    await expect(page.getByRole("tab", { name: /^All/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("heading", { name: /^Templates/ })).toBeVisible();
+    await page.getByRole("tab", { name: /^Cloud/ }).click();
     await page.getByRole("button", { name: "Show 2 in Templates" }).click();
     await expect(page.getByRole("tab", { name: /^Templates/ })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByText("Swimlane process").first()).toBeVisible();
@@ -466,4 +470,22 @@ test("phones show the library as a bottom sheet", async ({ browser }) => {
   const sheet = page.getByRole("complementary", { name: "Library" });
   await expect.poll(async () => { const box = await sheet.boundingBox(); return box && [box.width, Math.round(box.y + box.height)]; }).toEqual([390, 844]);
   await page.close();
+});
+
+test("the library pins favorites and recents, and leads with Essentials", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Essentials/ })).toBeVisible();
+  const search = page.getByLabel("Search the library");
+  await search.fill("kafka");
+  await expect(page.getByRole("heading", { name: "Top results" })).toBeVisible();
+  await page.getByRole("button", { name: "Add Apache Kafka to favorites" }).first().click();
+  await search.fill("");
+  await page.getByRole("tab", { name: "Icons" }).click();
+  const pinned = page.getByRole("region", { name: "Favorites and recent" });
+  await expect(pinned.getByTitle("Apache Kafka (favorite)")).toBeVisible();
+  await pinned.getByTitle("Apache Kafka (favorite)").click();
+  await expect(page.getByText("Start your diagram")).toBeHidden();
+  await page.getByRole("tab", { name: "Templates" }).click();
+  await expect(page.getByRole("heading", { name: /^Start here/ })).toBeVisible();
 });

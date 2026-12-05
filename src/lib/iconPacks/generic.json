@@ -4,21 +4,21 @@
   "name": "User",
   "category": "People",
   "src": "/icon-packs/generic/user.svg",
-  "keywords": "user people"
+  "keywords": "user customer person account profile member client end admin actor people"
  },
  {
   "id": "generic:users",
   "name": "Users",
   "category": "People",
   "src": "/icon-packs/generic/users.svg",
-  "keywords": "users people"
+  "keywords": "users team group people customers members audience org"
  },
  {
   "id": "generic:user-round",
-  "name": "User round",
+  "name": "Person",
   "category": "People",
   "src": "/icon-packs/generic/user-round.svg",
-  "keywords": "user round people"
+  "keywords": "person user round people"
  },
  {
   "id": "generic:contact",
@@ -32,63 +32,63 @@
   "name": "Bot",
   "category": "People",
   "src": "/icon-packs/generic/bot.svg",
-  "keywords": "bot people"
+  "keywords": "bot robot ai assistant agent llm chatbot automation people"
  },
  {
   "id": "generic:building",
   "name": "Building",
   "category": "People",
   "src": "/icon-packs/generic/building.svg",
-  "keywords": "building people"
+  "keywords": "building company organization enterprise office headquarters people"
  },
  {
   "id": "generic:building-2",
-  "name": "Building",
+  "name": "Office",
   "category": "People",
   "src": "/icon-packs/generic/building-2.svg",
-  "keywords": "building people"
+  "keywords": "office building company branch people"
  },
  {
   "id": "generic:store",
   "name": "Store",
   "category": "People",
   "src": "/icon-packs/generic/store.svg",
-  "keywords": "store people"
+  "keywords": "store shop retail storefront ecommerce people"
  },
  {
   "id": "generic:factory",
   "name": "Factory",
   "category": "People",
   "src": "/icon-packs/generic/factory.svg",
-  "keywords": "factory people"
+  "keywords": "factory manufacturing plant industry people"
  },
  {
   "id": "generic:landmark",
-  "name": "Landmark",
+  "name": "Bank",
   "category": "People",
   "src": "/icon-packs/generic/landmark.svg",
-  "keywords": "landmark people"
+  "keywords": "bank landmark government institution finance people"
  },
  {
   "id": "generic:laptop",
   "name": "Laptop",
   "category": "Devices",
   "src": "/icon-packs/generic/laptop.svg",
-  "keywords": "laptop devices"
+  "keywords": "laptop computer pc developer workstation client devices"
  },
  {
   "id": "generic:monitor",
   "name": "Monitor",
   "category": "Devices",
   "src": "/icon-packs/generic/monitor.svg",
-  "keywords": "monitor devices"
+  "keywords": "monitor desktop screen display browser web client devices"
  },
  {
   "id": "generic:smartphone",
-  "name": "Smartphone",
+  "name": "Mobile phone",
   "category": "Devices",
   "src": "/icon-packs/generic/smartphone.svg",
-  "keywords": "smartphone devices"
+  "keywords": "mobile phone smartphone app ios android device devices"
  },
  {
   "id": "generic:tablet",
@@ -102,25 +102,25 @@
   "name": "Server",
   "category": "Devices",
   "src": "/icon-packs/generic/server.svg",
-  "keywords": "server devices"
+  "keywords": "server host machine backend vm instance compute devices"
  },
  {
   "id": "generic:hard-drive",
-  "name": "Hard drive",
+  "name": "Disk",
   "category": "Devices",
   "src": "/icon-packs/generic/hard-drive.svg",
-  "keywords": "hard drive devices"
+  "keywords": "disk hard drive storage volume devices"
  },
  {
   "id": "generic:cpu",
-  "name": "Cpu",
+  "name": "CPU",
   "category": "Devices",
   "src": "/icon-packs/generic/cpu.svg",
   "keywords": "cpu devices"
  },
  {
   "id": "generic:memory-stick",
-  "name": "Memory stick",
+  "name": "Memory",
   "category": "Devices",
   "src": "/icon-packs/generic/memory-stick.svg",
   "keywords": "memory stick devices"
@@ -137,14 +137,14 @@
   "name": "Router",
   "category": "Devices",
   "src": "/icon-packs/generic/router.svg",
-  "keywords": "router devices"
+  "keywords": "router gateway network switch devices"
  },
  {
   "id": "generic:wifi",
   "name": "Wifi",
   "category": "Devices",
   "src": "/icon-packs/generic/wifi.svg",
-  "keywords": "wifi devices"
+  "keywords": "wifi wireless network connectivity devices"
  },
  {
   "id": "generic:camera",
@@ -162,17 +162,17 @@
  },
  {
   "id": "generic:tv",
-  "name": "Tv",
+  "name": "TV",
   "category": "Devices",
   "src": "/icon-packs/generic/tv.svg",
   "keywords": "tv devices"
  },
  {
   "id": "generic:gamepad-2",
-  "name": "Gamepad",
+  "name": "Game controller",
   "category": "Devices",
   "src": "/icon-packs/generic/gamepad-2.svg",
-  "keywords": "gamepad devices"
+  "keywords": "game controller gamepad devices"
  },
  {
   "id": "generic:file",
@@ -183,52 +183,52 @@
  },
  {
   "id": "generic:file-text",
-  "name": "File text",
+  "name": "Document",
   "category": "Content",
   "src": "/icon-packs/generic/file-text.svg",
-  "keywords": "file text content"
+  "keywords": "document file text doc report page pdf content"
  },
  {
   "id": "generic:file-code",
-  "name": "File code",
+  "name": "Code file",
   "category": "Content",
   "src": "/icon-packs/generic/file-code.svg",
-  "keywords": "file code content"
+  "keywords": "code file content"
  },
  {
   "id": "generic:file-json",
-  "name": "File json",
+  "name": "JSON file",
   "category": "Content",
   "src": "/icon-packs/generic/file-json.svg",
-  "keywords": "file json content"
+  "keywords": "json file content"
  },
  {
   "id": "generic:folder",
   "name": "Folder",
   "category": "Content",
   "src": "/icon-packs/generic/folder.svg",
-  "keywords": "folder content"
+  "keywords": "folder directory files content"
  },
  {
   "id": "generic:folder-open",
-  "name": "Folder open",
+  "name": "Open folder",
   "category": "Content",
   "src": "/icon-packs/generic/folder-open.svg",
-  "keywords": "folder open content"
+  "keywords": "open folder content"
  },
  {
   "id": "generic:image",
   "name": "Image",
   "category": "Content",
   "src": "/icon-packs/generic/image.svg",
-  "keywords": "image content"
+  "keywords": "image picture photo media content"
  },
  {
   "id": "generic:video",
   "name": "Video",
   "category": "Content",
   "src": "/icon-packs/generic/video.svg",
-  "keywords": "video content"
+  "keywords": "video media stream camera content"
  },
  {
   "id": "generic:music",
@@ -242,14 +242,14 @@
   "name": "Book",
   "category": "Content",
   "src": "/icon-packs/generic/book.svg",
-  "keywords": "book content"
+  "keywords": "book documentation docs manual guide content"
  },
  {
   "id": "generic:book-open",
-  "name": "Book open",
+  "name": "Docs",
   "category": "Content",
   "src": "/icon-packs/generic/book-open.svg",
-  "keywords": "book open content"
+  "keywords": "docs book open content"
  },
  {
   "id": "generic:newspaper",
@@ -263,14 +263,14 @@
   "name": "Archive",
   "category": "Content",
   "src": "/icon-packs/generic/archive.svg",
-  "keywords": "archive content"
+  "keywords": "archive backup storage cold content"
  },
  {
   "id": "generic:package",
   "name": "Package",
   "category": "Content",
   "src": "/icon-packs/generic/package.svg",
-  "keywords": "package content"
+  "keywords": "package box parcel shipment artifact release content"
  },
  {
   "id": "generic:box",
@@ -284,18 +284,18 @@
   "name": "Mail",
   "category": "Communication",
   "src": "/icon-packs/generic/mail.svg",
-  "keywords": "mail communication"
+  "keywords": "mail email e-mail envelope inbox message smtp communication"
  },
  {
   "id": "generic:message-square",
-  "name": "Message square",
+  "name": "Chat",
   "category": "Communication",
   "src": "/icon-packs/generic/message-square.svg",
-  "keywords": "message square communication"
+  "keywords": "chat message square conversation comment slack support communication"
  },
  {
   "id": "generic:message-circle",
-  "name": "Message circle",
+  "name": "Message",
   "category": "Communication",
   "src": "/icon-packs/generic/message-circle.svg",
   "keywords": "message circle communication"
@@ -305,35 +305,35 @@
   "name": "Phone",
   "category": "Communication",
   "src": "/icon-packs/generic/phone.svg",
-  "keywords": "phone communication"
+  "keywords": "phone call telephone support contact communication"
  },
  {
   "id": "generic:send",
   "name": "Send",
   "category": "Communication",
   "src": "/icon-packs/generic/send.svg",
-  "keywords": "send communication"
+  "keywords": "send submit publish communication"
  },
  {
   "id": "generic:bell",
   "name": "Bell",
   "category": "Communication",
   "src": "/icon-packs/generic/bell.svg",
-  "keywords": "bell communication"
+  "keywords": "bell notification alert alarm reminder communication"
  },
  {
   "id": "generic:megaphone",
-  "name": "Megaphone",
+  "name": "Announcement",
   "category": "Communication",
   "src": "/icon-packs/generic/megaphone.svg",
-  "keywords": "megaphone communication"
+  "keywords": "announcement megaphone marketing broadcast communication"
  },
  {
   "id": "generic:rss",
-  "name": "Rss",
+  "name": "Feed",
   "category": "Communication",
   "src": "/icon-packs/generic/rss.svg",
-  "keywords": "rss communication"
+  "keywords": "feed rss communication"
  },
  {
   "id": "generic:share-2",
@@ -344,17 +344,17 @@
  },
  {
   "id": "generic:at-sign",
-  "name": "At sign",
+  "name": "Email address",
   "category": "Communication",
   "src": "/icon-packs/generic/at-sign.svg",
-  "keywords": "at sign communication"
+  "keywords": "email address at sign communication"
  },
  {
   "id": "generic:lock",
   "name": "Lock",
   "category": "Security",
   "src": "/icon-packs/generic/lock.svg",
-  "keywords": "lock security"
+  "keywords": "lock secure private encryption locked security"
  },
  {
   "id": "generic:unlock",
@@ -368,14 +368,14 @@
   "name": "Key",
   "category": "Security",
   "src": "/icon-packs/generic/key.svg",
-  "keywords": "key security"
+  "keywords": "key secret credential password api token security"
  },
  {
   "id": "generic:key-round",
-  "name": "Key round",
+  "name": "Access key",
   "category": "Security",
   "src": "/icon-packs/generic/key-round.svg",
-  "keywords": "key round security"
+  "keywords": "access key round security"
  },
  {
   "id": "generic:shield",
@@ -386,24 +386,24 @@
  },
  {
   "id": "generic:shield-check",
-  "name": "Shield check",
+  "name": "Security",
   "category": "Security",
   "src": "/icon-packs/generic/shield-check.svg",
-  "keywords": "shield check security"
+  "keywords": "security shield check protection secure compliance"
  },
  {
   "id": "generic:fingerprint",
   "name": "Fingerprint",
   "category": "Security",
   "src": "/icon-packs/generic/fingerprint.svg",
-  "keywords": "fingerprint security"
+  "keywords": "fingerprint identity biometric authentication security"
  },
  {
   "id": "generic:scan-face",
-  "name": "Scan face",
+  "name": "Face ID",
   "category": "Security",
   "src": "/icon-packs/generic/scan-face.svg",
-  "keywords": "scan face security"
+  "keywords": "face id scan security"
  },
  {
   "id": "generic:eye",
@@ -414,52 +414,52 @@
  },
  {
   "id": "generic:eye-off",
-  "name": "Eye off",
+  "name": "Hidden",
   "category": "Security",
   "src": "/icon-packs/generic/eye-off.svg",
-  "keywords": "eye off security"
+  "keywords": "hidden eye off security"
  },
  {
   "id": "generic:database",
   "name": "Database",
   "category": "Data",
   "src": "/icon-packs/generic/database.svg",
-  "keywords": "database data"
+  "keywords": "database db storage sql data store"
  },
  {
   "id": "generic:chart-bar",
-  "name": "Chart bar",
+  "name": "Bar chart",
   "category": "Data",
   "src": "/icon-packs/generic/chart-bar.svg",
-  "keywords": "chart bar data"
+  "keywords": "bar chart analytics report metrics graph data"
  },
  {
   "id": "generic:chart-line",
-  "name": "Chart line",
+  "name": "Line chart",
   "category": "Data",
   "src": "/icon-packs/generic/chart-line.svg",
-  "keywords": "chart line data"
+  "keywords": "line chart trend analytics metrics graph data"
  },
  {
   "id": "generic:chart-pie",
-  "name": "Chart pie",
+  "name": "Pie chart",
   "category": "Data",
   "src": "/icon-packs/generic/chart-pie.svg",
-  "keywords": "chart pie data"
+  "keywords": "pie chart share analytics data"
  },
  {
   "id": "generic:table",
   "name": "Table",
   "category": "Data",
   "src": "/icon-packs/generic/table.svg",
-  "keywords": "table data"
+  "keywords": "table grid rows data"
  },
  {
   "id": "generic:sheet",
-  "name": "Sheet",
+  "name": "Spreadsheet",
   "category": "Data",
   "src": "/icon-packs/generic/sheet.svg",
-  "keywords": "sheet data"
+  "keywords": "spreadsheet sheet excel csv table data"
  },
  {
   "id": "generic:calculator",
@@ -470,38 +470,38 @@
  },
  {
   "id": "generic:sigma",
-  "name": "Sigma",
+  "name": "Sum",
   "category": "Data",
   "src": "/icon-packs/generic/sigma.svg",
-  "keywords": "sigma data"
+  "keywords": "sum sigma data"
  },
  {
   "id": "generic:filter",
   "name": "Filter",
   "category": "Data",
   "src": "/icon-packs/generic/filter.svg",
-  "keywords": "filter data"
+  "keywords": "filter funnel data"
  },
  {
   "id": "generic:list",
   "name": "List",
   "category": "Data",
   "src": "/icon-packs/generic/list.svg",
-  "keywords": "list data"
+  "keywords": "list todo tasks checklist data"
  },
  {
   "id": "generic:settings",
   "name": "Settings",
   "category": "System",
   "src": "/icon-packs/generic/settings.svg",
-  "keywords": "settings system"
+  "keywords": "settings config configuration preferences system"
  },
  {
   "id": "generic:cog",
-  "name": "Cog",
+  "name": "Gear",
   "category": "System",
   "src": "/icon-packs/generic/cog.svg",
-  "keywords": "cog system"
+  "keywords": "gear cog settings config system"
  },
  {
   "id": "generic:wrench",
@@ -515,28 +515,28 @@
   "name": "Terminal",
   "category": "System",
   "src": "/icon-packs/generic/terminal.svg",
-  "keywords": "terminal system"
+  "keywords": "terminal cli console shell command line system"
  },
  {
   "id": "generic:code",
   "name": "Code",
   "category": "System",
   "src": "/icon-packs/generic/code.svg",
-  "keywords": "code system"
+  "keywords": "code source developer programming api system"
  },
  {
   "id": "generic:bug",
   "name": "Bug",
   "category": "System",
   "src": "/icon-packs/generic/bug.svg",
-  "keywords": "bug system"
+  "keywords": "bug defect issue error system"
  },
  {
   "id": "generic:git-branch",
   "name": "Git branch",
   "category": "System",
   "src": "/icon-packs/generic/git-branch.svg",
-  "keywords": "git branch system"
+  "keywords": "git branch version control system"
  },
  {
   "id": "generic:git-merge",
@@ -550,21 +550,21 @@
   "name": "Workflow",
   "category": "System",
   "src": "/icon-packs/generic/workflow.svg",
-  "keywords": "workflow system"
+  "keywords": "workflow flow pipeline process orchestration system"
  },
  {
   "id": "generic:zap",
-  "name": "Zap",
+  "name": "Event",
   "category": "System",
   "src": "/icon-packs/generic/zap.svg",
-  "keywords": "zap system"
+  "keywords": "event zap trigger lambda serverless function fast system"
  },
  {
   "id": "generic:cloud",
   "name": "Cloud",
   "category": "System",
   "src": "/icon-packs/generic/cloud.svg",
-  "keywords": "cloud system"
+  "keywords": "cloud hosting saas system"
  },
  {
   "id": "generic:cloud-upload",
@@ -585,21 +585,21 @@
   "name": "Globe",
   "category": "System",
   "src": "/icon-packs/generic/globe.svg",
-  "keywords": "globe system"
+  "keywords": "globe internet web world public www network region system"
  },
  {
   "id": "generic:network",
   "name": "Network",
   "category": "System",
   "src": "/icon-packs/generic/network.svg",
-  "keywords": "network system"
+  "keywords": "network topology vpc subnet system"
  },
  {
   "id": "generic:link",
   "name": "Link",
   "category": "System",
   "src": "/icon-packs/generic/link.svg",
-  "keywords": "link system"
+  "keywords": "link url connection webhook system"
  },
  {
   "id": "generic:layers",
@@ -620,7 +620,7 @@
   "name": "Plug",
   "category": "System",
   "src": "/icon-packs/generic/plug.svg",
-  "keywords": "plug system"
+  "keywords": "plug integration connector plugin webhook api system"
  },
  {
   "id": "generic:power",
@@ -631,31 +631,31 @@
  },
  {
   "id": "generic:circle-alert",
-  "name": "Circle alert",
+  "name": "Alert",
   "category": "Status",
   "src": "/icon-packs/generic/circle-alert.svg",
-  "keywords": "circle alert status"
+  "keywords": "alert circle error issue problem status"
  },
  {
   "id": "generic:triangle-alert",
-  "name": "Triangle alert",
+  "name": "Warning",
   "category": "Status",
   "src": "/icon-packs/generic/triangle-alert.svg",
-  "keywords": "triangle alert status"
+  "keywords": "warning triangle alert caution risk danger status"
  },
  {
   "id": "generic:circle-check",
-  "name": "Circle check",
+  "name": "Success",
   "category": "Status",
   "src": "/icon-packs/generic/circle-check.svg",
-  "keywords": "circle check status"
+  "keywords": "success circle check ok done approved status"
  },
  {
   "id": "generic:circle-x",
-  "name": "Circle x",
+  "name": "Error",
   "category": "Status",
   "src": "/icon-packs/generic/circle-x.svg",
-  "keywords": "circle x status"
+  "keywords": "error circle x failure fail cancel status"
  },
  {
   "id": "generic:info",
@@ -669,21 +669,21 @@
   "name": "Clock",
   "category": "Status",
   "src": "/icon-packs/generic/clock.svg",
-  "keywords": "clock status"
+  "keywords": "clock time schedule cron latency status"
  },
  {
   "id": "generic:timer",
   "name": "Timer",
   "category": "Status",
   "src": "/icon-packs/generic/timer.svg",
-  "keywords": "timer status"
+  "keywords": "timer timeout countdown status"
  },
  {
   "id": "generic:calendar",
   "name": "Calendar",
   "category": "Status",
   "src": "/icon-packs/generic/calendar.svg",
-  "keywords": "calendar status"
+  "keywords": "calendar schedule date event booking cron status"
  },
  {
   "id": "generic:hourglass",
@@ -697,21 +697,21 @@
   "name": "Activity",
   "category": "Status",
   "src": "/icon-packs/generic/activity.svg",
-  "keywords": "activity status"
+  "keywords": "activity monitoring health heartbeat pulse status"
  },
  {
   "id": "generic:gauge",
-  "name": "Gauge",
+  "name": "Dashboard",
   "category": "Status",
   "src": "/icon-packs/generic/gauge.svg",
-  "keywords": "gauge status"
+  "keywords": "dashboard gauge metrics kpi performance speed status"
  },
  {
   "id": "generic:flag",
   "name": "Flag",
   "category": "Status",
   "src": "/icon-packs/generic/flag.svg",
-  "keywords": "flag status"
+  "keywords": "flag milestone goal status"
  },
  {
   "id": "generic:star",
@@ -729,66 +729,66 @@
  },
  {
   "id": "generic:thumbs-up",
-  "name": "Thumbs up",
+  "name": "Like",
   "category": "Status",
   "src": "/icon-packs/generic/thumbs-up.svg",
-  "keywords": "thumbs up status"
+  "keywords": "like thumbs up status"
  },
  {
   "id": "generic:shopping-cart",
   "name": "Shopping cart",
   "category": "Commerce",
   "src": "/icon-packs/generic/shopping-cart.svg",
-  "keywords": "shopping cart commerce"
+  "keywords": "shopping cart checkout ecommerce shop basket commerce"
  },
  {
   "id": "generic:credit-card",
   "name": "Credit card",
   "category": "Commerce",
   "src": "/icon-packs/generic/credit-card.svg",
-  "keywords": "credit card commerce"
+  "keywords": "credit card payment pay billing checkout commerce"
  },
  {
   "id": "generic:wallet",
   "name": "Wallet",
   "category": "Commerce",
   "src": "/icon-packs/generic/wallet.svg",
-  "keywords": "wallet commerce"
+  "keywords": "wallet payment money commerce"
  },
  {
   "id": "generic:receipt",
-  "name": "Receipt",
+  "name": "Invoice",
   "category": "Commerce",
   "src": "/icon-packs/generic/receipt.svg",
-  "keywords": "receipt commerce"
+  "keywords": "invoice receipt bill billing order commerce"
  },
  {
   "id": "generic:banknote",
-  "name": "Banknote",
+  "name": "Money",
   "category": "Commerce",
   "src": "/icon-packs/generic/banknote.svg",
-  "keywords": "banknote commerce"
+  "keywords": "money banknote cash payment price cost commerce"
  },
  {
   "id": "generic:tag",
   "name": "Tag",
   "category": "Commerce",
   "src": "/icon-packs/generic/tag.svg",
-  "keywords": "tag commerce"
+  "keywords": "tag label price commerce"
  },
  {
   "id": "generic:truck",
   "name": "Truck",
   "category": "Commerce",
   "src": "/icon-packs/generic/truck.svg",
-  "keywords": "truck commerce"
+  "keywords": "truck delivery shipping logistics transport fleet commerce"
  },
  {
   "id": "generic:map-pin",
-  "name": "Map pin",
+  "name": "Location",
   "category": "Commerce",
   "src": "/icon-packs/generic/map-pin.svg",
-  "keywords": "map pin commerce"
+  "keywords": "location map pin place address geo commerce"
  },
  {
   "id": "generic:map",

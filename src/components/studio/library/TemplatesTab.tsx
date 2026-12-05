@@ -7,7 +7,8 @@ import type { Provider } from "@/lib/preferences";
 import { Button } from "../ui";
 import { Chips, Empty, Section, TemplateCard } from "./parts";
 import type { PreviewProps } from "./parts";
-import { TEMPLATE_ENTRIES, TEMPLATE_GROUPS, matchesTemplate } from "./templateEntries";
+import { START_HERE, TEMPLATE_ENTRIES, TEMPLATE_GROUPS, matchesTemplate, templateTag } from "./templateEntries";
+import type { TemplateEntry } from "./templateEntries";
 import styles from "../LibraryPanel.module.css";
 
 export type TemplateFilter = Provider | "all" | "generic";
@@ -41,6 +42,16 @@ export function TemplatesTab({ needle, query, templateFilter, setTemplateFilter,
           { value: "generic", label: "Generic" },
         ]}
       />
+      {!needle && templateFilter === "all" && (
+        <Section title="Start here" count={START_HERE.length}>
+          <div className={styles.templateGrid}>
+            {START_HERE.map((id) => TEMPLATE_ENTRIES.find((entry) => entry.id === id)).filter((entry): entry is TemplateEntry => Boolean(entry)).map((entry) => (
+              <TemplateCard key={entry.id} id={`start-${entry.id}`} name={entry.name} description={entry.description} build={entry.build}
+                provider={entry.provider} kind={templateTag(entry)} payload={entry.payload} {...preview} onInsert={onInsert} />
+            ))}
+          </div>
+        </Section>
+      )}
       {TEMPLATE_GROUPS.map((group) => {
         const items = found.entries.filter((entry) => entry.group === group.value);
         if (!items.length) return null;
@@ -49,7 +60,7 @@ export function TemplatesTab({ needle, query, templateFilter, setTemplateFilter,
             <div className={styles.templateGrid}>
               {items.map((entry) => (
                 <TemplateCard key={entry.id} id={`tab-${entry.id}`} name={entry.name} description={entry.description} build={entry.build}
-                  provider={entry.provider} kind={entry.group === "diagram" ? entry.kind : undefined} payload={entry.payload} {...preview} onInsert={onInsert} />
+                  provider={entry.provider} kind={templateTag(entry)} payload={entry.payload} {...preview} onInsert={onInsert} />
               ))}
             </div>
           </Section>

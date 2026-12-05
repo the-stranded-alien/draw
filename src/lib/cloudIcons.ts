@@ -6,6 +6,8 @@ import azureCatalog from "@/lib/cloudIcons/azure.json";
 import gcpCatalog from "@/lib/cloudIcons/gcp.json";
 import { AWS_ICON_ALIASES } from "@/lib/cloudIcons/awsPack";
 import type { Provider } from "@/lib/preferences";
+import { byImportance, matchScore, searchRank } from "@/lib/ranking";
+import type { Usage } from "@/lib/ranking";
 
 export type CloudIcon = { id: string; name: string; category: string; src: string; provider: Provider; keywords: string; aliases: string[] };
 
@@ -92,20 +94,11 @@ export const categoriesFor = (provider: Provider) => {
   });
 };
 
-/** Matches every word of the query, so "azure sql" and "sql azure" both work. */
-export function searchIcons(icons: CloudIcon[], query: string): CloudIcon[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return icons;
-  const scored = icons.flatMap((icon) => {
-    if (!words.every((word) => icon.keywords.includes(word))) return [];
-    const name = icon.name.toLowerCase();
-    const phrase = words.join(" ");
-    // Exact name or alias ("s3" → Amazon Simple Storage Service) beats a longer name that merely contains it.
-    const score = name === phrase || icon.aliases.includes(phrase) ? 0
-      : name.startsWith(phrase) ? 1
-        : icon.aliases.some((alias) => alias.startsWith(phrase)) ? 2
-          : name.split(/[\s/()-]+/).some((part) => part.startsWith(words[0])) ? 3 : 4;
-    return [{ icon, score }];
-  });
-  return scored.sort((a, b) => a.score - b.score || a.icon.name.length - b.icon.name.length).map((entry) => entry.icon);
+/** Matches every word of the query, so "azure sql" and "sql azure" both work. Best match first, then importance. */
+export function searchIcons(icons: CloudIcon[], query: string, usage?: Usage): CloudIcon[] {
+  if (!query.trim()) return byImportance(icons, usage);
+  return icons
+    .flatMap((icon) => { const score = matchScore(query, icon); return score === undefined ? [] : [{ icon, rank: searchRank(score, icon, usage) }]; })
+    .sort((a, b) => a.rank - b.rank)
+    .map((entry) => entry.icon);
 }

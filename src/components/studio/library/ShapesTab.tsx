@@ -39,8 +39,7 @@ export function ShapesTab({ needle, query, savedShapes, shapeMatches, showClassi
   const folders = [...new Set(saved.map((item) => item.section).filter((section) => section !== "Saved"))].sort((a, b) => a.localeCompare(b));
   const tile = (item: ShapeItem) => <ShapeTile key={item.id} item={item} {...preview} onInsert={onInsert} onRemoveSaved={onRemoveSaved} />;
 
-  return (
-    <>
+  const savedSection = (
       <Section
         title="Saved"
         count={savedShapes.length}
@@ -63,7 +62,11 @@ export function ShapesTab({ needle, query, savedShapes, shapeMatches, showClassi
           );
         })}
       </Section>
+  );
 
+  return (
+    <>
+      {(savedShapes.length > 0 || needle) && saved.length > 0 && savedSection}
       {!needle && (
         <nav className={styles.jump} aria-label="Jump to a shape section">
           {SHAPE_SECTIONS.map((section) => (
@@ -85,6 +88,8 @@ export function ShapesTab({ needle, query, savedShapes, shapeMatches, showClassi
       })}
 
       {needle && !shapeMatches.length && <Empty>No shapes match “{query}”.</Empty>}
+      {/* With nothing saved yet, the Saved box sits below the catalog instead of above it. */}
+      {!savedShapes.length && !needle && savedSection}
       <p className={styles.attribution}>
         {showClassic
           ? <>Classic shapes are the earlier drawings. <button type="button" className={styles.inlineLink} onClick={() => onShowClassic(false)}>Hide them</button></>

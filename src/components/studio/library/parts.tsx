@@ -32,6 +32,21 @@ export function startDrag(event: React.DragEvent, payload: DragPayload) {
   }
 }
 
+/** Favorites for every kind of item, keyed by itemKey(). */
+export const FavoritesContext = createContext<{ favorites: ReadonlySet<string>; toggle: (key: string) => void }>({ favorites: new Set(), toggle: () => {} });
+
+/** A star in a tile's corner that adds the item to the pinned strip. */
+export function FavoriteStar({ itemKey, name }: { itemKey: string; name: string }) {
+  const { favorites, toggle } = useContext(FavoritesContext);
+  const on = favorites.has(itemKey);
+  return (
+    <button type="button" className={styles.star} data-on={on || undefined} aria-pressed={on}
+      aria-label={on ? `Remove ${name} from favorites` : `Add ${name} to favorites`} onClick={() => toggle(itemKey)}>
+      <Star size={12} fill={on ? "currentColor" : "none"} />
+    </button>
+  );
+}
+
 /** The current search, lowercased, so tiles can highlight what matched. */
 export const NeedleContext = createContext("");
 
@@ -132,7 +147,7 @@ export function IconChunk({ rows, children }: { rows: number; children: React.Re
   );
 }
 
-export function IconTile({ icon, favorite, showProvider, onInsert, onToggleFavorite }: { icon: CloudIcon; favorite: boolean; showProvider: boolean; onInsert: () => void; onToggleFavorite: () => void }) {
+export function IconTile({ icon, showProvider, onInsert }: { icon: CloudIcon; showProvider: boolean; onInsert: () => void }) {
   const provider = providerInfo(icon.provider);
   return (
     <div className={styles.iconTile}>
@@ -148,15 +163,7 @@ export function IconTile({ icon, favorite, showProvider, onInsert, onToggleFavor
         <span><Highlight text={icon.name.replace(/^(Amazon|AWS|Azure) /, "")} /></span>
         {showProvider && <i className={styles.providerBadge} style={{ background: provider.color }} title={provider.label} />}
       </button>
-      <button
-        className={styles.star}
-        data-on={favorite || undefined}
-        aria-pressed={favorite}
-        aria-label={favorite ? `Remove ${icon.name} from favorites` : `Add ${icon.name} to favorites`}
-        onClick={onToggleFavorite}
-      >
-        <Star size={12} fill={favorite ? "currentColor" : "none"} />
-      </button>
+      <FavoriteStar itemKey={icon.id} name={icon.name} />
     </div>
   );
 }
@@ -180,6 +187,7 @@ export function PackTile({ icon, onInsert }: { icon: PackIcon; onInsert: () => v
         <img src={icon.src} alt="" width={36} height={36} loading="lazy" draggable={false} />
         <span><Highlight text={icon.name} /></span>
       </button>
+      <FavoriteStar itemKey={icon.id} name={icon.name} />
     </div>
   );
 }
@@ -216,6 +224,7 @@ export function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: (
   const dash = preset.strokeStyle === "dashed" ? "6 4" : preset.strokeStyle === "dotted" ? "1.5 4" : undefined;
   const width = Math.min(preset.strokeWidth ?? 2, 4);
   return (
+    <div className={styles.favoritable}>
     <button className={styles.styleTile} data-tile onClick={onApply} title={`${preset.name}: apply to selection or use for new ${preset.group === "connector" ? "arrows" : "shapes"}`}>
       <svg viewBox={preset.group === "connector" ? "0 0 96 24" : "0 0 64 40"} aria-hidden="true">
         {preset.group === "connector" ? (
@@ -233,6 +242,8 @@ export function StyleTile({ preset, onApply }: { preset: StylePreset; onApply: (
       </svg>
       <span>{preset.name}</span>
     </button>
+    <FavoriteStar itemKey={`style:${preset.id}`} name={preset.name} />
+    </div>
   );
 }
 
@@ -250,7 +261,7 @@ export function ShapeTile({ item, base, insertStyle, onInsert, onRemoveSaved }: 
       <span><Highlight text={item.name} /></span>
     </button>
   );
-  if (!item.custom) return tile;
+  if (!item.custom) return <div className={styles.favoritable}>{tile}<FavoriteStar itemKey={`shape:${item.id}`} name={item.name} /></div>;
   return (
     <div className={styles.savedTile}>
       {tile}
@@ -263,20 +274,23 @@ export function TemplateCard({ id, name, description, provider, kind, build, pay
   id: string; name: string; description?: string; provider?: Provider; kind?: string; build: () => readonly unknown[]; payload: DragPayload; onInsert: (payload: DragPayload) => void;
 } & PreviewProps) {
   const info = provider ? providerInfo(provider) : null;
+  const key = payload.kind === "icon" || payload.kind === "pack-icon" ? payload.id : `${payload.kind}:${payload.id}`;
   return (
-    <button
-      className={cx(styles.templateCard)}
-      draggable
-      onDragStart={(event) => startDrag(event, payload)}
-      onClick={() => onInsert(payload)}
-      title="Click to add beside your diagram, or drag onto the canvas"
-    >
-      <ItemPreview id={id} build={build} style={insertStyle} theme={base} />
-      <span className={styles.templateText}>
-        <strong>{name}</strong>
-        {description && <small>{description}</small>}
-        <em style={info ? { color: info.color } : undefined}>{info?.label ?? kind ?? "Generic"}</em>
-      </span>
-    </button>
+    <div className={styles.favoritable}>
+      <button
+        className={cx(styles.templateCard)}
+        draggable
+        onDragStart={(event) => startDrag(event, payload)}
+        onClick={() => onInsert(payload)}
+        title={`${name}${description ? `\n${description}` : ""}\nClick to add beside your diagram, or drag onto the canvas`}
+      >
+        <ItemPreview id={id} build={build} style={insertStyle} theme={base} />
+        <span className={styles.templateText}>
+          <strong><Highlight text={name} /></strong>
+          <em style={info ? { color: info.color } : undefined}>{info?.short ?? kind ?? "Generic"}</em>
+        </span>
+      </button>
+      <FavoriteStar itemKey={key} name={name} />
+    </div>
   );
 }

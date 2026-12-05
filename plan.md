@@ -226,7 +226,7 @@ Animation is opt-in per connector or per board, honors reduced motion, and costs
 
 Each batch is a minor release with a CHANGELOG entry and a tag, released only when every check passes. The library batches come first, because every later addition depends on them for ordering and search.
 
-1. **v0.20.0, library foundations:** L1 search box fix, L2 tabs, L3 unified search, L4 ranking with Essentials tiers, L5 pinned strip and cross-tab favorites, L6 section order, L7 compact template tiles, L8 name clean-up, and the search corpus test (first 300 queries).
+1. **Done in v0.20.0. Library foundations:** L1–L8. The search corpus has 305 queries, and 97.7% put the expected item in the top 3. The rest wait on the icon batches: Elasticsearch for "es", Terraform for "tf", Globe for "internet", and the missing dbt and Minikube logos. The generic icons gained friendly names and a synonym list ahead of I2. Vue, Sass, and Tauri stay placeholders because Simple Icons records a non-commercial or no-derivatives license for them; I3 revisits them through each project's own brand terms.
 2. **v0.21.0, icon coverage, part 1:** I1 complete cloud sets (AWS resources and general icons first), I2 generic concepts to about 1,200 with synonyms, I8 coverage test, and L9 hover preview.
 3. **v0.22.0, icon coverage, part 2:** I3 no important placeholders (official brand kits), I4 more brands toward 2,000, I5 more clouds (after terms review), I6 network devices, and I7 your own icons. The search corpus grows to 600 queries.
 4. **v0.23.0, shapes and styles:** S1 new shape sections, S2 connector presets by meaning, S3 board style kits, S4 text styles, S5 your own styles, and S6 ordering.

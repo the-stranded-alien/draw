@@ -13,7 +13,10 @@ import type { StylePreset } from "@/lib/stylePresets";
 import type { Provider, Settings, ThemeBase } from "@/lib/preferences";
 import { CloudTab, useCloudMatches } from "./library/CloudTab";
 import { IconsTab, useIconPackMatches } from "./library/IconsTab";
-import { NeedleContext, moveBetweenTiles, tiles } from "./library/parts";
+import { FavoritesContext, NeedleContext, moveBetweenTiles, tiles } from "./library/parts";
+import { PinnedStrip } from "./library/PinnedStrip";
+import { SearchResults } from "./library/SearchResults";
+import type { Usage } from "@/lib/ranking";
 import type { PreviewProps } from "./library/parts";
 import { ShapesTab, useShapeMatches } from "./library/ShapesTab";
 import { StylesTab, useStyleMatches } from "./library/StylesTab";
@@ -32,6 +35,7 @@ type Props = {
   savedShapes: ShapeItem[];
   favorites: string[];
   recents: string[];
+  usage: Usage;
   hasSelection: boolean;
   onToggleFavorite: (id: string) => void;
   onInsert: (payload: DragPayload) => void;
@@ -44,8 +48,8 @@ type Props = {
 };
 
 
-const TAB_LABELS: Record<LibraryTab, string> = { cloud: "Cloud", icons: "Icons", shapes: "Shapes", templates: "Templates", styles: "Styles" };
-const PLACEHOLDERS: Record<LibraryTab, string> = { cloud: "Search AWS, Google Cloud, Azure", icons: "Search logos, Kubernetes, generic icons", shapes: "Search shapes", templates: "Search templates", styles: "Search styles" };
+type View = LibraryTab | "all";
+const TAB_LABELS: Record<View, string> = { all: "All", cloud: "Cloud", icons: "Icons", shapes: "Shapes", templates: "Templates", styles: "Styles" };
 
 const RECENT_KEY = "forgeboard-recent-searches";
 const readRecent = (): string[] => {
@@ -55,7 +59,10 @@ const readRecent = (): string[] => {
 const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel(props, ref) {
   const { settings, savedShapes, favorites, recents, onToggleFavorite, onInsert } = props;
   const provider = settings.provider;
-  const [tab, setTab] = useState<LibraryTab>("cloud");
+  const [tab, setTabState] = useState<View>("cloud");
+  // The tab to return to when a search that switched to "All" is cleared.
+  const lastTab = useRef<LibraryTab>("cloud");
+  const setTab = (next: View) => { if (next !== "all") lastTab.current = next; setTabState(next); };
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [templateFilter, setTemplateFilter] = useState<TemplateFilter>("all");
@@ -66,27 +73,35 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
 
   useImperativeHandle(ref, () => ({
     focusSearch: (next) => {
-      if (next) setTab(next);
+      if (next) { lastTab.current = next; setTabState(next); }
       requestAnimationFrame(() => searchRef.current?.focus());
     },
   }), []);
 
   const setProvider = (next: Provider) => { props.onSettings({ provider: next }); setCategory("all"); };
-  const cloud = useCloudMatches(needle, provider);
-  const packs = useIconPackMatches(needle, tab === "icons");
+  const { usage } = props;
+  const cloud = useCloudMatches(needle, provider, usage);
+  const packs = useIconPackMatches(needle, tab === "icons", usage);
   const shapeMatches = useShapeMatches(needle, savedShapes, settings.showClassicShapes);
   const templates = useTemplateMatches(needle, templateFilter);
   const styleMatches = useStyleMatches(needle);
   const counts: Record<LibraryTab, number> = { cloud: cloud.count, icons: packs.count, shapes: shapeMatches.length, templates: templates.count, styles: styleMatches.length };
-  // When this tab has nothing, point at the tab with the most matches.
-  const elsewhere = needle && !counts[tab]
+  const total = counts.cloud + counts.icons + counts.shapes + counts.templates + counts.styles;
+  // A new search shows results from every tab; clearing it returns to the tab you were on.
+  const searching = Boolean(needle);
+  useEffect(() => {
+    if (searching) setTabState("all");
+    else setTabState((current) => (current === "all" ? lastTab.current : current));
+  }, [searching]);
+  // When the chosen tab has nothing, point at the tab with the most matches.
+  const elsewhere = needle && tab !== "all" && !counts[tab]
     ? (Object.keys(counts) as LibraryTab[]).filter((key) => key !== tab && counts[key] > 0).sort((a, b) => counts[b] - counts[a])[0]
     : undefined;
+  const favoritesValue = useMemo(() => ({ favorites: new Set(favorites), toggle: onToggleFavorite }), [favorites, onToggleFavorite]);
 
   // Remember searches that found something, after a pause in typing.
   const [recentSearches, setRecentSearches] = useState<string[]>(readRecent);
   const [searchFocused, setSearchFocused] = useState(false);
-  const total = counts.cloud + counts.icons + counts.shapes + counts.templates + counts.styles;
   useEffect(() => {
     if (needle.length < 2 || !total) return;
     const timer = window.setTimeout(() => {
@@ -98,6 +113,11 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
     }, 1200);
     return () => window.clearTimeout(timer);
   }, [needle, total]);
+
+  // Favorites and recents lead each tab while browsing; a search shows results instead.
+  const pinned = (kind: LibraryTab) => !needle && (kind !== "cloud" || settings.showRecents || favorites.length > 0) && (
+    <PinnedStrip tab={kind} favorites={favorites} recents={settings.showRecents ? recents : []} savedShapes={savedShapes} onInsert={onInsert} onApplyStyle={props.onApplyStyle} />
+  );
 
   return (
     <aside className={styles.panel} aria-label="Library" data-tour="library" onKeyDown={moveBetweenTiles}>
@@ -118,11 +138,11 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
                 if (first) { event.preventDefault(); first.focus(); }
               }
             }}
-            placeholder={PLACEHOLDERS[tab]}
+            placeholder="Search icons, shapes, templates…"
             aria-label="Search the library"
           />
           {query && <button className={styles.clear} onClick={() => setQuery("")} aria-label="Clear search"><X size={13} /></button>}
-          <kbd>/</kbd>
+          {!query && <kbd aria-hidden>/</kbd>}
         </label>
         <IconButton label="Close library" className={styles.close} onClick={props.onClose}><X size={16} /></IconButton>
       </div>
@@ -135,13 +155,14 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
         </div>
       )}
 
+      <FavoritesContext.Provider value={favoritesValue}>
       <NeedleContext.Provider value={needle}>
       <Tabs.Root value={tab} onValueChange={(value) => setTab(value as LibraryTab)} className={styles.tabsRoot}>
         <Tabs.List className={styles.tabs} aria-label="Library sections">
-          {(Object.keys(TAB_LABELS) as LibraryTab[]).map((value) => (
+          {(Object.keys(TAB_LABELS) as View[]).filter((value) => value !== "all" || needle).map((value) => (
             <Tabs.Trigger key={value} value={value} className={styles.tab}>
               {TAB_LABELS[value]}
-              {needle && <span className={styles.count}>{counts[value]}</span>}
+              {needle && <span className={styles.count}>{value === "all" ? total : counts[value]}</span>}
             </Tabs.Trigger>
           ))}
         </Tabs.List>
@@ -152,26 +173,38 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
           </div>
         )}
 
+        <Tabs.Content value="all" className={styles.content}>
+          {needle && (
+            <SearchResults needle={needle} query={query} cloud={cloud} packs={packs} shapes={shapeMatches} templates={templates.entries} styleMatches={styleMatches}
+              usage={usage} preview={preview} onInsert={onInsert} onApplyStyle={props.onApplyStyle} onShowTab={setTab} onRemoveSaved={props.onRemoveSaved} />
+          )}
+        </Tabs.Content>
         <Tabs.Content value="cloud" className={styles.content}>
+          {pinned("cloud")}
           <CloudTab needle={needle} query={query} provider={provider} setProvider={setProvider} category={category} setCategory={setCategory}
-            favorites={favorites} recents={recents} showRecents={settings.showRecents} matches={cloud} onInsert={onInsert} onToggleFavorite={onToggleFavorite} />
+            usage={usage} matches={cloud} onInsert={onInsert} />
         </Tabs.Content>
         <Tabs.Content value="icons" className={styles.content}>
-          <IconsTab needle={needle} query={query} matches={packs} onInsert={onInsert} />
+          {pinned("icons")}
+          <IconsTab needle={needle} query={query} matches={packs} usage={usage} onInsert={onInsert} />
         </Tabs.Content>
         <Tabs.Content value="shapes" className={styles.content}>
+          {pinned("shapes")}
           <ShapesTab needle={needle} query={query} savedShapes={savedShapes} shapeMatches={shapeMatches} showClassic={settings.showClassicShapes} preview={preview}
             onInsert={onInsert} onSaveSelection={props.onSaveSelection} onManageLibrary={props.onManageLibrary} onRemoveSaved={props.onRemoveSaved}
             onShowClassic={(showClassicShapes) => props.onSettings({ showClassicShapes })} />
         </Tabs.Content>
         <Tabs.Content value="templates" className={styles.content}>
+          {pinned("templates")}
           <TemplatesTab needle={needle} query={query} templateFilter={templateFilter} setTemplateFilter={setTemplateFilter} matches={templates} preview={preview} onInsert={onInsert} onOpenGallery={props.onOpenTemplates} />
         </Tabs.Content>
         <Tabs.Content value="styles" className={styles.content}>
+          {pinned("styles")}
           <StylesTab query={query} hasSelection={props.hasSelection} styleMatches={styleMatches} onApplyStyle={props.onApplyStyle} />
         </Tabs.Content>
       </Tabs.Root>
       </NeedleContext.Provider>
+      </FavoritesContext.Provider>
     </aside>
   );
 });
