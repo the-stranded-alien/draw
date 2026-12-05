@@ -23,6 +23,8 @@ const CATEGORY = {
 };
 /** Plain names for general icons. */
 const GENERAL_NAMES = { "Internet-alt1": "Internet", "Internet-alt2": "Internet (alternate)", "Authenticated-User": "Authenticated user", "Generic-Application": "Application", "SAML-token": "SAML token", "JSON-Script": "JSON script", "Office-building": "Office building", "AWS-Management-Console": "AWS Management Console" };
+/** Resource files that spell their service differently from the service icon. */
+const SERVICE_NAMES = { "AWS Identity Access Management": "AWS Identity and Access Management" };
 const WORDS = { Ec2: "EC2", Rds: "RDS", Ami: "AMI", Api: "API", Iot: "IoT", Vpc: "VPC", Nat: "NAT", Vpn: "VPN", Dns: "DNS", Sql: "SQL", Ssl: "SSL", Mq: "MQ" };
 
 const slugify = (value) => value.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -32,7 +34,7 @@ function parse(file, general) {
   const base = file.replace(/^Res_/, "").replace(/_48(_Light)?\.svg$/, "");
   if (general) return { service: null, name: GENERAL_NAMES[base] ?? words(base).replace(/^./, (letter) => letter.toUpperCase()).replace(/ ([A-Z])([a-z])/g, (match, a, b) => ` ${a.toLowerCase()}${b}`) };
   const [servicePart, ...rest] = base.split("_");
-  const service = words(servicePart);
+  const service = SERVICE_NAMES[words(servicePart)] ?? words(servicePart);
   let resource = rest.map(words).join(" ");
   // "Amazon DynamoDB" + "Amazon DynamoDB Accelerator" → "Amazon DynamoDB Accelerator".
   if (resource.toLowerCase().startsWith(service.toLowerCase())) resource = resource.slice(service.length).trim();

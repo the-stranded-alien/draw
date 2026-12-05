@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { DragPayload } from "@/lib/canvas";
-import { ICON_PACKS, filterPackIcons, loadPack } from "@/lib/iconPacks";
+import { ICON_PACKS, filterPackIcons, loadPack, reloadPack } from "@/lib/iconPacks";
+import { MY_ICONS_EVENT } from "@/lib/myIcons";
+import { MyIcons } from "./MyIcons";
 import type { PackIcon, PackId } from "@/lib/iconPacks";
 import { isEssential } from "@/lib/ranking";
 import type { Usage } from "@/lib/ranking";
@@ -18,9 +20,16 @@ export function useIconPackMatches(needle: string, active: boolean, usage?: Usag
   // The studio renders only in the browser, so storage can seed the initial state.
   const [pack, setPackState] = useState<View>(() => {
     const saved = localStorage.getItem(PACK_KEY);
-    return saved === "kubernetes" || saved === "generic" || saved === "tech" ? saved : "essentials";
+    return saved === "kubernetes" || saved === "generic" || saved === "tech" || saved === "mine" ? saved : "essentials";
   });
   const setPack = (next: View) => { setPackState(next); try { localStorage.setItem(PACK_KEY, next); } catch { /* blocked */ } };
+
+  // Adding or removing your own icons reloads that pack.
+  useEffect(() => {
+    const changed = () => { reloadPack("mine"); setLoaded((previous) => ({ ...previous, mine: undefined })); };
+    window.addEventListener(MY_ICONS_EVENT, changed);
+    return () => window.removeEventListener(MY_ICONS_EVENT, changed);
+  }, []);
 
   useEffect(() => {
     const wanted: PackId[] = needle ? ICON_PACKS.map((entry) => entry.id) : !active ? [] : pack === "essentials" ? ["tech", "generic"] : [pack];
@@ -74,7 +83,7 @@ export function IconsTab({ needle, query, matches, usage, onInsert }: {
     <>
       <Chips<View> label="Icon pack" value={pack} onChange={(next) => { setPack(next); setCategory("all"); }}
         options={[{ value: "essentials", label: "Essentials" }, ...ICON_PACKS.map((entry) => ({ value: entry.id, label: entry.label }))]} />
-      {info && <Chips label={`${info.label} categories`} value={category} onChange={setCategory} options={[{ value: "all", label: "All" }, ...info.categories]} />}
+      {info && info.categories.length > 0 && <Chips label={`${info.label} categories`} value={category} onChange={setCategory} options={[{ value: "all", label: "All" }, ...info.categories]} />}
       {pack === "essentials" ? (
         !loaded.tech || !loaded.generic ? <Empty>Loading icons…</Empty> : (
           <>
@@ -86,6 +95,8 @@ export function IconsTab({ needle, query, matches, usage, onInsert }: {
             </Section>
           </>
         )
+      ) : pack === "mine" ? (
+        <MyIcons icons={icons} tile={tile} />
       ) : (
         <>
           {!icons && <Empty>Loading {info!.label.toLowerCase()}…</Empty>}

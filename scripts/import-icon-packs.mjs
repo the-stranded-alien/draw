@@ -9,19 +9,22 @@
 // Usage (each source is an unpacked package or checkout):
 //   node scripts/import-icon-packs.mjs --simple-icons <pkg> --lucide <lucide-static pkg> --kubernetes <kubernetes/community> \
 //     --devicon <pkg> --tech-stack-icons <pkg> --developer-icons <xandemon/developer-icons> --cncf <cncf/artwork> \
-//     --lucide-meta <lucide-icons/lucide checkout at the lucideStatic tag, for icon categories>
+//     --lucide-meta <lucide-icons/lucide checkout at the lucideStatic tag, for icon categories> \
+//     --svgl <pheralb/svgl checkout> --lobe <@lobehub/icons-static-svg pkg> --lobe-meta <@lobehub/icons pkg> --logos <gilbarbara/logos checkout>
 //
 // Get them with npm pack (simple-icons, lucide-static, devicon, tech-stack-icons) and shallow clones of
 // kubernetes/community (icons/svg), xandemon/developer-icons, and cncf/artwork (projects/*/icon/color). Versions: icon-packs.config.mjs.
 
 import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CLEAN_NAMES, EXCLUDED_BRANDS, TECH_ALIASES, GENERIC_EXTENDED, GENERIC_NAMES, GENERIC_SYNONYMS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
+import { CLEAN_NAMES, EXCLUDED_BRANDS, LOBE_NAMES, GILBARBARA, TECH_ALIASES, GENERIC_EXTENDED, GENERIC_NAMES, GENERIC_SYNONYMS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (value.startsWith("--") ? [...pairs, [value.slice(2), all[index + 1]]] : pairs), []));
 for (const key of ["simple-icons", "lucide", "kubernetes", "devicon", "tech-stack-icons", "developer-icons", "cncf"]) if (!args[key]) throw new Error(`Missing --${key}`);
+// Optional sources: --lucide-meta, --svgl, --lobe with --lobe-meta, and --logos (see Usage above).
 
 const publicDir = (pack) => path.join(root, "public/icon-packs", pack);
 const catalogFile = (pack) => path.join(root, "src/lib/iconPacks", `${pack}.json`);
@@ -60,11 +63,18 @@ async function generic() {
     const words = [label.toLowerCase(), plain, GENERIC_SYNONYMS[name] ?? "", (tags[name] ?? []).slice(0, 14).join(" "), category.toLowerCase()].join(" ");
     icons.push({ id: `generic:${name}`, name: label, category, src: `/icon-packs/generic/${name}.svg`, keywords: [...new Set(words.toLowerCase().split(/\s+/).filter(Boolean))].join(" "),
       // Curated synonyms are single words people use for the concept ("customer" for User), so they count as aliases.
-      ...(GENERIC_SYNONYMS[name] ? { aliases: GENERIC_SYNONYMS[name].split(/\s+/) } : {}), ...(extended ? { extended: true } : {}) });
+      // A renamed icon ("Sparkles" shown as "AI") keeps its own name as an alias too.
+      ...(GENERIC_SYNONYMS[name] || GENERIC_NAMES[name] ? { aliases: [...(GENERIC_NAMES[name] ? [plain] : []), ...(GENERIC_SYNONYMS[name] ?? "").split(/\s+/).filter(Boolean)] } : {}), ...(extended ? { extended: true } : {}) });
   };
   const seen = new Set();
   // The curated set first: these are the concepts people draw most, and their ids must stay stable.
   for (const [category, names] of Object.entries(GENERIC)) for (const name of names) { seen.add(name); await add(name, category, false); }
+  // Then everyday symbols Lucide files under categories we otherwise skip.
+  for (const [category, names] of Object.entries(GENERIC_EXTENDED.include)) for (const name of names) {
+    if (seen.has(name) || !existsSync(path.join(args.lucide, "icons", `${name}.svg`))) continue;
+    seen.add(name);
+    await add(name, category, true);
+  }
   // Then the rest of Lucide's diagram-friendly categories (needs the Lucide repository for category metadata).
   if (args["lucide-meta"]) {
     const metaDir = path.join(args["lucide-meta"], "icons");
@@ -114,9 +124,17 @@ const RULES = [
 ];
 const classify = (text) => RULES.find(([, pattern]) => pattern.test(text))?.[0];
 
-const SOURCE_ORDER = ["cncf", "devicon", "tech-stack-icons", "developer-icons", "simple-icons"];
+const SOURCE_ORDER = ["cncf", "devicon", "tech-stack-icons", "developer-icons", "svgl", "lobe-icons", "gilbarbara", "simple-icons"];
 const SOURCE_LICENSE = {
   cncf: "Linux Foundation trademark usage guidelines", devicon: "MIT (devicon)", "tech-stack-icons": "MIT (tech-stack-icons)", "developer-icons": "MIT (developer-icons)",
+  svgl: "Official logo from the owner's brand kit, collected by svgl (MIT)", "lobe-icons": "MIT (lobe-icons)", gilbarbara: "CC0-1.0 (gilbarbara/logos)",
+};
+/** svgl categories that aren't software. */
+const SVGL_SKIP = new Set(["Entertainment", "Music", "Themes", "Crypto", "Education", "Marketplace"]);
+const SVGL_DOMAIN = {
+  AI: "ai", Database: "databases", Analytics: "data", Authentication: "security", Cybersecurity: "security", Secrets: "security", Privacy: "security",
+  Hosting: "devops", Platform: "devops", IaC: "devops", Config: "devops", Monorepo: "cicd", Devtool: "cicd", Compiler: "languages", Framework: "languages",
+  Library: "languages", Language: "languages", CMS: "saas", Payment: "saas", Software: "saas", Communications: "saas", Social: "saas", Automation: "saas",
 };
 
 async function readMaybe(file) { try { return await readFile(file, "utf8"); } catch { return null; } }
@@ -159,6 +177,52 @@ async function collectTechCandidates() {
     if (/dark\.svg$/i.test(file) || /\d\.svg$/.test(file)) continue;
     const name = file.replace(/\.svg$/, "").replace(/-light$/i, "");
     add(name, { source: "developer-icons", svg: await readFile(path.join(args["developer-icons"], "icons", file), "utf8"), words: name });
+  }
+
+  // svgl: official logos from brand kits, with a link to each brand's guidelines when svgl records one.
+  if (args.svgl) {
+    const source = await readFile(path.join(args.svgl, "src/data/svgs.ts"), "utf8");
+    // The data file is a TypeScript array literal; read the few fields we need without running it.
+    for (const block of source.split(/\n  \{/).slice(1)) {
+      const field = (name) => block.match(new RegExp(`\\n    ${name}: "([^"]*)"`))?.[1];
+      const title = field("title");
+      const categories = [...(block.match(/\n    category: (\[[^\]]*\]|"[^"]*")/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+      const route = field("route") ?? block.match(/\n    route: \{\s*light: "([^"]*)"/)?.[1];
+      // "(New)" entries are redrawn duplicates of logos the other sources already carry.
+      if (!title || !route || / \(New\)$/.test(title) || categories.some((category) => SVGL_SKIP.has(category))) continue;
+      const svg = await readMaybe(path.join(args.svgl, "static", route));
+      if (!svg) continue;
+      const domain = categories.map((category) => SVGL_DOMAIN[category]).find(Boolean);
+      add(title, { source: "svgl", svg, name: title, words: [title, ...categories].join(" ").toLowerCase(), domain,
+        origin: field("url"), guidelines: field("brandUrl") });
+    }
+  }
+
+  // lobe-icons: AI labs, models, and apps. The color mark when there is one, else the brand mark.
+  if (args.lobe && args["lobe-meta"]) {
+    const toc = await readFile(path.join(args["lobe-meta"], "es/toc2.mjs"), "utf8");
+    const entries = JSON.parse(toc.slice(toc.indexOf("["), toc.lastIndexOf("]") + 1));
+    for (const entry of entries) {
+      const base = entry.docsUrl;
+      const file = [`${base}-color.svg`, `${base}-brand-color.svg`, `${base}.svg`, `${base}-brand.svg`].find((name) => existsSync(path.join(args.lobe, "icons", name)));
+      if (!file) continue;
+      const svg = (await readFile(path.join(args.lobe, "icons", file), "utf8")).replace(/currentColor/g, entry.color && entry.color !== "#fff" && entry.color !== "#FFF" ? entry.color : "#111");
+      // "Gemini (Google)" → "Gemini"; Chinese subtitles go too. LOBE_NAMES restores the company where the product alone is ambiguous.
+      const bare = (entry.fullTitle ?? entry.title).replace(/\s*\([^)]*\)/g, "").replace(/[^\x00-\x7F]+/g, "").trim();
+      const name = LOBE_NAMES[bare] ?? bare;
+      add(name, { source: "lobe-icons", svg, name, words: `${entry.title} ${entry.id} ${(entry.fullTitle ?? "").replace(/[^\x00-\x7F()]+/g, " ").replace(/[()]/g, " ")} ai ${entry.group === "application" ? "" : "llm model"}`.toLowerCase(), origin: entry.desc, ai: entry.group !== "application" });
+    }
+  }
+
+  // gilbarbara/logos: the square "-icon" mark when there is one, for the brands in the demand list.
+  if (args.logos) {
+    const catalog = JSON.parse(await readFile(path.join(args.logos, "logos.json"), "utf8"));
+    for (const [domain, shortnames] of Object.entries(GILBARBARA)) for (const shortname of shortnames) {
+      const entry = catalog.find((item) => item.shortname === shortname);
+      if (!entry) { console.warn(`gilbarbara: no ${shortname}`); continue; }
+      const file = entry.files.find((name) => name === `${shortname}-icon.svg`) ?? entry.files.find((name) => name === `${shortname}.svg`) ?? entry.files[0];
+      add(shortname, { source: "gilbarbara", svg: await readFile(path.join(args.logos, "logos", file), "utf8"), name: entry.name, words: `${entry.name} ${shortname.replace(/-/g, " ")}`.toLowerCase(), domain, origin: entry.url });
+    }
   }
 
   // CNCF: each project's official color icon.
@@ -213,7 +277,7 @@ async function tech() {
     seenNames.add(name.toLowerCase());
     const words = [...new Set(group.flatMap((entry) => entry.words.toLowerCase().split(/\s+/)))].slice(0, 24).join(" ");
     // devicon's tags are the most reliable signal; then everything we know.
-    const categories = curated.get(key) ?? (group.some((entry) => /ai$/.test(brandKey(entry.words.split(" ")[0])) && entry.source === "tech-stack-icons") ? ["ai"] : null) ?? [classify(group.find((entry) => entry.tags)?.tags ?? "") ?? classify(words) ?? "saas"];
+    const categories = curated.get(key) ?? (group.find((entry) => entry.domain) ? [group.find((entry) => entry.domain).domain] : null) ?? (group.some((entry) => entry.ai || (/ai$/.test(brandKey(entry.words.split(" ")[0])) && entry.source === "tech-stack-icons")) ? ["ai"] : null) ?? [classify(group.find((entry) => entry.tags)?.tags ?? "") ?? classify(words) ?? "saas"];
     const id = key.replace(/[^a-z0-9]/g, "");
     if (restrictedKeys.has(key)) {
       restricted.push(restrictedKeys.get(key));

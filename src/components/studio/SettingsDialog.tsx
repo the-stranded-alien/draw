@@ -239,7 +239,7 @@ export default function SettingsDialog({ open, tab, onTabChange, onOpenChange, s
                 <dd>{provider.source}. {CLOUD_ICONS[provider.id].length} icons.<small>{provider.terms}</small></dd>
               </div>
             ))}
-            {ICON_PACKS.map((pack) => (
+            {ICON_PACKS.filter((pack) => pack.id !== "mine").map((pack) => (
               <div key={pack.id}>
                 <dt>{pack.label}</dt>
                 <dd>{pack.source}. License: {pack.license}.<small>{pack.terms}</small></dd>

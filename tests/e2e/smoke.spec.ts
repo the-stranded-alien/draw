@@ -55,8 +55,10 @@ test.describe("Forgeboard smoke", () => {
     await page.getByRole("radio", { name: "Kubernetes" }).click();
     await page.locator('button[data-title^="Deployment"]').click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
+    await page.getByLabel("Search the library").fill("arize");
+    await expect(page.locator('button[data-title^="Arize"][data-placeholder]').first()).toBeVisible();
     await page.getByLabel("Search the library").fill("xai");
-    await expect(page.locator('button[data-title^="xAI"][data-placeholder]').first()).toBeVisible();
+    await expect(page.locator('button[data-title^="xAI"]:not([data-placeholder])').first()).toBeVisible();
   });
 
   test("finds core shapes by keyword and toggles classic shapes", async ({ page }) => {
@@ -501,4 +503,30 @@ test("hovering an icon shows a larger preview with its source", async ({ page })
   await expect(card).toBeHidden();
   await page.getByLabel("Search the library").fill("s3 bucket");
   await expect(page.locator('button[data-title^="Amazon Simple Storage Service Bucket\\a "]').first()).toBeVisible();
+});
+
+test("adds your own icons, finds them by search, and removes them", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.getByRole("tab", { name: "Icons" }).click();
+  await page.getByRole("radio", { name: "My icons" }).click();
+  await page.getByLabel("Add your own icons").setInputFiles([
+    { name: "acme-billing.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20"><rect width="40" height="20" fill="#c2255c"/></svg>') },
+    { name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("not an icon") },
+  ]);
+  await expect(page.getByRole("status").filter({ hasText: "Added 1 icon. Skipped 1" })).toBeVisible();
+  await page.locator('button[data-title^="Acme billing"]').click();
+  // A 2:1 icon keeps its proportions.
+  await expect.poll(() => page.evaluate(() => {
+    const id = localStorage.getItem("forgeboard-active-board") ?? "board-default";
+    const elements = JSON.parse(localStorage.getItem(`forgeboard-backup-${id}`) ?? "{\"elements\":[]}").elements as { type: string; width: number; height: number }[];
+    const image = elements.find((element) => element.type === "image");
+    return image ? Math.round(image.width / image.height) : 0;
+  })).toBe(2);
+  await page.getByLabel("Search the library").fill("acme");
+  await expect(page.locator('button[data-title^="Acme billing"]').first()).toBeVisible();
+  await page.getByLabel("Search the library").fill("");
+  await page.locator('button[data-title^="Acme billing"]').hover();
+  await page.getByRole("button", { name: "Remove Acme billing" }).click();
+  await expect(page.locator('button[data-title^="Acme billing"]')).toHaveCount(0);
 });

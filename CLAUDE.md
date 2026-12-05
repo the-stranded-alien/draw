@@ -54,7 +54,7 @@ src/
     diagramStarters.ts  diagram templates built with the shape kit (bound connectors, frames); starters/ adds planning and platform boards
     shapes/sketch.ts    Sketch: collects skeletons and binds connectors; kit.ts iconBox embeds pack icons via iconSrc on insert
     shapes/             core shapes: kit.ts builders (rect, polygon, cylinder, labelBox…) and one module per section; each shape has id, keywords, size, ports, build()
-    iconPacks.ts        extra icon packs (tech logos, Kubernetes, generic), lazy-loaded JSON catalogs in iconPacks/
+    iconPacks.ts        extra icon packs (tech logos, Kubernetes, generic, and "mine"), lazy-loaded JSON catalogs in iconPacks/; myIcons.ts stores your own icons in IndexedDB
     cloudIcons.ts       unified AWS/GCP/Azure catalog, search, categories, provider terms
     ranking.ts          importance tiers (cloud Essentials, TECH_POPULAR, generic Essentials), matchScore, usage boost; lists are never A–Z
     librarySearch.ts    one ranked search over every icon catalog; tests/unit/searchCorpus.test.ts holds it to 95% top-3
@@ -76,7 +76,7 @@ src/
 - **Don't duplicate engine controls.** Shape tools, styling, alignment, layers, and arrows come from the engine's toolbar and properties panel. Add Forgeboard UI only for things the engine lacks.
 - **Theme the engine through CSS variables** in `globals.css`, using the doubled `.excalidraw.excalidraw` selector so overrides beat the engine stylesheet, which loads later.
 - **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
-- **Extra icon packs** come from `npm run import:icon-packs` (sources and version pins in `scripts/icon-packs.config.mjs`; tech logos merge CNCF, devicon, tech-stack-icons, developer-icons, and Simple Icons, one per brand). Logos stay unmodified and labeled as trademarks. Brands without an allowed logo get labeled placeholders, never redrawn logos.
+- **Extra icon packs** come from `npm run import:icon-packs` (sources and version pins in `scripts/icon-packs.config.mjs`; tech logos merge CNCF, devicon, tech-stack-icons, developer-icons, svgl, lobe-icons, gilbarbara/logos, and Simple Icons, one per brand). Logos stay unmodified and labeled as trademarks. Brands without an allowed logo get labeled placeholders, never redrawn logos.
 - **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` (AWS resource and general icons: `scripts/import-aws-resources.mjs`) and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
 - **Order by importance.** New catalog items get a place in `lib/ranking.ts` if they're essential or popular; new searchable items need corpus queries in `tests/unit/fixtures/searchCorpus.ts`.
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.

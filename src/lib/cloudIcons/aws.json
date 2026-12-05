@@ -4851,92 +4851,92 @@
     "service": "AWS Directory Service"
   },
   {
-    "id": "aws-res-aws-identity-access-management-aws-sts",
-    "name": "AWS Identity Access Management AWS STS",
+    "id": "aws-res-aws-identity-and-access-management-aws-sts",
+    "name": "AWS Identity and Access Management AWS STS",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-aws-sts.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-aws-sts.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-add-on",
-    "name": "AWS Identity Access Management Add on",
+    "id": "aws-res-aws-identity-and-access-management-add-on",
+    "name": "AWS Identity and Access Management Add on",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-add-on.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-add-on.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-data-encryption-key",
-    "name": "AWS Identity Access Management Data Encryption Key",
+    "id": "aws-res-aws-identity-and-access-management-data-encryption-key",
+    "name": "AWS Identity and Access Management Data Encryption Key",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-data-encryption-key.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-data-encryption-key.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-encrypted-data",
-    "name": "AWS Identity Access Management Encrypted Data",
+    "id": "aws-res-aws-identity-and-access-management-encrypted-data",
+    "name": "AWS Identity and Access Management Encrypted Data",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-encrypted-data.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-encrypted-data.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-iam-access-analyzer",
-    "name": "AWS Identity Access Management IAM Access Analyzer",
+    "id": "aws-res-aws-identity-and-access-management-iam-access-analyzer",
+    "name": "AWS Identity and Access Management IAM Access Analyzer",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-iam-access-analyzer.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-iam-access-analyzer.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-iam-roles-anywhere",
-    "name": "AWS Identity Access Management IAM Roles Anywhere",
+    "id": "aws-res-aws-identity-and-access-management-iam-roles-anywhere",
+    "name": "AWS Identity and Access Management IAM Roles Anywhere",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-iam-roles-anywhere.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-iam-roles-anywhere.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-long-term-security-credential",
-    "name": "AWS Identity Access Management Long Term Security Credential",
+    "id": "aws-res-aws-identity-and-access-management-long-term-security-credential",
+    "name": "AWS Identity and Access Management Long Term Security Credential",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-long-term-security-credential.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-long-term-security-credential.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-mfa-token",
-    "name": "AWS Identity Access Management MFA Token",
+    "id": "aws-res-aws-identity-and-access-management-mfa-token",
+    "name": "AWS Identity and Access Management MFA Token",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-mfa-token.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-mfa-token.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-permissions",
-    "name": "AWS Identity Access Management Permissions",
+    "id": "aws-res-aws-identity-and-access-management-permissions",
+    "name": "AWS Identity and Access Management Permissions",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-permissions.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-permissions.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-role",
-    "name": "AWS Identity Access Management Role",
+    "id": "aws-res-aws-identity-and-access-management-role",
+    "name": "AWS Identity and Access Management Role",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-role.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-role.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
-    "id": "aws-res-aws-identity-access-management-temporary-security-credential",
-    "name": "AWS Identity Access Management Temporary Security Credential",
+    "id": "aws-res-aws-identity-and-access-management-temporary-security-credential",
+    "name": "AWS Identity and Access Management Temporary Security Credential",
     "category": "Security Identity",
-    "src": "/aws-icons/resources/aws-identity-access-management-temporary-security-credential.svg",
+    "src": "/aws-icons/resources/aws-identity-and-access-management-temporary-security-credential.svg",
     "resource": true,
-    "service": "AWS Identity Access Management"
+    "service": "AWS Identity and Access Management"
   },
   {
     "id": "aws-res-aws-key-management-service-external-key-store",

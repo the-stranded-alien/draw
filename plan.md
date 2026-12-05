@@ -228,7 +228,19 @@ Each batch is a minor release with a CHANGELOG entry and a tag, released only wh
 
 1. **Done in v0.20.0. Library foundations:** L1–L8. The search corpus has 305 queries, and 97.7% put the expected item in the top 3. The rest wait on the icon batches: Elasticsearch for "es", Terraform for "tf", Globe for "internet", and the missing dbt and Minikube logos. The generic icons gained friendly names and a synonym list ahead of I2. Vue, Sass, and Tauri stay placeholders because Simple Icons records a non-commercial or no-derivatives license for them; I3 revisits them through each project's own brand terms.
 2. **Done in v0.21.0. Icon coverage, part 1:** I1 adds 449 AWS resource and general icons from the same official package (`scripts/import-aws-resources.mjs`); Azure and Google Cloud already ship their complete public sets. I2 brings the generic pack to 1,403 Lucide icons in 19 categories, more than the 1,200 planned, because every icon picked falls in a diagram-friendly category. Each carries Lucide's tags, and the curated concepts keep synonyms that count as aliases. I8 checks 160 must-have concepts for a real icon. L9 is a hover card. The search corpus now passes in full, with short brand aliases ("tf", "es", "gpt").
-3. **v0.22.0, icon coverage, part 2:** I3 no important placeholders (official brand kits), I4 more brands toward 2,000, I5 more clouds (after terms review), I6 network devices, and I7 your own icons. The search corpus grows to 600 queries.
+3. **Done in v0.22.0. Icon coverage, part 2:**
+   - **I3 and I4:** 1,825 tech logos, up from 1,325. Three new sources feed them, each pinned in `VERSIONS`:
+     - svgl (MIT): official logos from brand kits, each with its brand-guidelines link;
+     - lobe-icons (MIT): AI labs and models;
+     - a demand list from gilbarbara/logos (CC0).
+     Simple Icons slugs were added for payments and business tools. Seven placeholders remain, down from 26:
+     - Vue.js, Sass, Tauri and Let's Encrypt, whose own logo licenses are non-commercial;
+     - Arize and IBM watsonx, which have no permissive source, and IBM's terms require permission;
+     - NVIDIA NIM became an alias of the NVIDIA logo, and the concept placeholders (LLM, vector database, and so on) gave way to generic icons.
+   - **I5, deviation:** Oracle publishes PowerPoint, draw.io, and Visio kits but grants no redistribution right. DigitalOcean, IBM Cloud, and Alibaba Cloud publish no diagram kit. So these clouds appear as brand logos in Tech logos, with OCI, IBM Cloud, Aliyun, and OVHcloud aliases, not as Cloud tabs. Snowflake, Databricks, and Cloudflare were already brand logos.
+   - **I6, deviation:** Cisco's topology icons allow use in diagrams but not redistribution in a tool. Network devices come from the generic set (router, server, Wi-Fi, firewall, satellite) and the drawn shapes in S1.
+   - **I7:** "My icons" in the Icons tab takes SVG, PNG, JPEG, WebP, and GIF files up to 512 KB. They are stored in IndexedDB (`forgeboard-my-icons`), keep their proportions on insert, and are searchable and favoritable. They are not yet in the workspace backup.
+   - **Corpus:** 610 queries, all passing. The generic set grew to 1,433, with everyday symbols taken from Lucide categories that are otherwise skipped (trophy, clipboard, undo, regex, headset).
 4. **v0.23.0, shapes and styles:** S1 new shape sections, S2 connector presets by meaning, S3 board style kits, S4 text styles, S5 your own styles, and S6 ordering.
 5. **v0.24.0, templates:** T1 about 50 new templates, T2 gallery by intent, and T3 template quality.
 6. **v0.25.0, animated diagrams:** M1 flow on connectors, M2 step-by-step builds, M3 animated presentation, M4 animated export (SVG, GIF, WebM), M5 play toggle, and M6 limits.

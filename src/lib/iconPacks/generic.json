@@ -39,7 +39,10 @@
   "name": "Person",
   "category": "People",
   "src": "/icon-packs/generic/user-round.svg",
-  "keywords": "person user round people identity individual personal account contact profile member client participant guest customer"
+  "keywords": "person user round people identity individual personal account contact profile member client participant guest customer",
+  "aliases": [
+   "user round"
+  ]
  },
  {
   "id": "generic:contact",
@@ -55,6 +58,7 @@
   "src": "/icon-packs/generic/bot.svg",
   "keywords": "bot robot ai assistant agent llm chatbot automation chat machine-learning ai-assistant intelligent-assistant people",
   "aliases": [
+   "bot",
    "robot",
    "ai",
    "assistant",
@@ -85,6 +89,7 @@
   "src": "/icon-packs/generic/building-2.svg",
   "keywords": "office building company branch people",
   "aliases": [
+   "building",
    "office",
    "company",
    "branch"
@@ -122,6 +127,7 @@
   "src": "/icon-packs/generic/landmark.svg",
   "keywords": "bank landmark government institution finance building capitol money museum art gallery hall institute pediment portico doric columns pillars people",
   "aliases": [
+   "landmark",
    "bank",
    "government",
    "institution",
@@ -164,6 +170,7 @@
   "src": "/icon-packs/generic/smartphone.svg",
   "keywords": "mobile phone smartphone app ios android device cellphone screen display touchscreen portable responsive devices",
   "aliases": [
+   "smartphone",
    "mobile",
    "phone",
    "app",
@@ -184,14 +191,15 @@
   "name": "Server",
   "category": "Devices",
   "src": "/icon-packs/generic/server.svg",
-  "keywords": "server host machine backend vm instance compute cloud storage devices",
+  "keywords": "server host machine backend vm instance compute rack cloud storage devices",
   "aliases": [
    "host",
    "machine",
    "backend",
    "vm",
    "instance",
-   "compute"
+   "compute",
+   "rack"
   ]
  },
  {
@@ -201,6 +209,7 @@
   "src": "/icon-packs/generic/hard-drive.svg",
   "keywords": "disk hard drive storage volume computer server memory data ssd hardware backup media devices",
   "aliases": [
+   "hard drive",
    "disk",
    "storage",
    "volume"
@@ -211,14 +220,20 @@
   "name": "CPU",
   "category": "Devices",
   "src": "/icon-packs/generic/cpu.svg",
-  "keywords": "cpu processor cores technology computer chip circuit memory ram specs gigahertz ghz devices"
+  "keywords": "cpu processor cores technology computer chip circuit memory ram specs gigahertz ghz devices",
+  "aliases": [
+   "cpu"
+  ]
  },
  {
   "id": "generic:memory-stick",
   "name": "Memory",
   "category": "Devices",
   "src": "/icon-packs/generic/memory-stick.svg",
-  "keywords": "memory stick ram random access technology computer chip circuit specs capacity gigabytes gb devices"
+  "keywords": "memory stick ram random access technology computer chip circuit specs capacity gigabytes gb devices",
+  "aliases": [
+   "memory stick"
+  ]
  },
  {
   "id": "generic:printer",
@@ -264,21 +279,31 @@
   "name": "Watch",
   "category": "Devices",
   "src": "/icon-packs/generic/watch.svg",
-  "keywords": "watch clock time hour minute second timestamp timer duration interval frequency schedule deadline pending delayed devices"
+  "keywords": "watch smartwatch wearable clock time hour minute second timestamp timer duration interval frequency schedule deadline pending delayed devices",
+  "aliases": [
+   "smartwatch",
+   "wearable"
+  ]
  },
  {
   "id": "generic:tv",
   "name": "TV",
   "category": "Devices",
   "src": "/icon-packs/generic/tv.svg",
-  "keywords": "tv television stream display widescreen high-definition hd 1080p 4k 8k smart digital video entertainment showtime devices"
+  "keywords": "tv television stream display widescreen high-definition hd 1080p 4k 8k smart digital video entertainment showtime devices",
+  "aliases": [
+   "tv"
+  ]
  },
  {
   "id": "generic:gamepad-2",
   "name": "Game controller",
   "category": "Devices",
   "src": "/icon-packs/generic/gamepad-2.svg",
-  "keywords": "game controller gamepad console devices"
+  "keywords": "game controller gamepad console devices",
+  "aliases": [
+   "gamepad"
+  ]
  },
  {
   "id": "generic:file",
@@ -294,6 +319,7 @@
   "src": "/icon-packs/generic/file-text.svg",
   "keywords": "document file text doc report page pdf typography typesetting formatting writing lines paragraph data txt docx word content",
   "aliases": [
+   "file text",
    "document",
    "doc",
    "report",
@@ -307,14 +333,20 @@
   "name": "Code file",
   "category": "Content",
   "src": "/icon-packs/generic/file-code.svg",
-  "keywords": "code file document coding programming development developer dev script gist html xml property list plist content"
+  "keywords": "code file document coding programming development developer dev script gist html xml property list plist content",
+  "aliases": [
+   "file code"
+  ]
  },
  {
   "id": "generic:file-json",
   "name": "JSON file",
   "category": "Content",
   "src": "/icon-packs/generic/file-json.svg",
-  "keywords": "json file content"
+  "keywords": "json file content",
+  "aliases": [
+   "file json"
+  ]
  },
  {
   "id": "generic:folder",
@@ -332,7 +364,10 @@
   "name": "Open folder",
   "category": "Content",
   "src": "/icon-packs/generic/folder-open.svg",
-  "keywords": "open folder directory content"
+  "keywords": "open folder directory content",
+  "aliases": [
+   "folder open"
+  ]
  },
  {
   "id": "generic:image",
@@ -384,7 +419,10 @@
   "name": "Docs",
   "category": "Content",
   "src": "/icon-packs/generic/book-open.svg",
-  "keywords": "docs book open reading paperback booklet magazine leaflet pamphlet tome library writing written writer author story script content"
+  "keywords": "docs book open reading paperback booklet magazine leaflet pamphlet tome library writing written writer author story script content",
+  "aliases": [
+   "book open"
+  ]
  },
  {
   "id": "generic:newspaper",
@@ -449,6 +487,7 @@
   "src": "/icon-packs/generic/message-square.svg",
   "keywords": "chat message square conversation comment slack support dialog feedback speech bubble communication",
   "aliases": [
+   "message square",
    "chat",
    "conversation",
    "message",
@@ -462,7 +501,10 @@
   "name": "Message",
   "category": "Communication",
   "src": "/icon-packs/generic/message-circle.svg",
-  "keywords": "message circle comment chat conversation dialog feedback speech bubble communication"
+  "keywords": "message circle comment chat conversation dialog feedback speech bubble communication",
+  "aliases": [
+   "message circle"
+  ]
  },
  {
   "id": "generic:phone",
@@ -484,6 +526,7 @@
   "src": "/icon-packs/generic/send.svg",
   "keywords": "send submit publish email message mail paper airplane aeroplane invite invitation communication",
   "aliases": [
+   "send",
    "send",
    "submit",
    "publish"
@@ -509,6 +552,7 @@
   "src": "/icon-packs/generic/megaphone.svg",
   "keywords": "announcement megaphone marketing broadcast advertisement attention alert loudspeaker notification communication",
   "aliases": [
+   "megaphone",
    "marketing",
    "announcement",
    "broadcast"
@@ -519,21 +563,30 @@
   "name": "Feed",
   "category": "Communication",
   "src": "/icon-packs/generic/rss.svg",
-  "keywords": "feed rss subscribe news updates notifications content blog articles broadcast syndication reader channels posts publishing communication"
+  "keywords": "feed rss subscribe news updates notifications content blog articles broadcast syndication reader channels posts publishing communication",
+  "aliases": [
+   "rss"
+  ]
  },
  {
   "id": "generic:share-2",
   "name": "Share",
   "category": "Communication",
   "src": "/icon-packs/generic/share-2.svg",
-  "keywords": "share network connections communication"
+  "keywords": "share network connections communication",
+  "aliases": [
+   "share"
+  ]
  },
  {
   "id": "generic:at-sign",
   "name": "Email address",
   "category": "Communication",
   "src": "/icon-packs/generic/at-sign.svg",
-  "keywords": "email address at sign alphabet character text font typography mention message @ communication"
+  "keywords": "email address at sign alphabet character text font typography mention message @ communication",
+  "aliases": [
+   "at sign"
+  ]
  },
  {
   "id": "generic:lock",
@@ -575,7 +628,10 @@
   "name": "Access key",
   "category": "Security",
   "src": "/icon-packs/generic/key-round.svg",
-  "keywords": "access key round password security secure keychain ring credentials unlocked permission authentication authorization passkey secret"
+  "keywords": "access key round password security secure keychain ring credentials unlocked permission authentication authorization passkey secret",
+  "aliases": [
+   "key round"
+  ]
  },
  {
   "id": "generic:shield",
@@ -591,6 +647,7 @@
   "src": "/icon-packs/generic/shield-check.svg",
   "keywords": "security shield check protection secure compliance privacy safeguard cybersecurity safety protected guard guardian defense defence defender",
   "aliases": [
+   "shield check",
    "security",
    "protection",
    "secure",
@@ -614,7 +671,10 @@
   "name": "Face ID",
   "category": "Security",
   "src": "/icon-packs/generic/scan-face.svg",
-  "keywords": "face id scan qr-code barcode checkout augmented reality ar target surveillance camera lens focus frame select box boundary security"
+  "keywords": "face id scan qr-code barcode checkout augmented reality ar target surveillance camera lens focus frame select box boundary security",
+  "aliases": [
+   "scan face"
+  ]
  },
  {
   "id": "generic:eye",
@@ -628,7 +688,10 @@
   "name": "Hidden",
   "category": "Security",
   "src": "/icon-packs/generic/eye-off.svg",
-  "keywords": "hidden eye off view watch see show expose reveal display visible visibility vision preview read eyes security"
+  "keywords": "hidden eye off view watch see show expose reveal display visible visibility vision preview read eyes security",
+  "aliases": [
+   "eye off"
+  ]
  },
  {
   "id": "generic:database",
@@ -651,6 +714,7 @@
   "src": "/icon-packs/generic/chart-bar.svg",
   "keywords": "bar chart analytics report metrics graph diagram visualization data analysis statistics presentation reporting visualisation analyze kpi",
   "aliases": [
+   "chart bar",
    "chart",
    "analytics",
    "report",
@@ -665,6 +729,7 @@
   "src": "/icon-packs/generic/chart-line.svg",
   "keywords": "line chart trend analytics metrics graph diagram visualization data analysis statistics presentation reporting visualisation analyze kpi",
   "aliases": [
+   "chart line",
    "chart",
    "trend",
    "analytics",
@@ -679,6 +744,7 @@
   "src": "/icon-packs/generic/chart-pie.svg",
   "keywords": "pie chart share analytics diagram graph visualization data analysis statistics presentation reporting visualisation analyze kpi metrics",
   "aliases": [
+   "chart pie",
    "chart",
    "share",
    "analytics"
@@ -703,6 +769,7 @@
   "src": "/icon-packs/generic/sheet.svg",
   "keywords": "spreadsheet sheet excel csv table spreadsheets xls xlsx data",
   "aliases": [
+   "sheet",
    "spreadsheet",
    "excel",
    "csv",
@@ -721,7 +788,10 @@
   "name": "Sum",
   "category": "Data",
   "src": "/icon-packs/generic/sigma.svg",
-  "keywords": "sum sigma alphabet character text font typography calculate formula math enumeration enumerate data"
+  "keywords": "sum sigma alphabet character text font typography calculate formula math enumeration enumerate data",
+  "aliases": [
+   "sigma"
+  ]
  },
  {
   "id": "generic:filter",
@@ -766,6 +836,7 @@
   "src": "/icon-packs/generic/cog.svg",
   "keywords": "gear cog settings config cogwheel pinion sprocket configuration preferences options customization controls control panel edit tools system",
   "aliases": [
+   "cog",
    "gear",
    "settings",
    "config"
@@ -859,6 +930,7 @@
   "src": "/icon-packs/generic/zap.svg",
   "keywords": "event zap trigger lambda serverless function fast flash camera lightning electricity energy power quick thunder thunderbolt system",
   "aliases": [
+   "zap",
    "event",
    "trigger",
    "lambda",
@@ -914,12 +986,12 @@
   "name": "Network",
   "category": "System",
   "src": "/icon-packs/generic/network.svg",
-  "keywords": "network topology vpc subnet nodes edges links connections relationships structure tree system",
+  "keywords": "network org chart hierarchy topology nodes edges links connections relationships structure tree system",
   "aliases": [
-   "network",
-   "topology",
-   "vpc",
-   "subnet"
+   "org",
+   "chart",
+   "hierarchy",
+   "topology"
   ]
  },
  {
@@ -939,7 +1011,12 @@
   "name": "Layers",
   "category": "System",
   "src": "/icon-packs/generic/layers.svg",
-  "keywords": "layers stack pile pages sheets paperwork copies copy system"
+  "keywords": "layers stack tiers levels pile pages sheets paperwork copies copy system",
+  "aliases": [
+   "stack",
+   "tiers",
+   "levels"
+  ]
  },
  {
   "id": "generic:puzzle",
@@ -976,6 +1053,7 @@
   "src": "/icon-packs/generic/circle-alert.svg",
   "keywords": "alert circle error issue problem status",
   "aliases": [
+   "circle alert",
    "alert",
    "error",
    "issue",
@@ -989,6 +1067,7 @@
   "src": "/icon-packs/generic/triangle-alert.svg",
   "keywords": "warning triangle alert caution risk danger status",
   "aliases": [
+   "triangle alert",
    "warning",
    "caution",
    "risk",
@@ -1002,6 +1081,7 @@
   "src": "/icon-packs/generic/circle-check.svg",
   "keywords": "success circle check ok done approved checkmark completed finished successful confirmed verified validated accepted correct valid ticked task status",
   "aliases": [
+   "circle check",
    "success",
    "ok",
    "done",
@@ -1016,6 +1096,7 @@
   "src": "/icon-packs/generic/circle-x.svg",
   "keywords": "error circle x failure fail cancel remove delete clear close discard dismiss erase abort reject canceled cancelled cancellation status",
   "aliases": [
+   "circle x",
    "error",
    "failure",
    "fail",
@@ -1047,11 +1128,11 @@
   "name": "Timer",
   "category": "Status",
   "src": "/icon-packs/generic/timer.svg",
-  "keywords": "timer timeout countdown clock time hour minute second timestamp duration interval frequency schedule deadline pending delayed status",
+  "keywords": "timer stopwatch countdown timeout clock time hour minute second timestamp duration interval frequency schedule deadline pending delayed status",
   "aliases": [
-   "timeout",
-   "timer",
-   "countdown"
+   "stopwatch",
+   "countdown",
+   "timeout"
   ]
  },
  {
@@ -1095,6 +1176,7 @@
   "src": "/icon-packs/generic/gauge.svg",
   "keywords": "dashboard gauge metrics kpi performance speed dial meter pressure measure level status",
   "aliases": [
+   "gauge",
    "dashboard",
    "metrics",
    "kpi",
@@ -1133,7 +1215,10 @@
   "name": "Like",
   "category": "Status",
   "src": "/icon-packs/generic/thumbs-up.svg",
-  "keywords": "like thumbs up good emotion recommend recommendation status"
+  "keywords": "like thumbs up good emotion recommend recommendation status",
+  "aliases": [
+   "thumbs up"
+  ]
  },
  {
   "id": "generic:shopping-cart",
@@ -1182,6 +1267,7 @@
   "src": "/icon-packs/generic/receipt.svg",
   "keywords": "invoice receipt bill billing order voucher slip check counterfoil currency dollar usd $ cashier commerce",
   "aliases": [
+   "receipt",
    "invoice",
    "bill",
    "billing",
@@ -1195,6 +1281,7 @@
   "src": "/icon-packs/generic/banknote.svg",
   "keywords": "money banknote cash payment price cost currency bill funds transaction finance salary commerce",
   "aliases": [
+   "banknote",
    "money",
    "cash",
    "payment",
@@ -1235,6 +1322,7 @@
   "src": "/icon-packs/generic/map-pin.svg",
   "keywords": "location map pin place address geo waypoint marker drop commerce",
   "aliases": [
+   "map pin",
    "location",
    "place",
    "address",
@@ -1254,6 +1342,643 @@
   "category": "Commerce",
   "src": "/icon-packs/generic/navigation.svg",
   "keywords": "navigation location travel commerce"
+ },
+ {
+  "id": "generic:trophy",
+  "name": "Trophy",
+  "category": "Status",
+  "src": "/icon-packs/generic/trophy.svg",
+  "keywords": "trophy winner award prize sports achievement champion celebration victory competition tournament leaderboard ranking success reward status",
+  "aliases": [
+   "winner",
+   "award",
+   "prize"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:medal",
+  "name": "Medal",
+  "category": "Status",
+  "src": "/icon-packs/generic/medal.svg",
+  "keywords": "medal award prize sports winner trophy achievement status",
+  "aliases": [
+   "award",
+   "prize"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:award",
+  "name": "Award",
+  "category": "Status",
+  "src": "/icon-packs/generic/award.svg",
+  "keywords": "award achievement badge rosette prize winner skill skills expertise status",
+  "extended": true
+ },
+ {
+  "id": "generic:crown",
+  "name": "Crown",
+  "category": "Status",
+  "src": "/icon-packs/generic/crown.svg",
+  "keywords": "crown premium vip king diadem tiara circlet corona ruler winner favorite favourite exclusive pro status",
+  "aliases": [
+   "premium",
+   "vip",
+   "king"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:target",
+  "name": "Target",
+  "category": "Status",
+  "src": "/icon-packs/generic/target.svg",
+  "keywords": "target goal objective aim logo bullseye deadline projects overview work productivity result outcome okr status",
+  "aliases": [
+   "goal",
+   "objective",
+   "aim"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:lightbulb",
+  "name": "Lightbulb",
+  "category": "Status",
+  "src": "/icon-packs/generic/lightbulb.svg",
+  "keywords": "lightbulb idea insight tip bright lights suggest suggestion status",
+  "aliases": [
+   "idea",
+   "insight",
+   "tip"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:recycle",
+  "name": "Recycle",
+  "category": "Status",
+  "src": "/icon-packs/generic/recycle.svg",
+  "keywords": "recycle sustainability salvage arrows status",
+  "extended": true
+ },
+ {
+  "id": "generic:thumbs-down",
+  "name": "Thumbs down",
+  "category": "Status",
+  "src": "/icon-packs/generic/thumbs-down.svg",
+  "keywords": "thumbs down dislike bad emotion status",
+  "extended": true
+ },
+ {
+  "id": "generic:circle-help",
+  "name": "Circle help",
+  "category": "Status",
+  "src": "/icon-packs/generic/circle-help.svg",
+  "keywords": "circle help status",
+  "extended": true
+ },
+ {
+  "id": "generic:badge-check",
+  "name": "Badge check",
+  "category": "Status",
+  "src": "/icon-packs/generic/badge-check.svg",
+  "keywords": "badge check seal emblem rosette insignia sticker stamp label award achievement certification official status starburst scalloped",
+  "extended": true
+ },
+ {
+  "id": "generic:badge-alert",
+  "name": "Badge alert",
+  "category": "Status",
+  "src": "/icon-packs/generic/badge-alert.svg",
+  "keywords": "badge alert status",
+  "extended": true
+ },
+ {
+  "id": "generic:wand",
+  "name": "Wand",
+  "category": "Tools",
+  "src": "/icon-packs/generic/wand.svg",
+  "keywords": "wand sparkle magic ai stars glitter shimmer twinkle shine shiny enchantment polish sanitize artificial intelligence smart tools",
+  "extended": true
+ },
+ {
+  "id": "generic:wand-sparkles",
+  "name": "Wand sparkles",
+  "category": "Tools",
+  "src": "/icon-packs/generic/wand-sparkles.svg",
+  "keywords": "wand sparkles sparkle magic ai stars glitter shimmer twinkle shine shiny enchantment polish sanitize artificial intelligence smart tools",
+  "extended": true
+ },
+ {
+  "id": "generic:clipboard",
+  "name": "Clipboard",
+  "category": "Tools",
+  "src": "/icon-packs/generic/clipboard.svg",
+  "keywords": "clipboard copy paste tools",
+  "extended": true
+ },
+ {
+  "id": "generic:clipboard-list",
+  "name": "Clipboard list",
+  "category": "Tools",
+  "src": "/icon-packs/generic/clipboard-list.svg",
+  "keywords": "clipboard list copy paste text typography typesetting formatting writing lines paragraph tasks checklist tools",
+  "extended": true
+ },
+ {
+  "id": "generic:clipboard-check",
+  "name": "Clipboard check",
+  "category": "Tools",
+  "src": "/icon-packs/generic/clipboard-check.svg",
+  "keywords": "clipboard check copy paste checkmark done completed finished successful confirmed verified validated approved accepted correct valid tools",
+  "extended": true
+ },
+ {
+  "id": "generic:copy",
+  "name": "Copy",
+  "category": "Tools",
+  "src": "/icon-packs/generic/copy.svg",
+  "keywords": "copy clone duplicate multiple tools",
+  "extended": true
+ },
+ {
+  "id": "generic:pencil",
+  "name": "Pencil",
+  "category": "Tools",
+  "src": "/icon-packs/generic/pencil.svg",
+  "keywords": "pencil edit write modify update revise amend create change writer writing compose draft author tools",
+  "aliases": [
+   "edit",
+   "write"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:pen",
+  "name": "Pen",
+  "category": "Tools",
+  "src": "/icon-packs/generic/pen.svg",
+  "keywords": "pen edit write sign modify update revise amend create change writer writing pencil compose draft author tools",
+  "aliases": [
+   "edit",
+   "write",
+   "sign"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:pen-tool",
+  "name": "Pen tool",
+  "category": "Tools",
+  "src": "/icon-packs/generic/pen-tool.svg",
+  "keywords": "pen tool vector drawing path tools",
+  "extended": true
+ },
+ {
+  "id": "generic:eraser",
+  "name": "Eraser",
+  "category": "Tools",
+  "src": "/icon-packs/generic/eraser.svg",
+  "keywords": "eraser minus remove delete cancel erase subtract reduce clear exclude - pencil drawing undo trash tools",
+  "extended": true
+ },
+ {
+  "id": "generic:scissors",
+  "name": "Scissors",
+  "category": "Tools",
+  "src": "/icon-packs/generic/scissors.svg",
+  "keywords": "scissors cut snip chop stationery crafts tools",
+  "extended": true
+ },
+ {
+  "id": "generic:paperclip",
+  "name": "Paperclip",
+  "category": "Tools",
+  "src": "/icon-packs/generic/paperclip.svg",
+  "keywords": "paperclip attachment attach file tools",
+  "aliases": [
+   "attachment",
+   "attach"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:trash",
+  "name": "Trash",
+  "category": "Tools",
+  "src": "/icon-packs/generic/trash.svg",
+  "keywords": "trash delete remove bin minus cancel erase subtract reduce clear exclude - empty deletion cleanup junk tools",
+  "aliases": [
+   "delete",
+   "remove",
+   "bin"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:trash-2",
+  "name": "Trash",
+  "category": "Tools",
+  "src": "/icon-packs/generic/trash-2.svg",
+  "keywords": "trash delete remove bin tools",
+  "aliases": [
+   "delete",
+   "remove",
+   "bin"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:history",
+  "name": "History",
+  "category": "Tools",
+  "src": "/icon-packs/generic/history.svg",
+  "keywords": "history undo log past tools",
+  "aliases": [
+   "undo",
+   "history",
+   "log",
+   "past"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:undo",
+  "name": "Undo",
+  "category": "Tools",
+  "src": "/icon-packs/generic/undo.svg",
+  "keywords": "undo revert back redo rerun history tools",
+  "aliases": [
+   "revert",
+   "back"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:redo",
+  "name": "Redo",
+  "category": "Tools",
+  "src": "/icon-packs/generic/redo.svg",
+  "keywords": "redo repeat forward undo rerun history tools",
+  "aliases": [
+   "repeat",
+   "forward"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:undo-2",
+  "name": "Undo",
+  "category": "Tools",
+  "src": "/icon-packs/generic/undo-2.svg",
+  "keywords": "undo redo rerun history back return reverse revert direction u-turn tools",
+  "extended": true
+ },
+ {
+  "id": "generic:redo-2",
+  "name": "Redo",
+  "category": "Tools",
+  "src": "/icon-packs/generic/redo-2.svg",
+  "keywords": "redo undo rerun history tools",
+  "extended": true
+ },
+ {
+  "id": "generic:refresh-cw",
+  "name": "Refresh cw",
+  "category": "Tools",
+  "src": "/icon-packs/generic/refresh-cw.svg",
+  "keywords": "refresh cw reload sync synchronize synchronise update reconnect retry renew rerun repeat cycle rotate arrows circular tools",
+  "aliases": [
+   "refresh",
+   "reload",
+   "sync"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:refresh-ccw",
+  "name": "Refresh ccw",
+  "category": "Tools",
+  "src": "/icon-packs/generic/refresh-ccw.svg",
+  "keywords": "refresh ccw synchronize synchronise reload update reconnect retry renew rerun repeat cycle arrows rotate circular tools",
+  "extended": true
+ },
+ {
+  "id": "generic:rotate-cw",
+  "name": "Rotate cw",
+  "category": "Tools",
+  "src": "/icon-packs/generic/rotate-cw.svg",
+  "keywords": "rotate cw arrow right clockwise refresh reload rerun redo tools",
+  "extended": true
+ },
+ {
+  "id": "generic:rotate-ccw",
+  "name": "Rotate ccw",
+  "category": "Tools",
+  "src": "/icon-packs/generic/rotate-ccw.svg",
+  "keywords": "rotate ccw arrow left counter-clockwise restart reload rerun refresh backup undo replay redo retry rewind reverse tools",
+  "extended": true
+ },
+ {
+  "id": "generic:repeat",
+  "name": "Repeat",
+  "category": "Tools",
+  "src": "/icon-packs/generic/repeat.svg",
+  "keywords": "repeat loop arrows tools",
+  "extended": true
+ },
+ {
+  "id": "generic:shuffle",
+  "name": "Shuffle",
+  "category": "Tools",
+  "src": "/icon-packs/generic/shuffle.svg",
+  "keywords": "shuffle music random reorder tools",
+  "extended": true
+ },
+ {
+  "id": "generic:split",
+  "name": "Split",
+  "category": "Tools",
+  "src": "/icon-packs/generic/split.svg",
+  "keywords": "split break disband divide separate branch disunite tools",
+  "extended": true
+ },
+ {
+  "id": "generic:merge",
+  "name": "Merge",
+  "category": "Tools",
+  "src": "/icon-packs/generic/merge.svg",
+  "keywords": "merge combine join unite tools",
+  "extended": true
+ },
+ {
+  "id": "generic:combine",
+  "name": "Combine",
+  "category": "Tools",
+  "src": "/icon-packs/generic/combine.svg",
+  "keywords": "combine cubes packages parts units collection cluster gather merge tools",
+  "extended": true
+ },
+ {
+  "id": "generic:regex",
+  "name": "Regex",
+  "category": "Tools",
+  "src": "/icon-packs/generic/regex.svg",
+  "keywords": "regex search text code tools",
+  "extended": true
+ },
+ {
+  "id": "generic:ticket",
+  "name": "Ticket",
+  "category": "Tools",
+  "src": "/icon-packs/generic/ticket.svg",
+  "keywords": "ticket entry pass voucher event concert show perforated dashed invite invitation tools",
+  "extended": true
+ },
+ {
+  "id": "generic:ticket-percent",
+  "name": "Ticket percent",
+  "category": "Tools",
+  "src": "/icon-packs/generic/ticket-percent.svg",
+  "keywords": "ticket percent coupon discount voucher entry pass event concert show perforated dashed invite invitation sale offer deal tools",
+  "aliases": [
+   "coupon",
+   "discount",
+   "voucher"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:tags",
+  "name": "Tags",
+  "category": "Tools",
+  "src": "/icon-packs/generic/tags.svg",
+  "keywords": "tags labels badges tickets marks copy multiple tools",
+  "extended": true
+ },
+ {
+  "id": "generic:bookmark",
+  "name": "Bookmark",
+  "category": "Tools",
+  "src": "/icon-packs/generic/bookmark.svg",
+  "keywords": "bookmark save favorite favourite mark label attachment file stick pin read clip marker tag tools",
+  "extended": true
+ },
+ {
+  "id": "generic:highlighter",
+  "name": "Highlighter",
+  "category": "Tools",
+  "src": "/icon-packs/generic/highlighter.svg",
+  "keywords": "highlighter mark text tools",
+  "extended": true
+ },
+ {
+  "id": "generic:accessibility",
+  "name": "Accessibility",
+  "category": "People",
+  "src": "/icon-packs/generic/accessibility.svg",
+  "keywords": "accessibility a11y disability inclusive people",
+  "aliases": [
+   "a11y",
+   "disability",
+   "inclusive"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:headset",
+  "name": "Headset",
+  "category": "People",
+  "src": "/icon-packs/generic/headset.svg",
+  "keywords": "headset support agent helpdesk call center customer service music audio sound gaming headphones phone telephone voip video people",
+  "aliases": [
+   "support",
+   "agent",
+   "helpdesk",
+   "call",
+   "center",
+   "customer",
+   "service"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:hand",
+  "name": "Hand",
+  "category": "People",
+  "src": "/icon-packs/generic/hand.svg",
+  "keywords": "hand wave move mouse grab welcome hello hi greeting goodbye bye people",
+  "extended": true
+ },
+ {
+  "id": "generic:hand-helping",
+  "name": "Hand helping",
+  "category": "People",
+  "src": "/icon-packs/generic/hand-helping.svg",
+  "keywords": "hand helping agreement help proposal charity begging terms people",
+  "extended": true
+ },
+ {
+  "id": "generic:hand-heart",
+  "name": "Hand heart",
+  "category": "People",
+  "src": "/icon-packs/generic/hand-heart.svg",
+  "keywords": "hand heart favorite favourite like love save wishlist reaction health emotion people",
+  "extended": true
+ },
+ {
+  "id": "generic:joystick",
+  "name": "Joystick",
+  "category": "Devices",
+  "src": "/icon-packs/generic/joystick.svg",
+  "keywords": "joystick game console control stick devices",
+  "extended": true
+ },
+ {
+  "id": "generic:bike",
+  "name": "Bike",
+  "category": "Logistics",
+  "src": "/icon-packs/generic/bike.svg",
+  "keywords": "bike bicycle cycling logistics",
+  "aliases": [
+   "bicycle",
+   "cycling"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:footprints",
+  "name": "Footprints",
+  "category": "Logistics",
+  "src": "/icon-packs/generic/footprints.svg",
+  "keywords": "footprints steps walking foot feet trail shoe logistics",
+  "extended": true
+ },
+ {
+  "id": "generic:traffic-cone",
+  "name": "Traffic cone",
+  "category": "Logistics",
+  "src": "/icon-packs/generic/traffic-cone.svg",
+  "keywords": "traffic cone roadworks tarmac safety block logistics",
+  "extended": true
+ },
+ {
+  "id": "generic:forklift",
+  "name": "Forklift",
+  "category": "Logistics",
+  "src": "/icon-packs/generic/forklift.svg",
+  "keywords": "forklift machinery industrial warehouse lifting storage equipment heavy-duty moving vehicle transport logistics",
+  "extended": true
+ },
+ {
+  "id": "generic:container",
+  "name": "Container",
+  "category": "Logistics",
+  "src": "/icon-packs/generic/container.svg",
+  "keywords": "container storage shipping freight supply chain environment devops code coding logistics",
+  "extended": true
+ },
+ {
+  "id": "generic:church",
+  "name": "Church",
+  "category": "Places",
+  "src": "/icon-packs/generic/church.svg",
+  "keywords": "church worship temple building places",
+  "aliases": [
+   "church",
+   "worship"
+  ],
+  "extended": true
+ },
+ {
+  "id": "generic:tent",
+  "name": "Tent",
+  "category": "Places",
+  "src": "/icon-packs/generic/tent.svg",
+  "keywords": "tent tipi teepee wigwam lodge camping campsite holiday retreat nomadic native american indian wilderness outdoors places",
+  "extended": true
+ },
+ {
+  "id": "generic:percent",
+  "name": "Percent",
+  "category": "Data",
+  "src": "/icon-packs/generic/percent.svg",
+  "keywords": "percent discount sale offer deal markdown savings reduction rate interest tax ratio fraction proportion percentage data",
+  "extended": true
+ },
+ {
+  "id": "generic:hash",
+  "name": "Hash",
+  "category": "Data",
+  "src": "/icon-packs/generic/hash.svg",
+  "keywords": "hash hashtag number pound data",
+  "extended": true
+ },
+ {
+  "id": "generic:infinity",
+  "name": "Infinity",
+  "category": "Data",
+  "src": "/icon-packs/generic/infinity.svg",
+  "keywords": "infinity unlimited forever loop math ci/cd cicd devops pipeline data",
+  "extended": true
+ },
+ {
+  "id": "generic:chart-network",
+  "name": "Chart network",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-network.svg",
+  "keywords": "chart network diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "extended": true
+ },
+ {
+  "id": "generic:chart-scatter",
+  "name": "Chart scatter",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-scatter.svg",
+  "keywords": "chart scatter diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "extended": true
+ },
+ {
+  "id": "generic:chart-area",
+  "name": "Chart area",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-area.svg",
+  "keywords": "chart area diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "extended": true
+ },
+ {
+  "id": "generic:chart-gantt",
+  "name": "Chart gantt",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-gantt.svg",
+  "keywords": "chart gantt diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "extended": true
+ },
+ {
+  "id": "generic:chart-candlestick",
+  "name": "Chart candlestick",
+  "category": "Data",
+  "src": "/icon-packs/generic/chart-candlestick.svg",
+  "keywords": "chart candlestick diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "extended": true
+ },
+ {
+  "id": "generic:kanban",
+  "name": "Kanban",
+  "category": "Data",
+  "src": "/icon-packs/generic/kanban.svg",
+  "keywords": "kanban projects manage overview board tickets issues roadmap plan intentions productivity work agile code coding data",
+  "extended": true
+ },
+ {
+  "id": "generic:square-kanban",
+  "name": "Square kanban",
+  "category": "Data",
+  "src": "/icon-packs/generic/square-kanban.svg",
+  "keywords": "square kanban projects manage overview board tickets issues roadmap plan intentions productivity work agile code coding data",
+  "extended": true
  },
  {
   "id": "generic:ad",
@@ -1568,14 +2293,6 @@
   "extended": true
  },
  {
-  "id": "generic:award",
-  "name": "Award",
-  "category": "People",
-  "src": "/icon-packs/generic/award.svg",
-  "keywords": "award achievement badge rosette prize winner skill skills expertise people",
-  "extended": true
- },
- {
   "id": "generic:axe",
   "name": "Axe",
   "category": "Tools",
@@ -1613,14 +2330,6 @@
   "category": "People",
   "src": "/icon-packs/generic/badge.svg",
   "keywords": "badge seal emblem rosette insignia sticker stamp label award achievement certification official status starburst scalloped people",
-  "extended": true
- },
- {
-  "id": "generic:badge-check",
-  "name": "Badge check",
-  "category": "Communication",
-  "src": "/icon-packs/generic/badge-check.svg",
-  "keywords": "badge check seal emblem rosette insignia sticker stamp label award achievement certification official status starburst scalloped communication",
   "extended": true
  },
  {
@@ -1902,6 +2611,7 @@
   "src": "/icon-packs/generic/binary.svg",
   "keywords": "embeddings binary embedding vectors encoding digit number numeral numeric numerical code digits computer zero one boolean development",
   "aliases": [
+   "binary",
    "embedding",
    "embeddings",
    "vectors",
@@ -2140,6 +2850,7 @@
   "src": "/icon-packs/generic/book-search.svg",
   "keywords": "knowledge base book search rag retrieval docs reading paperback booklet magazine leaflet pamphlet tome library writing written writer author story script development",
   "aliases": [
+   "book search",
    "rag",
    "retrieval",
    "knowledge",
@@ -2170,14 +2881,6 @@
   "category": "People",
   "src": "/icon-packs/generic/book-user.svg",
   "keywords": "book user reading paperback booklet magazine leaflet pamphlet tome library writing written writer author story script people",
-  "extended": true
- },
- {
-  "id": "generic:bookmark",
-  "name": "Bookmark",
-  "category": "People",
-  "src": "/icon-packs/generic/bookmark.svg",
-  "keywords": "bookmark save favorite favourite mark label attachment file stick pin read clip marker tag people",
   "extended": true
  },
  {
@@ -2339,6 +3042,7 @@
   "src": "/icon-packs/generic/brain-circuit.svg",
   "keywords": "ai model brain circuit llm ml neural network inference medical mind mental intellect cerebral consciousness genius artificial intelligence think thought insight intelligent smart development",
   "aliases": [
+   "brain circuit",
    "llm",
    "model",
    "ml",
@@ -2870,14 +3574,6 @@
   "extended": true
  },
  {
-  "id": "generic:chart-area",
-  "name": "Chart area",
-  "category": "Data",
-  "src": "/icon-packs/generic/chart-area.svg",
-  "keywords": "chart area diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
-  "extended": true
- },
- {
   "id": "generic:chart-bar-big",
   "name": "Chart bar big",
   "category": "Data",
@@ -2918,14 +3614,6 @@
   "extended": true
  },
  {
-  "id": "generic:chart-candlestick",
-  "name": "Chart candlestick",
-  "category": "Data",
-  "src": "/icon-packs/generic/chart-candlestick.svg",
-  "keywords": "chart candlestick diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
-  "extended": true
- },
- {
   "id": "generic:chart-column",
   "name": "Chart column",
   "category": "Data",
@@ -2963,22 +3651,6 @@
   "category": "Data",
   "src": "/icon-packs/generic/chart-column-stacked.svg",
   "keywords": "chart column stacked diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
-  "extended": true
- },
- {
-  "id": "generic:chart-gantt",
-  "name": "Chart gantt",
-  "category": "Data",
-  "src": "/icon-packs/generic/chart-gantt.svg",
-  "keywords": "chart gantt diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
-  "extended": true
- },
- {
-  "id": "generic:chart-network",
-  "name": "Chart network",
-  "category": "Data",
-  "src": "/icon-packs/generic/chart-network.svg",
-  "keywords": "chart network diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
   "extended": true
  },
  {
@@ -3035,14 +3707,6 @@
   "category": "Data",
   "src": "/icon-packs/generic/chart-radar.svg",
   "keywords": "chart radar diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
-  "extended": true
- },
- {
-  "id": "generic:chart-scatter",
-  "name": "Chart scatter",
-  "category": "Data",
-  "src": "/icon-packs/generic/chart-scatter.svg",
-  "keywords": "chart scatter diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
   "extended": true
  },
  {
@@ -3658,7 +4322,11 @@
   "name": "Cloud lightning",
   "category": "Weather",
   "src": "/icon-packs/generic/cloud-lightning.svg",
-  "keywords": "cloud lightning weather bolt thunder thunderstorm thunderbolt",
+  "keywords": "cloud lightning storm thunderstorm weather bolt thunder thunderbolt",
+  "aliases": [
+   "storm",
+   "thunderstorm"
+  ],
   "extended": true
  },
  {
@@ -3758,14 +4426,6 @@
   "extended": true
  },
  {
-  "id": "generic:combine",
-  "name": "Combine",
-  "category": "Development",
-  "src": "/icon-packs/generic/combine.svg",
-  "keywords": "combine cubes packages parts units collection cluster gather merge development",
-  "extended": true
- },
- {
   "id": "generic:command",
   "name": "Command",
   "category": "Development",
@@ -3811,14 +4471,6 @@
   "category": "People",
   "src": "/icon-packs/generic/contact-round.svg",
   "keywords": "contact round user person family friend acquaintance listing networking people",
-  "extended": true
- },
- {
-  "id": "generic:container",
-  "name": "Container",
-  "category": "Development",
-  "src": "/icon-packs/generic/container.svg",
-  "keywords": "container storage shipping freight supply chain environment devops code coding development",
   "extended": true
  },
  {
@@ -3988,6 +4640,7 @@
   "src": "/icon-packs/generic/database-search.svg",
   "keywords": "vector search database vectordb rag retrieval semantic similarity storage memory container tin pot bytes servers sql db query sqlite mysql backup export devices",
   "aliases": [
+   "database search",
    "vector",
    "vectordb",
    "rag",
@@ -4012,6 +4665,7 @@
   "src": "/icon-packs/generic/database-zap.svg",
   "keywords": "fast database zap cache in-memory storage memory container tin pot bytes servers sql db query sqlite mysql backup export devices",
   "aliases": [
+   "database zap",
    "cache",
    "fast",
    "in-memory"
@@ -4408,14 +5062,6 @@
   "category": "Development",
   "src": "/icon-packs/generic/equal-not.svg",
   "keywords": "equal not calculate math operator assignment code = off ≠ development",
-  "extended": true
- },
- {
-  "id": "generic:eraser",
-  "name": "Eraser",
-  "category": "Health & education",
-  "src": "/icon-packs/generic/eraser.svg",
-  "keywords": "eraser minus remove delete cancel erase subtract reduce clear exclude - pencil drawing undo trash health & education",
   "extended": true
  },
  {
@@ -5315,22 +5961,6 @@
   "extended": true
  },
  {
-  "id": "generic:footprints",
-  "name": "Footprints",
-  "category": "Places",
-  "src": "/icon-packs/generic/footprints.svg",
-  "keywords": "footprints steps walking foot feet trail shoe places",
-  "extended": true
- },
- {
-  "id": "generic:forklift",
-  "name": "Forklift",
-  "category": "Logistics",
-  "src": "/icon-packs/generic/forklift.svg",
-  "keywords": "forklift machinery industrial warehouse lifting storage equipment heavy-duty moving vehicle transport logistics",
-  "extended": true
- },
- {
   "id": "generic:form",
   "name": "Form",
   "category": "Development",
@@ -5771,22 +6401,6 @@
   "extended": true
  },
  {
-  "id": "generic:hand-heart",
-  "name": "Hand heart",
-  "category": "Communication",
-  "src": "/icon-packs/generic/hand-heart.svg",
-  "keywords": "hand heart favorite favourite like love save wishlist reaction health emotion communication",
-  "extended": true
- },
- {
-  "id": "generic:hand-helping",
-  "name": "Hand helping",
-  "category": "Communication",
-  "src": "/icon-packs/generic/hand-helping.svg",
-  "keywords": "hand helping agreement help proposal charity begging terms communication",
-  "extended": true
- },
- {
   "id": "generic:hand-metal",
   "name": "Hand metal",
   "category": "Media",
@@ -5859,14 +6473,6 @@
   "extended": true
  },
  {
-  "id": "generic:hash",
-  "name": "Hash",
-  "category": "Communication",
-  "src": "/icon-packs/generic/hash.svg",
-  "keywords": "hash hashtag number pound communication",
-  "extended": true
- },
- {
   "id": "generic:hat-glasses",
   "name": "Hat glasses",
   "category": "People",
@@ -5912,14 +6518,6 @@
   "category": "Devices",
   "src": "/icon-packs/generic/headphones.svg",
   "keywords": "headphones music audio sound devices",
-  "extended": true
- },
- {
-  "id": "generic:headset",
-  "name": "Headset",
-  "category": "Devices",
-  "src": "/icon-packs/generic/headset.svg",
-  "keywords": "headset music audio sound gaming headphones call center phone telephone voip video customer service support devices",
   "extended": true
  },
  {
@@ -5992,14 +6590,6 @@
   "category": "Development",
   "src": "/icon-packs/generic/hexagon.svg",
   "keywords": "hexagon shape node.js logo development",
-  "extended": true
- },
- {
-  "id": "generic:highlighter",
-  "name": "Highlighter",
-  "category": "Health & education",
-  "src": "/icon-packs/generic/highlighter.svg",
-  "keywords": "highlighter mark text health & education",
   "extended": true
  },
  {
@@ -6243,14 +6833,6 @@
   "extended": true
  },
  {
-  "id": "generic:infinity",
-  "name": "Infinity",
-  "category": "Media",
-  "src": "/icon-packs/generic/infinity.svg",
-  "keywords": "infinity unlimited forever loop math ci/cd cicd devops pipeline media",
-  "extended": true
- },
- {
   "id": "generic:inspection-panel",
   "name": "Inspection panel",
   "category": "Tools",
@@ -6296,22 +6878,6 @@
   "category": "Commerce",
   "src": "/icon-packs/generic/japanese-yen.svg",
   "keywords": "japanese yen currency money cash banknote funds finance payment balance transaction bill invoice receipt fee subscription commerce",
-  "extended": true
- },
- {
-  "id": "generic:joystick",
-  "name": "Joystick",
-  "category": "Devices",
-  "src": "/icon-packs/generic/joystick.svg",
-  "keywords": "joystick game console control stick devices",
-  "extended": true
- },
- {
-  "id": "generic:kanban",
-  "name": "Kanban",
-  "category": "Data",
-  "src": "/icon-packs/generic/kanban.svg",
-  "keywords": "kanban projects manage overview board tickets issues roadmap plan intentions productivity work agile code coding data",
   "extended": true
  },
  {
@@ -6952,14 +7518,6 @@
   "category": "Communication",
   "src": "/icon-packs/generic/megaphone-off.svg",
   "keywords": "megaphone off advertisement announcement attention alert loudspeaker notification disable hide restricted turn block / communication",
-  "extended": true
- },
- {
-  "id": "generic:merge",
-  "name": "Merge",
-  "category": "Development",
-  "src": "/icon-packs/generic/merge.svg",
-  "keywords": "merge combine join unite development",
   "extended": true
  },
  {
@@ -7843,14 +8401,6 @@
   "extended": true
  },
  {
-  "id": "generic:paperclip",
-  "name": "Paperclip",
-  "category": "Content",
-  "src": "/icon-packs/generic/paperclip.svg",
-  "keywords": "paperclip attachment file content",
-  "extended": true
- },
- {
   "id": "generic:parasol",
   "name": "Parasol",
   "category": "Weather",
@@ -7899,14 +8449,6 @@
   "extended": true
  },
  {
-  "id": "generic:pen",
-  "name": "Pen",
-  "category": "Tools",
-  "src": "/icon-packs/generic/pen.svg",
-  "keywords": "pen edit modify update revise amend create change write writer writing pencil compose draft author tools",
-  "extended": true
- },
- {
   "id": "generic:pen-line",
   "name": "Pen line",
   "category": "Tools",
@@ -7920,14 +8462,6 @@
   "category": "Tools",
   "src": "/icon-packs/generic/pen-off.svg",
   "keywords": "pen off edit modify update revise amend create change write writer writing pencil compose draft author tools",
-  "extended": true
- },
- {
-  "id": "generic:pencil",
-  "name": "Pencil",
-  "category": "Tools",
-  "src": "/icon-packs/generic/pencil.svg",
-  "keywords": "pencil edit modify update revise amend create change write writer writing compose draft author tools",
   "extended": true
  },
  {
@@ -7960,14 +8494,6 @@
   "category": "AI & science",
   "src": "/icon-packs/generic/pencil-sparkles.svg",
   "keywords": "pencil sparkles edit modify update revise amend create change write writer writing compose draft author ai & science",
-  "extended": true
- },
- {
-  "id": "generic:percent",
-  "name": "Percent",
-  "category": "Development",
-  "src": "/icon-packs/generic/percent.svg",
-  "keywords": "percent discount sale offer deal markdown savings reduction rate interest tax ratio fraction proportion percentage development",
   "extended": true
  },
  {
@@ -8563,14 +9089,6 @@
   "extended": true
  },
  {
-  "id": "generic:repeat",
-  "name": "Repeat",
-  "category": "Media",
-  "src": "/icon-packs/generic/repeat.svg",
-  "keywords": "repeat loop arrows media",
-  "extended": true
- },
- {
   "id": "generic:repeat-1",
   "name": "Repeat",
   "category": "Media",
@@ -8920,14 +9438,6 @@
   "category": "Places",
   "src": "/icon-packs/generic/school.svg",
   "keywords": "school building education childhood university learning campus scholar student lecture degree course academia study knowledge places",
-  "extended": true
- },
- {
-  "id": "generic:scissors",
-  "name": "Scissors",
-  "category": "Tools",
-  "src": "/icon-packs/generic/scissors.svg",
-  "keywords": "scissors cut snip chop stationery crafts tools",
   "extended": true
  },
  {
@@ -9291,14 +9801,6 @@
   "extended": true
  },
  {
-  "id": "generic:shuffle",
-  "name": "Shuffle",
-  "category": "Media",
-  "src": "/icon-packs/generic/shuffle.svg",
-  "keywords": "shuffle music random reorder media",
-  "extended": true
- },
- {
   "id": "generic:signal",
   "name": "Signal",
   "category": "Network",
@@ -9473,6 +9975,7 @@
   "src": "/icon-packs/generic/sparkles.svg",
   "keywords": "ai sparkles genai generative magic sparkle stars glitter shimmer twinkle shine shiny enchantment polish sanitize artificial intelligence smart & science",
   "aliases": [
+   "sparkles",
    "ai",
    "genai",
    "generative",
@@ -9494,14 +9997,6 @@
   "category": "Communication",
   "src": "/icon-packs/generic/speech.svg",
   "keywords": "speech disability disabled dda human accessibility people sound communication",
-  "extended": true
- },
- {
-  "id": "generic:split",
-  "name": "Split",
-  "category": "Development",
-  "src": "/icon-packs/generic/split.svg",
-  "keywords": "split break disband divide separate branch disunite development",
   "extended": true
  },
  {
@@ -9758,14 +10253,6 @@
   "category": "Development",
   "src": "/icon-packs/generic/square-function.svg",
   "keywords": "square function alphabet character text font typography programming code automation math development",
-  "extended": true
- },
- {
-  "id": "generic:square-kanban",
-  "name": "Square kanban",
-  "category": "Data",
-  "src": "/icon-packs/generic/square-kanban.svg",
-  "keywords": "square kanban projects manage overview board tickets issues roadmap plan intentions productivity work agile code coding data",
   "extended": true
  },
  {
@@ -10297,14 +10784,6 @@
   "extended": true
  },
  {
-  "id": "generic:tags",
-  "name": "Tags",
-  "category": "People",
-  "src": "/icon-packs/generic/tags.svg",
-  "keywords": "tags labels badges tickets marks copy multiple people",
-  "extended": true
- },
- {
   "id": "generic:telescope",
   "name": "Telescope",
   "category": "AI & science",
@@ -10369,22 +10848,6 @@
   "extended": true
  },
  {
-  "id": "generic:thumbs-down",
-  "name": "Thumbs down",
-  "category": "Communication",
-  "src": "/icon-packs/generic/thumbs-down.svg",
-  "keywords": "thumbs down dislike bad emotion communication",
-  "extended": true
- },
- {
-  "id": "generic:ticket",
-  "name": "Ticket",
-  "category": "People",
-  "src": "/icon-packs/generic/ticket.svg",
-  "keywords": "ticket entry pass voucher event concert show perforated dashed invite invitation people",
-  "extended": true
- },
- {
   "id": "generic:ticket-check",
   "name": "Ticket check",
   "category": "Logistics",
@@ -10398,14 +10861,6 @@
   "category": "Logistics",
   "src": "/icon-packs/generic/ticket-minus.svg",
   "keywords": "ticket minus entry pass voucher event concert show perforated dashed invite invitation remove delete cancel logistics",
-  "extended": true
- },
- {
-  "id": "generic:ticket-percent",
-  "name": "Ticket percent",
-  "category": "Commerce",
-  "src": "/icon-packs/generic/ticket-percent.svg",
-  "keywords": "ticket percent entry pass voucher event concert show perforated dashed invite invitation discount sale offer deal commerce",
   "extended": true
  },
  {
@@ -10577,14 +11032,6 @@
   "extended": true
  },
  {
-  "id": "generic:traffic-cone",
-  "name": "Traffic cone",
-  "category": "Logistics",
-  "src": "/icon-packs/generic/traffic-cone.svg",
-  "keywords": "traffic cone roadworks tarmac safety block logistics",
-  "extended": true
- },
- {
   "id": "generic:trailer",
   "name": "Trailer",
   "category": "Logistics",
@@ -10641,14 +11088,6 @@
   "extended": true
  },
  {
-  "id": "generic:trash",
-  "name": "Trash",
-  "category": "Content",
-  "src": "/icon-packs/generic/trash.svg",
-  "keywords": "trash minus remove delete cancel erase subtract reduce clear exclude - empty deletion cleanup junk content",
-  "extended": true
- },
- {
   "id": "generic:trash-leaf",
   "name": "Trash leaf",
   "category": "Content",
@@ -10677,7 +11116,12 @@
   "name": "Trending up",
   "category": "Data",
   "src": "/icon-packs/generic/trending-up.svg",
-  "keywords": "trending up diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "keywords": "trending up growth increase rise diagram graph visualization data analytics analysis statistics presentation reporting visualisation analyze kpi metrics",
+  "aliases": [
+   "growth",
+   "increase",
+   "rise"
+  ],
   "extended": true
  },
  {
@@ -11254,14 +11698,6 @@
   "category": "Devices",
   "src": "/icon-packs/generic/wallpaper.svg",
   "keywords": "wallpaper background texture image art design visual decor pattern screen cover lock devices",
-  "extended": true
- },
- {
-  "id": "generic:wand-sparkles",
-  "name": "Wand sparkles",
-  "category": "AI & science",
-  "src": "/icon-packs/generic/wand-sparkles.svg",
-  "keywords": "wand sparkles sparkle magic ai stars glitter shimmer twinkle shine shiny enchantment polish sanitize artificial intelligence smart & science",
   "extended": true
  },
  {

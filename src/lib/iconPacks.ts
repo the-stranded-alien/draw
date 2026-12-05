@@ -4,7 +4,7 @@
 import { byImportance, matchScore, searchRank } from "@/lib/ranking";
 import type { Usage } from "@/lib/ranking";
 
-export type PackId = "tech" | "kubernetes" | "generic";
+export type PackId = "tech" | "kubernetes" | "generic" | "mine";
 
 export type PackIcon = {
   id: string;
@@ -67,13 +67,24 @@ export const ICON_PACKS: IconPack[] = [
     categories: ["People", "Devices", "System", "Network", "Security", "Data", "Development", "AI & science", "Content", "Communication", "Status", "Commerce",
       "Time", "Places", "Logistics", "Media", "Tools", "Health & education", "Weather"].map((value) => ({ value, label: value })),
   },
+  {
+    id: "mine", label: "My icons", description: "SVG and image files you add. They stay on this device.",
+    source: "Added by you", license: "Yours", terms: "Stored only in this browser. Make sure you may use the artwork you add.",
+    categories: [],
+  },
 ];
 
 const loaders: Record<PackId, () => Promise<{ default: Omit<PackIcon, "pack">[] }>> = {
   tech: () => import("@/lib/iconPacks/tech.json"),
   kubernetes: () => import("@/lib/iconPacks/kubernetes.json"),
   generic: () => import("@/lib/iconPacks/generic.json"),
+  mine: () => import("@/lib/myIcons").then(async ({ listMyIcons }) => ({
+    default: (await listMyIcons()).map((icon) => ({ id: icon.id, name: icon.name, category: "My icons", src: icon.src, keywords: `${icon.name.toLowerCase()} my icon custom` })),
+  })),
 };
+
+/** Forgets a loaded pack so the next loadPack reads it again (after My icons change). */
+export const reloadPack = (pack: PackId) => { cache.delete(pack); };
 
 const cache = new Map<PackId, Promise<PackIcon[]>>();
 
@@ -89,7 +100,7 @@ export function loadPack(pack: PackId): Promise<PackIcon[]> {
 
 export const packOf = (id: string): PackId | undefined => {
   const prefix = id.split(":")[0];
-  return prefix === "tech" ? "tech" : prefix === "k8s" ? "kubernetes" : prefix === "generic" ? "generic" : undefined;
+  return prefix === "tech" ? "tech" : prefix === "k8s" ? "kubernetes" : prefix === "generic" ? "generic" : prefix === "mine" ? "mine" : undefined;
 };
 
 export async function findPackIcon(id: string): Promise<PackIcon | undefined> {

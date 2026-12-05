@@ -2,6 +2,18 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.22.0 — 2026-12-05
+
+### Added
+- **About 500 more tech logos (1,825 in all):** official logos from brand kits (svgl), AI labs and models (lobe-icons), and data, observability, and business tools. New logos include Pinecone, Weaviate, Chroma, Cohere, xAI, Midjourney, Runway, Black Forest Labs, AI21 Labs, dbt, Tableau, Microsoft Teams, Twilio, Visa, Mastercard, Apple Pay, Google Pay, MinIO, Valkey, LaunchDarkly, Oracle, Alibaba Cloud, and OVHcloud. Logos with a brand-kit link point to the owner's guidelines.
+- **My icons:** drop SVG or PNG files on the Icons tab's "My icons" view, or pick them with "Add icons…". They stay on this device, keep their proportions, and show up in search and favorites.
+- Everyday symbols in the generic set: trophy, crown, lightbulb, clipboard, undo and redo, regex, headset, timer, coupon.
+
+### Changed
+- Only 7 labeled placeholders remain (26 before). Generic icons cover LLM, vector database, embeddings, and AI agent.
+- AWS resource names match their services ("AWS Identity and Access Management Role"), so "iam role" finds it.
+- The search corpus doubled to 610 real queries, all of which find the expected item in the top 3.
+
 ## 0.21.0 — 2026-12-05
 
 ### Added

@@ -191,6 +191,14 @@ export async function recolorGenericIcon(api: ExcalidrawImperativeAPI, imageId: 
   return true;
 }
 
+/** Width over height of an image, or 1 when it can't be measured. */
+const imageRatio = (src: string) => new Promise<number>((resolve) => {
+  const image = new Image();
+  image.onload = () => resolve(image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 1);
+  image.onerror = () => resolve(1);
+  image.src = src;
+});
+
 const svgFile = (id: string, dataURL: string) => ({ id: id as never, mimeType: MIME_TYPES.svg, dataURL: dataURL as never, created: Date.now() });
 
 /** Marks an image element with the icon it shows, so it can be swapped or restyled later. */
@@ -202,17 +210,24 @@ export async function insertCloudIcon(api: ExcalidrawImperativeAPI, icon: CloudI
 
 /** Any bundled SVG icon as an image, labeled when the setting is on (or when `alwaysLabel`). */
 export async function insertIconImage(api: ExcalidrawImperativeAPI, icon: { name: string; src: string }, tag: Record<string, unknown>, style: InsertStyle, at?: ScenePoint, alwaysLabel = false) {
-  const dataURL = await loadSvgDataUrl(icon.src);
+  // Your own icons are already data URLs, and may be PNG or JPEG rather than SVG.
+  const own = icon.src.startsWith("data:");
+  const dataURL = own ? icon.src : await loadSvgDataUrl(icon.src);
   const fileId = nanoid();
   const size = style.iconSize;
-  const files = [svgFile(fileId, dataURL)];
+  const mimeType = own ? (icon.src.slice(5, icon.src.indexOf(";")) || MIME_TYPES.svg) : MIME_TYPES.svg;
+  const files = [{ ...svgFile(fileId, dataURL), mimeType: mimeType as never }];
+  // Bundled icons are square; your own keep their proportions, fitted inside the icon size.
+  const ratio = own ? await imageRatio(dataURL) : 1;
+  const width = ratio >= 1 ? size : Math.round(size * ratio);
+  const height = ratio >= 1 ? Math.round(size / ratio) : size;
   if (!style.labelIcons && !alwaysLabel) {
-    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: tag }], style), { at, style, files });
+    placeElements(api, skeletonToElements([{ type: "image", x: 0, y: 0, width, height, fileId, customData: tag }], style), { at, style, files });
     return;
   }
   const [image, label] = skeletonToElements([
-    { type: "image", x: 0, y: 0, width: size, height: size, fileId, customData: tag },
-    { type: "text", x: 0, y: size + 8, text: icon.name, customData: { cloudIconLabel: true }, fontSize: size >= 96 ? 18 : size <= 48 ? 12 : 14, textAlign: "center" },
+    { type: "image", x: 0, y: 0, width, height, fileId, customData: tag },
+    { type: "text", x: 0, y: height + 8, text: icon.name, customData: { cloudIconLabel: true }, fontSize: size >= 96 ? 18 : size <= 48 ? 12 : 14, textAlign: "center" },
   ], style);
   // Text is measured during conversion, so center it under the icon afterwards.
   const centeredLabel = { ...label, x: image.x + image.width / 2 - label.width / 2 } as ExcalidrawElement;

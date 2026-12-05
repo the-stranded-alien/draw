@@ -4,7 +4,10 @@ import tech from "@/lib/iconPacks/tech.json";
 import generic from "@/lib/iconPacks/generic.json";
 import kubernetes from "@/lib/iconPacks/kubernetes.json";
 import type { PackIcon } from "@/lib/iconPacks";
-import { SEARCH_CORPUS } from "./fixtures/searchCorpus";
+import { SEARCH_CORPUS as FIRST } from "./fixtures/searchCorpus";
+import { SEARCH_CORPUS_2 } from "./fixtures/searchCorpus2";
+
+const SEARCH_CORPUS = [...FIRST, ...SEARCH_CORPUS_2];
 
 const packs = [
   ...tech.map((icon) => ({ ...icon, pack: "tech" })),
@@ -19,7 +22,7 @@ describe("library search corpus", () => {
     return { query, expected, top, ok };
   });
 
-  it("has at least 300 queries", () => expect(SEARCH_CORPUS.length).toBeGreaterThanOrEqual(300));
+  it("has at least 600 queries", () => expect(SEARCH_CORPUS.length).toBeGreaterThanOrEqual(600));
 
   it("puts the expected item in the top 3 for at least 95% of queries", () => {
     const failures = results.filter((result) => !result.ok);
