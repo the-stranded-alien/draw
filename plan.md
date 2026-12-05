@@ -1,209 +1,244 @@
-# Forgeboard: plan 4, more to draw with and a better studio
+# Forgeboard: plan 5, the road to 1.0
 
-Status: in progress (2026-12-05). Follows v0.9.0. Earlier plans and their results are in CHANGELOG.md.
+Status: proposed (2026-12-05). Follows v0.19.0. The release after this plan is **1.0.0**. Release details are in CHANGELOG.md.
 
-## Goals
+## Where we are
 
-1. **More to draw with.** More tools, shapes, icons, and templates, so most diagrams can be built from parts instead of drawn from scratch.
-2. **A studio that looks and feels finished.** A visual design pass across every surface, smoother interactions, and fewer steps for common tasks.
+Plans 1–4 shipped v0.1.0 through v0.19.0:
 
-Constraints are unchanged:
+| Area | Today |
+| --- | --- |
+| Cloud icons | 1,236 official icons: AWS 344, Google Cloud 249, Azure 643 |
+| Other icons | 1,327 tech logos (26 still placeholders), 41 Kubernetes, 115 generic |
+| Shapes | 8 sections of core shapes, plus Classic (hidden) |
+| Templates | 33 cloud starters, 10 diagram starters, 7 planning boards, 4 platform boards |
+| Styles | 12 shape styles, 9 cloud palettes, 6 connectors |
+| Tools | Auto-layout, quick connect, generators, find and replace, frames, review and hygiene, presentation, image and frame export, imports from IaC, Mermaid, PlantUML, and draw.io |
 
-- Static export, browser-only. No accounts, servers, telemetry, or network calls beyond bundled assets.
-- No engine branding, and no duplicates of the engine's controls.
-- `--fb-*` tokens only. Content goes in through `lib/canvas.ts`.
-- Bundled icons are imported as published, never edited, and used under their terms.
+Plan 4 changed or left out a few items, and each is noted where it applies below:
 
-Every new surface must pass the axe and contrast tests and stay within the first-load budget. Large packs load on demand, so the budget holds as content grows.
+- Quick connect adds a connected copy rather than offering a library pick.
+- The cross-tab favorites strip was left out.
+- There is no radial mind map.
+- Phones keep the full editor.
 
-## Starting point (v0.9.0)
+## What users run into today
 
-- **Icons:** 1,236 official cloud icons (344 AWS, 249 Google Cloud, 643 Azure). Nothing for Kubernetes, on-premises networking, SaaS tools, or generic concepts (user, laptop, document, lock).
-- **Shapes:** one bundled library in seven sections: basic, system design, AWS cards, Azure and Google Cloud, platform and Kubernetes, data structures, and interview. Most items are composite drawings, not consistent, styleable parts.
-- **Templates:** 20 cloud starters (12 AWS, 4 Google Cloud, 4 Azure), 21 boundaries, network layouts, and two interview boards. No flowchart, sequence, ERD, C4, mind map, or planning templates.
-- **Tools:**
-  - Insert, swap provider, restyle, review, legend, present, and multi-frame export.
-  - Imports from Terraform, CloudFormation, Bicep/ARM, Mermaid, PlantUML, and draw.io.
-  - No layout or diagram-generation tools beyond import.
-- **UI:**
-  - The shell works, but tiles, panels, and dialogs share one flat look.
-  - The engine's toolbar and properties panel are themed but feel separate.
-  - Small screens get the desktop layout squeezed.
+An audit of the library on 2026-12-05 found these problems:
 
-## Part A: Tools
+1. **Common concepts are missing.** 109 of 196 everyday diagram words return no generic icon. Examples: team, email, payment, warning, dashboard, ticket, robot, webhook, queue, invoice, hospital.
+2. **AWS diagrams lack their most-used pieces.** Only service icons are bundled. Resource icons (S3 bucket, Lambda function, DynamoDB table, EC2 instance types) and general icons (users, client, on-premises, internet) are absent. Google Cloud and Azure have similar gaps.
+3. **Important logos are placeholders or badly named.** Vue.js, Pinecone, Weaviate, Chroma, Cohere, the OpenAI API, xAI, and Midjourney are placeholders. Names such as "Adobefirefly", "Amznwebserv", and "Affinitydesigner" come straight from file names.
+4. **Ordering is alphabetical, not by importance.** Tech logos open with .NET, 11ty, 1Password, A-Frame, and Aarch64. Postgres, Kafka, and Kubernetes are pages down. Templates and shapes follow file order.
+5. **Search looks and behaves oddly.**
+   - When focused, a second box is drawn inside the field.
+   - The clear button has its own box.
+   - The placeholder is cut off ("Search logos, Kubernetes, generic ico").
+   - The tab row overflows, so "Styles" is clipped.
+   - A search from a tab with no matches leaves you on an empty page.
+6. **Templates are hard to browse in the panel.** One tall card per row shows three templates per screen.
+7. **Diagrams are static.** There's no way to show data flowing, or to build a diagram step by step for a talk or a README.
 
-Each tool is added only where the engine has nothing equivalent. Every one is reachable from ⌘K.
+## Goals for 1.0
 
-1. **Auto-layout.**
-   - Tidy the selection, or the whole board, as a layered graph (left-to-right or top-down), a tree, or a grid.
-   - Keeps groups and boundaries together. Reroutes elbow arrows.
-   - One undoable step.
-   - Uses a bundled layout library (ELK or dagre), loaded on first use.
-2. **Text to diagram.** A palette mode with a short text syntax, which inserts editable shapes and arrows with a live preview. For example: `User -> ALB -> [ECS: api] -> RDS`. Cloud names resolve to official icons through the existing label matching.
-3. **Diagram generators.** Each opens a small dialog, previews the result, then inserts editable elements:
-   - **Sequence diagram:** participants and messages, with lifelines, activation bars, and notes.
-   - **Entity-relationship:** tables with typed columns, PK and FK markers, and crow's-foot connectors. Accepts pasted SQL DDL.
-   - **Table and matrix:** a grid with header styling. Accepts pasted CSV or TSV.
-   - **Mind map:** an indented outline becomes a balanced radial or right-hand tree.
-   - **Timeline and roadmap:** dated items on lanes.
-4. **Quick connect.** Hover a shape to show four "+" handles. Clicking one adds a connected copy, or a chosen library item, in that direction, spaced and arrowed in the current style.
-5. **Numbered steps.** Drop numbered badges that renumber when one is removed or reordered. "Number the flow" walks the arrows from a chosen start.
-6. **Sticky notes and callouts.** Note colors, tag chips, and callout shapes with a pointer that stays attached to its target.
-7. **Board search and replace.** Find text across the board, jump between matches, and replace labels everywhere: for example, rename "orders-svc" in every label and legend.
-8. **Diagram lint, beyond the architecture review.** Overlapping shapes, unlabeled arrows, dangling arrows, off-grid items, and inconsistent icon sizes. Each finding has a one-click fix.
-9. **Export upgrades.**
-   - Transparent PNG at 1×, 2×, or 4×.
-   - SVG with embedded fonts.
-   - Copy the selection as SVG.
-   - Export a single frame from the frame's context menu.
+1. **Find anything in two keystrokes.** The right icon, shape, template, or style is in the top results, and the most important items lead every list.
+2. **Coverage people expect.** Every common cloud resource, technology, and concept has a real icon, not a placeholder.
+3. **More to start from.** More shapes, templates, and styles, organized by what people are trying to make.
+4. **Diagrams that move.** Animated flows and step-by-step builds, in the editor, in presentations, and in exports.
+5. **Finished.** Fast on large boards, safe with data, accessible, documented, and consistent everywhere.
 
-## Part B: Shapes
+### How we'll know (no telemetry, so measured in tests)
 
-1. **A rebuilt core shape set.** One consistent family, drawn on a common grid and styleable by the current canvas style and the Styles presets. It replaces the composite drawings where it overlaps:
-   - **Flowchart:** process, decision, terminator, data, document, manual input, predefined process, delay, and connector.
-   - **System design:** client, browser, mobile, server, load balancer, API gateway, queue, topic, cache, database, object store, CDN, DNS, firewall, worker, cron, and external system.
-   - **UML:** class (with compartments), interface, actor, use case, component, package, node, state, initial and final state, fork, and note.
-   - **C4:** person, software system, container, component, external variants, and the boundary box.
-   - **Network:** router, switch, firewall, VPN gateway, on-premises datacenter, office, internet, and cloud.
-   - **Data:** table, column store, stream, pipeline stage, warehouse, lake, and model.
-   - **Wireframe:** window, browser frame, phone frame, button, input, dropdown, card, nav bar, tabs, modal, and placeholder image.
-   - **Annotations:** sticky notes, callouts, numbered badges, brackets, highlighter boxes, and checkmark and cross stamps.
-2. **Shape metadata.** Every shape gets a name, keywords, a section, a default size, and connection points. That makes search, quick connect, and auto-layout behave predictably.
-3. **Label-aware parts.** Text sits inside the shape and re-wraps on resize. Class and ERD shapes grow rows as text is added.
-4. **Retire duplicates.** Move the old composite items to a "Classic" section, kept for existing boards, and hide it by default.
+- **Search quality:** a corpus of 600 real queries (for example "postgres", "s3 bucket", "user", "kafka", "llm", "payment") is checked in unit tests. At least 95% must put the expected item in the top 3, and every query must return something.
+- **Coverage:** the gap check behind problem 1 runs in CI. All 196 concept words resolve, with no placeholders among the top 300 brands.
+- **Time to a first diagram:** scripted usability runs for five tasks (serverless API, RAG app, K8s deployment, flowchart, sequence) finish in under 60 seconds of interaction each.
+- **Performance:** a board with 2,000 elements and 300 icons pans at 60 fps on a 2020 laptop and opens in under 2 seconds. The first-load budget holds.
 
-## Part C: Icons
+### Constraints (unchanged)
 
-Each pack must permit use in diagrams. Terms are recorded in Settings → About, and each pack gets a `check:icons` entry. Packs beyond the three clouds load on first use.
+- Static export and browser-only. No accounts, servers, telemetry, or runtime network calls.
+- **Assets "from the internet" are fetched at import time, never at runtime.** They are bundled with their source URL, license, and trademark note, and are used only where their terms allow it.
+- No engine branding, and no copies of the engine's controls. `--fb-*` tokens only. Content goes in through `lib/canvas.ts`.
+- Cloud icons and logos are imported unmodified. Only generic outline icons can be recolored.
+- Every surface passes axe and the contrast tests in all six themes, both densities, and reduced motion.
 
-1. **Kubernetes:** the official community icon set (pods, deployments, services, ingress, and so on), Apache-2.0.
-2. **Generic concept icons:** user, team, laptop, phone, document, folder, lock, key, mail, chart, gear, globe, and alert. Drawn from a permissively licensed outline set, recolorable with the accent or stroke color.
-3. **Technology and SaaS logos:** databases, languages, CI/CD, observability, messaging, and identity. Logos stay unmodified, are labeled as trademarks of their owners, and are kept out of templates by default.
-   - **AI labs, their products, and their APIs (requested 2026-12-05):**
-     - Labs: Anthropic, OpenAI, Google DeepMind, Meta AI, Mistral AI, Cohere, xAI, AI21 Labs, DeepSeek, Alibaba Qwen, Moonshot AI, Zhipu AI, 01.AI, Stability AI, Black Forest Labs, Midjourney, Runway, ElevenLabs, Perplexity, Reka, NVIDIA, Microsoft AI, Amazon AGI, Apple Intelligence, IBM watsonx, and Hugging Face.
-     - Products and model families: Claude, Claude Code, ChatGPT, GPT, Sora, Codex, Gemini, Gemma, NotebookLM, Llama, Le Chat, Command, Grok, Copilot, Phi, Nova, Granite, Stable Diffusion, FLUX, and DeepSeek-R1/V3.
-     - APIs and inference platforms: the Claude API, the OpenAI API, Gemini API and Google AI Studio, Vertex AI, Amazon Bedrock, Azure AI Foundry and Azure OpenAI, Hugging Face Inference, Groq, Together AI, Fireworks AI, Replicate, OpenRouter, Cerebras, SambaNova, Modal, Baseten, NVIDIA NIM, and Cloudflare Workers AI.
-     - AI developer tools: Cursor, Windsurf, GitHub Copilot, LangSmith, Langfuse, Arize, and Weights & Biases.
-     - Each logo is used only where its owner's brand guidelines allow it in architecture diagrams. Labs that publish a press kit are imported from it unmodified. The rest are listed as excluded, with the reason, and get a neutral labeled placeholder. Product logos sit under their lab, and API platforms are tagged "AI API" so search for "llm api" or "inference" finds them.
-4. **Network and on-premises equipment** from an openly licensed topology set, if one with suitable terms is found. Otherwise the drawn network shapes from Part B cover this.
-5. **Possible further clouds:** Oracle Cloud, IBM Cloud, and Alibaba Cloud, each only if its published terms allow redistribution in a diagramming tool. Licensing review happens before any import work.
-6. **Icon quality of life:**
-   - A recolor option for monochrome generic icons only; official cloud icons are never recolored.
-   - Larger hover previews with the full name and pack.
-   - "Similar icons" in the Replace dialog.
-   - Pinned packs in the library.
-7. **Software and AI technology catalog (requested 2026-12-05).** A broad, searchable logo catalog covering the tools used across the software industry, both open source and commercial. It extends C3 from a curated set to wide coverage:
-   - **Databases, all types:** relational (Postgres, MySQL, MariaDB, SQL Server, Oracle DB, SQLite, CockroachDB, YugabyteDB), document (MongoDB, Couchbase, CouchDB), key-value and cache (Redis, Valkey, Memcached, DynamoDB, etcd), wide-column (Cassandra, ScyllaDB, HBase, Bigtable), graph (Neo4j, ArangoDB, JanusGraph, Neptune), time-series (InfluxDB, TimescaleDB, Prometheus TSDB, QuestDB), search (Elasticsearch, OpenSearch, Solr, Meilisearch, Typesense, Algolia), vector (Pinecone, Weaviate, Milvus, Qdrant, Chroma, pgvector), OLAP and warehouse (ClickHouse, Druid, Pinot, Snowflake, BigQuery, Redshift, Databricks, DuckDB).
-   - **The Apache Software Foundation projects:** Kafka, Spark, Flink, Airflow, Hadoop, Hive, Cassandra, Pulsar, NiFi, Beam, Iceberg, Hudi, Arrow, Parquet, Superset, Druid, Pinot, Camel, ActiveMQ, ZooKeeper, Tomcat, HTTP Server, Lucene, Solr, Ignite, Doris, Kylin, Ozone, Ranger, Atlas, and the rest of the active project list that publishes a logo.
-   - **Observability:** Prometheus, Grafana, Loki, Tempo, Mimir, Jaeger, Zipkin, OpenTelemetry, Fluentd, Fluent Bit, Vector, Elastic/Kibana, Datadog, New Relic, Dynatrace, Splunk, Honeycomb, Sentry, PagerDuty, Opsgenie, Lightstep, Chronosphere.
-   - **AI and ML:** model providers (Anthropic, OpenAI, Google Gemini, Mistral, Meta Llama, Cohere), frameworks (PyTorch, TensorFlow, JAX, scikit-learn, Hugging Face, LangChain, LlamaIndex, vLLM, Ollama, Ray), MLOps (MLflow, Kubeflow, Weights & Biases, SageMaker, Vertex AI, Azure ML), and LLM tooling (vector stores above, guardrails, evaluation, and gateways).
-   - **Messaging and streaming:** Kafka, RabbitMQ, NATS, Pulsar, Redpanda, ActiveMQ, ZeroMQ, Confluent, Amazon MQ.
-   - **Platform and DevOps:** Docker, Kubernetes, Helm, Argo CD, Flux, Terraform, OpenTofu, Pulumi, Ansible, Chef, Puppet, Vault, Consul, Nomad, Istio, Linkerd, Envoy, NGINX, HAProxy, Traefik, Kong, Cilium, and the CNCF graduated and incubating projects.
-   - **CI/CD and source control:** GitHub, GitLab, Bitbucket, Jenkins, CircleCI, GitHub Actions, Buildkite, Tekton, Spinnaker, SonarQube, Artifactory, Nexus.
-   - **Languages, runtimes, and frameworks:** Python, Go, Rust, Java, Kotlin, TypeScript, Node.js, Deno, Bun, .NET, Ruby, PHP, Elixir, Scala, Swift; React, Next.js, Vue, Angular, Svelte, Django, FastAPI, Flask, Spring, Rails, Laravel, Express, NestJS.
-   - **Identity, security, and networking:** Okta, Auth0, Keycloak, Entra ID, Cloudflare, Akamai, Fastly, Snyk, Wiz, CrowdStrike, Palo Alto Networks, Zscaler.
-   - **SaaS and business systems:** Stripe, Twilio, SendGrid, Slack, Teams, Jira, Confluence, Notion, Salesforce, SAP, Shopify, Segment, Snowplow, dbt, Fivetran, Airbyte, Looker, Tableau, Power BI, Metabase.
-   - **Further hosting platforms:** Vercel, Netlify, Heroku, Fly.io, Render, DigitalOcean, Linode, Hetzner, OCI, IBM Cloud, Alibaba Cloud (where C5's terms allow).
+## Part L: Library, search, and ordering
 
-   How it is built:
-   - Sources, in order: the CNCF artwork repository, devicon (MIT), tech-stack-icons (MIT), developer-icons (MIT; the last two suggested 2026-12-05), and Simple Icons (CC0), merged to one logo per brand. Apache's logo page needs written approval for uses other than referring to a project, so Apache logos come from these packages. Every logo records its source, license, and a trademark notice. Logos whose brand terms forbid this use are left out and listed as excluded.
-   - Logos are imported unmodified, like the cloud icons. The importer, `npm run import:tech-icons`, writes a generated catalog with domain categories, aliases ("postgres", "pg", "psql"), and keywords. `check:icons` verifies counts, files, and licenses.
-   - A **Tech** library tab (or a fourth provider in Cloud) with domain chips: Databases, Data & streaming, Observability, AI & ML, DevOps, CI/CD, Languages & frameworks, Security & identity, SaaS. Search covers aliases.
-   - Loaded on first use, in chunks per domain, so the first-load budget doesn't change. Label matching (icons for labels) and imports from Mermaid, PlantUML, and Terraform can use tech logos only when a setting allows it, since templates stay logo-free by default.
-   - Settings → About lists every source and license, and states that the logos are trademarks of their owners and that their use implies no endorsement.
+1. **Search box fix.**
+   - One field with one border. The focus ring sits on the container (`:focus-within`), so no second box is drawn inside.
+   - The clear button sits inside the field without a frame.
+   - The "/" hint is hidden while typing.
+   - The placeholder is short and the same everywhere: "Search icons, shapes, templates…".
+   - Heights line up with the tab row.
+2. **Tabs that fit.**
+   - Order: Cloud, Icons, Shapes, Templates, Styles.
+   - Counts move into the tab only while searching.
+   - The row never clips. It scrolls with edge fades and the active tab kept in view, and it collapses to icons at narrow widths.
+3. **Unified search.**
+   - Typing shows one results view across every tab, grouped by best match first: Top results, Cloud, Icons, Shapes, Templates, Styles, Commands.
+   - Each group shows its best few and a "Show all N".
+   - Matched text is highlighted.
+   - Recent searches appear when the field is empty.
+   - A "no results" state suggests near spellings ("did you mean").
+   - Searching never leaves you on an empty tab.
+4. **Importance ranking.** Every catalog item gets a rank. Items are sorted by rank, never by A–Z, unless the user picks "Name" in a sort menu. Sources of rank:
+   - **Curated tiers in the repo:**
+     - "Essentials", about 150 items across all kinds, such as User, Database, Server, Postgres, Kafka, Lambda, S3, and Kubernetes.
+     - "Popular", the top 300 brands and the top 60 services per cloud.
+     - "Everything else".
+   - **Search scoring:** exact name, alias, or prefix beats a keyword match, and tier breaks ties.
+   - **Local usage:** items you insert often rise, using the existing recents with a count. This stays on the device.
+5. **Pinned strip, at the top of every tab.** Favorites and recents for that tab, one row, horizontally scrollable. Favorites can be any item: icon, shape, template, or style. This is plan 4's deferred cross-tab favorites.
+6. **Sections in order of use.**
+   - **Cloud:** each provider opens with "Essentials" (about 24 services), then categories by usage: compute, storage, databases, networking, and so on.
+   - **Icons:** opens with "Essentials" (concepts and top logos mixed), then packs. Tech domains are reordered: AI & ML, Databases, Data & streaming, DevOps, Observability, Security, SaaS, CI/CD, Languages.
+   - **Shapes:** Flowchart, System design, then the rest.
+   - **Templates:** "Start here" (six picks), then use cases.
+7. **Compact template tiles.** The panel shows two columns of thumbnail and name, with the description on hover. "Open gallery" stays at the top.
+8. **Clean names.** A naming pass over every pack: proper casing and spacing ("Adobe Firefly", "Affinity Designer"). The names are kept in the import config, so re-imports keep them. Duplicates and near-duplicates (".NET" and ".NET Core") are merged under aliases.
+9. **Hover preview.** A larger preview with the full name, pack, license, and "Add to favorites".
 
-## Part D: Templates
+## Part I: Icon coverage
 
-Each template is editable, uses the core shapes and official icons, sits in frames where it has stages, and is checked to open cleanly in a smoke test.
+Every new source is recorded in `scripts/icon-packs.config.mjs` or `import-cloud-icons.mjs` with its URL, version or date, license, and terms. `check:icons` verifies counts, files, licenses, and that no top-300 brand is a placeholder.
 
-1. **Diagram starters:** flowchart, swimlane process, sequence, ERD, class diagram, state machine, C4 (context, container, and component, as three frames), mind map, org chart, and network topology.
-2. **Planning and workshop boards:** architecture decision record, incident timeline and postmortem, threat model (STRIDE), sprint and kanban board, user story map, retro, and SWOT.
-3. **More cloud starters,** to balance the clouds at about 10 each:
-   - Google Cloud: data platform, ML pipeline, hybrid connectivity, multi-region serving, and IAM landing zone.
-   - Azure: landing zone, AI search assistant, API platform, data lakehouse, and disaster recovery.
-   - AWS: multi-tenant SaaS, zero-trust access, and cost-optimized batch.
-4. **Kubernetes and platform:** cluster anatomy, GitOps delivery, service mesh, and observability stack.
-5. **Template gallery:** a full-screen browser with large previews, filters (cloud, diagram type, purpose), a preview of the frame structure, and "Use template" in a new board or the current one. It replaces the narrow Templates tab list, and the tab links to it.
+1. **Complete cloud sets.**
+   - **AWS:** add resource icons (about 400: S3 bucket and objects, Lambda function, DynamoDB table, EC2 instance families, and so on), general icons (users, client, mobile client, internet, on-premises, generic database, and so on), and group icons. All come from the official AWS Architecture Icons package.
+   - **Google Cloud:** add the product icons that are new since the last import, and the "core products" set.
+   - **Azure:** add the newest set, including Azure AI Foundry, Fabric, and Container Apps.
+   - Search links service and resource icons, so "s3" shows the service first and then its resources.
+2. **Generic concepts, from about 115 to about 1,200.**
+   - Import the full Lucide set (ISC), not a subset.
+   - Fill concept gaps from Tabler Icons (MIT) where Lucide has nothing. Examples: org chart, satellite, stethoscope, gavel.
+   - Write a synonym dictionary of about 800 entries ("email", "mail", "envelope"; "payment", "credit card"; "ticket", "issue"; "llm", "ai", "sparkles", "brain").
+   - Mark about 150 as Essentials.
+   - The pack stays recolorable.
+3. **No placeholders for important brands.**
+   - Fetch each official logo from the brand's own press or brand kit at import time, unmodified, wherever its guidelines allow use in architecture diagrams. Targets include Vue.js, Pinecone, Weaviate, Chroma, Cohere, xAI, Midjourney, Runway, AI21 Labs, Black Forest Labs, Baseten, Arize, IBM watsonx, and NVIDIA NIM.
+   - Fill the 18 brand gaps found in the audit: Microsoft Teams, Tableau, dbt, Fivetran, ServiceNow, Workday, Plaid, Visa, Mastercard, Apple Pay, Google Pay, Mailchimp, MinIO, Apigee, Google Drive, Google Analytics, SAP HANA, and RunPod.
+   - A brand whose terms don't allow this keeps a labeled placeholder and is listed as excluded, with the reason.
+4. **More brands by demand.**
+   - Grow the catalog toward 2,000 from public brand-kit pages and permissive packs (Simple Icons, devicon, and others already used).
+   - Order the work by the search corpus: any query with no logo becomes a candidate.
+5. **More clouds and platforms**, each after a terms review. Each joins Cloud as a provider tab (with Essentials) or the Icons tab:
+   - Oracle Cloud (OCI publishes diagram icon kits).
+   - IBM Cloud.
+   - Alibaba Cloud.
+   - DigitalOcean.
+   - Cloudflare (its architecture icons).
+   - Snowflake and Databricks diagram kits.
+6. **Network and on-premises devices.** Cisco's published network topology icons, if their terms allow bundling, cover routers, switches, firewalls, access points, phones, and servers. Otherwise the drawn network shapes are extended (see S1).
+7. **Your own icons.** Drop SVG or PNG files, or a folder of them, onto Settings → Library → My icons. They are stored on the device, searchable, can be favorited, and appear in their own section. This covers anything we can't bundle.
+8. **A coverage test in CI.** The gap script becomes `tests/unit/iconCoverage.test.ts`, using the 196 concept words, the top-300 brand list, and the 600-query search corpus.
 
-## Part E: Looks, UI, and UX
+## Part S: Shapes and styles
 
-The biggest part of this plan. Every change is tested in all six themes, both densities, and reduced motion.
+1. **More shape sections:**
+   - **BPMN:** events, tasks, gateways, pools and lanes, and data objects.
+   - **Data flow and threat modeling:** process, data store, external entity, and trust boundary.
+   - **Network:** VPN, load balancer pair, DMZ, VLAN, and rack.
+   - **AI and data:** model, prompt, vector store, embedding, agent, tool, eval, and guardrail, as labeled parts that pair with the AI icons.
+   - **Charts and planning:** Gantt bar, milestone, timeline tick, progress bar, and a simple bar or pie placeholder.
+   - **Mobile and web wireframes:** list, form, toggle, slider, avatar, and toast.
+   - **Arrows and brackets:** curly brace, block arrow, chevron process, and cycle.
+2. **Connector presets by meaning:** sync request, async event, data flow, replication, dependency, and "optional". Each has a legend label, so the legend writes itself.
+3. **Board style kits.** One click restyles a whole board: shapes, connectors, text, background, and frame titles.
+   - **Kits:** Clean, Blueprint, Whiteboard (hand-drawn), Midnight, Pastel workshop, Executive (muted, serif titles), and High contrast.
+   - **Applies to:** the selection or the board, with a preview before applying.
+4. **Text styles.** Title, heading, body, caption, and code, applied from the Styles tab.
+5. **Your own styles.** "Save style from selection" keeps a shape or connector style, and a whole kit can be saved from the board. Styles can be exported and imported as a small file, for teams that want a house style.
+6. **Ordering.** Styles open with what the selection can use: shape styles for a shape, connector styles for an arrow. Then kits, palettes, and text.
 
-1. **Visual design pass.** One refined system across every surface:
-   - **Type scale:** five steps, tighter headings, and tabular numbers where counts appear.
-   - **Elevation:** three levels with consistent shadows and borders per theme; panels float over the canvas with soft depth.
-   - **Spacing:** a 4 px rhythm, aligned control heights, and consistent paddings in menus, dialogs, and tiles.
-   - **Iconography:** one stroke weight and size grid for UI icons.
-   - **Color:** quieter surfaces with accent used sparingly for primary actions, selection, and focus. Semantic tokens for success, warning, and danger in every theme.
-   - **Motion:** short, purposeful transitions (panel slide, menu scale, dialog fade) on shared easing tokens. None under reduced motion.
-2. **Canvas presentation.**
-   - Canvas backgrounds: dot grid, line grid, blueprint, and paper texture, all tuned per theme.
-   - A selection halo and hover outline in the accent color.
-   - Engine toolbar and properties panel restyled through CSS variables to match Forgeboard's panels: radius, shadow, spacing, and active states.
-   - A floating zoom HUD with zoom-to-fit, plus an optional minimap.
-3. **Library redesign.**
-   - Larger, cleaner tiles with a hover lift, the full name on hover, and a drag ghost that previews the inserted size.
-   - A collapsible left rail of section icons, so long sections are one click away.
-   - Search with highlighted matches, grouped results (icons, shapes, templates, commands), recent searches, and a "no results" suggestion.
-   - A pinned "Favorites" strip at the top across all tabs.
-4. **Header and navigation.**
-   - A cleaner header with grouped actions, a board title you can edit in place, and a breadcrumb for frames when presenting or zoomed into one.
-   - A frame navigator: a slim list of frames with thumbnails to jump between, reorder, and rename. It also sets presentation order.
-5. **Contextual toolbars.** One floating toolbar for the selection that adapts by kind. It holds only Forgeboard actions, beside the engine's own controls:
-   - **Icon:** replace, label, size, and swap.
-   - **Shape:** quick connect, convert to another shape, and add a note.
-   - **Multiple:** auto-layout, wrap in a boundary, and save to the library.
-   - **Frame:** present from here, export, and rename.
-6. **Onboarding and empty states.**
-   - A first-run tour of three short steps (library, palette, export), which can be skipped and replayed from Settings.
-   - Richer empty states with a template carousel and "start from text".
-   - Inline tips that appear once, such as "Hold Shift to wrap with a boundary".
-7. **Feedback and status.**
-   - Redesigned toasts with an icon, an action button (Undo, View, Open), and stacking.
-   - Progress for long work: imports, exports, and auto-layout.
-   - Save status with the time of the last save and a hover detail.
-8. **Dialogs and menus.**
-   - Consistent dialog layout: a header with an icon, a scrollable body, and a sticky footer.
-   - Keyboard hints in menus.
-   - Destructive actions use a clear confirmation with the item name.
-9. **Small screens and touch.**
-   - A tablet layout with a bottom sheet for the library, larger hit targets, and a compact header.
-   - Pinch and pan untouched.
-   - Phones get view, present, and light edits, without the full panel set.
-10. **Personalization.**
-    - Saved workspace layouts: library open or closed, panel width, and minimap.
-    - Optional "focus mode", which hides all Forgeboard chrome except a floating command button.
+## Part T: Templates
 
-## Part F: Quality and supporting work
+Every template uses core shapes and real icons (no placeholders), opens cleanly in the smoke test, passes the hygiene checks, and has frames where it has stages.
 
-1. **On-demand packs.** A pack registry that loads catalogs and shape sets on first use. Packs are cached by the service worker. It keeps the first-load budget, which is tightened as the main bundle shrinks.
-2. **Visual regression tests.** Playwright screenshots of key surfaces in two themes, compared in CI with a small threshold.
-3. **Template and shape checks.**
-   - Every template opens, has no overlapping elements beyond tolerance, and uses only known icons.
-   - Every shape has metadata and connection points.
-4. **Refactors that make the above easier.**
-   - Split `LibraryPanel.tsx` (~540 lines) into tab components.
-   - Move shared tile and section pieces to `ui.tsx`.
-   - Keep `Studio.tsx` as composition only.
+1. **About 50 new templates, toward 100 in all,** ordered by demand:
+   - **AI and LLM apps:** RAG chatbot, agent with tools, multi-agent workflow, LLM gateway and evals, fine-tuning pipeline, AI on each cloud (Bedrock, Vertex AI, Azure AI Foundry).
+   - **Cloud architectures:** three-tier web app, event-driven microservices, data lakehouse, streaming analytics, static site and CDN, multi-region active-active, hybrid VPN, landing zone. Each for all three clouds where it makes sense.
+   - **Software design:** microservices map, API design (REST and events), auth flow (OAuth and OIDC), CI/CD pipeline, release train, branching strategy, domain model and bounded contexts.
+   - **Process and business:** customer journey, service blueprint, BPMN order process, RACI, OKR tree, product roadmap, and a Gantt-style plan.
+   - **Security:** threat model with trust boundaries, zero-trust network, incident response runbook.
+   - **Teaching and interviews:** system design classics (URL shortener, chat, news feed, rate limiter, video streaming).
+2. **Gallery organized by intent.**
+   - The gallery opens with "Start here" and "Popular", then use cases: Architecture, AI & data, Software design, Process, Planning, Security, Interviews.
+   - Cloud and diagram-type filters remain.
+   - Search covers names, descriptions, and the icons each template contains.
+3. **Template quality.** A fixed thumbnail style, a one-line "what it's for", and a "fill in" hint in each template. For example, "Replace the sample services with yours."
+
+## Part M: Animated diagrams
+
+Animation is opt-in per connector or per board, honors reduced motion, and costs nothing when it's off.
+
+1. **Flow on connectors.** Choose a flow for a selected arrow from the selection toolbar:
+   - **Patterns:** marching dashes, moving dots, a pulse, or particles.
+   - **Settings:** speed (slow, normal, fast), direction (forward, reverse, both), and color (the arrow's own, or the accent).
+   - Settings are stored in the arrow's `customData.flow`, so they travel with the file.
+   - Arrows that represent async events can default to dots, and requests to dashes, using the connector presets (S2).
+   - Animation is drawn by an overlay synced to pan and zoom (like the backdrop pattern), so the engine's canvas is untouched.
+2. **Step-by-step builds.**
+   - Reveal the diagram in order: by numbered steps (the A5 badges), by frame order, or by a custom order set in a Build panel.
+   - Each step can fade in, draw its arrows along their path, and highlight what it touches.
+   - Steps are controlled with arrow keys in presentation mode.
+3. **Animated presentation.** Presentation mode plays flows and builds. Transitions between frames can slide, fade, or zoom to the next frame.
+4. **Animated export.**
+   - **Animated SVG:** CSS animation inside the file, which works in READMEs and browsers.
+   - **GIF:** a small bundled encoder, loaded on first use.
+   - **WebM video:** canvas capture with MediaRecorder, all on the device.
+   - Options: duration, loop, frame rate, scale, and background. Animated export appears in the image export dialog.
+5. **Playground controls.** A "Play" toggle in View previews animations while editing. Presenting turns them on.
+6. **Limits.** Flow is capped at a set number of animated arrows on screen, so large boards stay smooth. With reduced motion, arrows show a static pattern instead.
+
+## Part Q: 1.0 readiness
+
+1. **Performance.**
+   - Profile 2,000-element boards.
+   - Thumbnails are generated in idle time and cached.
+   - Icon files are de-duplicated across a board, so the same SVG is stored once.
+   - Large catalogs are searched with a prebuilt index.
+2. **Data safety.**
+   - A file format version in every save, with tested migrations from every 0.x format.
+   - A backup reminder when boards haven't been exported in 30 days (dismissable).
+   - Recovery from a crashed tab, from the last autosave.
+   - A storage-full warning before it happens.
+3. **Errors.**
+   - Error boundaries around the canvas, panels, and dialogs, with "Reload this panel" rather than a white screen.
+   - Every error message says what happened and what to do.
+4. **Help.**
+   - An in-app Help panel: getting started, keyboard shortcuts, importing, exporting, animation, and licensing.
+   - "What's new" after an update, from the CHANGELOG.
+   - Searchable from ⌘K.
+5. **Consistency pass.**
+   - A copy audit (sentence case, verbs on buttons, no jargon).
+   - An empty-state and loading-state audit.
+   - A keyboard-only walkthrough of every surface.
+   - A visual pass in all themes.
+6. **Platform.**
+   - A supported-browser list (latest two versions of Chrome, Edge, Firefox, and Safari, plus iPadOS Safari), tested in CI where Playwright allows it.
+   - A Content-Security-Policy meta tag, and Lighthouse at 95+ for performance, accessibility, and best practices.
+7. **1.0 release.**
+   - A two-week release candidate (1.0.0-rc) with only fixes.
+   - A README rewritten as a product page.
+   - A short guide site (static, in `public/`).
+   - A CHANGELOG summary of 0.x.
 
 ## Delivery batches
 
-Each batch is a minor release with a CHANGELOG entry and a tag, released only when every check passes.
+Each batch is a minor release with a CHANGELOG entry and a tag, released only when every check passes. The library batches come first, because every later addition depends on them for ordering and search.
 
-1. **Done in v0.10.0. Design foundations:** E1 visual design pass, E2 canvas presentation, E7 feedback and status, E8 dialogs and menus, F2 visual regression tests. Look and feel first, so later batches build on it.
-2. **Done in v0.11.0. Core shapes:** B1–B4 core shape set, metadata, label-aware parts, and the Classic section. F3 shape checks, and F4 split of the library panel.
-3. **Done in v0.12.0. Library and templates UX:** E3 library redesign, D5 template gallery, and D1 diagram starters. Section jumps are a chip row rather than a left rail. The cross-tab favorites strip moves to batch 4, where the pack registry makes non-icon favorites possible.
-4. **Done in v0.13.0. Icon packs:** F1 pack registry, C1 Kubernetes, C2 generic icons, and C3 technology logos, including AI labs, their products, and their APIs (labeled placeholders where no logo can be bundled). From C6, packs are remembered and tiles show their pack and license. Recoloring generic icons, "similar icons" in Replace, and the cross-tab favorites strip move to batch 10. C4 is covered by the drawn network shapes. For C5, Alibaba Cloud's logo is in the tech pack, and the other clouds wait for C7's brand-kit sourcing.
-5. **Done in v0.14.0. Software and AI technology catalog:** C7, with 1,327 logos merged from CNCF artwork, devicon, tech-stack-icons, developer-icons, and Simple Icons. Letting label matching and imports use tech logos (behind a setting) moves to batch 7, alongside text to diagram.
-6. **Done in v0.15.0. Layout and connect:** A1 auto-layout (ELK, loaded on first use), A4 quick connect, E5 contextual toolbars, and A5 numbered steps. Quick connect handles appear on the selected shape rather than on hover, and add a connected copy. Picking a library item from a handle moves to batch 10. The shape toolbar covers rectangles, ellipses, and diamonds.
-7. **Done in v0.16.0. Generators:** A2 text to diagram and A3 diagram generators (sequence, ERD, table, mind map, timeline) in one Generate dialog with a live preview. Names resolve to cloud icons, generic concept icons, and (with Settings → Library → Match tech logos, on by default) tech logos. Infrastructure imports use tech logos too. The mind map has balanced and right-hand layouts; a radial layout was left out.
-8. **Done in v0.17.0. More templates:** D2 planning boards (7), D3 cloud starters (now 15 AWS, 9 Google Cloud, 9 Azure), and D4 Kubernetes and platform (4, with Kubernetes icons and tech logos embedded on insert). The gallery gains Planning and Platform groups.
-9. **Done in v0.18.0. Navigation, onboarding, and notes:** E4 frame navigator (thumbnails, jump, reorder that sets presentation and PDF order, rename); the board title already renamed in place. E6 first-run tour (replay in Settings → Behavior), an empty state with "Start from text" and a template carousel, and one-time tips. A6 sticky notes in five colors, tag chips, and callouts whose pointer stays bound to the target. A7 find and replace (⌘F) across labels and frame names, with match case and whole word. A frame breadcrumb while zoomed in was left out; the presentation already shows the frame title.
-10. **Done in v0.19.0. Reach and polish:** E9: on phones and touch tablets the library is a bottom sheet that starts closed, and the empty state fits narrow screens. Phones keep the full editor rather than a view-only subset. E10: the library's width (drag or arrow keys on its edge) and open state are remembered, and focus mode (⌘.) hides the chrome. A8: diagram hygiene in the review panel flags overlaps, loose arrows, unlabeled arrows, off-grid shapes, and odd icon sizes, with one-click fixes. A9: an image export dialog covers whole board, selection, or one frame; PNG at 1×, 2×, or 4×; SVG with embedded fonts; transparent and dark backgrounds; plus "Copy as SVG". Carried over: generic icons can be recolored from the selection toolbar, and Replace shows similar icons (the same service on other clouds, then its category). Left out: the cross-tab favorites strip (favorites stay in the Cloud tab) and picking a library item from a quick-connect handle (the handle adds a connected copy).
+1. **v0.20.0, library foundations:** L1 search box fix, L2 tabs, L3 unified search, L4 ranking with Essentials tiers, L5 pinned strip and cross-tab favorites, L6 section order, L7 compact template tiles, L8 name clean-up, and the search corpus test (first 300 queries).
+2. **v0.21.0, icon coverage, part 1:** I1 complete cloud sets (AWS resources and general icons first), I2 generic concepts to about 1,200 with synonyms, I8 coverage test, and L9 hover preview.
+3. **v0.22.0, icon coverage, part 2:** I3 no important placeholders (official brand kits), I4 more brands toward 2,000, I5 more clouds (after terms review), I6 network devices, and I7 your own icons. The search corpus grows to 600 queries.
+4. **v0.23.0, shapes and styles:** S1 new shape sections, S2 connector presets by meaning, S3 board style kits, S4 text styles, S5 your own styles, and S6 ordering.
+5. **v0.24.0, templates:** T1 about 50 new templates, T2 gallery by intent, and T3 template quality.
+6. **v0.25.0, animated diagrams:** M1 flow on connectors, M2 step-by-step builds, M3 animated presentation, M4 animated export (SVG, GIF, WebM), M5 play toggle, and M6 limits.
+7. **v0.26.0, 1.0 readiness:** Q1 performance, Q2 data safety, Q3 errors, Q4 help, Q5 consistency pass, and Q6 platform.
+8. **1.0.0-rc.1, then 1.0.0:** Q7. Fixes only during the release candidate.
 
-## Decisions (2026-12-05)
+## Risks and decisions to make
 
-- **Auto-layout:** ELK, loaded on first use.
-- **Technology logos:** a curated set with trademark notes, kept out of templates by default (batch 4), then the broad software and AI catalog (C7, batch 5), with the same trademark notes and source/license records.
-- **Classic shapes:** hidden by default behind a setting; existing boards are unaffected.
-- **Phones:** view, present, and text edits.
+- **Brand terms.** Some brands won't allow their logo in a diagramming tool. **Default:** respect the terms, keep a labeled placeholder, and point to "Your own icons".
+- **Bundle size.** About 1,200 more generic icons and about 700 more logos: all are lazy-loaded per pack and chunk, and the first-load budget test guards it.
+- **Animation performance.** Flow is drawn by a separate overlay with an on-screen cap. If the overlay can't hold 60 fps on the reference board, builds ship and flow is limited to presentation.
+- **GIF encoder license.** Choose an MIT or ISC encoder (for example gifenc), loaded on first use. Record it in THIRD_PARTY_NOTICES.
+- **Scope for 1.0.** If time runs short, I5 (more clouds) and part of T1 move to 1.1. L, I1–I3, S3, M1, M2, M4, and Q are the 1.0 must-haves.
