@@ -57,7 +57,7 @@ export const SEARCH_CORPUS: [query: string, expected: string[]][] = [
   ["namespace", ["Namespace"]], ["statefulset", ["StatefulSet", "Stateful Set"]], ["daemonset", ["DaemonSet", "Daemon Set"]], ["persistent volume", ["Persistent Volume", "PersistentVolume"]],
   // Generic concepts
   ["user", ["User"]], ["users", ["Users"]], ["laptop", ["Laptop"]], ["phone", ["Mobile phone", "Phone"]], ["mobile", ["Mobile phone", "Mobile"]], ["server", ["Server"]],
-  ["database", ["Database"]], ["cloud", ["Cloud"]], ["globe", ["Globe"]], ["internet", ["Globe"]], ["building", ["Building"]], ["document", ["Document", "File"]],
+  ["database", ["Database"]], ["cloud", ["Cloud"]], ["globe", ["Globe"]], ["internet", ["Internet", "Globe"]], ["building", ["Building"]], ["document", ["Document", "File"]],
   ["folder", ["Folder"]], ["mail", ["Mail"]], ["email", ["Mail", "Email"]], ["chat", ["Chat", "Message"]], ["bell", ["Bell"]], ["notification", ["Bell", "Notification"]],
   ["lock", ["Lock"]], ["key", ["Key"]], ["shield", ["Shield", "Security"]], ["settings", ["Settings"]], ["bot", ["Bot"]], ["robot", ["Bot", "Robot"]],
   ["workflow", ["Workflow"]], ["clock", ["Clock"]], ["calendar", ["Calendar"]], ["chart", ["Bar chart", "Line chart", "Pie chart"]], ["credit card", ["Credit card"]],

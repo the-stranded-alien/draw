@@ -33,7 +33,7 @@ src/
     use*.ts             useSettings, useBoards, useCanvasView, useIconPrefs, useSavedLibrary, useInsert, useShortcuts
     Header.tsx          board menu, palette trigger, canvas style, View, More, theme/accent menu, Export
     LibraryPanel.tsx    search and tabs; each tab is in library/ (CloudTab, IconsTab, ShapesTab, TemplatesTab, StylesTab, shared parts.tsx)
-                        SearchResults.tsx is the "All" view while searching; PinnedStrip.tsx shows favorites and recents per tab
+                        SearchResults.tsx is the "All" view while searching; PinnedStrip.tsx shows favorites and recents per tab; HoverCard.tsx previews tiles with data-title and data-src
     useIconPrefs.ts     favorites, recents, and usage counts for every item kind, keyed by itemKey()
     CommandPalette.tsx  ⌘K palette; commands.tsx builds the command list
     SettingsDialog.tsx  appearance, canvas, library, behavior, data and backup, shortcuts, about
@@ -77,7 +77,7 @@ src/
 - **Theme the engine through CSS variables** in `globals.css`, using the doubled `.excalidraw.excalidraw` selector so overrides beat the engine stylesheet, which loads later.
 - **Themes are tokens.** New colors go in `globals.css` under `[data-theme]`, `[data-base]`, or `[data-accent]`; components use `--fb-*` only.
 - **Extra icon packs** come from `npm run import:icon-packs` (sources and version pins in `scripts/icon-packs.config.mjs`; tech logos merge CNCF, devicon, tech-stack-icons, developer-icons, and Simple Icons, one per brand). Logos stay unmodified and labeled as trademarks. Brands without an allowed logo get labeled placeholders, never redrawn logos.
-- **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
+- **Cloud icons are imported, never edited.** Refresh with `npm run import:cloud-icons` (AWS resource and general icons: `scripts/import-aws-resources.mjs`) and verify with `npm run check:icons`. Provider terms forbid modifying icon artwork.
 - **Order by importance.** New catalog items get a place in `lib/ranking.ts` if they're essential or popular; new searchable items need corpus queries in `tests/unit/fixtures/searchCorpus.ts`.
 - **Insert content through `lib/canvas.ts`** so canvas style, positioning, grouping, and selection stay consistent.
 - **Accessibility is tested.** `tests/e2e/a11y.spec.ts` runs axe on every theme and the main dialogs; new UI must pass it. Text tokens and accents are checked for AA contrast in `tests/unit/contrast.test.ts`.

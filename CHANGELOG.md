@@ -2,6 +2,17 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.21.0 — 2026-12-05
+
+### Added
+- **AWS resource and general icons:** 449 more official AWS icons: S3 bucket, Lambda function, DynamoDB table, EC2 instance, users, client, internet, office building, and more. "General" is the first AWS category; "s3 bucket" or "lambda function" finds the resource directly.
+- **About 1,400 generic icons** (was 115) in 19 categories, including Network, Development, AI & science, Places, Logistics, Time, and Media. Each is searchable by its everyday synonyms.
+- **Hover preview:** resting on an icon shows it large, with its full name, source, category, and license note.
+
+### Changed
+- Abbreviations find the right logo: "tf" Terraform, "es" Elasticsearch, "gpt" OpenAI, "k8s" Kubernetes, "otel" OpenTelemetry.
+- A search word that is a whole word of a name ranks with name prefixes, so "chart" finds Bar chart first.
+
 ## 0.20.0 — 2026-12-05
 
 ### Added

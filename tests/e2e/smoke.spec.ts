@@ -36,7 +36,7 @@ test.describe("Forgeboard smoke", () => {
       await page.getByRole("radio", { name: provider, exact: true }).click();
       const before = await elementCount(page);
       await page.getByLabel("Search the library").fill(query);
-      await page.locator(`button[title*="${provider === "AWS" ? "AWS ·" : provider + " ·"}"]`).first().click();
+      await page.locator(`button[data-title*="${provider === "AWS" ? "AWS ·" : provider + " ·"}"]`).first().click();
       await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
       await page.getByLabel("Search the library").fill("");
     }
@@ -49,14 +49,14 @@ test.describe("Forgeboard smoke", () => {
     await expect(page.getByRole("heading", { name: /^Common concepts/ })).toBeVisible();
     await page.getByRole("radio", { name: "Tech logos" }).click();
     await page.getByRole("radio", { name: "AI & ML" }).click();
-    await page.locator('button[title^="Anthropic"]').click();
+    await page.locator('button[data-title^="Anthropic"]').click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
     const before = await elementCount(page);
     await page.getByRole("radio", { name: "Kubernetes" }).click();
-    await page.locator('button[title^="Deployment"]').click();
+    await page.locator('button[data-title^="Deployment"]').click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(before);
     await page.getByLabel("Search the library").fill("xai");
-    await expect(page.locator('button[title^="xAI"][data-placeholder]').first()).toBeVisible();
+    await expect(page.locator('button[data-title^="xAI"][data-placeholder]').first()).toBeVisible();
   });
 
   test("finds core shapes by keyword and toggles classic shapes", async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe("Forgeboard smoke", () => {
   test("applies a style preset to the selection", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
     await page.getByRole("tab", { name: "Styles" }).click();
     await page.getByLabel("Search the library").fill("");
@@ -135,7 +135,7 @@ test.describe("Forgeboard smoke", () => {
   test("keeps the board after a reload", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("s3");
-    await page.locator(`button[title^="Amazon Simple Storage Service"]`).filter({ hasNotText: "Glacier" }).first().click();
+    await page.locator(`button[data-title^="Amazon Simple Storage Service"]`).filter({ hasNotText: "Glacier" }).first().click();
     await expect.poll(() => elementCount(page)).toBe(2);
     await page.waitForTimeout(600);
     await page.reload();
@@ -147,7 +147,7 @@ test.describe("Forgeboard smoke", () => {
   test("exports SVG", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Export" }).click();
     await page.getByRole("menuitem", { name: "SVG image…" }).click();
@@ -174,7 +174,7 @@ test.describe("Forgeboard smoke", () => {
   test("swaps icons to another provider and reviews by provider", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("ec2");
-    await page.locator('button[title^="Amazon EC2"]').filter({ hasNotText: "Auto Scaling" }).first().click();
+    await page.locator('button[data-title^="Amazon EC2"]').filter({ hasNotText: "Auto Scaling" }).first().click();
     await expect.poll(() => elementCount(page)).toBe(2);
     await page.keyboard.press("Escape");
     await page.keyboard.press("ControlOrMeta+k");
@@ -198,7 +198,7 @@ test.describe("Forgeboard smoke", () => {
   test("resizes and relabels an icon from its toolbar", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     const bar = page.getByRole("toolbar", { name: "Actions for AWS Lambda" });
     await expect(bar).toBeVisible();
     await bar.getByRole("radio", { name: "L" }).click();
@@ -214,7 +214,7 @@ test.describe("Forgeboard smoke", () => {
   test("applies the canvas style to an existing board", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     await expect.poll(() => elementCount(page)).toBe(2);
     await page.getByRole("radio", { name: "Sketch" }).click();
     await page.getByRole("button", { name: "View" }).click();
@@ -230,7 +230,7 @@ test.describe("Forgeboard smoke", () => {
   test("saves a named version and restores it", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     await expect.poll(() => elementCount(page)).toBe(2);
     await page.keyboard.press("ControlOrMeta+k");
     await page.getByRole("combobox", { name: "Search commands" }).fill("version history");
@@ -241,7 +241,7 @@ test.describe("Forgeboard smoke", () => {
     await page.keyboard.press("Escape");
 
     await page.getByLabel("Search the library").fill("dynamodb");
-    await page.locator('button[title^="Amazon DynamoDB"]').first().click();
+    await page.locator('button[data-title^="Amazon DynamoDB"]').first().click();
     await expect.poll(() => elementCount(page)).toBe(4);
 
     await page.getByRole("button", { name: /My first board/ }).click();
@@ -267,7 +267,7 @@ test.describe("Forgeboard smoke", () => {
   test("renames and exports saved library items", async ({ page }) => {
     await openApp(page);
     await page.getByLabel("Search the library").fill("lambda");
-    await page.locator('button[title^="AWS Lambda"]').first().click();
+    await page.locator('button[data-title^="AWS Lambda"]').first().click();
     await page.getByRole("tab", { name: "Shapes" }).click();
     await page.getByLabel("Search the library").fill("");
     await page.getByRole("button", { name: "Save selection" }).click();
@@ -488,4 +488,17 @@ test("the library pins favorites and recents, and leads with Essentials", async 
   await expect(page.getByText("Start your diagram")).toBeHidden();
   await page.getByRole("tab", { name: "Templates" }).click();
   await expect(page.getByRole("heading", { name: /^Start here/ })).toBeVisible();
+});
+
+test("hovering an icon shows a larger preview with its source", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.locator('button[data-title^="AWS Lambda\\a "]').first().hover();
+  const card = page.getByRole("tooltip");
+  await expect(card).toContainText("AWS Lambda");
+  await expect(card).toContainText("AWS");
+  await page.mouse.move(800, 400);
+  await expect(card).toBeHidden();
+  await page.getByLabel("Search the library").fill("s3 bucket");
+  await expect(page.locator('button[data-title^="Amazon Simple Storage Service Bucket\\a "]').first()).toBeVisible();
 });

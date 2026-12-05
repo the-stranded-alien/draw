@@ -8,15 +8,16 @@
 //
 // Usage (each source is an unpacked package or checkout):
 //   node scripts/import-icon-packs.mjs --simple-icons <pkg> --lucide <lucide-static pkg> --kubernetes <kubernetes/community> \
-//     --devicon <pkg> --tech-stack-icons <pkg> --developer-icons <xandemon/developer-icons> --cncf <cncf/artwork>
+//     --devicon <pkg> --tech-stack-icons <pkg> --developer-icons <xandemon/developer-icons> --cncf <cncf/artwork> \
+//     --lucide-meta <lucide-icons/lucide checkout at the lucideStatic tag, for icon categories>
 //
 // Get them with npm pack (simple-icons, lucide-static, devicon, tech-stack-icons) and shallow clones of
 // kubernetes/community (icons/svg), xandemon/developer-icons, and cncf/artwork (projects/*/icon/color). Versions: icon-packs.config.mjs.
 
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CLEAN_NAMES, EXCLUDED_BRANDS, GENERIC_NAMES, GENERIC_SYNONYMS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
+import { CLEAN_NAMES, EXCLUDED_BRANDS, TECH_ALIASES, GENERIC_EXTENDED, GENERIC_NAMES, GENERIC_SYNONYMS, EXTRA_DOMAINS, KEY_ALIASES, NAME_OVERRIDES, GENERIC, KUBERNETES, PLACEHOLDERS, TECH_DOMAINS } from "./icon-packs.config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (value.startsWith("--") ? [...pairs, [value.slice(2), all[index + 1]]] : pairs), []));
@@ -50,15 +51,35 @@ async function generic() {
   const out = publicDir("generic");
   await fresh(out);
   const icons = [];
-  for (const [category, names] of Object.entries(GENERIC)) {
-    for (const name of names) {
-      const svg = (await readFile(path.join(args.lucide, "icons", `${name}.svg`), "utf8")).replace(/stroke="currentColor"/g, 'stroke="#343a40"');
-      await writeFile(path.join(out, `${name}.svg`), svg);
-      const plain = name.replace(/-\d$/, "").replace(/-/g, " ");
-      const label = GENERIC_NAMES[name] ?? plain.replace(/^./, (letter) => letter.toUpperCase());
-      const words = [label.toLowerCase(), plain, GENERIC_SYNONYMS[name] ?? "", category.toLowerCase()].join(" ");
-      icons.push({ id: `generic:${name}`, name: label, category, src: `/icon-packs/generic/${name}.svg`, keywords: [...new Set(words.split(/\s+/).filter(Boolean))].join(" ") });
+  const tags = JSON.parse(await readFile(path.join(args.lucide, "tags.json"), "utf8"));
+  const add = async (name, category, extended) => {
+    const svg = (await readFile(path.join(args.lucide, "icons", `${name}.svg`), "utf8")).replace(/stroke="currentColor"/g, 'stroke="#343a40"');
+    await writeFile(path.join(out, `${name}.svg`), svg);
+    const plain = name.replace(/-\d$/, "").replace(/-/g, " ");
+    const label = GENERIC_NAMES[name] ?? plain.replace(/^./, (letter) => letter.toUpperCase());
+    const words = [label.toLowerCase(), plain, GENERIC_SYNONYMS[name] ?? "", (tags[name] ?? []).slice(0, 14).join(" "), category.toLowerCase()].join(" ");
+    icons.push({ id: `generic:${name}`, name: label, category, src: `/icon-packs/generic/${name}.svg`, keywords: [...new Set(words.toLowerCase().split(/\s+/).filter(Boolean))].join(" "),
+      // Curated synonyms are single words people use for the concept ("customer" for User), so they count as aliases.
+      ...(GENERIC_SYNONYMS[name] ? { aliases: GENERIC_SYNONYMS[name].split(/\s+/) } : {}), ...(extended ? { extended: true } : {}) });
+  };
+  const seen = new Set();
+  // The curated set first: these are the concepts people draw most, and their ids must stay stable.
+  for (const [category, names] of Object.entries(GENERIC)) for (const name of names) { seen.add(name); await add(name, category, false); }
+  // Then the rest of Lucide's diagram-friendly categories (needs the Lucide repository for category metadata).
+  if (args["lucide-meta"]) {
+    const metaDir = path.join(args["lucide-meta"], "icons");
+    const meta = {};
+    for (const file of (await readdir(metaDir)).filter((name) => name.endsWith(".json"))) meta[file.slice(0, -5)] = JSON.parse(await readFile(path.join(metaDir, file), "utf8"));
+    const categoriesOf = (name, visited = new Set()) => (visited.has(name) || !meta[name] ? [] : (visited.add(name), (meta[name].categories ?? []).flatMap((entry) => entry.startsWith("$extends:") ? categoriesOf(entry.slice(9), visited) : [entry])));
+    const order = Object.values(GENERIC_EXTENDED.map);
+    const picked = [];
+    for (const name of Object.keys(meta).sort()) {
+      if (seen.has(name) || meta[name].deprecated || GENERIC_EXTENDED.skip.some((pattern) => pattern.test(name))) continue;
+      const category = categoriesOf(name).map((entry) => GENERIC_EXTENDED.map[entry]).filter(Boolean).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
+      try { await stat(path.join(args.lucide, "icons", `${name}.svg`)); } catch { continue; }
+      if (category) picked.push([name, category]);
     }
+    for (const [name, category] of picked) await add(name, category, true);
   }
   return icons;
 }
@@ -245,6 +266,11 @@ async function writeNotices(icons) {
 await mkdir(path.join(root, "src/lib/iconPacks"), { recursive: true });
 for (const [pack, run] of [["kubernetes", kubernetes], ["generic", generic], ["tech", tech]]) {
   const icons = await run();
+  // Short names engineers type ("tf", "es", "gpt") count as aliases of the brand.
+  if (pack === "tech") for (const icon of icons) {
+    const aliases = TECH_ALIASES[icon.id.replace(/^tech:(placeholder-)?/, "")];
+    if (aliases) icon.aliases = aliases.split(" ");
+  }
   await writeFile(catalogFile(pack), `${JSON.stringify(icons, null, 1)}\n`);
   console.log(`${pack}: ${icons.length} icons`);
 }

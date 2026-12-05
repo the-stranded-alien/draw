@@ -22,6 +22,10 @@ export type PackIcon = {
   source?: string;
   /** The owner's brand guidelines, when published. */
   guidelines?: string;
+  /** Words that name the same concept, matched almost as strongly as the name. */
+  aliases?: string[];
+  /** A generic icon from the long tail, ranked after the curated set. */
+  extended?: boolean;
   /** A neutral labeled tile for a brand whose logo isn't bundled. */
   placeholder?: boolean;
 };
@@ -56,11 +60,12 @@ export const ICON_PACKS: IconPack[] = [
     categories: [{ value: "Resources", label: "Resources" }, { value: "Control plane", label: "Control plane" }, { value: "Infrastructure", label: "Infrastructure" }],
   },
   {
-    id: "generic", label: "Generic", description: "People, devices, content, security, data, and status concepts.",
+    id: "generic", label: "Generic", description: "About 1,400 concepts: people, devices, network, security, data, development, commerce, places, and more.",
     source: "Lucide icons (lucide.dev)",
     license: "ISC",
     terms: "Free to use and modify, with the license notice kept.",
-    categories: ["People", "Devices", "Content", "Communication", "Security", "Data", "System", "Status", "Commerce"].map((value) => ({ value, label: value })),
+    categories: ["People", "Devices", "System", "Network", "Security", "Data", "Development", "AI & science", "Content", "Communication", "Status", "Commerce",
+      "Time", "Places", "Logistics", "Media", "Tools", "Health & education", "Weather"].map((value) => ({ value, label: value })),
   },
 ];
 

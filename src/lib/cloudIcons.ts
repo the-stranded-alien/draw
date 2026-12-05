@@ -9,7 +9,11 @@ import type { Provider } from "@/lib/preferences";
 import { byImportance, matchScore, searchRank } from "@/lib/ranking";
 import type { Usage } from "@/lib/ranking";
 
-export type CloudIcon = { id: string; name: string; category: string; src: string; provider: Provider; keywords: string; aliases: string[] };
+export type CloudIcon = {
+  id: string; name: string; category: string; src: string; provider: Provider; keywords: string; aliases: string[];
+  /** A resource icon (S3 bucket, Lambda function) rather than a service icon, and the service it belongs to. */
+  resource?: boolean; service?: string;
+};
 
 export const PROVIDERS: { id: Provider; label: string; short: string; color: string; source: string; terms: string }[] = [
   {
@@ -47,12 +51,16 @@ const GCP_ALIASES: Record<string, string> = {
   "Virtual Private Cloud": "vpc network", "Identity and Access Management": "iam", "Key Management Service": "kms",
 };
 
-const build = (provider: Provider, list: { id: string; name: string; category: string; src: string }[], aliases: Record<string, string | string[]>): CloudIcon[] =>
+const aliasList = (raw: string | string[] | undefined) => (Array.isArray(raw) ? raw : raw ? raw.split(" ") : []).map((alias) => alias.toLowerCase());
+
+const build = (provider: Provider, list: { id: string; name: string; category: string; src: string; resource?: boolean; service?: string }[], aliases: Record<string, string | string[]>): CloudIcon[] =>
   list.map((icon) => {
-    const raw = aliases[icon.name];
     // Space-separated alias strings are lists of single-word aliases; arrays may hold phrases.
-    const list = (Array.isArray(raw) ? raw : raw ? raw.split(" ") : []).map((alias) => alias.toLowerCase());
-    return { ...icon, provider, aliases: list, keywords: `${icon.name} ${icon.category} ${list.join(" ")}`.toLowerCase() };
+    // A resource is found by its service's abbreviations too: "s3 bucket" names the S3 bucket exactly.
+    const inherited = icon.service ? aliasList(aliases[icon.service]) : [];
+    const suffix = icon.service ? icon.name.slice(icon.service.length).trim().toLowerCase() : "";
+    const own = [...aliasList(aliases[icon.name]), ...(suffix ? inherited.map((alias) => `${alias} ${suffix}`) : [])];
+    return { ...icon, provider, aliases: own, keywords: `${icon.name} ${icon.category} ${icon.resource ? "resource " : ""}${own.join(" ")} ${inherited.join(" ")}`.toLowerCase() };
   });
 
 export const CLOUD_ICONS: Record<Provider, CloudIcon[]> = {
@@ -72,12 +80,13 @@ const AWS_CATEGORY_LABELS: Record<string, string> = {
   "Boundaries & groups": "Group icons",
   "Artificial Intelligence": "AI & ML",
   "Application Integration": "Integration",
+  "General Icons": "General",
 };
 export const categoryLabel = (category: string) => AWS_CATEGORY_LABELS[category] ?? category;
 
 // The categories people reach for first come first; the rest are alphabetical.
 const CATEGORY_ORDER: Record<Provider, string[]> = {
-  aws: ["Compute", "Containers", "Storage", "Databases", "Networking Content Delivery", "Security Identity", "Application Integration", "Analytics", "Artificial Intelligence", "Management Tools", "Developer Tools", "Boundaries & groups"],
+  aws: ["General Icons", "Compute", "Containers", "Storage", "Databases", "Networking Content Delivery", "Security Identity", "Application Integration", "Analytics", "Artificial Intelligence", "Management Tools", "Developer Tools", "Boundaries & groups"],
   azure: ["Compute", "Containers", "App Services", "Web", "Databases", "Storage", "Networking", "Security", "Identity", "Integration", "Analytics", "AI + Machine Learning", "Monitor", "DevOps", "Management + Governance", "IoT", "New", "General"],
   gcp: ["Compute", "Serverless", "Containers", "Storage", "Databases", "Networking", "Security & Identity", "Data Analytics", "AI & Machine Learning", "Integration & APIs", "DevOps & Operations", "Categories"],
 };

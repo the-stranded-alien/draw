@@ -255,3 +255,17 @@
 .showAll { margin-top: 4px; width: 100%; }
 /* Tabs sit in a clipped, scrolling row: an inset ring instead of the global outer one. */
 .tab:focus-visible { box-shadow: inset 0 0 0 2px var(--fb-accent); border-radius: var(--fb-radius-sm); }
+
+/* Hover preview for icon tiles */
+.hoverCard {
+  position: fixed; z-index: 40; width: 200px; padding: 12px; display: flex; flex-direction: column; gap: 3px; pointer-events: none;
+  background: var(--fb-surface); color: var(--fb-text); border: 1px solid var(--fb-border); border-radius: var(--fb-radius-lg);
+  box-shadow: var(--fb-shadow-lg); font-size: 12px; animation: hoverIn 120ms ease-out;
+}
+.hoverArt { display: grid; place-items: center; height: 112px; margin-bottom: 6px; border-radius: 8px; background: var(--fb-canvas); border: 1px solid var(--fb-border); }
+.hoverArt img { width: 96px; height: 96px; object-fit: contain; }
+.hoverCard strong { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.hoverCard span { color: var(--fb-text-2); line-height: 1.35; }
+.hoverCard em { margin-top: 4px; font-style: normal; color: var(--fb-text-2); font-size: 11px; }
+@keyframes hoverIn { from { opacity: 0; transform: translateX(-4px); } }
+@media (prefers-reduced-motion: reduce) { .hoverCard { animation: none; } }

@@ -19,7 +19,7 @@ describe("cloud icon catalog", () => {
 
   it("puts common categories first and catch-alls last", () => {
     const aws = categoriesFor("aws");
-    expect(aws[0]).toBe("Compute");
+    expect(aws.slice(0, 2)).toEqual(["General Icons", "Compute"]);
     const azure = categoriesFor("azure");
     expect(azure.indexOf("Compute")).toBeLessThan(azure.indexOf("Other"));
     expect(azure.at(-1)).toBe("Other");
@@ -52,5 +52,20 @@ describe("searchIcons", () => {
   it("returns everything for an empty query and nothing for nonsense", () => {
     expect(searchIcons(CLOUD_ICONS.gcp, "  ")).toHaveLength(CLOUD_ICONS.gcp.length);
     expect(searchIcons(CLOUD_ICONS.gcp, "zzzz-not-a-service")).toEqual([]);
+  });
+});
+
+describe("AWS resource icons", () => {
+  it("adds resources and general icons after their services", async () => {
+    const { CLOUD_ICONS, searchIcons } = await import("@/lib/cloudIcons");
+    const resources = CLOUD_ICONS.aws.filter((icon) => icon.resource);
+    expect(resources.length).toBeGreaterThan(400);
+    expect(resources.map((icon) => icon.name)).toEqual(expect.arrayContaining(["Users", "Client", "Internet", "AWS Lambda Function", "Amazon Simple Storage Service Bucket"]));
+    const s3 = searchIcons(CLOUD_ICONS.aws, "s3").map((icon) => icon.name);
+    expect(s3[0]).toBe("Amazon Simple Storage Service");
+    expect(s3.slice(0, 12).every((name) => /S3|Simple Storage/.test(name))).toBe(true);
+    expect(searchIcons(CLOUD_ICONS.aws, "s3 bucket")[0].name).toBe("Amazon Simple Storage Service Bucket");
+    expect(searchIcons(CLOUD_ICONS.aws, "lambda function")[0].name).toBe("AWS Lambda Function");
+    expect(resources.every((icon) => !/Amazon (\w+ )*Amazon /.test(icon.name) || /Aurora Amazon RDS|Data Lifecycle/.test(icon.name))).toBe(true);
   });
 });

@@ -10,7 +10,11 @@
   "keywords": ".net dotnet dot-net .net framework",
   "color": "#512BD4",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "net",
+   "csharp"
+  ]
  },
  {
   "id": "tech:dotnetcore",
@@ -1006,7 +1010,10 @@
   "keywords": "apache kafka apachekafka streaming open-source apache-kafka apache kafka streams distributed event broker connect",
   "color": "#231F20",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "kafka"
+  ]
  },
  {
   "id": "tech:apachekylin",
@@ -1379,7 +1386,10 @@
   "keywords": "argo argo cncf cloud native kubernetes argocd gitops continuous-delivery",
   "color": "#EF7B4D",
   "source": "cncf",
-  "license": "Linux Foundation trademark usage guidelines"
+  "license": "Linux Foundation trademark usage guidelines",
+  "aliases": [
+   "argocd"
+  ]
  },
  {
   "id": "tech:placeholder-arize",
@@ -2712,7 +2722,10 @@
   "src": "/icon-packs/tech/chatgpt.svg",
   "keywords": "chatgpt chatgpt",
   "source": "developer-icons",
-  "license": "MIT (developer-icons)"
+  "license": "MIT (developer-icons)",
+  "aliases": [
+   "gpt"
+  ]
  },
  {
   "id": "tech:checkmk",
@@ -4511,7 +4524,11 @@
   "keywords": "elasticsearch elasticsearch elastic data logs",
   "color": "#005571",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "es",
+   "elastic"
+  ]
  },
  {
   "id": "tech:electron",
@@ -5637,7 +5654,10 @@
   "keywords": "github actions githubactions github actions devops integration github-actions workflow automation workflows ci/cd self hosted runners",
   "color": "#2088FF",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "gha"
+  ]
  },
  {
   "id": "tech:githubcodespaces",
@@ -5790,7 +5810,10 @@
   "keywords": "go go golang language sdk code syntax runtime open source compiler libraries dev tools programming concurrency google developed system development api concurrent computing",
   "color": "#00ADD8",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "golang"
+  ]
  },
  {
   "id": "tech:godot",
@@ -6533,7 +6556,10 @@
   "keywords": "hugging face huggingface machinelearning ml ai hf nlp models research huggingface.co text generation machine learning conversational language transformer tokenization tools chatbot development transformers library datasets pipeline",
   "color": "#FFD21E",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "hf"
+  ]
  },
  {
   "id": "tech:hugo",
@@ -7116,10 +7142,14 @@
    "languages"
   ],
   "src": "/icon-packs/tech/javascript.svg",
-  "keywords": "javascript javascript js ecmascript programming language",
+  "keywords": "javascript javascript js ecmascript programming language node.js code library runtime dynamic html framework web scripting development engine interactive websites client-side front-end",
   "color": "#F7DF1E",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "js",
+   "ecmascript"
+  ]
  },
  {
   "id": "tech:placeholder-jax",
@@ -7313,18 +7343,6 @@
   "color": "#0769AD",
   "source": "devicon",
   "license": "MIT (devicon)"
- },
- {
-  "id": "tech:js",
-  "name": "JS",
-  "category": "languages",
-  "categories": [
-   "languages"
-  ],
-  "src": "/icon-packs/tech/js.svg",
-  "keywords": "js js node.js code ecmascript library runtime dynamic html framework web scripting development javascript engine language interactive websites programming client-side front-end",
-  "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
  },
  {
   "id": "tech:jslint",
@@ -8200,7 +8218,11 @@
   "keywords": "kubernetes kubernetes container deployment k8s devops tool helm charts api cloud computing pods yaml cluster services management docker orchestration scalable infrastructure microservices cncf native",
   "color": "#326CE5",
   "source": "cncf",
-  "license": "Linux Foundation trademark usage guidelines"
+  "license": "Linux Foundation trademark usage guidelines",
+  "aliases": [
+   "k8s",
+   "kube"
+  ]
  },
  {
   "id": "tech:kubescape",
@@ -8383,7 +8405,10 @@
   "keywords": "langchain langchain mlt ai translation crypto language blockchain technology ai-powered processing decentralized translation. service blockchain-based cryptocurrency tool machine learning automated",
   "color": "#7FC8FF",
   "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
+  "license": "MIT (tech-stack-icons)",
+  "aliases": [
+   "lc"
+  ]
  },
  {
   "id": "tech:langfuse",
@@ -9349,7 +9374,12 @@
   "src": "/icon-packs/tech/microsoftsqlserver.svg",
   "keywords": "microsoft sql server microsoftsqlserver msql mssql microsoft sql server database db microsoft-sql-server",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "mssql",
+   "sql",
+   "server"
+  ]
  },
  {
   "id": "tech:placeholder-midjourney",
@@ -9583,7 +9613,10 @@
   "keywords": "mongodb mongodb database mern stack mean atlas nosql cluster compass bson data format storage big management development replication. document-oriented scalable application",
   "color": "#47A248",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "mongo"
+  ]
  },
  {
   "id": "tech:mongoose",
@@ -10090,7 +10123,11 @@
   "keywords": "node.js nodedotjs nodejs javascript language npm express.js mean stack api development server node.js framework runtime backend environment server-side scripting real-time applications non-blocking i/o model asynchronous",
   "color": "#5FA04E",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "nodejs",
+   "node"
+  ]
  },
  {
   "id": "tech:nodemon",
@@ -10515,7 +10552,11 @@
   "src": "/icon-packs/tech/openai.svg",
   "keywords": "openai openai ai models gym api research training codex programming tech innovation machine learning text generator transformer reinforcement generative pretraining artificial intelligence natural language processing",
   "source": "tech-stack-icons",
-  "license": "MIT (tech-stack-icons)"
+  "license": "MIT (tech-stack-icons)",
+  "aliases": [
+   "gpt",
+   "chatgpt"
+  ]
  },
  {
   "id": "tech:placeholder-openai-api",
@@ -10847,7 +10888,10 @@
   "keywords": "opentelemetry opentelemetry otel telemetry sdk open data cloud monitoring observability tool distributed tracing application performance framework microservices cncf native kubernetes",
   "color": "#000000",
   "source": "cncf",
-  "license": "Linux Foundation trademark usage guidelines"
+  "license": "Linux Foundation trademark usage guidelines",
+  "aliases": [
+   "otel"
+  ]
  },
  {
   "id": "tech:opentofu",
@@ -11676,7 +11720,12 @@
   "keywords": "postgresql postgresql database pgsql rdbms open-source sql queries data storage analysis postgres plus modeling server programming management relational object-relational dbms transaction processing",
   "color": "#4169E1",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "postgres",
+   "pg",
+   "psql"
+  ]
  },
  {
   "id": "tech:posthog",
@@ -11893,7 +11942,10 @@
   "keywords": "prometheus prometheus monitoring observability analysis pql alert manager system metrics tool grafana server. time series database kubernetes open-source node exporter query language cncf cloud native",
   "color": "#E6522C",
   "source": "cncf",
-  "license": "Linux Foundation trademark usage guidelines"
+  "license": "Linux Foundation trademark usage guidelines",
+  "aliases": [
+   "prom"
+  ]
  },
  {
   "id": "tech:protractor",
@@ -12124,7 +12176,10 @@
   "keywords": "python python programming language scripting ai dev gui data analysis coding script library web development software machine learning framework automation science app",
   "color": "#3776AB",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "py"
+  ]
  },
  {
   "id": "tech:pytorch",
@@ -12318,7 +12373,11 @@
   "keywords": "rabbitmq rabbitmq message-broker open-source amqp message queue server broker erlang solutions cluster exchange management real-time messaging open source distributed",
   "color": "#FF6600",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "rabbit",
+   "amqp"
+  ]
  },
  {
   "id": "tech:racket",
@@ -12508,7 +12567,10 @@
   "src": "/icon-packs/tech/reactnative.svg",
   "keywords": "react native reactnative react-native framework rn reactjs mobile react native ui react-native-cli code javascript library app development facebook's application cross-platform",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "rn"
+  ]
  },
  {
   "id": "tech:reactnavigation",
@@ -14623,7 +14685,10 @@
   "keywords": "terraform terraform deployment architecture automation iac devops tool cli cloud syntax modules hashicorp providers enterprise infrastructure as code",
   "color": "#844FBA",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "tf"
+  ]
  },
  {
   "id": "tech:terramate",
@@ -15206,7 +15271,10 @@
   "keywords": "typescript typescript ts programming transpiler javascript language es6 node.js angularjs js superset npm package. static typing code debugging web development frontend coding technology app type",
   "color": "#3178C6",
   "source": "devicon",
-  "license": "MIT (devicon)"
+  "license": "MIT (devicon)",
+  "aliases": [
+   "ts"
+  ]
  },
  {
   "id": "tech:typo3",

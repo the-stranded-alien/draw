@@ -14,6 +14,7 @@ import type { Provider, Settings, ThemeBase } from "@/lib/preferences";
 import { CloudTab, useCloudMatches } from "./library/CloudTab";
 import { IconsTab, useIconPackMatches } from "./library/IconsTab";
 import { FavoritesContext, NeedleContext, moveBetweenTiles, tiles } from "./library/parts";
+import { HoverCard } from "./library/HoverCard";
 import { PinnedStrip } from "./library/PinnedStrip";
 import { SearchResults } from "./library/SearchResults";
 import type { Usage } from "@/lib/ranking";
@@ -67,6 +68,7 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
   const [category, setCategory] = useState("all");
   const [templateFilter, setTemplateFilter] = useState<TemplateFilter>("all");
   const searchRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const needle = query.trim().toLowerCase();
   const insertStyle = useMemo(() => insertStyleFrom(settings), [settings]);
   const preview: PreviewProps = { base: props.base, insertStyle };
@@ -120,7 +122,8 @@ const LibraryPanel = forwardRef<LibraryPanelHandle, Props>(function LibraryPanel
   );
 
   return (
-    <aside className={styles.panel} aria-label="Library" data-tour="library" onKeyDown={moveBetweenTiles}>
+    <aside ref={panelRef} className={styles.panel} aria-label="Library" data-tour="library" onKeyDown={moveBetweenTiles}>
+      <HoverCard container={panelRef} />
       <div className={styles.top}>
         <label className={styles.search}>
           <Search size={14} />

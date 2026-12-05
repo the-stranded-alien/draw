@@ -650,7 +650,6 @@ Each logo's source and license (logos remain trademarks of their owners):
 - Jira: MIT (devicon)
 - Jira Align: MIT (devicon)
 - jQuery: MIT (devicon)
-- JS: MIT (tech-stack-icons)
 - JSLint: MIT (tech-stack-icons)
 - JSON: MIT (devicon)
 - Jule: MIT (devicon)

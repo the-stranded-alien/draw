@@ -97,11 +97,13 @@ export function techPosition(id: string, name: string): number | undefined {
 }
 
 /** A sort key: tier × 1000 + position. Lower comes first. */
-export function importance(item: { id: string; name: string }): number {
+export function importance(item: { id: string; name: string; extended?: boolean }): number {
   const cloud = CLOUD_ORDER.get(item.id);
   if (cloud !== undefined) return cloud;
   const generic = GENERIC_ORDER.get(item.id);
   if (generic !== undefined) return generic;
+  // So do AWS resource icons (S3 bucket, Lambda function) and the long tail of generic icons.
+  if (item.id.startsWith("aws-res-") || item.extended) return 2500;
   if (item.id.startsWith("tech:")) {
     const position = techPosition(item.id, item.name);
     if (position !== undefined) return position < TECH_ESSENTIAL_COUNT ? position : 1000 + position;
@@ -140,9 +142,11 @@ export function matchScore(needle: string, item: { name: string; aliases?: reado
   // An alias, or a prefix that is most of the name ("postgres" for PostgreSQL), is nearly exact.
   const tokens = (item.keywords ?? "").toLowerCase().split(/\s+/);
   if (aliases.includes(phrase) || (normalize(bare).startsWith(compact) && compact.length >= 0.7 * normalize(bare).length)) return 1;
-  if (name.startsWith(phrase) || bare.startsWith(phrase)) return 2;
+  // A name prefix, or the whole query as a whole word of the name ("chart" in "Bar chart"): importance decides between them.
+  const nameWords = name.split(/[\s/().,-]+/);
+  if (name.startsWith(phrase) || bare.startsWith(phrase) || (words.length === 1 && nameWords.includes(phrase))) return 2;
   if (aliases.some((alias) => alias.startsWith(phrase)) || tokens.includes(phrase)) return 3;
-  if (name.split(/[\s/().,-]+/).some((part) => part.startsWith(words[0]))) return 4;
+  if (nameWords.some((part) => part.startsWith(words[0]))) return 4;
   return 6;
 }
 

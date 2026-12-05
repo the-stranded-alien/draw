@@ -8,11 +8,13 @@ export const AWS_ICON_PACK = {
 
 // Common abbreviations engineers use that may not appear in the official icon name.
 export const AWS_ICON_ALIASES: Record<string, string[]> = {
-  "Amazon Simple Storage Service": ["s3"],
+  "Amazon Simple Storage Service": ["s3", "object storage", "bucket"],
   "Amazon Simple Storage Service Glacier": ["s3 glacier", "glacier"],
   "Amazon S3 on Outposts": ["s3 outposts"],
   "Amazon Elastic Compute Cloud": ["ec2"],
   "AWS Lambda": ["lambda", "serverless"],
+  "AWS Auto Scaling": ["autoscaling", "auto scale"],
+  "Amazon EC2 Auto Scaling": ["asg", "autoscaling"],
   "Amazon Elastic Kubernetes Service": ["eks", "k8s"],
   "Amazon Elastic Container Service": ["ecs"],
   "Amazon Elastic Container Registry": ["ecr"],

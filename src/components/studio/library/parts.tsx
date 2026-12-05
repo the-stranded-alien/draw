@@ -156,7 +156,8 @@ export function IconTile({ icon, showProvider, onInsert }: { icon: CloudIcon; sh
         draggable
         onDragStart={(event) => startDrag(event, { kind: "icon", id: icon.id })}
         onClick={onInsert}
-        title={`${icon.name}\n${provider.label} · ${categoryLabel(icon.category)} · click or drag to add`}
+        data-title={`${icon.name}\n${provider.label} · ${categoryLabel(icon.category)}${icon.resource ? " · Resource icon" : ""}`}
+        data-src={icon.src}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={icon.src} alt="" width={36} height={36} loading="lazy" draggable={false} />
@@ -180,7 +181,8 @@ export function PackTile({ icon, onInsert }: { icon: PackIcon; onInsert: () => v
         draggable
         onDragStart={(event) => startDrag(event, { kind: "pack-icon", id: icon.id })}
         onClick={onInsert}
-        title={`${icon.name}\n${pack.label} · ${note} · click or drag to add`}
+        data-title={`${icon.name}\n${pack.label} · ${note}`}
+        data-src={icon.src}
         data-placeholder={icon.placeholder || undefined}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

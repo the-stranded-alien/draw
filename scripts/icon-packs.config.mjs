@@ -55,7 +55,7 @@ export const NAME_OVERRIDES = {
 /** Keys that name the same brand (from → to). */
 export const KEY_ALIASES = {
   googlegemini: "gemini", claudeai: "claude", ai21labsai: "ai21labs", grafanaloki: "loki", argocd: "argo", gcp: "googlecloud", googlecolab: "colab",
-  amazonwebservices: "aws", cassandradb: "apachecassandra", cassandra: "apachecassandra", faunadb: "fauna", couchdb: "apachecouchdb", hbase: "apachehbase", microsoftazure: "azure", azureai: "azure", nodejs: "node", postgres: "postgresql", mongo: "mongodb", k8s: "kubernetes",
+  js: "javascript", amazonwebservices: "aws", cassandradb: "apachecassandra", cassandra: "apachecassandra", faunadb: "fauna", couchdb: "apachecouchdb", hbase: "apachehbase", microsoftazure: "azure", azureai: "azure", nodejs: "node", postgres: "postgresql", mongo: "mongodb", k8s: "kubernetes",
 };
 
 /** Brands to leave out entirely, by name (for example at an owner's request). */
@@ -204,6 +204,21 @@ export const PLACEHOLDERS = [
   { id: "guardrails", name: "Guardrails", domain: "ai", keywords: "safety moderation filter llm" },
 ];
 
+/**
+ * The rest of Lucide, by Lucide category → Forgeboard category. An icon goes to the first of its
+ * categories in this order. Typography, layout, letters, emoji, food, games, and sports are left out.
+ */
+export const GENERIC_EXTENDED = {
+  map: {
+    account: "People", people: "People", devices: "Devices", connectivity: "Network", security: "Security", charts: "Data", development: "Development",
+    ai: "AI & science", science: "AI & science", files: "Content", mail: "Communication", communication: "Communication", social: "Communication",
+    notifications: "Status", finance: "Commerce", shopping: "Commerce", time: "Time", buildings: "Places", navigation: "Places",
+    logistics: "Logistics", transportation: "Logistics", multimedia: "Media", tools: "Tools", medical: "Health & education", education: "Health & education", weather: "Weather",
+  },
+  skip: [/^(a|text|letter|heading|pilcrow|baseline|bold|italic|underline|strikethrough|subscript|superscript|align|list-|indent|outdent|wrap|whole-word|case-|remove-formatting|type|panel|layout|columns|rows|table-|grid-|square-(split|bottom|top|left|right)|between|fold|unfold|spell|regex)(-|$)/,
+    /^(cigarette|vegan|beer|wine|martini|candy|cake|dumbbell|church|castle|doghouse|birdhouse|toilet|bath|ferris-wheel|tent-tree|torus|drama)/],
+};
+
 /** Generic concept icons (Lucide). */
 export const GENERIC = {
   People: ["user", "users", "user-round", "contact", "bot", "building", "building-2", "store", "factory", "landmark"],
@@ -217,6 +232,14 @@ export const GENERIC = {
   Commerce: ["shopping-cart", "credit-card", "wallet", "receipt", "banknote", "tag", "truck", "map-pin", "map", "navigation"],
 };
 
+/** Abbreviations and nicknames per tech logo id (after merging), matched almost as strongly as the name. */
+export const TECH_ALIASES = {
+  elasticsearch: "es elastic", terraform: "tf", javascript: "js ecmascript", typescript: "ts", openai: "gpt chatgpt", chatgpt: "gpt", kubernetes: "k8s kube",
+  postgresql: "postgres pg psql", mongodb: "mongo", apachekafka: "kafka", node: "nodejs node", go: "golang", python: "py", rabbitmq: "rabbit amqp",
+  googlecloud: "gcp", githubactions: "gha", microsoftsqlserver: "mssql sql server", dotnet: "net csharp", reactnative: "rn", amazondynamodb: "ddb",
+  argo: "argocd", opentelemetry: "otel", prometheus: "prom", visualstudiocode: "vscode code", huggingface: "hf", langchain: "lc",
+};
+
 /** Friendlier display names for generic icons whose Lucide names describe the drawing, not the idea. */
 export const GENERIC_NAMES = {
   "file-text": "Document", "message-square": "Chat", "message-circle": "Message", "chart-bar": "Bar chart", "chart-line": "Line chart", "chart-pie": "Pie chart",
@@ -224,7 +247,8 @@ export const GENERIC_NAMES = {
   "map-pin": "Location", "user-round": "Person", "building-2": "Office", "landmark": "Bank", "banknote": "Money", "receipt": "Invoice", "sheet": "Spreadsheet",
   "gauge": "Dashboard", "scan-face": "Face ID", "key-round": "Access key", "hard-drive": "Disk", "memory-stick": "Memory", "cpu": "CPU", "tv": "TV", "rss": "Feed",
   "share-2": "Share", "at-sign": "Email address", "gamepad-2": "Game controller", "zap": "Event", "bot": "Bot", "cog": "Gear", "sigma": "Sum", "file-json": "JSON file",
-  "file-code": "Code file", "folder-open": "Open folder", "book-open": "Docs", "thumbs-up": "Like", "eye-off": "Hidden", "send": "Send", "megaphone": "Announcement",
+  "file-code": "Code file", "folder-open": "Open folder", "database-search": "Vector search", "brain-circuit": "AI model", "book-search": "Knowledge base",
+  "database-zap": "Fast database", "sparkles": "AI", "binary": "Embeddings", "book-open": "Docs", "thumbs-up": "Like", "eye-off": "Hidden", "send": "Send", "megaphone": "Announcement",
 };
 
 /** Words people search for, per generic icon (added to its keywords alongside Lucide's own tags). */
@@ -246,7 +270,8 @@ export const GENERIC_SYNONYMS = {
   building: "company organization enterprise office headquarters", "building-2": "office company branch", landmark: "bank government institution finance", factory: "manufacturing plant industry",
   settings: "config configuration preferences", cog: "gear settings config", phone: "call telephone support contact", send: "send submit publish", megaphone: "marketing announcement broadcast",
   image: "picture photo media", video: "video media stream camera", book: "documentation docs manual guide", archive: "backup archive storage cold", activity: "monitoring health heartbeat pulse",
-  filter: "filter funnel", table: "table grid rows", tag: "label tag price", flag: "flag milestone goal", list: "list todo tasks checklist",
+  filter: "filter funnel", "database-search": "vector vectordb rag retrieval semantic similarity", "brain-circuit": "llm model ml neural network inference ai",
+  "book-search": "rag retrieval knowledge docs search", binary: "embedding embeddings vectors encoding", sparkles: "ai genai generative magic", "database-zap": "cache fast in-memory", table: "table grid rows", tag: "label tag price", flag: "flag milestone goal", list: "list todo tasks checklist",
 };
 
 /** Kubernetes community icons: short file name → display name. */

@@ -97,15 +97,15 @@ test("the library is usable from the keyboard and announces inserts", async ({ p
   }).toPass();
   await page.keyboard.type("lambda");
   await expect(search).toHaveValue("lambda");
-  await expect(page.getByTitle(/^AWS Lambda\n/)).toBeVisible();
+  await expect(page.locator('button[data-title^="AWS Lambda\\a "]')).toBeVisible();
   await expect(async () => {
     await search.focus();
     await page.keyboard.press("ArrowDown");
-    await expect(page.locator(":focus")).toHaveAttribute("title", /^AWS Lambda\n/, { timeout: 1000 });
+    await expect(page.locator(":focus")).toHaveAttribute("data-title", /^AWS Lambda\n/, { timeout: 1000 });
   }).toPass();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(":focus")).toHaveAttribute("title", /^AWS Lambda\n/);
+  await expect(page.locator(":focus")).toHaveAttribute("data-title", /^AWS Lambda\n/);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status").filter({ hasText: "Added AWS Lambda to the board." })).toBeAttached();
 });

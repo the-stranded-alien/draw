@@ -17,7 +17,7 @@ test("works offline after the first visit", async ({ page, context }) => {
   await expect(page.locator(".excalidraw")).toBeVisible();
   await expect(page.getByRole("button", { name: "Export" })).toBeVisible();
   // An icon shown on the first visit inserts while offline.
-  await page.getByTitle(/^Amazon EC2\n/).click();
+  await page.locator('button[data-title^="Amazon EC2\\a "]').click();
   await expect(page.getByRole("status").filter({ hasText: "Added Amazon EC2 to the board." })).toBeAttached();
   await context.setOffline(false);
 });
