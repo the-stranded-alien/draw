@@ -36,6 +36,11 @@ import type { GeneratorId } from "@/lib/generators";
 import { templateBoardName } from "./library/templateEntries";
 import type { TemplateEntry } from "./library/templateEntries";
 import { ExportFramesDialog } from "./ExportFramesDialog";
+import { ImageExportDialog } from "./ImageExportDialog";
+import { isSheet, useLayout } from "./useLayout";
+import { ResizeHandle } from "./ResizeHandle";
+import type { ImageExportRequest } from "./ImageExportDialog";
+import { copyImage } from "@/lib/imageExport";
 import { Presentation } from "./Presentation";
 import { Toasts, undoLastChange, useToasts } from "./Toasts";
 import { CanvasHud, useBackdrop } from "./CanvasChrome";
@@ -52,7 +57,7 @@ import type { BoardPanel } from "./ToolPanels";
 import { FindPanel, FramesPanel } from "./BoardPanels";
 import { OnboardingTour } from "./OnboardingTour";
 import { addCallout, addSticky, addTag } from "@/lib/notes";
-import { ConfirmDialog } from "./ui";
+import { Button, ConfirmDialog } from "./ui";
 import { useBoards } from "./useBoards";
 import { useCanvasView } from "./useCanvasView";
 import type { ViewChange } from "./useCanvasView";
@@ -65,7 +70,6 @@ import styles from "./Studio.module.css";
 
 type Confirm = { kind: "delete-board"; id: string; name: string } | { kind: "clear-board" } | null;
 
-const NARROW = 720;
 const EXCALIDRAW_UI = {
   canvasActions: {
     changeViewBackgroundColor: false,
@@ -87,7 +91,8 @@ export default function Studio() {
 
   const settingsCtl = useSettings();
   const { settings, update: applySettings, base } = settingsCtl;
-  const [libraryOpen, setLibraryOpen] = useState(() => settings.openLibraryOnStart && window.innerWidth > NARROW);
+  const layout = useLayout(settings.openLibraryOnStart);
+  const { libraryOpen, setLibraryOpen, focus, setFocus } = layout;
   const [isEmpty, setIsEmpty] = useState(false);
   const [sceneVersion, setSceneVersion] = useState(0);
   const [panel, setPanel] = useState<BoardPanel | null>(null);
@@ -151,7 +156,7 @@ export default function Studio() {
     // The canvas resizes with the panel; let the editor re-measure.
     const frame = requestAnimationFrame(() => apiRef.current?.refresh());
     return () => cancelAnimationFrame(frame);
-  }, [libraryOpen, settings.density]);
+  }, [libraryOpen, settings.density, layout.libraryWidth, focus]);
 
   // ── Editor change tracking ─────────────────────────────────────────────────
 
@@ -173,7 +178,7 @@ export default function Studio() {
 
   // ── Inserting and styling ──────────────────────────────────────────────────
 
-  const closeLibraryOnNarrow = useCallback(() => { if (window.innerWidth <= NARROW) setLibraryOpen(false); }, []);
+  const closeLibraryOnNarrow = useCallback(() => { if (isSheet()) setLibraryOpen(false); }, [setLibraryOpen]);
   const insert = useInsert({ apiRef, insertStyle, savedShapes: library.savedShapes, onIconUsed: iconPrefs.pushRecent, onInserted: closeLibraryOnNarrow, notify, announce });
 
   const swapIcons = useCallback(async (provider: Provider) => {
@@ -262,10 +267,19 @@ export default function Studio() {
   // ── Header actions ─────────────────────────────────────────────────────────
 
   const activeBoardName = boards.activeBoard?.name ?? "diagram";
-  const runExport = useCallback(async (format: ExportFormat) => {
+  const [imageExport, setImageExport] = useState<ImageExportRequest | null>(null);
+  const runExport = useCallback(async (format: ExportFormat | "copy-svg") => {
     const editor = apiRef.current;
     if (!editor) return;
+    // PNG and SVG downloads open the image export dialog (scope, scale, background).
+    if (format === "png" || format === "svg") { setImageExport({ format }); return; }
     const id = notify("Exporting…", { tone: "busy" });
+    if (format === "copy-svg") {
+      const selection = Object.values(editor.getAppState().selectedElementIds).some(Boolean);
+      try { notify(await copyImage(editor, { kind: selection ? "selection" : "board" }, { format: "svg", scale: 1, transparent: true, dark: false }), { id, tone: "success" }); }
+      catch (error) { notify(error instanceof Error ? error.message : "Couldn't copy the SVG.", { id, tone: "error" }); }
+      return;
+    }
     try { notify(await exportBoard(editor, format, activeBoardName), { id, tone: "success" }); }
     catch (error) { notify(error instanceof Error ? error.message : "Export failed.", { id, tone: "error" }); }
   }, [activeBoardName, notify]);
@@ -300,8 +314,18 @@ export default function Studio() {
   const openLibrary = useCallback((tab?: LibraryTab) => {
     setLibraryOpen(true);
     requestAnimationFrame(() => libraryRef.current?.focusSearch(tab));
-  }, []);
-  const toggleLibrary = useCallback(() => setLibraryOpen((open) => !open), []);
+  }, [setLibraryOpen]);
+  const toggleLibrary = useCallback(() => setLibraryOpen((open) => !open), [setLibraryOpen]);
+  const toggleFocus = useCallback(() => setFocus((on) => !on), [setFocus]);
+  useEffect(() => {
+    if (!focus) return;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (event.key === "Escape" && !target?.closest("input, textarea, [contenteditable], [role=dialog]") && !apiRef.current?.getAppState().editingTextElement) setFocus(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [focus, setFocus]);
   const openSettings = useCallback((tab?: SettingsTab) => setSettingsDialog({ open: true, tab: tab ?? "appearance" }), []);
   const openImport = useCallback(() => importInputRef.current?.click(), []);
 
@@ -335,6 +359,7 @@ export default function Studio() {
     onAddStep: () => { if (apiRef.current) addStepBadge(apiRef.current, insertStyle); },
     onRenumberSteps: () => { if (apiRef.current && !renumberSteps(apiRef.current, insertStyle.fontFamily)) notify("Steps are already numbered in order."); },
     onExportFrames: () => setExportFramesOpen(true),
+    onToggleFocus: toggleFocus,
   });
 
   useShortcuts({
@@ -346,12 +371,14 @@ export default function Studio() {
     onSaveFile: () => void runExport("forgeboard"),
     onCopyPng: () => void runExport("clipboard"),
     onFind: () => setPanel("find"),
+    onToggleFocus: toggleFocus,
   });
 
   const initialData = useMemo(() => ({ libraryItems: loadSavedLibrary() }), []);
 
   return (
-    <div className={styles.app} data-presenting={presenting || undefined}>
+    <div className={styles.app} data-presenting={presenting || undefined} data-focus={focus || undefined}
+      style={layout.libraryWidth ? { ["--fb-library-w" as string]: `${layout.libraryWidth}px` } : undefined}>
       <div className="visually-hidden" role="status" aria-live="polite">{announcement}</div>
       <Toasts toasts={toasts} dismiss={dismissToast} />
       <Header
@@ -406,8 +433,10 @@ export default function Studio() {
             onClose={() => setLibraryOpen(false)}
           />
         )}
+        {libraryOpen && <ResizeHandle width={layout.libraryWidth} onResize={layout.setLibraryWidth} />}
 
         <main ref={canvasRef} className={styles.canvas} data-pattern={settings.canvasPattern === "plain" ? undefined : settings.canvasPattern} data-drag-over={dragOver || undefined} onDragOverCapture={onDragOverCapture} onDragLeave={() => setDragOver(false)} onDropCapture={onDropCapture}>
+          {focus && <Button className={styles.exitFocus} size="sm" variant="secondary" onClick={() => setFocus(false)}>Exit focus mode</Button>}
           <Excalidraw
             excalidrawAPI={(instance) => { apiRef.current = instance; setApi(instance); }}
             initialData={initialData}
@@ -435,7 +464,7 @@ export default function Studio() {
           {api && <IconActions api={api} fontFamily={insertStyle.fontFamily} notify={notify} />}
           {api && !presenting && (
             <SelectionActions api={api} insertStyle={insertStyle} notify={notify} undoAction={undoAction}
-              onPresent={present} onExportFrames={() => setExportFramesOpen(true)} onSaveSelection={library.saveSelection} />
+              onPresent={present} onExportFrame={(id) => setImageExport({ format: "png", scope: { kind: "frame", id } })} onSaveSelection={library.saveSelection} />
           )}
           {api && panel === "review" && <ReviewPanel api={api} sceneVersion={sceneVersion} onClose={() => setPanel(null)} />}
           {api && panel === "ai" && <AIDraftPanel api={api} onClose={() => setPanel(null)} />}
@@ -445,6 +474,7 @@ export default function Studio() {
       </div>
 
       {api && presenting && <Presentation api={api} boardName={activeBoardName} startFrameId={presentFrom} onExit={() => setPresenting(false)} />}
+      <ImageExportDialog request={imageExport} onClose={() => setImageExport(null)} api={api} boardName={activeBoardName} dark={base === "dark"} notify={notify} />
       <ExportFramesDialog open={exportFramesOpen} onOpenChange={setExportFramesOpen} api={api} boardName={activeBoardName} dark={base === "dark"} notify={notify} />
       <VersionHistoryDialog
         open={historyOpen}

@@ -25,9 +25,9 @@ export type SettingsTab = "appearance" | "canvas" | "library" | "behavior" | "da
 const mod = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
 
 const SHORTCUTS: { group: string; items: [string, string][] }[] = [
-  { group: "Workspace", items: [["Command palette", `${mod} K`], ["Search the library", "/"], ["Toggle library", `${mod} \\`], ["Settings", `${mod} ,`], ["Import a file", `${mod} O`], ["Save a Forgeboard file", `${mod} S`], ["Copy as PNG", "⇧ Alt C"]] },
+  { group: "Workspace", items: [["Command palette", `${mod} K`], ["Search the library", "/"], ["Toggle library", `${mod} \\`], ["Focus mode", `${mod} .`], ["Settings", `${mod} ,`], ["Import a file", `${mod} O`], ["Save a Forgeboard file", `${mod} S`], ["Copy as PNG", "⇧ Alt C"]] },
   { group: "Tools", items: [["Select", "V or 1"], ["Hand (pan)", "H"], ["Rectangle", "R or 2"], ["Diamond", "D or 3"], ["Ellipse", "O or 4"], ["Arrow", "A or 5"], ["Line", "L or 6"], ["Draw", "P or 7"], ["Text", "T or 8"], ["Image", "9"], ["Eraser", "E or 0"], ["Frame", "F"]] },
-  { group: "Editing", items: [["Undo / redo", `${mod} Z / ${mod} ⇧ Z`], ["Duplicate", `${mod} D`], ["Group / ungroup", `${mod} G / ${mod} ⇧ G`], ["Bring forward / send backward", `${mod} ] / ${mod} [`], ["Lock / unlock", `${mod} ⇧ L`], ["Find on canvas", `${mod} F`]] },
+  { group: "Editing", items: [["Undo / redo", `${mod} Z / ${mod} ⇧ Z`], ["Duplicate", `${mod} D`], ["Group / ungroup", `${mod} G / ${mod} ⇧ G`], ["Bring forward / send backward", `${mod} ] / ${mod} [`], ["Lock / unlock", `${mod} ⇧ L`], ["Find and replace", `${mod} F`]] },
   { group: "View", items: [["Zoom to fit", "⇧ 1"], ["Zoom to selection", "⇧ 2"], ["Reset zoom", `${mod} 0`], ["Toggle grid", `${mod} '`], ["Snap to objects", "Alt S"], ["Pan", "Space + drag"]] },
 ];
 

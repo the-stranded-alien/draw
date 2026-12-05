@@ -1,7 +1,7 @@
 .wrap {
   position: absolute; inset: 0; z-index: 2;
-  display: grid; place-items: center; padding: 24px;
-  pointer-events: none;
+  display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px;
+  pointer-events: none; overflow: auto;
 }
 .card {
   width: min(560px, 100%); padding: 24px;
@@ -70,3 +70,11 @@
 [data-motion="reduced"] .carousel button:hover { transform: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 720px) {
+  .wrap { place-items: start center; padding: 72px 12px 96px; }
+  .card { padding: 12px 4px; }
+  .card h2 { font-size: 22px; }
+}
+/* Touch devices have no ⌘K hint to show. */
+@media (pointer: coarse) { .palette { display: none; } }

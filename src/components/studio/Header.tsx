@@ -40,7 +40,7 @@ type Props = {
   onExportFrames: () => void;
   onDeleteBoard: (id: string) => void;
   onImport: () => void;
-  onExport: (format: ExportFormat) => void;
+  onExport: (format: ExportFormat | "copy-svg") => void;
   onViewChange: (change: ViewChange) => void;
   onZoom: (mode: ZoomMode) => void;
   onRestyleBoard: () => void;
@@ -285,9 +285,10 @@ export default function Header(props: Props) {
         <Menu trigger={<Button variant="primary" size="sm" aria-label="Export" data-tour="export"><Download size={14} /><span className={styles.collapsible}>Export</span></Button>} width={264}>
           <MenuLabel>Image</MenuLabel>
           <MenuItem icon={<ClipboardCopy size={14} />} onSelect={() => props.onExport("clipboard")} shortcut="⇧⌥C">Copy as PNG</MenuItem>
-          <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("png")}>PNG image</MenuItem>
+          <MenuItem icon={<ClipboardCopy size={14} />} onSelect={() => props.onExport("copy-svg")}>Copy as SVG</MenuItem>
+          <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("png")}>PNG image…</MenuItem>
+          <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("svg")}>SVG image…</MenuItem>
           <MenuItem icon={<FileStack size={14} />} onSelect={props.onExportFrames}>Frames as PDF or ZIP…</MenuItem>
-          <MenuItem icon={<FileImage size={14} />} onSelect={() => props.onExport("svg")}>SVG image</MenuItem>
           <MenuItem icon={<FileCode2 size={14} />} onSelect={() => props.onExport("html")}>Read-only HTML page</MenuItem>
           <MenuSeparator />
           <MenuLabel>Editable</MenuLabel>

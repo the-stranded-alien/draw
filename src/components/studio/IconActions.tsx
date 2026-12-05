@@ -114,6 +114,15 @@ function ReplaceDialog({ selection, onClose, onPick }: { selection: IconSelectio
   const [provider, setProvider] = useState<Provider>(selection.icon.provider);
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchIcons(CLOUD_ICONS[provider], query).slice(0, 60), [provider, query]);
+  // Without a query: the same service on other clouds, then the rest of its category.
+  const similar = useMemo(() => {
+    if (query.trim()) return [];
+    const current = selection.icon;
+    const others = PROVIDERS.map((entry) => entry.id).filter((id) => id !== current.provider)
+      .map((id) => equivalentIcon(current, id)).filter((icon): icon is CloudIcon => Boolean(icon));
+    const sameCategory = CLOUD_ICONS[current.provider].filter((icon) => icon.category === current.category && icon.id !== current.id).slice(0, 10);
+    return [...others, ...sameCategory];
+  }, [query, selection.icon]);
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()} icon={<Replace size={16} />} title="Replace icon" description={`Pick the icon to show instead of ${selection.icon.name}.`} width={520}>
       <div className={styles.replaceControls}>
@@ -127,7 +136,22 @@ function ReplaceDialog({ selection, onClose, onPick }: { selection: IconSelectio
         />
         <Segmented<Provider> label="Provider" value={provider} options={PROVIDERS.map((entry) => ({ value: entry.id, label: entry.short }))} onChange={setProvider} />
       </div>
-      <div className={styles.grid} role="list">
+      {similar.length > 0 && (
+        <>
+          <h3 className={styles.similarTitle}>Similar</h3>
+          <div className={styles.grid} role="list" aria-label="Similar icons">
+            {similar.map((icon) => (
+              <button key={icon.id} type="button" role="listitem" className={styles.tile} title={`${icon.name} (${providerInfo(icon.provider).label})`} onClick={() => onPick(icon)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={icon.src} alt="" width={32} height={32} loading="lazy" draggable={false} />
+                <span>{icon.name}</span>
+              </button>
+            ))}
+          </div>
+          <h3 className={styles.similarTitle}>All {providerInfo(provider).label} icons</h3>
+        </>
+      )}
+      <div className={styles.grid} role="list" aria-label="Icons">
         {results.map((icon) => (
           <button key={icon.id} type="button" role="listitem" className={styles.tile} title={icon.name} onClick={() => onPick(icon)} data-current={icon.id === selection.icon.id || undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

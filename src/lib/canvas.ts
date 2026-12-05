@@ -2,7 +2,7 @@
 // places content on the canvas goes through `placeSkeleton` so positioning,
 // canvas style, grouping, and selection behave the same everywhere.
 
-import { convertToExcalidrawElements, MIME_TYPES, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
+import { convertToExcalidrawElements, MIME_TYPES, newElementWith, viewportCoordsToSceneCoords } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI, AppState } from "@excalidraw/excalidraw/types";
 import type { ExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import type { ExcalidrawElementSkeleton } from "@excalidraw/excalidraw/data/transform";
@@ -166,6 +166,29 @@ export function loadSvgDataUrl(src: string): Promise<string> {
     svgCache.set(src, pending);
   }
   return pending;
+}
+
+/**
+ * Recolors a generic (outline) pack icon by swapping its stroke color in a new copy of the SVG.
+ * Brand logos and cloud icons are never recolored.
+ */
+export async function recolorGenericIcon(api: ExcalidrawImperativeAPI, imageId: string, color: string) {
+  const image = api.getSceneElements().find((element) => element.id === imageId);
+  const id = (image?.customData as { packIcon?: string } | undefined)?.packIcon;
+  if (!image || image.type !== "image" || !id?.startsWith("generic:")) return false;
+  const response = await fetch(`/icon-packs/generic/${id.slice("generic:".length)}.svg`);
+  if (!response.ok) return false;
+  const svg = (await response.text()).replace(/stroke="#343a40"/g, `stroke="${color}"`);
+  const bytes = new TextEncoder().encode(svg);
+  let binary = "";
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  const fileId = nanoid();
+  api.addFiles([svgFile(fileId, `data:image/svg+xml;base64,${btoa(binary)}`)]);
+  api.updateScene({
+    elements: api.getSceneElements().map((element) => element.id === imageId ? newElementWith(element as never, { fileId, customData: { ...element.customData, iconColor: color } } as never) : element),
+    captureUpdate: "IMMEDIATELY",
+  });
+  return true;
 }
 
 const svgFile = (id: string, dataURL: string) => ({ id: id as never, mimeType: MIME_TYPES.svg, dataURL: dataURL as never, created: Date.now() });

@@ -69,6 +69,12 @@ test("dialogs and the command palette are accessible", async ({ page }) => {
   await expectAccessible(page, '[aria-label="Frames"]');
   await page.getByRole("button", { name: "Close frames" }).click();
 
+  await page.getByRole("button", { name: "Export" }).click();
+  await page.getByRole("menuitem", { name: "PNG image…" }).click();
+  await expect(page.getByRole("dialog", { name: "Export image" })).toBeVisible();
+  await expectAccessible(page, '[role="dialog"]');
+  await page.keyboard.press("Escape");
+
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("tab", { name: "Behavior" }).click();
   await page.getByRole("button", { name: "Replay tour" }).click();

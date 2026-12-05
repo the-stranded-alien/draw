@@ -39,6 +39,8 @@ src/
     ToolPanels.tsx      floating Architecture review and on-device AI panels
     IconActions.tsx     toolbar for a selected cloud icon; SelectionActions.tsx for shapes, multiple items, and frames
     EmptyState.tsx      non-blocking empty-board card with "Start from text" and a template carousel
+    ImageExportDialog.tsx  image export (scope, PNG scale, SVG with fonts, transparent, dark); lib/imageExport.ts renders
+    useLayout.ts        library width and open state (localStorage forgeboard-layout), focus mode, SHEET_QUERY for the phone/tablet bottom sheet
     BoardPanels.tsx     floating Frames navigator and Find and replace (FloatingPanel from ToolPanels.tsx)
     OnboardingTour.tsx  first-run tour (data-tour anchors); tour and tips are skipped under navigator.webdriver
     ui.tsx              Button, IconButton, Menu, Dialog, Segmented (Radix-based)
@@ -60,6 +62,7 @@ src/
     notes.ts, findMatches.ts, findReplace.ts, frameActions.ts  sticky notes and callouts; find and replace; frame order (customData.frameOrder)
     generators/         text to diagram, sequence, ERD, table, mind map, timeline: pure text → skeleton functions (GenerateDialog.tsx)
     iconLookup.ts       names to cloud, generic, and tech icons for generated diagrams and imports
+    diagramLint.ts      pure hygiene checks (overlap, dangling/unlabeled arrows, off-grid, icon size); lintFixes.ts applies fixes
     review.ts, localAI.ts, diagramFormats.ts, localWorkspace.ts, aws*.ts, starterTemplates.ts, libraryItems.ts
 ```
 

@@ -84,7 +84,18 @@ export async function autoLayout(api: ExcalidrawImperativeAPI, mode: LayoutMode,
     for (const member of unit.members) moved.set(member.id, newElementWith(member, { x: member.x + dx, y: member.y + dy }));
   }
 
-  // Re-attach every arrow that touches a moved element, and carry its label along.
+  reattachArrows(scene, moved);
+
+  api.updateScene({ elements: scene.map((element) => moved.get(element.id) ?? element), captureUpdate: "IMMEDIATELY" });
+  return units.length;
+}
+
+/**
+ * Re-routes every bound arrow that touches an element in `moved` (adding the new arrows and
+ * their labels to `moved`), so connectors follow elements moved outside the engine.
+ */
+export function reattachArrows(scene: readonly ExcalidrawElement[], moved: Map<string, ExcalidrawElement>) {
+  const sceneArrows = scene.filter((element) => element.type === "arrow" && !element.isDeleted) as unknown as ExcalidrawArrowElement[];
   const current = (id: string) => moved.get(id) ?? scene.find((element) => element.id === id);
   for (const arrow of sceneArrows) {
     const [startId, endId] = [arrow.startBinding?.elementId, arrow.endBinding?.elementId];
@@ -105,6 +116,4 @@ export async function autoLayout(api: ExcalidrawImperativeAPI, mode: LayoutMode,
     }
   }
 
-  api.updateScene({ elements: scene.map((element) => moved.get(element.id) ?? element), captureUpdate: "IMMEDIATELY" });
-  return units.length;
 }

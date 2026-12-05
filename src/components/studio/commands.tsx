@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowLeftRight, Boxes, FileStack, History, LayoutGrid, ListChecks, Paintbrush, Presentation, ClipboardCopy, Download, FileCode2, FileImage, FileInput, FilePlus2, Grid3x3, LayoutTemplate, Library,
-  Frame, ListOrdered, Magnet, MessageSquareQuote, Search, StickyNote, Tag, Maximize, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
+  Frame, ListOrdered, Magnet, MessageSquareQuote, Search, StickyNote, Tag, Maximize, Focus, Monitor, PanelLeft, Palette, PenTool, Settings as SettingsIcon, ShieldCheck, Sparkles, Trash2, Workflow,
 } from "lucide-react";
 import { LAYOUT_MODES } from "@/lib/autoLayout";
 import { NOTE_COLORS } from "@/lib/notes";
@@ -58,7 +58,7 @@ type Options = {
   onOpenBoard: (id: string) => void;
   onCreateBoard: () => void;
   onImport: () => void;
-  onExport: (format: ExportFormat) => void;
+  onExport: (format: ExportFormat | "copy-svg") => void;
   onViewChange: (change: ViewChange) => void;
   onZoom: (mode: ZoomMode) => void;
   onOpenSettings: (tab?: SettingsTab) => void;
@@ -76,6 +76,7 @@ type Options = {
   onPresent: () => void;
   onInsertLegend: () => void;
   onExportFrames: () => void;
+  onToggleFocus: () => void;
   onTidy: (mode: LayoutMode) => void;
   onSticky: (color: NoteColor) => void;
   onCallout: () => void;
@@ -123,6 +124,7 @@ export function useCommands(options: Options): Command[] {
     onAddStep: () => latest.current.onAddStep(),
     onRenumberSteps: () => latest.current.onRenumberSteps(),
     onExportFrames: () => latest.current.onExportFrames(),
+    onToggleFocus: () => latest.current.onToggleFocus(),
   }), []);
 
   // Rebuilt only while the palette is open, so the long icon list doesn't cost anything otherwise.
@@ -140,16 +142,18 @@ export function useCommands(options: Options): Command[] {
       })),
       { id: "browse-templates", group: "Actions", label: "Browse templates", keywords: "starter layout diagram gallery flowchart sequence erd c4", icon: <LayoutTemplate size={16} />, run: o.onOpenTemplates },
       { id: "browse-styles", group: "Actions", label: "Browse style presets", keywords: "colors palette preset connector", icon: <PenTool size={16} />, run: () => o.onOpenLibrary("styles") },
+      { id: "focus-mode", group: "Actions", label: "Focus mode", keywords: "zen distraction free hide chrome header library", shortcut: `${mod}.`, icon: <Focus size={16} />, run: o.onToggleFocus },
       { id: "toggle-library", group: "Actions", label: "Show or hide the library", shortcut: `${mod}\\`, icon: <PanelLeft size={16} />, run: o.onToggleLibrary },
-      { id: "export-png", group: "Actions", label: "Export as PNG", keywords: "download image", icon: <FileImage size={16} />, run: () => o.onExport("png") },
+      { id: "export-png", group: "Actions", label: "Export as PNG…", keywords: "download image transparent 2x 4x scale frame selection", icon: <FileImage size={16} />, run: () => o.onExport("png") },
       { id: "export-frames", group: "Actions", label: "Export frames as PDF or ZIP", keywords: "pdf zip slides pages frames title block legend", icon: <FileStack size={16} />, run: o.onExportFrames },
       { id: "present", group: "Actions", label: "Present", keywords: "slides presentation fullscreen frames laser slideshow", icon: <Presentation size={16} />, run: o.onPresent, suggested: true },
       ...LAYOUT_MODES.map((mode) => ({ id: `tidy-${mode.value}`, group: "Actions" as const, label: `Auto-layout: ${mode.label.toLowerCase()}`, keywords: "tidy arrange layout organize elk graph clean up", icon: <Workflow size={16} />, run: () => o.onTidy(mode.value) })),
       { id: "step-badge", group: "Actions", label: "Add numbered step", keywords: "badge number step order sequence", icon: <ListOrdered size={16} />, run: o.onAddStep },
       { id: "renumber-steps", group: "Actions", label: "Renumber steps", keywords: "badge number step order fix", icon: <ListOrdered size={16} />, run: o.onRenumberSteps },
       { id: "legend", group: "Actions", label: "Insert legend", keywords: "key legend icons connectors explain", icon: <ListChecks size={16} />, run: o.onInsertLegend },
-      { id: "export-svg", group: "Actions", label: "Export as SVG", keywords: "download vector", icon: <FileImage size={16} />, run: () => o.onExport("svg") },
+      { id: "export-svg", group: "Actions", label: "Export as SVG…", keywords: "download vector fonts frame selection", icon: <FileImage size={16} />, run: () => o.onExport("svg") },
       { id: "export-copy", group: "Actions", label: "Copy as PNG", keywords: "clipboard", shortcut: "⇧⌥C", icon: <ClipboardCopy size={16} />, run: () => o.onExport("clipboard") },
+      { id: "export-copy-svg", group: "Actions", label: "Copy as SVG", keywords: "clipboard vector selection", icon: <ClipboardCopy size={16} />, run: () => o.onExport("copy-svg") },
       { id: "export-html", group: "Actions", label: "Export as read-only HTML", icon: <FileCode2 size={16} />, run: () => o.onExport("html") },
       { id: "export-file", group: "Actions", label: "Save a Forgeboard file", keywords: "export download", shortcut: `${mod}S`, icon: <Download size={16} />, run: () => o.onExport("forgeboard") },
       { id: "export-drawio", group: "Actions", label: "Export to diagrams.net", keywords: "drawio", icon: <FileCode2 size={16} />, run: () => o.onExport("drawio") },
@@ -170,7 +174,7 @@ export function useCommands(options: Options): Command[] {
       ...NOTE_COLORS.map((color) => ({ id: `sticky-${color.id}`, group: "Actions" as const, label: `Add sticky note (${color.label.toLowerCase()})`, keywords: "sticky note post-it comment annotation", icon: <StickyNote size={16} />, run: () => o.onSticky(color.id) })),
       { id: "callout", group: "Actions", label: "Add callout to selection", keywords: "callout annotation pointer comment explain", icon: <MessageSquareQuote size={16} />, run: o.onCallout },
       { id: "tag", group: "Actions", label: "Add tag", keywords: "tag chip label pill badge", icon: <Tag size={16} />, run: o.onTag },
-      { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
+      { id: "review", group: "Actions", label: "Run architecture review", keywords: "check lint hygiene overlap dangling arrows grid icon size tidy", icon: <ShieldCheck size={16} />, run: () => o.onOpenPanel("review"), suggested: true },
       { id: "ai", group: "Actions", label: "Draft with on-device AI", keywords: "generate", icon: <Sparkles size={16} />, run: () => o.onOpenPanel("ai") },
       { id: "settings", group: "Actions", label: "Open settings", shortcut: `${mod},`, icon: <SettingsIcon size={16} />, run: () => o.onOpenSettings() },
       { id: "clear", group: "Actions", label: "Clear board…", keywords: "delete everything", icon: <Trash2 size={16} />, run: o.onClearBoard },

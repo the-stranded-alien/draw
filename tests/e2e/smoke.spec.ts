@@ -146,8 +146,9 @@ test.describe("Forgeboard smoke", () => {
     await page.locator('button[title^="AWS Lambda"]').first().click();
     await expect.poll(() => elementCount(page)).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Export" }).click();
+    await page.getByRole("menuitem", { name: "SVG image…" }).click();
     const download = page.waitForEvent("download");
-    await page.getByRole("menuitem", { name: "SVG image" }).click();
+    await page.getByRole("dialog", { name: "Export image" }).getByRole("button", { name: "Download SVG" }).click();
     expect((await download).suggestedFilename()).toMatch(/\.svg$/);
   });
 
@@ -402,4 +403,67 @@ test("the welcome tour can be replayed from Settings", async ({ page }) => {
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("dialog", { name: "Share your work" })).toBeHidden();
+});
+
+async function drawRectangle(page: import("@playwright/test").Page, x: number, y: number) {
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("r");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 160, y + 100, { steps: 4 });
+  await page.mouse.up();
+}
+
+test("diagram lint finds overlapping shapes and fixes them", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await drawRectangle(page, 600, 300);
+  await drawRectangle(page, 640, 330);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("architecture review");
+  await page.keyboard.press("Enter");
+  const hygiene = page.getByRole("region", { name: "Diagram hygiene findings" });
+  await expect(hygiene.getByText(/overlap\./)).toBeVisible();
+  await hygiene.getByRole("button", { name: "Nudge apart" }).click();
+  await expect(hygiene.getByText(/No overlaps/)).toBeVisible();
+});
+
+test("image export offers scope, scale, and SVG with fonts", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await drawRectangle(page, 600, 300);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Export" }).click();
+  await page.getByRole("menuitem", { name: "PNG image…" }).click();
+  const dialog = page.getByRole("dialog", { name: "Export image" });
+  await expect(dialog.getByRole("radio", { name: "4×" })).toBeVisible();
+  await expect(dialog.locator("svg").first()).toBeVisible();
+  await dialog.getByRole("radio", { name: "SVG" }).click();
+  await expect(dialog.getByRole("radio", { name: "4×" })).toBeHidden();
+  const download = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Download SVG" }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.svg$/);
+  await expect(page.getByText("SVG downloaded, with fonts embedded").first()).toBeVisible();
+});
+
+test("focus mode hides the chrome until it's turned off", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await page.mouse.click(900, 500);
+  await page.keyboard.press("ControlOrMeta+.");
+  await expect(page.getByRole("button", { name: "Export" })).toBeHidden();
+  await page.getByRole("button", { name: "Exit focus mode" }).click();
+  await expect(page.getByRole("button", { name: "Export" })).toBeVisible();
+});
+
+test("phones show the library as a bottom sheet", async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await page.goto("/");
+  await expect(page.locator(".excalidraw")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Library" })).toBeHidden();
+  await page.getByRole("button", { name: "Show library" }).click();
+  const sheet = page.getByRole("complementary", { name: "Library" });
+  await expect.poll(async () => { const box = await sheet.boundingBox(); return box && [box.width, Math.round(box.y + box.height)]; }).toEqual([390, 844]);
+  await page.close();
 });

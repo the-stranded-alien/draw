@@ -134,10 +134,22 @@
 .attribution { margin: 16px 0 0; color: var(--fb-text-3); font-size: 11px; line-height: 1.5; }
 .attribution a { color: var(--fb-text-2); }
 
-@media (max-width: 720px) {
-  .panel { position: absolute; z-index: 20; top: 0; bottom: 0; left: 0; width: min(var(--fb-library-w), 88vw); box-shadow: var(--fb-shadow-lg); }
+/* Phones and touch tablets: the library is a bottom sheet over the canvas (keep in step with SHEET_QUERY in useLayout.ts). */
+@media (max-width: 720px), (max-width: 1100px) and (pointer: coarse) {
+  .panel {
+    position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; width: auto; height: min(62%, 560px);
+    padding-top: 10px; border-right: 0; border-top: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius-lg) var(--fb-radius-lg) 0 0; box-shadow: var(--fb-shadow-lg);
+    animation: sheet-up 220ms var(--fb-ease);
+  }
+  .panel::before {
+    content: ""; position: absolute; top: 5px; left: 50%; width: 36px; height: 4px; margin-left: -18px;
+    background: var(--fb-border-strong); border-radius: 2px;
+  }
   .close { display: inline-grid; }
 }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
 
 /* Cloud provider switcher */
 .providers {

@@ -10,6 +10,9 @@ import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import { addSkeletonToScene } from "@/lib/diagramFormats";
 import { generateMermaidLocally, localAIAvailability } from "@/lib/localAI";
 import { SCOPE_LABELS, focusFinding, reviewArchitecture } from "@/lib/review";
+import { lintDiagram } from "@/lib/diagramLint";
+import type { LintFinding } from "@/lib/diagramLint";
+import { fixFinding } from "@/lib/lintFixes";
 import type { ReviewFinding, ReviewScope } from "@/lib/review";
 import { Button, IconButton } from "./ui";
 import styles from "./ToolPanels.module.css";
@@ -40,6 +43,11 @@ export function ReviewPanel({ api, sceneVersion, onClose }: { api: ExcalidrawImp
   // `sceneVersion` changes whenever the diagram does, so the checks re-run.
   const findings = useMemo<ReviewFinding[]>(() => (sceneVersion >= 0 ? reviewArchitecture(api.getSceneElements()) : []), [api, sceneVersion]);
   const visible = findings.filter((finding) => !dismissed.includes(finding.id));
+  const lint = useMemo<LintFinding[]>(() => {
+    if (sceneVersion < 0) return [];
+    const appState = api.getAppState();
+    return lintDiagram(api.getSceneElements(), { gridSize: appState.gridModeEnabled ? appState.gridSize : null });
+  }, [api, sceneVersion]);
 
   return (
     <FloatingPanel title="Architecture review" icon={<CheckCircle2 size={15} />} onClose={onClose}>
@@ -69,6 +77,23 @@ export function ReviewPanel({ api, sceneVersion, onClose }: { api: ExcalidrawImp
         <div className={styles.allClear}><CheckCircle2 size={18} />{findings.length ? "All findings dismissed." : "No gaps found by these checks."}</div>
       )}
       {dismissed.length > 0 && <Button size="sm" variant="ghost" onClick={() => setDismissed([])}><RefreshCw size={13} />Show dismissed ({dismissed.length})</Button>}
+      <section className={styles.findingGroup} aria-label="Diagram hygiene findings">
+        <h3 className={styles.groupTitle} data-scope="general">Diagram hygiene<span>{lint.length}</span></h3>
+        {lint.length ? (
+          <ul className={styles.findings}>
+            {lint.slice(0, 30).map((finding) => (
+              <li key={finding.id}>
+                <p>{finding.message}</p>
+                <div className={styles.findingActions}>
+                  <Button size="sm" variant="ghost" onClick={() => {
+                    if (finding.fix === "Show" || finding.fix === "Select them" || !fixFinding(api, finding)) focusFinding(api, finding);
+                  }}>{finding.fix}</Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : <p className={styles.intro}>No overlaps, loose arrows, or odd icon sizes.</p>}
+      </section>
     </FloatingPanel>
   );
 }

@@ -34,3 +34,15 @@
   background-position: var(--backdrop-x, 0) var(--backdrop-y, 0);
 }
 :global([data-base="dark"]) .canvas[data-pattern="blueprint"] { --fb-canvas: #0c1626; --fb-canvas-ink: #15243a; --fb-canvas-ink-strong: #1f3452; }
+
+/* Library resize handle: a thin hit area over the panel's border. */
+.resize { position: relative; z-index: 4; flex: none; width: 6px; margin: 0 -3px; cursor: col-resize; touch-action: none; }
+.resize::after { content: ""; position: absolute; inset: 0 2px; border-radius: 2px; transition: background .12s; }
+.resize:hover::after, .resize:focus-visible::after { background: var(--fb-accent); }
+.resize:focus-visible { outline: none; }
+
+/* Focus mode: only the canvas and an exit button. */
+.app[data-focus] > header, .app[data-focus] .body > :not(.canvas) { display: none; }
+.exitFocus { position: absolute; z-index: 6; top: 12px; right: 12px; }
+
+@media (max-width: 720px), (max-width: 1100px) and (pointer: coarse) { .resize { display: none; } }

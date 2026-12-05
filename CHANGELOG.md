@@ -2,6 +2,20 @@
 
 Forgeboard follows [semantic versioning](https://semver.org). Each release is tagged `vX.Y.Z` and deployed from `main`.
 
+## 0.19.0 — 2026-12-05
+
+### Added
+- **Image export dialog** (Export → PNG image… or SVG image…): export the whole board, the selection, or one frame. PNG at 1×, 2×, or 4×; SVG with fonts embedded; transparent or dark backgrounds; live preview. A frame's Export button opens it for that frame.
+- **Copy as SVG** in the Export menu and the command palette.
+- **Diagram hygiene** in the review panel: overlapping shapes, loose or unattached arrows, unlabeled arrows, off-grid shapes, and odd icon sizes, each with a one-click fix that bound arrows follow.
+- **Focus mode** (⌘.): hides the header and library. Press Esc or "Exit focus mode" to return.
+- **Resizable library:** drag its edge (or use the arrow keys); double-click resets it. Its width and open state are remembered.
+- **Recolor generic icons** from the selection toolbar. Brand logos and cloud icons are never recolored.
+- **Similar icons in Replace:** the same service on the other clouds, then the rest of its category.
+
+### Changed
+- On phones and touch tablets the library is a bottom sheet and starts closed. The empty board fits narrow screens.
+
 ## 0.18.0 — 2026-12-05
 
 ### Added

@@ -12,7 +12,7 @@ import type { AppState, ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/t
 import type { ExcalidrawElement, ExcalidrawFrameElement } from "@excalidraw/excalidraw/element/types";
 import { autoLayout, LAYOUT_MODES, layoutUnits } from "@/lib/autoLayout";
 import type { LayoutMode } from "@/lib/autoLayout";
-import { BOUNDARIES, insertBoundary } from "@/lib/canvas";
+import { BOUNDARIES, insertBoundary, recolorGenericIcon } from "@/lib/canvas";
 import type { InsertStyle } from "@/lib/canvas";
 import { PROVIDERS } from "@/lib/cloudIcons";
 import { selectedIcon } from "@/lib/iconActions";
@@ -27,17 +27,21 @@ import type { Notify, ToastAction } from "./Toasts";
 type Kind =
   | { kind: "shape"; element: ExcalidrawElement }
   | { kind: "multiple"; count: number }
-  | { kind: "frame"; frame: ExcalidrawFrameElement };
+  | { kind: "frame"; frame: ExcalidrawFrameElement }
+  | { kind: "generic-icon"; element: ExcalidrawElement };
 type Anchor = Kind & { left: number; top: number; bottom: number; right: number; x: number };
 
 const TIPS: Record<Kind["kind"], string> = {
   shape: "Tip: click a + handle to add a connected shape on that side.",
   multiple: "Tip: Tidy lays out the selection, and Wrap draws a boundary around it.",
   frame: "Tip: frames are slides. Reorder them in More → Frames, or present from this one.",
+  "generic-icon": "Tip: outline icons can take any color from this toolbar.",
 };
 const TIPS_KEY = "forgeboard-tips-seen";
 
 /** Shows each tip once per browser (never under automation, so test runs stay deterministic). */
+const ICON_COLORS: [string, string][] = [["Ink", "#343a40"], ["Blue", "#1971c2"], ["Teal", "#0c8599"], ["Green", "#2f9e44"], ["Orange", "#e8590c"], ["Red", "#e03131"], ["Violet", "#7048e8"]];
+
 function tipOnce(kind: Kind["kind"], notify: Notify) {
   if (typeof navigator !== "undefined" && navigator.webdriver) return;
   try {
@@ -52,19 +56,21 @@ function classify(elements: readonly ExcalidrawElement[], appState: AppState): K
   const selected = elements.filter((element) => appState.selectedElementIds[element.id] && !element.isDeleted);
   if (!selected.length || selectedIcon(elements, appState)) return null;
   const core = selected.filter((element) => !(element.type === "text" && element.containerId));
+  const generic = core.find((element) => element.type === "image" && String((element.customData as { packIcon?: string } | undefined)?.packIcon ?? "").startsWith("generic:"));
+  if (generic && core.length <= 2 && core.every((element) => element === generic || element.type === "text")) return { kind: "generic-icon", element: generic };
   if (core.length === 1 && core[0].type === "frame") return { kind: "frame", frame: core[0] as ExcalidrawFrameElement };
   if (core.length === 1 && CONNECTABLE.has(core[0].type) && !core[0].groupIds.length) return { kind: "shape", element: core[0] };
   const units = layoutUnits(selected).units.length;
   return units >= 2 ? { kind: "multiple", count: units } : null;
 }
 
-export function SelectionActions({ api, insertStyle, notify, undoAction, onPresent, onExportFrames, onSaveSelection }: {
+export function SelectionActions({ api, insertStyle, notify, undoAction, onPresent, onExportFrame, onSaveSelection }: {
   api: ExcalidrawImperativeAPI;
   insertStyle: InsertStyle;
   notify: Notify;
   undoAction: ToastAction;
   onPresent: (frameId?: string) => void;
-  onExportFrames: () => void;
+  onExportFrame: (frameId: string) => void;
   onSaveSelection: () => void;
 }) {
   const [anchor, setAnchor] = useState<Anchor | null>(null);
@@ -144,6 +150,16 @@ export function SelectionActions({ api, insertStyle, notify, undoAction, onPrese
             </button>
           </>
         )}
+        {anchor.kind === "generic-icon" && (
+          <>
+            <span className={own.colorLabel}>Color</span>
+            {ICON_COLORS.map(([name, color]) => (
+              <button key={color} type="button" className={own.swatch} style={{ background: color }} title={name} aria-label={`Color the icon ${name.toLowerCase()}`}
+                aria-pressed={((anchor.element.customData as { iconColor?: string } | undefined)?.iconColor ?? "#343a40") === color}
+                onClick={() => void recolorGenericIcon(api, anchor.element.id, color)} />
+            ))}
+          </>
+        )}
         {anchor.kind === "multiple" && (
           <>
             <Menu align="start" width={200} trigger={<button type="button" className={styles.action} title="Auto-layout the selection"><Workflow size={14} /><span>Tidy</span></button>}>
@@ -185,7 +201,7 @@ export function SelectionActions({ api, insertStyle, notify, undoAction, onPrese
         ) : (
           <>
             <button type="button" className={styles.action} onClick={() => onPresent(anchor.frame.id)} title="Present, starting at this frame"><Play size={14} /><span>Present from here</span></button>
-            <button type="button" className={styles.action} onClick={onExportFrames} title="Export frames as PDF or ZIP"><FileStack size={14} /><span>Export</span></button>
+            <button type="button" className={styles.action} onClick={() => onExportFrame(anchor.frame.id)} title="Export this frame as an image"><FileStack size={14} /><span>Export</span></button>
             <button type="button" className={styles.action} onClick={() => setRenaming(true)} title="Rename this frame"><Type size={14} /><span>Rename</span></button>
           </>
         ))}

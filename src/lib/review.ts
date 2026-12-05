@@ -77,7 +77,7 @@ export function reviewArchitecture(allElements: readonly ExcalidrawElement[]): R
   return findings;
 }
 
-export function focusFinding(api: ExcalidrawImperativeAPI, finding: ReviewFinding) {
+export function focusFinding(api: ExcalidrawImperativeAPI, finding: Pick<ReviewFinding, "relatedIds">) {
   const related = api.getSceneElements().filter((element) => finding.relatedIds.includes(element.id));
   if (!related.length) return false;
   api.updateScene({ appState: { selectedElementIds: Object.fromEntries(related.map((element) => [element.id, true])) } });
